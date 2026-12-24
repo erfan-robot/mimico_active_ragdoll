@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa7b-5507-79ea-9e2a-634b78d57727",
+  "ticketId": "01a2aa21-1048-7438-ba45-e3bc7ce4dd29",
+  "body": "Native fixed-step stress: 6 region pairs across both actors, authored source/host movement and rotation, four coalesced repeat cues, warm baseline with 0.149 mm maximum settled difference. 26 visual proxies, 2 host capsules, 1 floor, 22 joints; 0 host/root offset. Separate 600-tick authored/real contact fixture: 20 cues, 523 native visual events, 31.68 cm maximum skin/source distance, unchanged masks and roots. 31/31 tests; limitations and cold-start warm-up documented.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:55:39.143Z"
+}

@@ -5,7 +5,7 @@
   "title": "Stress-test OnHit, moving host body and recovery",
   "kind": "task",
   "description": "Run repeatable fixed-step visual tests over all supported region cues, two independent actors, rapid/repeated cues, reset/disable during response, host movement/rotation and changed animation during recovery. Compare on/off animation/impulse/slack. Record measured number of active bodies/constraints, pose-error and recovery tolerances from baseline and actual limitations. Browser visual quality remains a human check.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Finite pose outputs, bounded visual deviation, preserved source bone lengths/root and host/gameplay layer isolation verified",
-      "met": false
+      "met": true
     },
     {
       "text": "Each region reacts and recovers to the latest target, repeat/interrupt/reset/dispose tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno suite passes and reproducible commands/actual metrics and untested device limitations documented",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -35,10 +35,11 @@
     "LOCAL-VERIFICATION.md"
   ],
   "createdAt": "2026-12-24T22:17:03.304Z",
-  "updatedAt": "2026-12-24T23:53:31.222Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T23:53:31.153Z",
-    "expiresAt": "2026-12-25T00:53:31.153Z"
-  }
+  "updatedAt": "2026-12-24T23:55:39.765Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Added deterministic full region-pair baseline and contact-enabled stress regressions; no runtime modifications required in this ticket. Owner real-browser visual review still required.",
+    "verifiedBy": "31/31 full Deno suite; native Havok warm baseline and actual repeat/interrupt/dispose, all regions, changing source/roots, finite velocities, body/constraint counts, masks, and measured pose deltas documented."
+  },
+  "completedAt": "2026-12-24T23:55:39.765Z"
 }

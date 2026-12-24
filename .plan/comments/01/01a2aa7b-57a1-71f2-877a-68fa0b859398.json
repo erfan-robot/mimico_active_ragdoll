@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa7b-57a1-71f2-877a-68fa0b859398",
+  "ticketId": "01a2aa21-1048-7438-ba45-e3bc7ce4dd29",
+  "body": "Added deterministic full region-pair baseline and contact-enabled stress regressions; no runtime modifications required in this ticket. Owner real-browser visual review still required.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:55:39.809Z"
+}

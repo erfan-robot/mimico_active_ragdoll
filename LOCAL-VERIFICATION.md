@@ -278,3 +278,35 @@ Deno HTTP server returned 200 for the lab HTML, all six relevant modules,
 authored combat clip and exact scene (SHA-256 verified); OnHit form IDs
 checked in served HTML. The browser's actual visual feel and interactive
 rendering still require owner review; no Windows visual acceptance claimed.
+
+## RAG-44 — OnHit native stress regression (2026-12-25)
+
+Reproduce: `deno task test` (includes `tests/onhit-stress.test.mjs`).
+The regression compares six region pairs (each region on both actors) against
+a no-cue native Havok reference. Each reference/response fixture begins
+with a 60-tick warm-up on the initial source pose, then 180 fixed ticks.
+A/B change position, yaw and authored source rotations during the visual
+window. Four additional cues per actor are accepted and coalesced; the
+0.72 s reaction consistently finishes on tick 68 after starting at 25,
+not extended. The warm-up is deliberate: an initial cold-body comparison
+without equal settling had a 14.8 cm baseline difference; this is not a
+claim that cold starts converge identically under arbitrary animation.
+
+Measured warm fixture: 29 native bodies (26 visual proxies, two host
+capsules, one visual floor) and 22 ragdoll constraints; masks unchanged
+throughout, all pose/velocities finite, local bone translations and
+source pose unchanged. Maximum skin/source distance 22.08 cm (asserted
+<35 cm); maximum post-settle difference between the combined and control
+world joint positions 0.149 mm (asserted <20 mm). Host position error
+<0.0003 mm and host-to-actor-root offset zero. A second 600-tick authored
+preview with peer contact enabled accepted 20 cues and observed 523
+native cosmetic contact events, maximum skin/source distance 31.68 cm,
+unchanged host/root and layer masks. Reset and dispose during a reaction
+clear the cue; disposal leaves zero bodies. RAG-42 independently compares
+each animation/impulse/slack mode, RAG-52 verifies gameplay probe trajectory.
+
+These are deterministic fixture measurements, not general guarantees for
+all motion, hardware, scenes or frame rates. Actual Windows/browser
+rendering and convincing visual feel remain the owner's RAG-45 check.
+
+Full Deno suite after adding the regression: **31 passed, 0 failed**.
