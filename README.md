@@ -568,3 +568,20 @@ Der kleine Browser-Patch für 0.2.5 muss das große .babylon-Asset nicht
 ersetzen: `hand-proxy-data.mjs` wird aus den gespeicherten RH-Szenendaten
 generiert; `hand-proxies.mjs` fügt nur fehlende Hand-Proxies hinzu. Die
 vollständige native Editor-Szene enthält sie bereits als gespeicherte Nodes.
+
+### RAG-35 — Ausdrucksstärkere Oberkörper-Reaktion (Duo-Lab)
+
+Im **2-Figuren-Lab** das Beispiel **Hand an Oberkörper** auswählen und abspielen.
+Der neue Regler **Oberkörper-Reaktion** erlaubt den Vergleich der bisherigen
+Havok-Reaktion (0 %) mit dem stärkeren optischen Zurückfedern (85 % standardmäßig,
+bis 100 %). Die vorhandene Kontakt-Nachgiebigkeit der Hände bleibt separat.
+Die Live-Messung zeigt je Figur den sichtbaren Oberkörper-Winkel zur Zielpose
+und die momentane Stärke des zusätzlichen Effekts.
+
+Nur tatsächliche kosmetische Peer-Kontakte an Spine2/Hips treiben den zeitlich
+abklingenden Zusatzwinkel am bestehenden Havok-Servo. Er ist auf 25° am
+Servo-Ziel begrenzt; das ist keine harte Begrenzung des tatsächlichen
+physikalischen Winkels. Die bisherigen Kollisionsformen und Constraints bleiben
+unverändert. Kein Schreibzugriff auf Zielpose, Root-Position, Spielphysik oder
+Kopf-Weltrotation. Der Effekt ist zunächst bewusst auf das Duo-Lab beschränkt,
+bis der wiederverwendbare Actor die geprüfte Funktion übernimmt.

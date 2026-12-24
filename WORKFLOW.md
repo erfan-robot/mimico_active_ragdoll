@@ -7,4 +7,6 @@
 5. Mark acceptance items only after evidence exists. Use `deno task plan done RAG-N --agent NAME --note "..." --verified "..."` only for completed work. Validate the plan and publish the small tested change with its plan update. Leave parents open until their acceptance is met.
 6. If blocked or if a design decision requires the project owner, record the blocker, release the claim and keep the work in planning; do not mark it done or endlessly retry. Do not start a parallel conflicting task. Git and the plan are shared, so pull before updating and never overwrite another contributor's work.
 
-This repository contains the imported Character Lab prototype and the versioned plan. No automatic ticket worker or continuous coding process has been enabled for it yet.
+This repository contains the imported Character Lab prototype and the versioned plan. The owner authorized an incremental Dot ticket worker for this private repository on 24.12.2026. One bounded cycle at a time; honor the current Plantool dependencies and manual owner-review gates. Interaction preview RAG-35/36 is prioritized before RAG-9. Do not start a parallel conflicting task. Work directly with Deno and avoid paid tools or extra services.
+
+For recovery on a fresh checkout, PLAN-INDEX.json lists the complete versioned .plan record set; regenerate this manifest after every plan-file addition or deletion.

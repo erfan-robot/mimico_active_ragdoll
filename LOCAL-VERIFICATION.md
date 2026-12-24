@@ -44,3 +44,31 @@ environment. The external desktop Editor's installation and real interactive
 browser rendering on Windows were not performed; the user should confirm
 the visual startup. Existing Babylon/Havok versions, original model, browser
 scene, and gameplay behavior are unchanged.
+
+## RAG-35 — Expressive receiving torso preview (2026-12-24)
+
+Owner priority: improve the two-actor visual lab before extracting a generic
+actor interface. The optional lab-only response decorates the existing cosmetic
+Servo target; it does not change the original actor animation, authored joints,
+native editor, model, gameplay masks or root position. No new dependencies.
+
+Deno 2.9.10, original source scene SHA-256 verified, Babylon NullEngine and
+actual Havok WASM, same 420-step approach/hold/separation trace:
+
+| Mode | Receiving torso contacts (ticks) | Peak visible torso deviation | Peak additional away displacement of neck relative to torso | Settled torso deviation |
+| --- | ---: | ---: | ---: | ---: |
+| 0% extra response, contact on | 97 | 8.38° | 0.45 cm | 1.04° |
+| 100% response, contact on | 97 | 24.05° | 6.25 cm | 1.06° |
+| 100% response, contact off | 0 | 8.33° | 0.46 cm | 1.04° |
+
+The new regression checks measured difference, decay and reset/disable behavior,
+finite positions, fixed bone lengths, original reference poses and roots,
+locked neck/head world orientation and isolation from an overlapping host
+gameplay test body. All 16 Deno tests passed. Exact locked public dependencies
+were downloaded and integrity-verified from package-lock.json and unpacked
+for the isolated Deno tests (no runtime Node/npm CLI). `deno task start` served
+the updated duet.html, both JS modules, exact original scene and Havok WASM
+with HTTP 200; new control/diagnostic IDs were checked. Interactive Browser
+WebGL and Windows visual quality were not observed here; owner review remains
+necessary. The headless angular/displacement results establish a measurable
+effect, not a subjective guarantee about style.

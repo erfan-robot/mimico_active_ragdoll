@@ -115,6 +115,9 @@ function updateStats(){
   for(const [i,w] of demo.wristSamples().entries()){
     const k=i?"B":"A";$("rawError"+k).textContent=cm(B.Vector3.Distance(w.raw,w.target));$("skinError"+k).textContent=cm(B.Vector3.Distance(w.skin,w.target));
   }
+  for(const [i,t] of demo.torsoSamples().entries()){
+    $("torso"+(i?"B":"A")).textContent=t.angle.toFixed(1)+"° / "+Math.round(t.response*100)+" %";
+  }
   $("fps").textContent=Math.round(engine.getFps())+" FPS";
 }
 async function init(){
@@ -137,6 +140,7 @@ async function init(){
   };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   $("compliance").oninput=()=>{demo.setCompliance(+ $("compliance").value);$("complianceValue").textContent=Math.round(+ $("compliance").value*100)+" %";};
+  $("torsoResponse").oninput=()=>{demo.setTorsoResponse(+ $("torsoResponse").value);$("torsoResponseValue").textContent=Math.round(+ $("torsoResponse").value*100)+" %";};
   const tolerances=()=>{demo.setTolerance(+($("handSlack").value),+($("footSlack").value));$("handSlackValue").textContent=cm(+$("handSlack").value);$("footSlackValue").textContent=cm(+$("footSlack").value);};
   $("handSlack").oninput=$("footSlack").oninput=tolerances;
   $("play").onclick=()=>play(!playing);
@@ -150,7 +154,7 @@ async function init(){
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","approach","height","offset","contact","showContactPoints","compliance","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
+  for(const id of ["preset","approach","height","offset","contact","showContactPoints","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0;
   engine.runRenderLoop(()=>{

@@ -1,6 +1,59 @@
 import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
 import {ActiveVisualRagdoll,authorVisualRig,LAYERS} from "./active-ragdoll.mjs";
 
+// Lab-only preview: real visual-layer contacts drive a bounded secondary
+// torso target on the cosmetic Havok servo. No reference pose, root transform,
+// collision mask or gameplay state is changed. The reusable actor can adopt
+// this behavior after the preview has been reviewed.
+class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
+  constructor(...args){
+    super(...args);
+    this.torsoResponse=.85;
+    this.torsoContact=0;
+    this.torsoAway=this.B.Vector3.Zero();
+  }
+  clearTorsoContact(){
+    this.torsoContact=0;
+    this.torsoAway.setAll(0);
+  }
+  touchTorso(key,away,impulse){
+    if(!this.peerContact||!this.enabled||!(key==="Spine2"||key==="Hips")||!Number.isFinite(impulse)||impulse<=0)return;
+    const horizontal=new this.B.Vector3(away.x,0,away.z);
+    if(!horizontal.asArray().every(Number.isFinite)||horizontal.lengthSquared()<1e-8)return;
+    // Stylized animation envelope, not game damage or a real-world force model.
+    // Max rather than sum: repeated callbacks cannot accumulate an unbounded effect.
+    this.torsoContact=Math.max(this.torsoContact,clamp(.24+impulse*4,0,1));
+    this.torsoAway.copyFrom(horizontal.normalize());
+  }
+  torsoAmount(){return this.torsoContact*clamp(this.torsoResponse,0,1);}
+  beforeStep(dt=1/60){
+    this.torsoContact*=Math.exp(-dt/.34);
+    if(this.torsoContact<1e-4)this.clearTorsoContact();
+    super.beforeStep(dt);
+  }
+  goalPoses(){
+    const goals=super.goalPoses(),torso=goals.get("Spine2"),amount=this.torsoAmount();
+    if(torso&&amount>0){
+      const axis=this.B.Vector3.Cross(this.B.Axis.Y,this.torsoAway);
+      if(axis.lengthSquared()>1e-8){
+        // A maximum 25 degree offset to the existing cosmetic servo target.
+        // Havok constraints and the normal damping/recovery still govern motion.
+        const lean=this.B.Quaternion.RotationAxis(axis.normalize(),amount*25*Math.PI/180);
+        goals.set("Spine2",{...torso,q:lean.multiply(torso.q).normalize()});
+      }
+    }
+    return goals;
+  }
+  torsoAngle(){
+    const q=n=>{const r=this.B.Quaternion.Identity();n.computeWorldMatrix(true).decompose(undefined,r,undefined);return r.normalize();};
+    const ref=q(this.rig.nodes.get("Spine2")),visual=q(this.visual.get("Spine2"));
+    return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
+  }
+  reset(){this.clearTorsoContact();super.reset();}
+  setPeerContact(on){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
+  disable(){this.clearTorsoContact();super.disable();}
+}
+
 // A second independent reference rig and two independently linked skins.
 // Geometry and textures are shared; skeletons, transforms, IK and bodies aren't.
 function cloneActor(B,scene,source,sourceMeshes,root){
@@ -45,7 +98,7 @@ export function createDuet(B,scene){
   const authored=authorVisualRig(B,scene,actors[1].rig,{prefix:"B_"});
   for(const [index,actor] of actors.entries()){
     actor.name=index?"B":"A";actor.hand=index?"RightHand":"LeftHand";
-    actor.ragdoll=new ActiveVisualRagdoll(B,scene,actor.rig,{
+    actor.ragdoll=new ExpressiveDuetRagdoll(B,scene,actor.rig,{
       ...(index?{...authored,ownFloor:false}:{}),
       skeletons:actor.meshes.map(m=>m.skeleton),
       visualLayer:index?LAYERS.VISUAL_PARTNER:LAYERS.VISUAL,
@@ -96,6 +149,9 @@ export function createDuet(B,scene){
         state.lastImpulse=Math.max(state.lastImpulse,impulse);state.peakImpulse=Math.max(state.peakImpulse,impulse);
         const name=item.key+" / "+otherKey;state.lastPair=name;if(!state.lastPairs.includes(name))state.lastPairs.push(name);
         actors[0].ragdoll.touchHand(item.key);actors[1].ragdoll.touchHand(otherKey);
+        const away=worldPosition(actors[0].rig.nodes.get("Hips")).subtract(worldPosition(actors[1].rig.nodes.get("Hips")));
+        actors[0].ragdoll.touchTorso(item.key,away,impulse);
+        actors[1].ragdoll.touchTorso(otherKey,away.scale(-1),impulse);
         // Keep the most recent real contact point per pair briefly visible.
         if(ev.point&&ev.point.asArray().every(Number.isFinite)){
           state.recentContacts=state.recentContacts.filter(c=>c.pair!==name);
@@ -122,6 +178,10 @@ export function createDuet(B,scene){
     for(const a of actors)a.ragdoll.reset();
   }
   function setCompliance(value){for(const a of actors)a.ragdoll.contactCompliance=clamp(value,0,1);}
+  function setTorsoResponse(value){
+    const response=Number.isFinite(value)?clamp(value,0,1):0;
+    for(const a of actors)a.ragdoll.torsoResponse=response;
+  }
   function setTolerance(hand,foot){for(const a of actors){a.ragdoll.handSlack=clamp(hand,0,.1);a.ragdoll.footSlack=clamp(foot,0,.1);}}
   function setView(mode){
     for(const a of actors){
@@ -133,7 +193,8 @@ export function createDuet(B,scene){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();enabled=false;
   }
-  return {actors,state,pose,setPreset,enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setView,reset,dispose,
+  return {actors,state,pose,setPreset,enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+    torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),
     handGap:()=>B.Vector3.Distance(...actors.map(a=>worldPosition(a.ragdoll.visual.get(a.hand)))),
     rawHandGap:()=>B.Vector3.Distance(...actors.map(a=>a.ragdoll.rawEndpoint(a.hand)))};
