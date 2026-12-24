@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa43-75d6-71c1-81cd-9c1685115b76",
+  "ticketId": "01a2aa21-0c76-73f2-9ade-1d3b99d8f074",
+  "body": "Native host PlayerBody capsules separate on GAMEPLAY/GAMEPLAY_WORLD. 360-step actual Havok on/off cosmetic contact traces identical to 0.1mm, max host input discrepancy 2.99e-7m, body-to-root discrepancy 0m. Two extra bodies removed on preset change, all removed on dispose. No visual writeback. RAG-52 verifies actual host-world collisions and debug overlays.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:54:37.527Z"
+}

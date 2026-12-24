@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa43-7859-715f-945f-a956d30145e3",
+  "ticketId": "01a2aa21-0c76-73f2-9ade-1d3b99d8f074",
+  "body": "Lab-only two independent kinematic native PlayerBodies with own gameplay capsule collider and one-way root following, source/visual diagnostics and independent scripted host transforms.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:54:38.170Z"
+}

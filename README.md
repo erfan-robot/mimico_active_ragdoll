@@ -621,3 +621,20 @@ Diese Vorschau verwendet 75 % Visual-Physics-Mix, damit die Originalbewegung
 gut erkennbar bleibt. Sie ist eine wiederholbare, inszenierte Actor-Sequenz,
 keine Spiel- oder Trefferlogik. Zeitlupe, Pausieren und Einzelschritt sind
 auch hier verfügbar. Die vorherigen prozeduralen Beispiele bleiben bestehen.
+
+### RAG-38 — PlayerBody · Trennungstest
+
+Unter Bewegungsbeispiel **PlayerBody · Trennungstest** animiert der Testhost
+zwei getrennte native PlayerBodies mit je einem eigenen Capsule-Collider
+auf dem Gameplay-Layer. Die Ragdoll-Actor-Roots folgen ausschließlich
+diesen Host-Transforms. Die kosmetischen Havok-Körper bleiben auf ihren
+visuellen Layern; die PlayerBody-Kollision wird nicht aus dem Ragdoll abgeleitet.
+Das ist ein kinematischer Mock-Host mit beispielhafter Capsule, kein
+Gameplay-Controller und keine Festlegung der späteren Spielform.
+
+Die Live-Messung zeigt je PlayerBody seine Position, den Abstand
+PlayerBody → Actor-Root und die sichtbare Oberkörperabweichung.
+Die Host-Bewegung kann abgespielt, gescrubbt oder schrittweise getestet
+werden. Contact an/aus beeinflusst die visuelle Bewegung, nicht die
+PlayerBody-Position. Bei Wechsel des Modus werden die zwei Mock-Bodies
+wieder entfernt. Separate native Collider-Debug-Ansichten folgen mit RAG-52.

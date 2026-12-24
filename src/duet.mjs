@@ -12,7 +12,8 @@ const PRESETS={
   sweep:["Seitlicher Handkontakt","A führt eine Hand seitlich an Bs ausgestreckte Hand."],
   torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
   sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."],
-  authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."]
+  authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."],
+  playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."]
 };
 const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
 function material(name,color,alpha=1){
@@ -98,15 +99,16 @@ function updateOverlay(){
   }
 }
 function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";}
-const timelineDuration=()=>demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:0;
+const timelineDuration=()=>demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:demo.state.preset==="playerbody"?4:0;
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
   const sparring=state.preset==="sparring",authored=state.preset==="authored",duration=timelineDuration();
   $("approachLabel").textContent=duration?"Ablauf":"Annäherung";
   $("approachValue").textContent=duration?(state.approach*duration).toFixed(2)+" s":Math.round(state.approach*100)+" %";
-  $("height").disabled=authored;
-  $("sequenceInfo").hidden=!duration;
+  $("height").disabled=authored||state.preset==="playerbody";
+  $("hostDiagnostics").hidden=state.preset!=="playerbody";
+  $("sequenceInfo").hidden=!duration||state.preset==="playerbody";
   if(authored){
     const active=state.authored.actor;
     $("sequenceInfo").textContent=active<0?"Ruhephase":(active?"B":"A")+" · Punching / "+(active?"A":"B")+" · Receive";
@@ -133,6 +135,11 @@ function updateStats(){
   }
   for(const [i,t] of demo.torsoSamples().entries()){
     $("torso"+(i?"B":"A")).textContent=t.angle.toFixed(1)+"° / "+Math.round(t.response*100)+" %";
+  }
+  for(const [i,sample] of demo.playerBodySamples().entries()){
+    const k=i?"B":"A",p=sample.body;
+    $("bodyPos"+k).textContent=[p.x,p.y,p.z].map(x=>x.toFixed(2)).join(", ")+" m / "+cm(B.Vector3.Distance(p,sample.root));
+    $("bodyVisual"+k).textContent=cm(B.Vector3.Distance(sample.target,sample.visual));
   }
   $("fps").textContent=Math.round(engine.getFps())+" FPS";
 }

@@ -121,3 +121,25 @@ Real Deno 2.9.10 Babylon NullEngine/Havok test, same full sequence and rest:
   present. Interactive Windows/WebGL visual quality not observed here.
 
 Full suite: 20/20 Deno tests passed.
+
+## RAG-38 — Explicit mock PlayerBody authority (2026-12-24)
+
+Added a lab-only kinematic PlayerBody with its own native gameplay capsule
+for each independent actor. The host writes body transforms; visual root
+follows, not vice versa. Actual game movement and collision policy are
+not implemented. The body membership mask is GAMEPLAY and mock collision
+mask GAMEPLAY_WORLD; all cosmetic bodies remain isolated.
+
+Deno 2.9.10, actual Havok fixed-step regression: 180 steps with cosmetic
+peer contact on and another 180 off, each with independent position/
+rotation traces and a cosmetic nudge. Host trajectories matched to 0.1 mm;
+maximum host-target positional discrepancy 0.000000299 m, maximum host-to-root
+discrepancy 0 m. Source local poses remained unchanged through visual
+physics; native collider masks and two extra body lifecycle checked;
+switching presets removes the bodies and disposal clears all bodies.
+Deno task start served updated lab, host module, clip asset and original
+scene HTTP 200. Actual Windows/browser appearance remains unverified.
+RAG-52 will add separate overlay visibility and native host contact
+comparison against actual gameplay world geometry.
+
+Full suite: 21/21 Deno tests passed.

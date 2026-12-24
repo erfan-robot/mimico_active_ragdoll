@@ -1,6 +1,7 @@
 import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
 import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
+import {LabPlayerBody} from "./lab-player-body.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -134,12 +135,46 @@ export function createDuet(B,scene,{combatData=null}={}){
     });
     actor.ragdoll.contactCompliance=.85;
   }
+  let playerBodies=[];
+  function ensurePlayerBodies(){
+    if(playerBodies.length)return;
+    if(!scene.getPhysicsEngine())throw Error("PlayerBody preview requires native physics");
+    for(const a of actors)playerBodies.push(new LabPlayerBody(B,scene,a.name,a.root.position,a.root.rotationQuaternion));
+  }
+  function disposePlayerBodies(){for(const body of playerBodies)body.dispose();playerBodies=[];}
+  function followPlayerBodies(){for(const [i,body] of playerBodies.entries())body.follow(actors[i].root);}
+  function setPlayerBodyTransform(index,position,rotation){
+    if(state.preset!=="playerbody"||!playerBodies[index])throw Error("PlayerBody preview is not active");
+    playerBodies[index].setTransform(position,rotation);
+    playerBodies[index].follow(actors[index].root);
+  }
   let combatClips=null;
   function setCombatClips(data){combatClips=validateCombatClips(data,rig.names);}
   if(combatData)setCombatClips(combatData);
   const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null};
   function pose(approach=state.approach,height=state.height,offset=state.offset){
     state.approach=clamp(approach,0,1);state.height=clamp(height,.9,1.35);state.offset=clamp(offset,-.25,.25);
+    if(state.preset==="playerbody"){
+      state.sparring=state.authored=null;
+      ensurePlayerBodies();
+      const f=state.approach,offset=state.offset;
+      // Two independent scripted host transforms, owned by the demo.
+      const transforms=[
+        {position:new B.Vector3(-.72+.35*Math.sin(2*Math.PI*f),0,.12*Math.sin(2*Math.PI*f)),rotation:B.Quaternion.RotationAxis(B.Axis.Y,Math.PI/2+.24*Math.sin(2*Math.PI*f))},
+        {position:new B.Vector3(.72-.22*Math.sin(2*Math.PI*f+.5),0,offset+.28*Math.sin(2*Math.PI*f+.5)),rotation:B.Quaternion.RotationAxis(B.Axis.Y,-Math.PI/2+.18*Math.cos(2*Math.PI*f))}
+      ];
+      for(const [i,a] of actors.entries()){
+        setPlayerBodyTransform(i,transforms[i].position,transforms[i].rotation);
+        a.rig.resetOffsets();
+        a.rig.evaluate("Bind pose",0);
+        if(combatClips){
+          // Reuse a supplied authored guard pose as a source-only sample.
+          applyCombatRotations(a.rig,sampleCombatClip(B,combatClips.punch,0));
+        }
+        a.ragdoll.syncHead();
+      }
+      return;
+    }
     if(state.preset==="authored"){
       if(!combatClips)throw Error("Combat preview clips not loaded");
       state.sparring=null;
@@ -213,7 +248,7 @@ export function createDuet(B,scene,{combatData=null}={}){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring","authored"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");state.preset=preset;for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(preset!=="playerbody")disposePlayerBodies();state.preset=preset;if(preset==="playerbody")ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   function enable({observers:automatic=true}={}){
@@ -245,11 +280,12 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(automatic)observers=[scene.onBeforePhysicsObservable.add(beforeStep),scene.onAfterPhysicsObservable.add(afterStep)];
   }
   function beforeStep(){
+    if(state.preset==="playerbody")followPlayerBodies();
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
     state.recentContacts=state.recentContacts.filter(c=>--c.ttl>0);
     for(const a of actors)a.ragdoll.beforeStep();
   }
-  function afterStep(){for(const a of actors)a.ragdoll.afterStep();}
+  function afterStep(){if(state.preset==="playerbody")followPlayerBodies();for(const a of actors)a.ragdoll.afterStep();}
   function clearContactStats(){state.stepContacts=0;state.pairEvents=0;state.lastPairs=[];state.lastImpulse=0;state.peakImpulse=0;state.recentContacts=[];state.lastPair="";}
   function setContact(on){
     state.contact=Boolean(on);clearContactStats();
@@ -273,9 +309,10 @@ export function createDuet(B,scene,{combatData=null}={}){
   }
   function dispose(){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
-    for(const a of actors)a.ragdoll.dispose();enabled=false;
+    for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+    playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),
     handGap:()=>B.Vector3.Distance(...actors.map(a=>worldPosition(a.ragdoll.visual.get(a.hand)))),
