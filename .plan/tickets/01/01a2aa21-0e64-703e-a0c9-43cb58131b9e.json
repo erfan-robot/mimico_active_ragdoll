@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-0e64-703e-a0c9-43cb58131b9e",
+  "number": 41,
+  "title": "Apply a bounded onHit impulse only to visual Havok bodies",
+  "kind": "task",
+  "description": "Accept the validated host cue and map normalized artistic intensity/direction to a bounded cosmetic impulse on the selected existing native visual proxy. Apply once per accepted cue, never to PlayerBody, original animation or gameplay bodies. If a region has an animated/pinned follower, use the documented cosmetic fallback rather than forcing it dynamic. Provide off/level comparison for diagnostics. No gameplay damage or real-world force model.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "Physical secondary movement should come from the visual ragdoll rather than only a keyframed pose.",
+  "acceptance": [
+    {
+      "text": "Selected visual body responds in the cue fixture while the other actor and PlayerBody remain untouched",
+      "met": false
+    },
+    {
+      "text": "No repeated/invalid cue or zero intensity creates unwanted visual injection",
+      "met": false
+    },
+    {
+      "text": "Native Havok tests confirm finite bounded response, visual isolation and cleanup",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T22:17:02.819Z",
+  "updatedAt": "2026-12-24T22:17:02.819Z"
+}

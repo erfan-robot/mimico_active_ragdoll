@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-10d6-7cb5-b76f-2897deb692d5",
+  "number": 45,
+  "title": "Owner test and visual acceptance of the OnHit preview",
+  "kind": "task",
+  "description": "Owner runs the OnHit lab and checks whether the selected robot region plays a convincing short reaction, visible impulse/loose tracking and natural recovery while the PlayerBody remains authoritative. Compare modes and repeated cues. Capture feedback as small tickets if needed. Do not begin architectural cleanup/RAG-9 or mark done without owner acceptance.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [
+    "owner-review",
+    "manual-gate"
+  ],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "The owner explicitly wants to test a stable PlayerBody/Active Ragdoll interaction before other work.",
+  "acceptance": [
+    {
+      "text": "Owner reviews real browser on target device using the documented checklist",
+      "met": false
+    },
+    {
+      "text": "Owner confirms actor is sufficiently stable/convincing or requests specific bounded fixes",
+      "met": false
+    },
+    {
+      "text": "Record decision and chosen default profile behavior before starting general cleanup",
+      "met": false
+    }
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "LOCAL-VERIFICATION.md",
+    "README.md"
+  ],
+  "createdAt": "2026-12-24T22:17:03.446Z",
+  "updatedAt": "2026-12-24T22:17:03.446Z"
+}

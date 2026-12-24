@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-0fa8-7af7-a6da-a161bf3f35d7",
+  "number": 43,
+  "title": "Build an interactive OnHit actor test mode",
+  "kind": "task",
+  "description": "Add a new mode in the existing lab, not a game. Select visual actor A/B, model body region, artistic direction/intensity and trigger a host cue manually. Show PlayerBody/root and cosmetic rig comparison, chosen profile, phase/time and recovery/response diagnostics. Support animation-only, impulse-only, combined toggles and pause/slow/step; optional mock host control hold is visibly host-owned and may be disabled. Keep sparring examples available.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "The owner wants to trigger reactions at chosen regions, compare how they feel and verify separation before cleanup.",
+  "acceptance": [
+    {
+      "text": "One button triggers a selected region on either actor and step/slow/pause works",
+      "met": false
+    },
+    {
+      "text": "Source body/root and visual response are visibly distinguishable",
+      "met": false
+    },
+    {
+      "text": "animation/impulse/slack toggles help comparison",
+      "met": false
+    },
+    {
+      "text": "No score, health, input lockout enforcement, combat or game hit detection added",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "duet.html",
+    "src/duet.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T22:17:03.144Z",
+  "updatedAt": "2026-12-24T22:17:03.144Z"
+}

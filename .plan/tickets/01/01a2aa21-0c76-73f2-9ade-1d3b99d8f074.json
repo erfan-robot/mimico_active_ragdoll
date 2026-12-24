@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-0c76-73f2-9ade-1d3b99d8f074",
+  "number": 38,
+  "title": "Mock host PlayerBody and read-only ragdoll following",
+  "kind": "task",
+  "description": "Implement a minimal lab-only host PlayerBody representation using an explicit engine-native gameplay transform/body isolated from visual layer. Host supplies position/orientation and target pose. Actor root follows this input; visual body dynamics must never move or write back to the host. Add an overlay or diagnostics for source body/root versus visual hips, with a scripted body move and reset. Do not write a game controller.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [
+    "priority-first",
+    "host-boundary"
+  ],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "A visible ownership boundary is the foundation of all later cue tests.",
+  "acceptance": [
+    {
+      "text": "Two test actor roots can follow independently supplied PlayerBody transforms at fixed ticks",
+      "met": false
+    },
+    {
+      "text": "Deno test moves PlayerBody while visual physics is running and verifies no visual-to-host mutation or gameplay collision",
+      "met": false
+    },
+    {
+      "text": "Lab exposes source PlayerBody versus visible ragdoll position and reset",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/duet-rig.mjs",
+    "src/active-ragdoll.mjs"
+  ],
+  "createdAt": "2026-12-24T22:17:02.326Z",
+  "updatedAt": "2026-12-24T22:17:02.326Z"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-0db7-7baf-8c36-9e7eadcbf27a",
+  "number": 40,
+  "title": "Author short regional cosmetic reaction animations",
+  "kind": "task",
+  "description": "Create small procedural/additive animation profiles for existing robot visual rig regions: torso and mirrored left/right arm and leg, plus a bounded head-cue whole-upper-body visual reaction that preserves default head lock. Use short eased phases and a neutral return; choose per region without modifying original clips, asset files or authoritative source rig. Preview may use local keyframe tables or existing solver hooks rather than a new animation framework.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "The same host cue should visibly read differently depending on the robot region while retaining the original animation.",
+  "acceptance": [
+    {
+      "text": "Region-specific pose deltas are visibly distinct, mirrored where appropriate and sampled by explicit time",
+      "met": false
+    },
+    {
+      "text": "Animation applies only to cosmetic target layer and returns to zero delta without bone stretching, invalid quaternions or source/root changes",
+      "met": false
+    },
+    {
+      "text": "Tests sample start, peak, end and unsupported region behavior",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/rig.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T22:17:02.647Z",
+  "updatedAt": "2026-12-24T22:17:02.647Z"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-1048-7438-ba45-e3bc7ce4dd29",
+  "number": 44,
+  "title": "Stress-test OnHit, moving host body and recovery",
+  "kind": "task",
+  "description": "Run repeatable fixed-step visual tests over all supported region cues, two independent actors, rapid/repeated cues, reset/disable during response, host movement/rotation and changed animation during recovery. Compare on/off animation/impulse/slack. Record measured number of active bodies/constraints, pose-error and recovery tolerances from baseline and actual limitations. Browser visual quality remains a human check.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "User wants a stable, working system before general cleanup, not a demo that fails under repeated use.",
+  "acceptance": [
+    {
+      "text": "Finite pose outputs, bounded visual deviation, preserved source bone lengths/root and host/gameplay layer isolation verified",
+      "met": false
+    },
+    {
+      "text": "Each region reacts and recovers to the latest target, repeat/interrupt/reset/dispose tests pass",
+      "met": false
+    },
+    {
+      "text": "Deno suite passes and reproducible commands/actual metrics and untested device limitations documented",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "tests/duet.test.mjs",
+    "tests/torso-response.test.mjs",
+    "tests/sparring-preview.test.mjs",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T22:17:03.304Z",
+  "updatedAt": "2026-12-24T22:17:03.304Z"
+}

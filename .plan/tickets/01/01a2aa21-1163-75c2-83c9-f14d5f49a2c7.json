@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-1163-75c2-83c9-f14d5f49a2c7",
+  "number": 46,
+  "title": "Cleanup and consolidate accepted OnHit preview into reusable actor",
+  "kind": "task",
+  "description": "After the owner accepts the OnHit preview and M1 actor/host lifecycle/pose extraction is complete, consolidate lab-local cue handling, regional animation profiles, impulse and recovery into the reusable visual actor contract. Keep the demo a consuming host, preserve the verified response and tests. Defer broad cleanup until this point.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [
+    "cleanup-later"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "Owner accepts localized prototype code now; later reusable Actor needs the preview behavior without duplicated logic.",
+  "acceptance": [
+    {
+      "text": "Remove prototype-only duplication and retain documented host/actor ownership",
+      "met": false
+    },
+    {
+      "text": "Reuse same cue validation/animation/impulse/recovery in the lab through the extracted actor",
+      "met": false
+    },
+    {
+      "text": "Original OnHit, sparring and contact tests pass unchanged",
+      "met": false
+    },
+    {
+      "text": "no game code introduced",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/duet-rig.mjs",
+    "src/active-ragdoll.mjs"
+  ],
+  "createdAt": "2026-12-24T22:17:03.587Z",
+  "updatedAt": "2026-12-24T22:17:03.587Z"
+}

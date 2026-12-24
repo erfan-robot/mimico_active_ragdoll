@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "number": 37,
+  "title": "Priority preview — host-driven OnHit and PlayerBody/visual actor interaction",
+  "kind": "feature",
+  "description": "Owner requests a working, stable visual actor test before general cleanup: the host PlayerBody owns actual world position and target animation, and provides an explicit visual onHit cue identifying a robot/model region. The actor plays a short region-specific cosmetic reaction, applies a bounded impulse to visual Havok bodies, temporarily allows local slack and blends back to the CURRENT host target. Test even while the host body moves, without damage, hit detection, gameplay collision, match logic or input authority. A mock host can demonstrate a brief optional control hold, but the actor must not enforce game lockout. Keep initial implementation small and lab-local; defer cleanup until preview is accepted.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [
+    "priority-first",
+    "onhit",
+    "visual-only",
+    "milestone"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Prove the ownership boundary and visual quality before investing in generalized architecture.",
+  "acceptance": [
+    {
+      "text": "Mock host PlayerBody demonstrably owns position and never receives cosmetic impulses",
+      "met": false
+    },
+    {
+      "text": "Explicit validated onHit cue selects correct actor and body region",
+      "met": false
+    },
+    {
+      "text": "Short regional visual reaction and bounded cosine/Havok secondary response recover to current host pose with unchanged source/root",
+      "met": false
+    },
+    {
+      "text": "Interactive controls and repeatable stress tests distinguish animation, impulse and slack, with owner review before further architecture",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/duet-rig.mjs",
+    "src/active-ragdoll.mjs",
+    "ROADMAP.md"
+  ],
+  "createdAt": "2026-12-24T22:17:02.118Z",
+  "updatedAt": "2026-12-24T22:17:02.118Z"
+}

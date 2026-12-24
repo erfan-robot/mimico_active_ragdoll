@@ -1,0 +1,41 @@
+# Priority OnHit preview — host PlayerBody and cosmetic Active Ragdoll
+
+Owner clarification 24.12.2026 23:14: demonstrate a working, stable actor interaction before general refactoring. The game eventually passes a hit event; this repository only renders the robot's short cosmetic reaction. A simple lab-local implementation is acceptable at first; consolidate after visual acceptance.
+
+## Ownership contract
+
+- **PlayerBody (host):** authoritative world position/rotation, movement, collision and source pose/animation, game hit decision and optional consequence such as temporary inability to act. Never move or apply cosmetic force to it from the ragdoll. The test lab uses a mock host body. The player body may still move because the host chooses to move it.
+- **Active Ragdoll (visual):** reads PlayerBody and current target pose; owns separate visual nodes, bodies, constraints, cosmetic animation/impulse, damping/slack and diagnostics. Collision isolation remains in force. Only changes the rendered robot; it does not calculate gameplay hits, damage, input lockout, scoring or match state.
+- **Reacquire current pose:** a cue is not a request to snap back to an old world position. Recovery follows the latest host root and target animation, even if they changed during the reaction.
+
+## Proposed laboratory cue (not a stable public game API yet)
+
+Host calls `actor.onHit({ id, region, directionWorld, intensity })` for exactly one visual actor. `id` uniquely identifies a host cue, reused IDs are ignored for that actor; `region` maps to existing robot visual rig regions (torso, left/right arm, left/right leg, head cue); `directionWorld` is a finite normalized visual reaction vector, not a calibrated physical force; `intensity` is a bounded artistic value 0..1. Region routing is explicit; the actor never infers an authoritative game hit from its collision callbacks. Unknown region, non-finite or invalid data is a no-op. The pinned head remains the default; head cue has documented bounded upper-body cosmetic fallback, not an impulse applied to a kinematic head. No health or damage fields. No external actions on the PlayerBody.
+
+## Reaction sequence (short, configurable visual timing)
+
+1. Accept validated cue and select the short authored/procedural **region-specific additive visual pose animation**. The target animation/source is not overwritten.
+2. Trigger once a bounded native Havok cosmetic impulse on the mapped existing dynamic visual proxy; animation and impulse are separate so they can be compared. Direction/strength are artistic settings, not physical gameplay mechanics.
+3. Temporarily soften the selected visual tracking constraints/servo and hand/foot slack only as necessary to permit natural secondary movement. Retain finite and bounded state, original joint lengths, root ownership and separate gameplay layer.
+4. Ease off additive pose, restore original tracking settings and smoothly reacquire **current** host root and animation. Use fixed-step dt. Rapid repeated cues are bounded/coalesced, not summed indefinitely. Reset/dispose cancel and clear reaction state. Expose `visualReactionActive`, current phase and normalized progress; the host decides independently whether it locks movement/controls. Initial example should be brief (roughly a fraction of a second, tunable), not a permanent state.
+
+## Test harness and acceptance
+
+Select robot A/B and named robot region, trigger explicit host onHit, select visual direction and intensity, pause/single-step/slow-motion; compare animation-only, impulse-only, combined, and contact off. Overlay PlayerBody/root, target and cosmetic body positions; inspect phase, cue and recovery. Let mock host body move during recovery and optionally demonstrate a host-owned control hold. No game implementation.
+
+Tests verify each receiver and region, no effect on other actor, input validation, zero/duplicate cue, repeat/interrupt/reset/dispose, bounded state/recovery, bone lengths/head default, non-mutation of the host/source pose, no interaction with host gameplay physics, and real Havok response. Record real browser/taste review separately from headless tests.
+
+## Priority order
+
+- RAG-37 — priority host-driven OnHit preview
+- RAG-38 — PlayerBody mock and read-only following (ready first)
+- RAG-39 — validate and route the visual cue
+- RAG-40 — short region-specific cosmetic animations
+- RAG-41 — bounded cosmetic Havok impulse
+- RAG-42 — temporary slack, visual reaction, and smooth recovery to current host pose
+- RAG-43 — OnHit lab UI and compare/step controls
+- RAG-44 — fixed-step stress tests and evidence
+- RAG-45 — owner visual acceptance **manual gate before RAG-9**
+- RAG-46 — consolidate verified preview later, after M1 extraction (before M2)
+
+No general game systems, no Godot implementation, no asset recreation. Small direct fixes are preferred; preserve all invariants and test evidence despite deferred cleanup.
