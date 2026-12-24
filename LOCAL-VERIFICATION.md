@@ -207,3 +207,21 @@ Two focused Deno tests verify every supported region, finite normalized
 quaternions, bounds, distinct region mapping, zero-intensity/endpoint
 identity and nonmutating goal composition. This is a pure sampled visual
 goal layer; impulse and fixed-step orchestration follow in RAG-41/42.
+
+## RAG-41 — One-shot native cosmetic impulse (2026-12-25)
+
+Per-actor visual impulse gate checks the validated host cue, native dynamic
+proxy, cosmetic membership and mask, finite mass/position and monotonic cue
+ID. Artistic normalized intensity is scaled with bounded magnitude; a
+pinned head cue maps to the visual torso, never to the animated head or
+PlayerBody. Zero/duplicate/invalid cues cannot stack impulses.
+
+Actual Havok focused test: applying a supplied visual arm cue changed
+only its selected visual native velocity; source pose, both host bodies
+and other actor velocities were unchanged immediately. Duplicate and
+zero cues left selected velocity unchanged, the pinned head remained
+ANIMATED when torso fallback responded and reset cleared the gate.
+Ninety subsequent native fixed steps retained finite body velocities;
+dispose removed all physics bodies. Integration with the visual animation
+envelope follows in RAG-42. This is a cosmetic effect, not a game hit or
+a real-world physical force model.

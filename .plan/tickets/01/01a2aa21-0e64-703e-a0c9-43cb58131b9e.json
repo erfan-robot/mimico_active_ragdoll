@@ -5,7 +5,7 @@
   "title": "Apply a bounded onHit impulse only to visual Havok bodies",
   "kind": "task",
   "description": "Accept the validated host cue and map normalized artistic intensity/direction to a bounded cosmetic impulse on the selected existing native visual proxy. Apply once per accepted cue, never to PlayerBody, original animation or gameplay bodies. If a region has an animated/pinned follower, use the documented cosmetic fallback rather than forcing it dynamic. Provide off/level comparison for diagnostics. No gameplay damage or real-world force model.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Selected visual body responds in the cue fixture while the other actor and PlayerBody remain untouched",
-      "met": false
+      "met": true
     },
     {
       "text": "No repeated/invalid cue or zero intensity creates unwanted visual injection",
-      "met": false
+      "met": true
     },
     {
       "text": "Native Havok tests confirm finite bounded response, visual isolation and cleanup",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,11 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.819Z",
-  "updatedAt": "2026-12-24T23:26:10.505Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T23:26:10.436Z",
-    "expiresAt": "2026-12-25T00:26:10.436Z"
-  }
+  "updatedAt": "2026-12-24T23:27:05.782Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Bounded one-shot visual native impulse on mapped dynamic proxy only; source/head lock, PlayerBody/gameplay and other actor preserved.",
+    "verifiedBy": "Actual focused Havok test selected proxy velocity response, host/other/source isolation, duplicate/zero/invalid cue rejection, pinned-head fallback and finite output/reset/disposal."
+  },
+  "completedAt": "2026-12-24T23:27:05.782Z"
 }

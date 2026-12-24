@@ -3,6 +3,7 @@ import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./acti
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody} from "./lab-player-body.mjs";
 import {createVisualHitRouter} from "./visual-hit-cue.mjs";
+import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -14,6 +15,7 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     this.torsoResponse=.85;
     this.torsoContact=0;
     this.torsoAway=this.B.Vector3.Zero();
+    this.visualImpulseGate=createVisualImpulseGate();
   }
   clearTorsoContact(){
     this.torsoContact=0;
@@ -52,9 +54,10 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     const ref=q(this.rig.nodes.get("Spine2")),visual=q(this.visual.get("Spine2"));
     return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
   }
-  reset(){this.clearTorsoContact();super.reset();}
+  applyVisualHitImpulse(cue){return this.visualImpulseGate.apply(this,cue);}
+  reset(){this.clearTorsoContact();this.visualImpulseGate.reset();super.reset();}
   setPeerContact(on){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
-  disable(){this.clearTorsoContact();super.disable();}
+  disable(){this.clearTorsoContact();this.visualImpulseGate.reset();super.disable();}
 }
 
 // A repeatable actor-animation showcase. The host supplies a normalized
