@@ -5,7 +5,7 @@
   "title": "Separate authoritative PlayerBody collider from cosmetic Ragdoll layers and debug views",
   "kind": "task",
   "description": "Owner requires a distinct engine-native PlayerBody collider as the authoritative collision representation, with host-defined shape and gameplay collision masks. Use dedicated gameplay/world layers for the mock host collider and visual-only ragdoll/world/peer layers for the Ragdoll bodies. Neither visual collider overlaps nor visual impulses or contact callbacks may affect gameplay state, transforms or masks. PlayerBody behavior remains host-owned. Show separate debug toggles for PlayerBody collider and cosmetic Ragdoll colliders, including both/none. Display visibility must not change actual bodies or masks; optionally show only during OnHit in the later test UI. No actual combat/game hit rules.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -38,5 +38,10 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T22:40:10.057Z",
-  "updatedAt": "2026-12-24T22:40:10.057Z"
+  "updatedAt": "2026-12-24T22:55:38.787Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T22:55:38.709Z",
+    "expiresAt": "2026-12-24T23:55:38.709Z"
+  }
 }
