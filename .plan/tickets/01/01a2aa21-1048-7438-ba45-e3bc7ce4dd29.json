@@ -5,7 +5,7 @@
   "title": "Stress-test OnHit, moving host body and recovery",
   "kind": "task",
   "description": "Run repeatable fixed-step visual tests over all supported region cues, two independent actors, rapid/repeated cues, reset/disable during response, host movement/rotation and changed animation during recovery. Compare on/off animation/impulse/slack. Record measured number of active bodies/constraints, pose-error and recovery tolerances from baseline and actual limitations. Browser visual quality remains a human check.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -35,5 +35,10 @@
     "LOCAL-VERIFICATION.md"
   ],
   "createdAt": "2026-12-24T22:17:03.304Z",
-  "updatedAt": "2026-12-24T22:17:03.304Z"
+  "updatedAt": "2026-12-24T23:53:31.222Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T23:53:31.153Z",
+    "expiresAt": "2026-12-25T00:53:31.153Z"
+  }
 }

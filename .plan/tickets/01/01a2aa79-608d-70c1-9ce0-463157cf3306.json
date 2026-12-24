@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa79-608d-70c1-9ce0-463157cf3306",
+  "number": 54,
+  "title": "Show a compact live actor state and diagnostic HUD",
+  "kind": "task",
+  "description": "Add an easy-to-read live read-only overview in the existing duet lab for actors A/B. Distinguish neutral/tracking, queued host cue, active visual reaction and recovery, then return to tracking. Show actual current region, cue ID and reaction progress, selected animation source/profile and currently applied animation/impulse/slack options (not the next-cue form values), authority and PlayerBody-vs-actor-root offset, debug collider visibility. Indicate pause/slow/fixed tick with measured simulated time, show unavailable values truthfully, and leave current separate inspector controls available. No game state, health or hit detection; no writes to physics or authoritative host.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "Owner requested a visible current state while testing the preview; a compact HUD helps evaluate the OnHit phases and separate visual from gameplay authority.",
+  "acceptance": [
+    {
+      "text": "Both actors display actual tracking/queued/reaction/recovery state and currently applied cue/profile, independent of next-cue controls",
+      "met": false
+    },
+    {
+      "text": "HUD displays authoritative body and visual root difference, active reaction progress, paused/slow status and overlay visibility read-only",
+      "met": false
+    },
+    {
+      "text": "Reset/recovery/preset changes clear stale state, and test coverage plus Deno lab serving verified",
+      "met": false
+    }
+  ],
+  "files": [
+    "duet.html",
+    "src/duet.mjs",
+    "src/duet-rig.mjs",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T23:53:31.020Z",
+  "updatedAt": "2026-12-24T23:53:31.020Z"
+}
