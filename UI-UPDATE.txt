@@ -1,7 +1,7 @@
 Scriptfighter Character Lab 0.2.6 — Hand-Collider und Kontaktanalyse
 Vollständige Version in einen neuen Ordner entpacken; eigene Änderungen sichern.
-npm ci --ignore-scripts
-npm start
+deno task setup
+deno task start
 Browser: http://127.0.0.1:5173
 2-Figuren-Lab öffnen, Bewegungsbeispiel wählen, Abspielen oder Annäherung auf 100 %.
 Vergleich zeigt Ziel, sichtbare IK und Havok-Körper übereinander.

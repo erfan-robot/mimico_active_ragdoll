@@ -80,7 +80,7 @@ export default class CharacterController {
   public onUpdate(): void {
     const rig = this.rig;
     if(!rig)return;
-    const clip = GODOT_STATES[this.baseClip] ?? this.baseClip;
+    const clip = GODOT_STATES[this.baseClip as keyof typeof GODOT_STATES] ?? this.baseClip;
     this.ticks += Math.min(.25, this.scene.getEngine().getDeltaTime()/1000)*60*this.speed;
     const duration = rig.duration(clip);
     rig.weights.LeftHand = clamp(this.leftHand,0,1);

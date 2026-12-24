@@ -5,7 +5,7 @@
   "title": "Convert all project tooling to Deno and fix scene startup",
   "kind": "bug",
   "description": "Owner uses only Deno on Windows and reports Unable to load /assets/character-lab.babylon: Internal Server Error. Make Deno the only required CLI runtime for browser lab setup/start/test/build/benchmarks and document native editor setup; retain engine and external editor package compatibility.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,19 @@
   "acceptance": [
     {
       "text": "Fresh checkout start restores/verifies the scene and serves index, duet, scene, textures, Babylon and Havok assets",
-      "met": false
+      "met": true
     },
     {
       "text": "Development tasks, scripts and instructions use Deno without requiring Node or npm CLI",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno regression tests pass and plan records any unverified desktop/browser constraints",
-      "met": false
+      "met": true
+    },
+    {
+      "text": "Plantool CLI and UI work under Deno on a fresh checkout without a separate npm install",
+      "met": true
     }
   ],
   "createdBy": "Dot",
@@ -32,10 +36,21 @@
     "tools/server.mjs"
   ],
   "createdAt": "2026-12-24T21:00:04.464Z",
-  "updatedAt": "2026-12-24T21:00:04.613Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T21:00:04.586Z",
-    "expiresAt": "2026-12-24T22:00:04.586Z"
-  }
+  "updatedAt": "2026-12-24T21:07:31.358Z",
+  "assignee": null,
+  "repro": {
+    "steps": [
+      "Fresh Git checkout without uncompressed scene",
+      "Start through previously documented legacy npm/Node entry point or load the scene before restoration",
+      "Open Character Lab in browser"
+    ],
+    "expected": "Deno-only start ensures dependencies and original scene before serving both pages",
+    "actual": "User reported /assets/character-lab.babylon HTTP 500",
+    "environment": "Windows with Deno only; cloud verification Deno 2.9.10 on Linux"
+  },
+  "outcome": {
+    "summary": "Deno-only start, setup, native Deno test runner, generation/pack, benchmarks, editor check/smoke and offline pinned Plantool. Scene is restored and hash verified before serving; all required assets preflighted. No gameplay or original scene changes.",
+    "verifiedBy": "Clean Deno install using integrity-verified local registry (cloud direct Deno registry timed out); HTTP 200 on scene/Babylon/Havok/assets and exact scene hash; 15 tests, build/pack, both benchmarks, editor check/smoke, offline plan tree/validate/check/UI HTTP 200. Windows interactive browser/desktop editor not exercised; see LOCAL-VERIFICATION.md."
+  },
+  "completedAt": "2026-12-24T21:07:31.358Z"
 }

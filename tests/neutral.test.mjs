@@ -1,4 +1,3 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
@@ -12,7 +11,7 @@ function dir(rag,key,q){
  const vector=B.Vector3.FromArray(shape.b).subtract(B.Vector3.FromArray(shape.a));
  const out=B.Vector3.Zero();vector.rotateByQuaternionToRef(q,out);return out;
 }
-test("NBP targets and integrated angles remain correct below the neck, while head is locked", async()=>{
+Deno.test("NBP targets and integrated angles remain correct below the neck, while head is locked", async()=>{
  const engine=new B.NullEngine(),scene=new B.Scene(engine);scene.useRightHandedSystem=true;
  await B.SceneLoader.AppendAsync("","data:"+await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8"),scene,null,".babylon");
  const hk=await Havok({wasmBinary:await fs.readFile(new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url))});

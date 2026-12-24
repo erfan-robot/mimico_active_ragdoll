@@ -1,4 +1,3 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
@@ -6,7 +5,7 @@ import {CharacterRig,worldPosition} from "../src/rig.mjs";
 import {CONTROLLER_DEFAULTS} from "../tools/native-script-metadata.mjs";
 const dir=new URL("../editor/assets/Character%20Lab.scene/",import.meta.url);
 const read=async folder=>Promise.all((await fs.readdir(new URL(folder+"/",dir))).filter(f=>f.endsWith(".json")).map(async f=>JSON.parse(await fs.readFile(new URL(folder+"/"+f,dir),"utf8"))));
-test("Native editor scene files can be assembled by Babylon parsers in editor load order",async()=>{
+Deno.test("Native editor scene files can be assembled by Babylon parsers in editor load order",async()=>{
  const engine=new B.NullEngine(),scene=new B.Scene(engine);
  const all=[];
  for(const d of await read("nodes")){const n=B.TransformNode.Parse(d,scene,"");n.uniqueId=d.uniqueId;all.push([n,d.metadata?.parentId]);}

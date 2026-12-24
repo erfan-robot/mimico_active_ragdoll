@@ -1,4 +1,3 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
@@ -7,12 +6,12 @@ import {createDuet} from "../src/duet-rig.mjs";
 import {LAYERS,outsideSlack} from "../src/active-ragdoll.mjs";
 import {worldPosition,CHAINS} from "../src/rig.mjs";
 
-test("endpoint slack preserves in-radius displacement, corrects only the excess",()=>{
+Deno.test("endpoint slack preserves in-radius displacement, corrects only the excess",()=>{
   assert.equal(outsideSlack(new B.Vector3(.01,0,0),.025).length(),0);
   assert.ok(Math.abs(outsideSlack(new B.Vector3(.03,.04,0),.025).length()-.025)<1e-8);
   assert.ok(outsideSlack(new B.Vector3(.03,.04,0),0).equals(new B.Vector3(.03,.04,0)));
 });
-test("two independent skin rigs interact only on opt-in visual layers, and never write back to target poses",async()=>{
+Deno.test("two independent skin rigs interact only on opt-in visual layers, and never write back to target poses",async()=>{
  const engine=new B.NullEngine(),scene=new B.Scene(engine);scene.useRightHandedSystem=true;
  await B.SceneLoader.AppendAsync("","data:"+await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8"),scene,null,".babylon");
  const hk=await Havok({wasmBinary:await fs.readFile(new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url))});

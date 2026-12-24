@@ -1,10 +1,23 @@
 {
   "tasks": {
-    "plan:setup": "deno install --no-save --node-modules-dir=auto --no-lock npm:@mmilad/plantool@0.1.3",
-    "plan": "deno run --no-lock --node-modules-dir=manual --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1:4000 npm:@mmilad/plantool@0.1.3",
+    "plan:setup": "deno task plan --version",
+    "plan": "deno run --no-lock --node-modules-dir=manual --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1:4000 tools/plantool-0.1.3/bin/plantool.js",
     "assets:restore": "deno run --allow-read=assets --allow-write=assets tools/restore-scene.ts",
-    "lab:setup": "deno task assets:restore && deno install --node-modules-dir=auto --no-lock",
-    "lab:start": "deno task assets:restore && deno run --no-lock --node-modules-dir=manual --allow-read --allow-env --allow-sys --allow-net=127.0.0.1:5173 tools/server.mjs",
-    "lab:test": "deno task assets:restore && deno test --no-check --no-lock --node-modules-dir=manual --allow-read --allow-env --allow-sys tests/*.test.mjs"
-  }
+    "lab:setup": "deno task setup",
+    "lab:start": "deno task start",
+    "lab:test": "deno task test",
+    "deps:ensure": "deno run --no-lock --allow-read=package.json,node_modules --allow-run=deno tools/ensure-dependencies.ts",
+    "assets:ensure": "deno run --no-lock --allow-read=assets --allow-write=assets tools/ensure-scene.ts",
+    "assets:pack": "deno run --no-lock --allow-read=assets --allow-write=assets tools/pack-scene.ts",
+    "setup": "deno task deps:ensure && deno task assets:ensure",
+    "start": "deno task setup && deno run --no-lock --allow-read --allow-write=assets --allow-env=PORT --allow-net=127.0.0.1 tools/server.mjs",
+    "test": "deno task setup && deno test --no-check --no-lock --allow-read --allow-write=tests --allow-env --allow-sys tests/*.test.mjs tests/*.test.ts",
+    "build:scene": "deno task deps:ensure && deno run --no-check --no-lock --allow-read --allow-write=assets,editor,src --allow-env --allow-sys tools/build-scene.mjs",
+    "benchmark:ragdoll": "deno task setup && deno run --no-check --no-lock --allow-read --allow-env --allow-sys tools/benchmark-ragdoll.mjs",
+    "benchmark:endpoints": "deno task setup && deno run --no-check --no-lock --allow-read --allow-env --allow-sys tools/benchmark-endpoints.mjs",
+    "editor:setup": "deno task setup && deno task --cwd editor setup",
+    "editor:check": "deno task --cwd editor check",
+    "editor:smoke": "deno task --cwd editor smoke"
+  },
+  "nodeModulesDir": "manual"
 }

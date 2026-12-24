@@ -1,7 +1,6 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import {measureEndpoints} from "../tools/benchmark-endpoints.mjs";
-test("hand and foot positional tracking reduces raw and rendered error, keeps limb lengths and dynamic elbows/knees",async()=>{
+Deno.test("hand and foot positional tracking reduces raw and rendered error, keeps limb lengths and dynamic elbows/knees",async()=>{
  const baseline=await measureEndpoints("baseline"),tracked=await measureEndpoints("tracking");
  console.log("Endpoint mean errors (cm)",JSON.stringify({baseline:baseline.mean,tracked:tracked.mean}));
  for(const type of ["hand","foot"]){

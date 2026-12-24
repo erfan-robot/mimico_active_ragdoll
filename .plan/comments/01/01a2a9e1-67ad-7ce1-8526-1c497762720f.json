@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9e1-67ad-7ce1-8526-1c497762720f",
+  "ticketId": "01a2a9da-95f0-7137-8ceb-2d643f88b5c3",
+  "body": "Deno-only start, setup, native Deno test runner, generation/pack, benchmarks, editor check/smoke and offline pinned Plantool. Scene is restored and hash verified before serving; all required assets preflighted. No gameplay or original scene changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T21:07:31.373Z"
+}

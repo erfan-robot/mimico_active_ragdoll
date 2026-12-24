@@ -1,23 +1,40 @@
-// Restore the exact uploaded 0.2.6 scene from the losslessly compressed Git asset.
-const compressed = new URL("../assets/character-lab.babylon.gz", import.meta.url);
-const scene = new URL("../assets/character-lab.babylon", import.meta.url);
-const expected = "474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2";
-async function sha256(bytes: Uint8Array): Promise<string> {
-  const buffer = bytes.slice().buffer;
-  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buffer)), n => n.toString(16).padStart(2, "0")).join("");
+// Restore the tracked scene without overwriting an edited local scene.
+const assets = new URL("../assets/", import.meta.url);
+export const scene = new URL("character-lab.babylon", assets);
+
+export async function sha256(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", bytes.slice().buffer);
+  return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
 }
-try {
-  const current = await Deno.readFile(scene);
-  if (await sha256(current) !== expected) {
-    throw new Error("An existing scene differs from the uploaded baseline. Back it up before restoring; it will not be overwritten.");
+
+export async function ensureScene(verifyExisting = false, assetDir = assets): Promise<void> {
+  const scene = new URL("character-lab.babylon", assetDir);
+  const compressed = new URL("character-lab.babylon.gz", assetDir);
+  const checksum = new URL("character-lab.babylon.sha256", assetDir);
+  try {
+    const current = await Deno.stat(scene);
+    if (!current.isFile || current.size === 0) throw new Error("Local scene is not a nonempty file.");
+    if (verifyExisting) {
+      const expected = (await Deno.readTextFile(checksum)).trim();
+      if (await sha256(await Deno.readFile(scene)) !== expected) {
+        throw new Error("Local scene differs from the tracked scene; it will not be overwritten. Back it up if restoring, or run deno task assets:pack to track intentional edits.");
+      }
+    }
+    return;
+  } catch (error) {
+    if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
-  console.log("Babylon scene is already restored and verified.");
-} catch (error) {
-  if (!(error instanceof Deno.errors.NotFound)) throw error;
-  const source = await Deno.readFile(compressed);
-  const stream = new Blob([source.slice().buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const expected = (await Deno.readTextFile(checksum)).trim();
+  const stream = (await Deno.open(compressed, { read: true })).readable
+    .pipeThrough(new DecompressionStream("gzip"));
   const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
   if (await sha256(bytes) !== expected) throw new Error("Scene SHA-256 mismatch; no output written.");
+  // Exclusive creation avoids replacing a local edit made while decompression was running.
   await Deno.writeFile(scene, bytes, { createNew: true });
   console.log("Babylon scene restored and SHA-256 verified.");
+}
+
+if (import.meta.main) {
+  await ensureScene(true);
+  console.log("Babylon scene verified.");
 }

@@ -1,4 +1,3 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
@@ -6,7 +5,7 @@ import {ensureHandProxies} from "../src/hand-proxies.mjs";
 import {CharacterRig} from "../src/rig.mjs";
 import {ActiveVisualRagdoll} from "../src/active-ragdoll.mjs";
 
-test("small browser patch installs only the missing authored hand proxies, without rewriting the original scene",async()=>{
+Deno.test("small browser patch installs only the missing authored hand proxies, without rewriting the original scene",async()=>{
  const source=JSON.parse(await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8"));
  const hands=source.transformNodes.filter(n=>/^PHY_(Left|Right)Hand$/.test(n.name));
  assert.equal(hands.length,2);

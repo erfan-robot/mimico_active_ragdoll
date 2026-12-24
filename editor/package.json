@@ -4,8 +4,8 @@
   "version": "0.2.6",
   "type": "module",
   "scripts": {
-    "dev": "node ../tools/server.mjs",
-    "start": "node ../tools/server.mjs"
+    "dev": "deno task --cwd .. start",
+    "start": "deno task --cwd .. start"
   },
   "dependencies": {
     "@babylonjs/addons": "9.40.0",

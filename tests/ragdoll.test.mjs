@@ -1,11 +1,10 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
 import HavokPhysics from "@babylonjs/havok";
 import {CharacterRig} from "../src/rig.mjs";
 import {ActiveVisualRagdoll,LAYERS} from "../src/active-ragdoll.mjs";
-test("Havok active ragdoll tracks the real Mimico rig, leaves the replay pose unchanged and disables cleanly", async()=>{
+Deno.test("Havok active ragdoll tracks the real Mimico rig, leaves the replay pose unchanged and disables cleanly", async()=>{
  const engine=new B.NullEngine(),scene=new B.Scene(engine);scene.useRightHandedSystem=true;
  await B.SceneLoader.AppendAsync("","data:"+await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8"),scene,null,".babylon");
  const hk=await HavokPhysics({wasmBinary:await fs.readFile(new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url))});

@@ -1,4 +1,3 @@
-import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import B from "babylonjs";
@@ -8,7 +7,7 @@ const scene=new B.Scene(engine);scene.useRightHandedSystem=true;
 const serialized=await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8");
 await B.SceneLoader.AppendAsync("","data:"+serialized,scene,null,".babylon");
 const rig=new CharacterRig(B,scene);
-test("Saved scene imports 33 shared joints, both skins, all 17 animations",()=>{
+Deno.test("Saved scene imports 33 shared joints, both skins, all 17 animations",()=>{
   assert.equal(scene.skeletons.length,2);
   assert.equal(rig.nodes.size,33);
   assert.equal(scene.animationGroups.length,17);
@@ -17,11 +16,11 @@ test("Saved scene imports 33 shared joints, both skins, all 17 animations",()=>{
   assert.ok(scene.activeCamera);
   assert.ok(rig.clips.get("Walk").targetedAnimations.length>30);
 });
-test("Animation time is sampled from real clip channels",()=>{
+Deno.test("Animation time is sampled from real clip channels",()=>{
   rig.resetOffsets();rig.evaluate("Walk",0);const a=rig.capture();rig.evaluate("Walk",.4);const b=rig.capture();
   assert.notDeepEqual(a,b);rig.evaluate("Walk",0);assert.deepEqual(a,rig.capture());
 });
-test("Each limb solves reachable targets with stable bone lengths and no NaN",()=>{
+Deno.test("Each limb solves reachable targets with stable bone lengths and no NaN",()=>{
   for(const [key,chain] of Object.entries(CHAINS)){
     rig.resetOffsets();rig.evaluate("Bind pose",0);rig.snapControls();
     const [a,b,c]=chain.map(k=>rig.nodes.get(k));
@@ -38,21 +37,21 @@ test("Each limb solves reachable targets with stable bone lengths and no NaN",()
     rig.evaluate("Bind pose",0);assert.deepEqual(rig.capture(),pose);
   }
 });
-test("Unreachable target is clamped, not stretched",()=>{
+Deno.test("Unreachable target is clamped, not stretched",()=>{
   rig.resetOffsets();rig.evaluate("Bind pose",0);rig.snapControls();rig.controls.get("LeftHand").position.set(20,20,20);rig.weights.LeftHand=1;rig.evaluate("Bind pose",0);
   assert.ok(rig.capture().flat().every(Number.isFinite));assert.ok(rig.errors.LeftHand>10);
 });
-test("FK, head and hips controls affect pose, repeatably",()=>{
+Deno.test("FK, head and hips controls affect pose, repeatably",()=>{
   rig.resetOffsets();rig.evaluate("Bind pose",0);rig.snapControls();const initial=rig.capture();
   rig.fk.Spine1=[0,20,0];rig.hipsWeight=1;rig.controls.get("Hips").position.x+=.1;
   rig.headWeight=1;rig.controls.get("HeadLook").position.x+=.3;rig.evaluate("Bind pose",0);assert.notDeepEqual(rig.capture(),initial);
   const a=rig.capture();rig.evaluate("Bind pose",0);assert.deepEqual(a,rig.capture());
 });
-test("Replay endpoints, interpolation, roundtrip validation",()=>{
+Deno.test("Replay endpoints, interpolation, roundtrip validation",()=>{
   rig.resetOffsets();rig.evaluate("Walk",0);const a=rig.capture();rig.evaluate("Walk",.5);const b=rig.capture();
   const frames=[{tick:0,pose:a},{tick:30,pose:b}];
   const obj=JSON.parse(JSON.stringify({format:"scriptfighter.pose-replay/v1",tickRate:60,joints:rig.names,frames}));
   assert.deepEqual(validateReplay(obj,rig.names),frames);assert.deepEqual(replayPose(B,frames,0),a);assert.deepEqual(replayPose(B,frames,30),b);
   assert.ok(replayPose(B,frames,15).flat().every(Number.isFinite));assert.throws(()=>validateReplay({...obj,tickRate:30},rig.names));assert.throws(()=>validateReplay({...obj,frames:[frames[1],frames[0]]},rig.names));
 });
-test("Cleanup",()=>engine.dispose());
+Deno.test("Cleanup",()=>engine.dispose());

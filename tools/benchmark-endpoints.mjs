@@ -1,4 +1,4 @@
-import fs from "node:fs/promises";import path from "node:path";import {fileURLToPath} from "node:url";import assert from "node:assert/strict";import B from "babylonjs";import Havok from "@babylonjs/havok";
+import fs from "node:fs/promises";import assert from "node:assert/strict";import B from "babylonjs";import Havok from "@babylonjs/havok";
 import {CharacterRig,CHAINS} from "../src/rig.mjs";import {ActiveVisualRagdoll} from "../src/active-ragdoll.mjs";
 const hk=await Havok({wasmBinary:await fs.readFile(new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url))});
 const source=await fs.readFile(new URL("../assets/character-lab.babylon",import.meta.url),"utf8");
@@ -33,4 +33,4 @@ export async function measureEndpoints(mode="tracking"){
  const result={mean:Object.fromEntries(Object.entries(sum).map(([k,v])=>[k,+(v/cnt*100).toFixed(2)])),max:Object.fromEntries(Object.entries(max).map(([k,v])=>[k,+(v*100).toFixed(2)])),bendDeviationCm:bendDeviation*100};
  rag.disable();engine.dispose();return result;
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))for(const mode of ["baseline","tracking"])console.log(mode,JSON.stringify(await measureEndpoints(mode)));
+if(import.meta.main)for(const mode of ["baseline","tracking"])console.log(mode,JSON.stringify(await measureEndpoints(mode)));

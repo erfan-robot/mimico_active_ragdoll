@@ -1,0 +1,39 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:@babylonjs/addons@9.40.0": "9.40.0_@babylonjs+core@9.40.0",
+    "npm:@babylonjs/core@9.40.0": "9.40.0",
+    "npm:@babylonjs/gui@9.40.0": "9.40.0_@babylonjs+core@9.40.0",
+    "npm:babylonjs-editor-tools@5.5.3": "5.5.3"
+  },
+  "npm": {
+    "@babylonjs/addons@9.40.0_@babylonjs+core@9.40.0": {
+      "integrity": "sha512-/gECtIi9YAmT30Wv0gHw9No1g0Hza4p5e26BSIJS5jhMy84HQ6e9sQ0FIhIe+sK3iM51NkihTp6dM6CSOgkk2Q==",
+      "dependencies": [
+        "@babylonjs/core"
+      ]
+    },
+    "@babylonjs/core@9.40.0": {
+      "integrity": "sha512-XWjjp31lrA7Oer6OmMdgoQ8Fs1Zwd9NJFhz8m4J/BX84oJ+gmzPaMQbjl2n5bQR0zwk11CFEyAleBonMw8GF3w=="
+    },
+    "@babylonjs/gui@9.40.0_@babylonjs+core@9.40.0": {
+      "integrity": "sha512-4mOyZvf9wdNCm4lGEsRaxo+1n4UlOJCdWzwxho5xDbV7mYD9V9ca4r3gf0UC6YoHqG+pgV85+yWJOM46goSV/A==",
+      "dependencies": [
+        "@babylonjs/core"
+      ]
+    },
+    "babylonjs-editor-tools@5.5.3": {
+      "integrity": "sha512-D1864WAMdQZGV3dyPeFJlgQYDvA/ypHGMErWZRE1NL4pfzME6bErxlwOSshZoHS7uvY+QqMJ+bjdhUGkI7OUoA=="
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@babylonjs/addons@9.40.0",
+        "npm:@babylonjs/core@9.40.0",
+        "npm:@babylonjs/gui@9.40.0",
+        "npm:babylonjs-editor-tools@5.5.3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "nodeModulesDir": "manual",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "deno.ns",
+      "esnext"
+    ],
+    "skipLibCheck": true
+  },
+  "tasks": {
+    "setup": "deno install --node-modules-dir=auto --frozen-lockfile",
+    "dev": "deno task --cwd .. start",
+    "start": "deno task --cwd .. start",
+    "check": "deno check --no-lock --unstable-sloppy-imports src/characterController.ts",
+    "smoke": "deno bundle --platform=deno --no-lock --unstable-sloppy-imports --output .cache/native-play-smoke.js tests/native-play-smoke.ts && deno run --no-lock --allow-read --allow-env --allow-sys .cache/native-play-smoke.js"
+  }
+}

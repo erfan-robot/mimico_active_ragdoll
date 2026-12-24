@@ -7,13 +7,12 @@ The [Plantool plan](.plan/) is versioned alongside the project. Use Deno 2; no s
 From the repository root:
 
 ```powershell
-deno task plan:setup
 deno task plan tree
 deno task plan next
 deno task plan serve
 ```
 
-Open http://127.0.0.1:4000/ to view the local plan. The one-time setup requires access to the npm registry and installs the pinned Plantool package into ignored `node_modules/`. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
+Open http://127.0.0.1:4000/ to view the local plan. The pinned MIT-licensed Plantool CLI is included in `tools/plantool-0.1.3/`; these commands need neither a dependency installation nor registry access. `deno task plan:setup` remains a version-check alias. Optional semantic indexing is not installed. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
 
 Read [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md) for the incremental planning and collaboration rules. RAG-3 captures the project scope and remaining requirements; the uploaded 0.2.6 Character Lab is now the preserved source baseline.
 
@@ -24,29 +23,43 @@ Es enthält eine bereits gespeicherte 3D-Szene und den Original-Skin (Mimico Hig
 kompakten IK/FK-Controller, ein Replay-Labor und einen zuschaltbaren kosmetischen Havok Active Ragdoll. Kein React, Next, Vite oder zusätzlicher Webserver
 als npm-Paket erforderlich.
 
-## Repository import — scene restoration and Deno
+## Start mit Deno (Windows, macOS, Linux)
 
-The full Character Lab 0.2.6 and its Browser Update were imported together. All overlapping update files are byte-identical; `UPDATE.txt` preserves the separate update notes. The original 19,402,551-byte `assets/character-lab.babylon` is tracked losslessly as `assets/character-lab.babylon.gz` because the repository connector cannot transfer the uncompressed blob in one request. Restore the exact original from Git with:
+Voraussetzung ist **Deno 2** (getestet mit 2.9.10). Node.js und ein separat installiertes npm werden nicht benötigt.
+Die vorhandenen Babylon.js-/Havok-Pakete kommen weiterhin aus dem npm-Registry, werden aber durch Deno installiert.
+
+Im Repository-Ordner:
 
 ```powershell
-deno task assets:restore
+git pull
+deno task start
 ```
 
-The restore verifies SHA-256 (`474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2`) and never overwrites a different local scene. Use `deno task lab:setup`, `deno task lab:start` and `deno task lab:test` for the Deno-based browser lab workflow. The original npm instructions below are retained for historical reference; if using those, restore the scene first. The native editor files and all other uploaded assets are preserved.
+Der erste Start installiert fehlende, exakt versionierte Pakete und entpackt die mit Git gelieferte Szene automatisch.
+Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar.
+Der Server läuft ausschließlich auf 127.0.0.1; nach der Installation ist kein Internet für den Lab-Betrieb nötig. Stoppen mit Strg+C.
 
-## 1. Character Lab starten (empfohlen für Replay-Tests)
+Der frühere HTTP-500-Fehler beim Laden von `/assets/character-lab.babylon` konnte bei einem frischen Checkout
+auftreten, wenn die unkomprimierte Szene noch fehlte. Der Deno-Server stellt die Datei jetzt vor dem Start wieder her,
+prüft beim Entpacken den SHA-256 aus `assets/character-lab.babylon.sha256` und prüft alle ausgelieferten Dateien.
+Er startet nicht, wenn eine erforderliche Datei fehlt. Bestehende lokale Szenenedits werden nicht überschrieben.
 
-1. Das ZIP vollständig entpacken.
-2. Im entpackten Ordner `Scriptfighter-CharacterLab` ein Terminal öffnen.
-3. Node.js (empfohlen 22 oder neuer) und npm verwenden.
+Weitere Aufgaben:
 
-```bash
-npm ci --ignore-scripts
-npm start
-```
+| Befehl | Zweck |
+| --- | --- |
+| `deno task setup` | Fehlende Browser-Abhängigkeiten installieren und Szene bereitstellen |
+| `deno task test` | Automatisierte Deno-Tests |
+| `deno task assets:restore` | Git-Szene entpacken bzw. vorhandene Szene gegen SHA-256 prüfen |
+| `deno task assets:pack` | Eine beabsichtigte Änderung an der lokalen Szene als .gz und .sha256 speichern |
+| `deno task build:scene` | Szenen aus GLB neu generieren (siehe Warnung in Abschnitt 5) |
+| `deno task benchmark:ragdoll` / `deno task benchmark:endpoints` | Benchmarks |
+| `deno task editor:setup` | Native Editor-Abhängigkeiten mit Deno installieren |
+| `deno task editor:check` / `deno task editor:smoke` | Native Editor-Skripte prüfen (Desktop-Editor separat) |
 
-Dann im Browser **http://127.0.0.1:5173** öffnen. Der Server lauscht nur lokal und braucht keine
-Internetverbindung, nachdem die npm-Pakete installiert wurden. Stoppen mit Strg+C.
+Die bisherigen `lab:setup`, `lab:start` und `lab:test` bleiben als Alias erhalten.
+Das Original-Asset wurde beim Import verlustfrei als gzip gespeichert; die native Editor-Szene und alle übrigen
+Assets bleiben unverändert. `assets/character-lab.babylon` ist lokal generiert und wird nicht in Git eingecheckt.
 
 ### Erste Schritte — IK (neue Browser-UI in 0.2.1)
 
@@ -201,12 +214,13 @@ vorgebaut:
 
 ### Öffnen
 
-Nach der Installation der Root-Abhängigkeiten:
+Vom Repository-Root aus:
 
-```bash
-cd editor
-npm ci --ignore-scripts
+```powershell
+deno task editor:setup
 ```
+
+Der externe Babylon.js Desktop-Editor selbst wird nicht durch Deno ersetzt. Sein Projektformat nennt weiterhin npm als Paketmanager; die Kommandozeilen-Aufgaben dieses Repositories benötigen jedoch weder Node.js noch npm.
 
 Im Desktop-Editor **Import project** auswählen und `editor/project.bjseditor` öffnen.
 Das Projekt ist auf das öffentlich dokumentierte Editor-5-Format abgestimmt. Die einzelnen
@@ -219,7 +233,7 @@ Im Script-Inspector lassen sich Base clip / Godot state, Speed und IK-Gewichte e
 Standardmäßig wird die Bind-Pose mit vier aktiven Limb-IK-Ketten dargestellt; HeadLook und
 Hips sind deaktiviert, bis ihr Gewicht erhöht wird. Für reine Clip-Animation alle IK-Gewichte
 auf 0 setzen. Active Ragdoll ist im Editor-Play standardmäßig aktiviert; im Script-Inspector von **IK Controls** lassen sich Active Ragdoll, Pose tracking, Damping und Visual mix ändern. Der Controller verwendet die Havok-V2-Welt des Editors; ohne sie bleiben die Originalanimationen aktiv. Das detaillierte Replay-Panel ist bewusst die separate Browser-App (Abschnitt 1).
-„Play project as-is“ / `npm run dev` im editor-Ordner startet ebenfalls die Browser-App.
+`deno task dev` im editor-Ordner startet ebenfalls die Browser-App. Das externe Editor-Menü „Play project as-is“ wird separat auf dem Zielgerät geprüft.
 
 **Wichtig:** Die native Editor-Szene (left-handed) und die Browser-Lab-Szene (right-handed)
 sind zwei gespeicherte Ausprägungen desselben Assets. Änderungen im nativen Editor werden
@@ -300,16 +314,16 @@ interpolieren. Die aufgezeichneten Posen sind unabhängig von der Render-FPS.
 ## 5. Build und Tests
 
 ```bash
-npm test
-npm run build:scene
+deno task test
+deno task build:scene
 ```
 
 `build:scene` regeneriert beide gespeicherten Szenen aus `assets/character.glb`;
 dies überschreibt die generierten Szenendateien, **einschließlich manueller Szenenedits**.
-Vor Ausführung bearbeitete Szenen sichern. Das native `editor/src/rig.ts` wird dabei aus
+Vor Ausführung bearbeitete Szenen sichern. Nach einer beabsichtigten Regeneration `deno task assets:pack` ausführen und die .gz/.sha256 sowie die geänderten Editor- und Quelldateien gemeinsam prüfen und committen. Das native `editor/src/rig.ts` wird dabei aus
 `src/rig.mjs` neu erzeugt, `editor/src/active-ragdoll.ts` aus `src/active-ragdoll.mjs`; Änderungen an den gemeinsamen Solvern in `src/` vornehmen.
 
-Prüfstatus dieser Version (24.12.2026):
+Historischer Prüfstatus aus dem ursprünglichen 0.2.6-Archiv (24.12.2026); aktuelle Deno-Verifikation siehe [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md):
 - 14 automatisierte Node/Babylon NullEngine-Tests bestanden (inklusive Havok Active-Ragdoll
   mit Original-Mimico, Source-Pose-Isolation, überlappendem Gameplay-Testkörper und
   sauberem Abbau der Physik), einschließlich nativer Szenenstruktur,
@@ -343,7 +357,7 @@ geprüft. Ein echter Desktop-Play-Durchlauf auf macOS bleibt noch offen.
 ### CPU-Benchmark Havok (0.2.0)
 
 ```bash
-npm run benchmark:ragdoll
+deno task benchmark:ragdoll
 ```
 
 Messbeispiel aus Node NullEngine auf der Entwicklungsumgebung (60 Hz, jeweils
@@ -416,7 +430,7 @@ Regler 0/0 gegenüber 90/97:
 | Havok-Handgelenke | 27,33 cm | 2,79 cm |
 | Havok-Knöchel | 32,69 cm | 6,89 cm |
 
-`npm run benchmark:endpoints` wiederholt den Test. Maximalabweichungen
+`deno task benchmark:endpoints` wiederholt den Test. Maximalabweichungen
 bei Test-Posesprüngen: Skin ca. 7,6 cm Hände / 3,7 cm Füße, rohe Physik
 ca. 77 cm / 52 cm. Die neuen Tests prüfen die Verbesserung, unveränderte
 Quellpose, Knochenlängen und weiterhin bewegliche Zwischengelenke.
