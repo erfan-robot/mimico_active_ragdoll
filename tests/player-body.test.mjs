@@ -57,6 +57,14 @@ Deno.test("mock native PlayerBodies own independent transforms while cosmetic ri
     results.push(trace);
   }
   assert.deepEqual(results[0],results[1],"contact on/off cannot affect host trajectory");
+  const parked=demo.playerBodies.map(x=>x.snapshot().position);
+  // No new host input for two seconds: native animated bodies must not
+  // retain drift from the last commanded displacement.
+  for(let i=0;i<120;i++){demo.beforeStep();pe._step(1/60);demo.afterStep();}
+  for(const [i,p] of demo.playerBodySamples().entries()){
+    assert.ok(B.Vector3.Distance(p.body,parked[i])<.00001,"stationary host must hold last input");
+    assert.ok(B.Vector3.Distance(p.body,p.root)<1e-6);
+  }
   demo.reset();assert.equal(demo.playerBodies.length,2);assert.equal(pe.getBodies().length,baselineCount+2);
   demo.setPreset("authored");assert.equal(demo.playerBodies.length,2);assert.equal(pe.getBodies().length,baselineCount+2);
   demo.setPreset("sparring");assert.equal(demo.playerBodies.length,0);assert.equal(pe.getBodies().length,baselineCount);

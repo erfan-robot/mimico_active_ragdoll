@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa65-494e-7e3e-9cd9-646b5259f9d6",
+  "ticketId": "01a2aa21-0f16-7170-8022-e95e5568d679",
+  "body": "Extended integrated test for simultaneous/zero cues, interruption and stationary host. Fixed a real mock kinematic host drift when last target wasn't reasserted every step, preserving host authority. Cue waits for native reset to settle. PlayerBody, collision isolation and recovery retested.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:31:34.351Z"
+}

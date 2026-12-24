@@ -12,6 +12,7 @@ export class LabPlayerBody {
     this.node=new B.TransformNode("PLAYER_BODY_"+id,scene);
     this.node.position.copyFrom(position);
     this.node.rotationQuaternion=rotation.clone();
+    this.targetPosition=position.clone();this.targetRotation=rotation.clone().normalize();
     this.shape=new B.PhysicsShapeCapsule(
       B.Vector3.FromArray(LAB_PLAYER_CAPSULE.a),
       B.Vector3.FromArray(LAB_PLAYER_CAPSULE.b),LAB_PLAYER_CAPSULE.radius,scene);
@@ -28,9 +29,17 @@ export class LabPlayerBody {
     if(this.disposed)throw Error("PlayerBody disposed");
     if(!position?.asArray().every(Number.isFinite)||!rotation?.asArray().every(Number.isFinite)||rotation.lengthSquared()<1e-8)throw Error("Invalid host transform");
     // Only the mock host calls this. The visual actor never writes back.
-    this.node.position.copyFrom(position);
-    this.node.rotationQuaternion.copyFrom(rotation).normalize();
-    this.body.setTargetTransform(this.node.position,this.node.rotationQuaternion);
+    this.targetPosition.copyFrom(position);this.targetRotation.copyFrom(rotation).normalize();
+    this.node.position.copyFrom(this.targetPosition);
+    this.node.rotationQuaternion.copyFrom(this.targetRotation);
+    this.holdTarget();
+  }
+  holdTarget(){
+    if(this.disposed)return;
+    // Animated Havok bodies retain velocity from the last target command.
+    // Reassert the last host-owned target each step, even with no new input,
+    // so a paused/stationary mock PlayerBody cannot drift after a move/reset.
+    this.body.setTargetTransform(this.targetPosition,this.targetRotation);
   }
   follow(root){
     root.position.copyFrom(this.node.position);

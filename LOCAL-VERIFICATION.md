@@ -225,3 +225,36 @@ Ninety subsequent native fixed steps retained finite body velocities;
 dispose removed all physics bodies. Integration with the visual animation
 envelope follows in RAG-42. This is a cosmetic effect, not a game hit or
 a real-world physical force model.
+
+## RAG-42 — Integrated fixed-step visual reaction/recovery (2026-12-25)
+
+The host-supplied cue router now feeds the cosmetic rig at the start of
+its fixed physics step. One 0.72-second visual reaction window composes
+the supplied Receive-based regional additive animation, one bounded native
+visual impulse and a temporary region-dependent tracking/slack envelope.
+Each component can be enabled separately on the next cue. A newer cue
+while the window is active is coalesced without re-injecting an impulse,
+extending the timer or accumulating an event backlog. Only the host
+decides actual control state. Reset/disable clear the window.
+
+Actual Havok focused integration test: five modes (none, animation only,
+impulse only, slack only, combined), moving and rotating the host body
+during recovery. Combined changed visual servo goal by ~11.5° in the
+left-arm fixture. Endpoint weight reduced from .90 to ~.315 and slack
+expanded from .025 m to ~.070 m during the envelope, then both returned
+to the original values. Repeated cue was coalesced once per mode;
+masked head/neck orientation, bone lengths, source poses, other actor's
+reaction status and host/root authority preserved. The combined final
+wrist position and torso orientation returned to the no-reaction
+moving-host baseline within the asserted tolerances. The UI for manually
+triggering the host cue follows in RAG-43.
+
+RAG-42 follow-up integrated test also covers simultaneous independent cues,
+zero-intensity cues, and preset-change interruption. During these tests
+we found that a mock native animated PlayerBody could retain velocity
+when no new host target was supplied. The lab now reasserts the last
+host-controlled target on every fixed tick without any visual-to-host
+writeback; a two-second stationary-host regression after motion passes.
+Cue consumption waits until the native reset/teleport step completes.
+Recovery, PlayerBody authority and the previous exact gameplay-witness
+collision isolation tests all passed again with that fix.

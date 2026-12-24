@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa63-3cd8-7c24-95e9-adbdcb3921a1",
+  "ticketId": "01a2aa21-0f16-7170-8022-e95e5568d679",
+  "body": "Fixed-step OnHit cue consumes once, composes true Receive-based local goal animation and bounded native visual impulse with temporary region-dependent slack, then restores tracking toward the current host pose. Coalesces repeat while active.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:29:20.088Z"
+}

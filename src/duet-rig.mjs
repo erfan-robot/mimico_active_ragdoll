@@ -4,6 +4,7 @@ import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./comba
 import {LabPlayerBody} from "./lab-player-body.mjs";
 import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
+import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -16,6 +17,7 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     this.torsoContact=0;
     this.torsoAway=this.B.Vector3.Zero();
     this.visualImpulseGate=createVisualImpulseGate();
+    this.hitReaction=null;this.lastReaction=null;
   }
   clearTorsoContact(){
     this.torsoContact=0;
@@ -31,7 +33,51 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     this.torsoAway.copyFrom(horizontal.normalize());
   }
   torsoAmount(){return this.torsoContact*clamp(this.torsoResponse,0,1);}
+  beginVisualHit(cue,receiveClip,options){
+    // One short active visual window. Additional accepted cues while it is
+    // running are consumed/coalesced, not stacked as impulses or timers.
+    if(this.hitReaction){
+      this.hitReaction.coalescedCount++;
+      this.hitReaction.lastCoalescedId=cue.id;
+      return;
+    }
+    if(!this.enabled||cue.intensity<=0)return;
+    const r={cue,receiveClip,options:{...options},elapsed:0,duration:HIT_REACTION_DURATION,coalescedCount:0,lastCoalescedId:null,impulseApplied:false};
+    if(r.options.impulse)r.impulseApplied=this.applyVisualHitImpulse(cue).applied;
+    this.hitReaction=r;this.lastReaction=null;
+  }
+  clearVisualReaction(){this.hitReaction=null;this.lastReaction=null;}
+  reactionStatus(){
+    const r=this.hitReaction||this.lastReaction;
+    const active=this.hitReaction!==null,progress=active?Math.min(1,r.elapsed/r.duration):r?1:0;
+    return Object.freeze({visualReactionActive:active,reactionPhase:active?(progress<.5?"reaction":"recovery"):"idle",
+      progress,cueId:r?.cue.id??null,region:r?.cue.region??null,
+      envelope:active?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0,
+      impulseApplied:r?.impulseApplied??false,coalescedCount:r?.coalescedCount??0,options:r?Object.freeze({...r.options}):null});
+  }
+  reactionSlack(){
+    const r=this.hitReaction;
+    return r?.options.slack?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0;
+  }
+  reactionAffectsEndpoint(key){
+    const region=this.hitReaction?.cue.region;
+    return region==="torso"||region==="head"?key.endsWith("Hand"):
+      region==="leftArm"?key==="LeftHand":region==="rightArm"?key==="RightHand":
+      region==="leftLeg"?key==="LeftFoot":region==="rightLeg"?key==="RightFoot":false;
+  }
+  endpointWeight(key){
+    const baseline=super.endpointWeight(key);
+    return this.reactionAffectsEndpoint(key)?baseline*(1-.65*this.reactionSlack()):baseline;
+  }
+  endpointSlack(key){
+    const baseline=super.endpointSlack(key);
+    return this.reactionAffectsEndpoint(key)?Math.min(.10,baseline+.045*this.reactionSlack()):baseline;
+  }
   beforeStep(dt=1/60){
+    if(this.hitReaction){
+      const r=this.hitReaction;r.elapsed+=dt;
+      if(r.elapsed>=r.duration){r.elapsed=r.duration;this.lastReaction=r;this.hitReaction=null;}
+    }
     this.torsoContact*=Math.exp(-dt/.34);
     if(this.torsoContact<1e-4)this.clearTorsoContact();
     super.beforeStep(dt);
@@ -47,7 +93,22 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
         goals.set("Spine2",{...torso,q:lean.multiply(torso.q).normalize()});
       }
     }
-    return goals;
+    const r=this.hitReaction;
+    let output=goals;
+    if(r?.options.animation&&r.receiveClip){
+      const deltas=sampleRegionReaction(this.B,r.receiveClip,this.rig.names,r.cue,r.elapsed,r.duration);
+      output=composeVisualReactionGoals(output,deltas);
+    }
+    // Relax the selected existing native proxy's target only for the envelope.
+    // The persistent servo/profile and source pose are not changed.
+    const slack=this.reactionSlack();
+    if(r&&slack>0){
+      const selected=output.get(r.cue.proxy),item=this.items.find(x=>x.key===r.cue.proxy);
+      if(selected&&item?.link){
+        output.set(r.cue.proxy,{...selected,q:this.B.Quaternion.Slerp(selected.q,item.node.rotationQuaternion,slack*.42).normalize()});
+      }
+    }
+    return output;
   }
   torsoAngle(){
     const q=n=>{const r=this.B.Quaternion.Identity();n.computeWorldMatrix(true).decompose(undefined,r,undefined);return r.normalize();};
@@ -55,9 +116,9 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
   }
   applyVisualHitImpulse(cue){return this.visualImpulseGate.apply(this,cue);}
-  reset(){this.clearTorsoContact();this.visualImpulseGate.reset();super.reset();}
+  reset(){this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
   setPeerContact(on){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
-  disable(){this.clearTorsoContact();this.visualImpulseGate.reset();super.disable();}
+  disable(){this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
 }
 
 // A repeatable actor-animation showcase. The host supplies a normalized
@@ -258,6 +319,13 @@ export function createDuet(B,scene,{combatData=null}={}){
   function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
+  const visualHitOptions={animation:true,impulse:true,slack:true};
+  function setVisualHitOptions(options={}){
+    for(const k of Object.keys(visualHitOptions))if(typeof options[k]==="boolean")visualHitOptions[k]=options[k];
+    return {...visualHitOptions};
+  }
+  function getVisualHitOptions(){return {...visualHitOptions};}
+
   // Host-provided visual cues are separate from physical peer callbacks.
   // This ticket routes only; animation/impulse/recovery will consume the cue
   // at a later fixed-step stage, never inside a Havok collision callback.
@@ -266,7 +334,10 @@ export function createDuet(B,scene,{combatData=null}={}){
     return visualHitRouter.submit(actorId,cue);
   }
   function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
-  function visualHitStatus(actorId){return visualHitRouter.status(actorId);}
+  function visualHitStatus(actorId){
+    const routed=visualHitRouter.status(actorId),actor=actors.find(a=>a.name===actorId);
+    return routed&&actor?Object.freeze({...routed,...actor.ragdoll.reactionStatus()}):null;
+  }
 
   function enable({observers:automatic=true}={}){
     if(enabled)return;
@@ -297,7 +368,17 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(automatic)observers=[scene.onBeforePhysicsObservable.add(beforeStep),scene.onAfterPhysicsObservable.add(afterStep)];
   }
   function beforeStep(){
-    if(hostMode(state.preset))followPlayerBodies();
+    if(hostMode(state.preset)){
+      for(const body of playerBodies)body.holdTarget();
+      followPlayerBodies();
+      for(const actor of actors){
+        // Wait until the native reset/teleport step has completed. Accepted
+        // cues remain pending instead of injecting into bodies mid-reset.
+        if(actor.ragdoll.needsReset)continue;
+        const cue=visualHitRouter.take(actor.name);
+        if(cue)actor.ragdoll.beginVisualHit(cue,combatClips?.receive||null,visualHitOptions);
+      }
+    }
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
     state.recentContacts=state.recentContacts.filter(c=>--c.ttl>0);
     for(const a of actors)a.ragdoll.beforeStep();
@@ -330,7 +411,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

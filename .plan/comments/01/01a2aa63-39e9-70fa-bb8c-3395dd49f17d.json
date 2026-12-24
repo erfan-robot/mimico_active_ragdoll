@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa63-39e9-70fa-bb8c-3395dd49f17d",
+  "ticketId": "01a2aa21-0f16-7170-8022-e95e5568d679",
+  "body": "Integrated one fixed-step visual window (0.72s) with independent animation/impulse/slack flags. Five modes tested while host moved/rotated, repeat coalesced without another injection; weight .90→.315, slack .025→.070m then baseline restored, combined servo goal changed ~11.5°. Current target recovery and head/root/source isolation verified.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:29:19.337Z"
+}
