@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa69-18cc-70eb-9e24-6af5758a380e",
+  "ticketId": "01a2aa21-0fa8-7af7-a6da-a161bf3f35d7",
+  "body": "Interactive host-driven visual OnHit preview implemented, independent gameplay capsule and optional hit-only cosmetic collider overlays. No game rules.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:35:44.076Z"
+}

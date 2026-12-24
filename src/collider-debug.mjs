@@ -39,7 +39,7 @@ export function createColliderDebug(B,scene){
         const isHead=key==="Head",isHand=key.endsWith("Hand");
         const m=mat(a.name+" visual "+(isHead?"head":isHand?"hand":"body"),isHead?new B.Color3(.98,.78,.28):color);
         const mesh=shapeMesh(a.name+"_DEBUG_"+key,n,n.metadata.visualPhysics.shape,m);
-        visual.set(n.uniqueId,{mesh,head:isHead,hand:isHand});
+        visual.set(n.uniqueId,{mesh,head:isHead,hand:isHand,actorId:a.name});
       }
     }
     for(const body of playerBodies){
@@ -51,9 +51,9 @@ export function createColliderDebug(B,scene){
     }
     removeMissing(visual,vkeys);removeMissing(host,hkeys);
   }
-  function setVisibility({playerBody=false,ragdoll=false,wireframe=true}={}){
-    for(const {mesh,head,hand} of visual.values()){
-      mesh.setEnabled(Boolean(ragdoll));
+  function setVisibility({playerBody=false,ragdoll=false,wireframe=true,activeActors=null}={}){
+    for(const {mesh,head,hand,actorId} of visual.values()){
+      mesh.setEnabled(Boolean(ragdoll)&&(activeActors===null||activeActors.includes(actorId)));
       mesh.material.wireframe=wireframe;
       mesh.material.alpha=wireframe?(head?.32:.56):head?.25:hand?.9:.60;
     }

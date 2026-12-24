@@ -660,3 +660,28 @@ für gegenseitige Havok-Kollision betrifft weiterhin nur die kosmetischen
 Figuren, nicht das Gameplay. Der Host definiert spätere echte Spielform und
 Kollisionslogik; die Mock-Capsule ist ein nachweisbarer Test der Trennung,
 kein vollständiger Bewegungscontroller.
+
+### RAG-43 — OnHit · Actor-Test
+
+`git pull`, dann `deno task start` und im Browser
+`http://127.0.0.1:5173/duet.html` öffnen. Im Bewegungsbeispiel
+**OnHit · Actor-Test** wählen.
+
+1. Figur A oder B, Körperregion, visuelle Richtung und Intensität auswählen.
+2. **Visuelles OnHit auslösen** anklicken. Die Figur durchläuft zunächst die
+   kurze Receive-basierte Reaktion und kehrt automatisch zur aktuellen
+   Host-Zielpose zurück (0,72 s Simulationszeit).
+3. Reaktionsanimation, kosmetischen Impuls und temporären Spielraum
+   einzeln ein-/ausschalten und vergleichen. Während der kurzen Reaktion
+   werden neue Cues zusammengefasst, nicht als weitere Impulse gestapelt.
+4. Über 0,25× / 0,5× die Simulation verlangsamen, oder **Physik anhalten**
+   und mit **+1 Tick** schrittweise untersuchen. Die Demo-Host-Bewegung
+   kann während einer Reaktion optional gehalten werden.
+5. Grüne PlayerBody- und blau/orange Ragdoll-Collider separat anzeigen.
+   Optional sind die visuellen Collider nur während einer aktiven
+   OnHit-Reaktion sichtbar. Das ändert keine Kollisionsmasken.
+
+Der Host-PlayerBody bleibt die einzige autoritative Position. Das OnHit
+ist ein äußerer Test-Cue, keine Treffererkennung, Schadensberechnung,
+Spielsteuerung oder Input-Sperre. Die anderen Sparring-Beispiele bleiben
+erhalten. Die visuelle Freigabe am echten Browser folgt separat in RAG-45.

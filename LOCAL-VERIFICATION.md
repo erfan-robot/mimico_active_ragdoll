@@ -258,3 +258,23 @@ writeback; a two-second stationary-host regression after motion passes.
 Cue consumption waits until the native reset/teleport step completes.
 Recovery, PlayerBody authority and the previous exact gameplay-witness
 collision isolation tests all passed again with that fix.
+
+## RAG-43 — Interactive OnHit lab (2026-12-25)
+
+Added the interactive host cue controls, per-actor reaction phase/region
+and progress, independent visual components, optional mock host motion
+hold, and active-reaction-only cosmetic collider overlay. The lab's
+transport advances physics manually in fixed 1/60 s steps, scaling
+the accumulated simulation time for slow motion without changing the
+solver step. Pause and a single fixed tick remain available.
+
+The new native Havok test triggers an A-arm and B-leg cue in turn, observes
+the selected actor's active reaction and its one-shot visual impulse,
+then completes recovery. Two green host capsules and 13 selected visual
+proxies are shown during each reaction, 0 visual proxies when inactive;
+physics masks/body counts and parked PlayerBody positions remain unchanged.
+Preset switch and disposal verified. Full Deno suite: 30 passed, 0 failed.
+Deno HTTP server returned 200 for the lab HTML, all six relevant modules,
+authored combat clip and exact scene (SHA-256 verified); OnHit form IDs
+checked in served HTML. The browser's actual visual feel and interactive
+rendering still require owner review; no Windows visual acceptance claimed.

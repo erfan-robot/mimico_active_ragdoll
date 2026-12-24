@@ -202,7 +202,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   }
   const visualHitRouter=createVisualHitRouter(actors.map(a=>a.name));
   let playerBodies=[];
-  const hostMode=preset=>preset==="playerbody"||preset==="authored";
+  const hostMode=preset=>preset==="playerbody"||preset==="authored"||preset==="onhit";
   function ensurePlayerBodies(){
     if(playerBodies.length)return;
     if(!scene.getPhysicsEngine())throw Error("PlayerBody preview requires native physics");
@@ -221,7 +221,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null};
   function pose(approach=state.approach,height=state.height,offset=state.offset){
     state.approach=clamp(approach,0,1);state.height=clamp(height,.9,1.35);state.offset=clamp(offset,-.25,.25);
-    if(state.preset==="playerbody"){
+    if(state.preset==="playerbody"||state.preset==="onhit"){
       state.sparring=state.authored=null;
       ensurePlayerBodies();
       const f=state.approach,offset=state.offset;
@@ -316,7 +316,7 @@ export function createDuet(B,scene,{combatData=null}={}){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody","onhit"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   const visualHitOptions={animation:true,impulse:true,slack:true};

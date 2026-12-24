@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa69-14f7-7c3e-b340-a3c982a13434",
+  "ticketId": "01a2aa21-0fa8-7af7-a6da-a161bf3f35d7",
+  "body": "Interactive OnHit lab now has actor/region/direction/intensity controls, individual visual toggles, independent overlay visibility including active-only filter, fixed-tick slow/pause/step, and optional mock host hold. Native Havok A/B test and full 30-test Deno suite passed. HTTP lab/form/modules/assets verified; owner browser visual acceptance follows RAG-45.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:35:43.095Z"
+}

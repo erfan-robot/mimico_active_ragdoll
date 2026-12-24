@@ -15,11 +15,11 @@
   <div class="overlay bottom-left" id="viewHelp">Rote Punkte + Linien: echte Havok-Kontakte / Kontaktnormalen</div>
   <div class="overlay bottom-right" id="fps">– FPS</div>
 </div>
-<div class="duet-transport"><div><strong id="demoTitle">Hand an Hand</strong><span id="demoDescription">Zwei Hände nähern sich — Referenz und echte Kollision vergleichen.</span></div><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Animationsgeschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="freeze" disabled>Physik anhalten</button><button id="step" disabled>+1 Tick</button><button id="reset" disabled>Reset</button></div>
+<div class="duet-transport"><div><strong id="demoTitle">Hand an Hand</strong><span id="demoDescription">Zwei Hände nähern sich — Referenz und echte Kollision vergleichen.</span></div><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Animations- und Physikgeschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="freeze" disabled>Physik anhalten</button><button id="step" disabled>+1 Tick</button><button id="reset" disabled>Reset</button></div>
 </section>
 <aside class="right">
 <div class="panel-title">Kontakt-Test</div>
-<div class="section"><label for="preset">Bewegungsbeispiel</label><select id="preset" disabled><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option><option value="authored" disabled>Sparring · Gelieferte FBX-Animationen</option><option value="playerbody">PlayerBody · Trennungstest</option></select>
+<div class="section"><label for="preset">Bewegungsbeispiel</label><select id="preset" disabled><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option><option value="authored" disabled>Sparring · Gelieferte FBX-Animationen</option><option value="playerbody">PlayerBody · Trennungstest</option><option value="onhit">OnHit · Actor-Test</option></select>
 <label for="approach" class="row"><strong id="approachLabel">Annäherung</strong><output id="approachValue">0 %</output></label><input id="approach" type="range" min="0" max="1" step="any" value="0" disabled>
 <small id="sequenceInfo" hidden>Ruhephase</small>
 <label for="height" class="row">Handhöhe <output id="heightValue">113 cm</output></label><input id="height" type="range" min=".9" max="1.35" step=".01" value="1.13" disabled>
@@ -33,12 +33,27 @@
 <div class="section"><div class="subhead">Live-Messung</div><div class="rag-stats"><span>Kontaktmeldungen</span><strong id="contactCount">0</strong><span>Kontakte / Tick</span><strong id="contactTick">0</strong><span>Havok-Impuls jetzt / Peak</span><strong id="impulse">–</strong><span>Sichtbarer Handabstand</span><strong id="handGap">– cm</strong><span>Havok-Handabstand</span><strong id="rawHandGap">– cm</strong><span>Oberkörper A · Winkel / Effekt</span><strong id="torsoA">–</strong><span>Oberkörper B · Winkel / Effekt</span><strong id="torsoB">–</strong><span>Ragdoll-Körper / Gelenke</span><strong>26 / 22</strong></div><small id="pairInfo">Noch kein Kontakt.</small>
 <div class="subhead">Abweichung zur Zielpose</div><table class="error-table"><thead><tr><th>Figur</th><th>Havok</th><th>Skin / IK</th></tr></thead><tbody><tr><th class="actor-a">A</th><td id="rawErrorA">–</td><td id="skinErrorA">–</td></tr><tr><th class="actor-b">B</th><td id="rawErrorB">–</td><td id="skinErrorB">–</td></tr></tbody></table>
 </div>
+<div class="section" id="hitPanel" hidden><div class="subhead">OnHit · Visueller Host-Test</div>
+<label for="hitActor">Figur</label><select id="hitActor"><option value="A">A · Blau</option><option value="B">B · Orange</option></select>
+<label for="hitRegion">Visuelle Körperregion</label><select id="hitRegion"><option value="torso">Oberkörper</option><option value="leftArm">Linker Arm</option><option value="rightArm">Rechter Arm</option><option value="leftLeg">Linkes Bein</option><option value="rightLeg">Rechtes Bein</option><option value="head">Kopf (Oberkörper-Fallback)</option></select>
+<label for="hitDirection">Visuelle Reaktionsrichtung (Welt)</label><select id="hitDirection"><option value="away">Vom Partner weg</option><option value="x+">X +</option><option value="x-">X −</option><option value="z+">Z +</option><option value="z-">Z −</option><option value="y+">Y +</option></select>
+<label for="hitStrength" class="row">Intensität <output id="hitStrengthValue">85 %</output></label><input id="hitStrength" type="range" min="0" max="1" step=".05" value=".85">
+<label class="switch-row"><input id="hitAnimation" type="checkbox" checked> Reaktionsanimation</label>
+<label class="switch-row"><input id="hitImpulse" type="checkbox" checked> Kosmetischer Havok-Impuls</label>
+<label class="switch-row"><input id="hitSlack" type="checkbox" checked> Temporärer Spielraum</label>
+<label class="switch-row"><input id="hitHostHold" type="checkbox"> Demo-Host-Bewegung während Reaktion halten</label>
+<button id="triggerHit" class="primary">Visuelles OnHit auslösen</button>
+<small id="hitMessage" role="status">Externer Test-Cue, keine Treffererkennung oder Spielregeln.</small>
+<div class="rag-stats"><span>A · Reaktion</span><strong id="hitStatusA">Bereit</strong><span>B · Reaktion</span><strong id="hitStatusB">Bereit</strong></div>
+<small>Regler gelten für den nächsten Host-Cue. Die echte PlayerBody-Position bleibt host-gesteuert; Kopf ist fest gebunden.</small>
+</div>
 <div class="section" id="hostDiagnostics" hidden><div class="subhead">Autoritativer PlayerBody</div><div class="rag-stats"><span>Body A · Position / Root-Abstand</span><strong id="bodyPosA">–</strong><span>Body B · Position / Root-Abstand</span><strong id="bodyPosB">–</strong><span>Visueller Oberkörper A · Abweichung</span><strong id="bodyVisualA">–</strong><span>Visueller Oberkörper B · Abweichung</span><strong id="bodyVisualB">–</strong></div><small>Native Host-Capsule auf Gameplay-Layer. Der Actor folgt ihrer Position; kosmetische Kollisionskörper bleiben unabhängig.</small></div>
 <div class="section"><div class="subhead">Positions-Spielraum</div><label for="handSlack" class="row">Hände <output id="handSlackValue">2.5 cm</output></label><input id="handSlack" type="range" min="0" max=".1" step=".005" value=".025" disabled><label for="footSlack" class="row">Füße <output id="footSlackValue">1.5 cm</output></label><input id="footSlack" type="range" min="0" max=".1" step=".005" value=".015" disabled><small>Grundtoleranz für beide Figuren vor Kontakt-Nachgiebigkeit.</small></div>
 <div class="section"><div class="subhead">Collider-Debug</div>
 <label class="switch-row"><input id="showPlayerBodyCollider" type="checkbox" disabled> PlayerBody-Collider (grün)</label>
 <label class="switch-row"><input id="showRagdollColliders" type="checkbox" disabled> Ragdoll-Collider (blau/orange)</label>
-<small>Beide Anzeigen sind unabhängig. Der grüne Collider ist im PlayerBody-Test und im Originalanimations-Sparring verfügbar. Sichtbarkeit verändert keine Physik, Collider oder Kollisionsmasken.</small>
+<label class="switch-row"><input id="hitOnlyColliders" type="checkbox" disabled> Ragdoll-Collider nur bei OnHit anzeigen</label>
+<small>Beide Anzeigen sind unabhängig. Der grüne Collider ist im PlayerBody-Test, OnHit-Test und Originalanimations-Sparring verfügbar. Sichtbarkeit verändert keine Physik, Collider oder Kollisionsmasken.</small>
 <div class="subhead">Kollisionsgruppen</div><div class="layers"><span><i class="a-dot"></i> Figur A · 4</span><span><i class="b-dot"></i> Figur B · 16</span><span>Visueller Boden · 8</span><span>PlayerBody · 1</span><span>Gameplay-Welt · 2</span></div><small>Eigene Hand-Capsules und dynamische Handgelenke. Keine Selbstkollision, keine Spielphysik-Wechselwirkung.</small></div>
 </aside>
 </main><footer><span>Babylon.js · Havok · Original-Mimico × 2</span><span>Nur kosmetische Physik · Referenzposen unabhängig</span></footer>

@@ -5,7 +5,7 @@
   "title": "Build an interactive OnHit actor test mode",
   "kind": "task",
   "description": "Add a new mode in the existing lab, not a game. Select visual actor A/B, model body region, artistic direction/intensity and trigger a host cue manually. Show PlayerBody/root and cosmetic rig comparison, chosen profile, phase/time and recovery/response diagnostics. Support animation-only, impulse-only, combined toggles and pause/slow/step; optional mock host control hold is visibly host-owned and may be disabled. Keep sparring examples available.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,23 +14,23 @@
   "acceptance": [
     {
       "text": "One button triggers a selected region on either actor and step/slow/pause works",
-      "met": false
+      "met": true
     },
     {
       "text": "Source body/root and visual response are visibly distinguishable",
-      "met": false
+      "met": true
     },
     {
       "text": "animation/impulse/slack toggles help comparison",
-      "met": false
+      "met": true
     },
     {
       "text": "No score, health, input lockout enforcement, combat or game hit detection added",
-      "met": false
+      "met": true
     },
     {
       "text": "Offer independent PlayerBody and Ragdoll collider overlays, plus optional OnHit-only visual collider display that never changes actual physics or authoritative collision",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -42,10 +42,11 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:03.144Z",
-  "updatedAt": "2026-12-24T23:32:10.864Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T23:32:10.775Z",
-    "expiresAt": "2026-12-25T00:32:10.775Z"
-  }
+  "updatedAt": "2026-12-24T23:35:44.040Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Interactive host-driven visual OnHit preview implemented, independent gameplay capsule and optional hit-only cosmetic collider overlays. No game rules.",
+    "verifiedBy": "30/30 Deno tests; actual Havok selected actor region, impulse, overlay counts, unchanged physics masks and parked host, recovery and disposal. Served HTML/controls and modules, clip, exact scene. Browser visual acceptance remains RAG-45."
+  },
+  "completedAt": "2026-12-24T23:35:44.040Z"
 }

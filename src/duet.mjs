@@ -15,7 +15,8 @@ const PRESETS={
   torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
   sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."],
   authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."],
-  playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."]
+  playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."],
+  onhit:["OnHit · Actor-Test","Host-gesteuerte Bewegung und manuelle kosmetische Reaktion, mit unabhängigem Gameplay-Collider."]
 };
 const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
 function material(name,color,alpha=1){
@@ -66,11 +67,14 @@ function setView(next){
 function updateColliderLayers(){
   if(!colliderDebug)return;
   colliderDebug.sync(demo.actors,demo.playerBodies);
-  $("showPlayerBodyCollider").disabled=demo.playerBodies.length===0;
+  const hasHost=demo.playerBodies.length>0;
+  $("showPlayerBodyCollider").disabled=!hasHost;
+  $("hitOnlyColliders").disabled=!hasHost;
+  const activeActors=hasHost&&$("hitOnlyColliders").checked?demo.actors.map(a=>a.name).filter(id=>demo.visualHitStatus(id).visualReactionActive):null;
   colliderDebug.setVisibility({
     playerBody:$("showPlayerBodyCollider").checked,
     ragdoll:$("showRagdollColliders").checked,
-    wireframe:mode!=="colliders"
+    activeActors,wireframe:mode!=="colliders"
   });
 }
 function updateOverlay(){
@@ -100,17 +104,18 @@ function updateOverlay(){
   }
 }
 function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";}
-const timelineDuration=()=>demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:demo.state.preset==="playerbody"?4:0;
+const timelineDuration=()=>demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:(demo.state.preset==="playerbody"||demo.state.preset==="onhit")?4:0;
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
   const sparring=state.preset==="sparring",authored=state.preset==="authored",duration=timelineDuration();
   $("approachLabel").textContent=duration?"Ablauf":"Annäherung";
   $("approachValue").textContent=duration?(state.approach*duration).toFixed(2)+" s":Math.round(state.approach*100)+" %";
-  $("height").disabled=authored||state.preset==="playerbody";
+  $("height").disabled=authored||state.preset==="playerbody"||state.preset==="onhit";
   $("hostDiagnostics").hidden=demo.playerBodies.length===0;
+  $("hitPanel").hidden=demo.playerBodies.length===0;
   updateColliderLayers();
-  $("sequenceInfo").hidden=!duration||state.preset==="playerbody";
+  $("sequenceInfo").hidden=!duration||state.preset==="playerbody"||state.preset==="onhit";
   if(authored){
     const active=state.authored.actor;
     $("sequenceInfo").textContent=active<0?"Ruhephase":(active?"B":"A")+" · Punching / "+(active?"A":"B")+" · Receive";
@@ -143,6 +148,11 @@ function updateStats(){
     $("bodyPos"+k).textContent=[p.x,p.y,p.z].map(x=>x.toFixed(2)).join(", ")+" m / "+cm(B.Vector3.Distance(p,sample.root));
     $("bodyVisual"+k).textContent=cm(B.Vector3.Distance(sample.target,sample.visual));
   }
+  if(demo.playerBodies.length)for(const id of ["A","B"]){
+    const status=demo.visualHitStatus(id),pending=status.pendingId!==null;
+    const phase=status.reactionPhase==="reaction"?"Reaktion":status.reactionPhase==="recovery"?"Rückkehr":"Bereit";
+    $("hitStatus"+id).textContent=pending?"Cue "+status.pendingId+" wartet":status.visualReactionActive?phase+" · "+status.region+" · "+Math.round(status.progress*100)+" %":phase;
+  }
   $("fps").textContent=Math.round(engine.getFps())+" FPS";
 }
 async function init(){
@@ -159,7 +169,9 @@ async function init(){
     const response=await fetch(COMBAT_CLIP_URL);if(!response.ok)throw Error("Clip HTTP "+response.status);
     demo.setCombatClips(await response.json());authoredOption.disabled=false;
   }catch(error){console.warn("Gelieferte Animationen konnten nicht geladen werden",error);authoredOption.textContent="Gelieferte Animationen · nicht verfügbar";}
-  demo.enable();
+  // The lab advances native physics explicitly at fixed ticks, so slow motion
+  // scales elapsed simulation time rather than changing the solver timestep.
+  demo.enable({observers:false});scene.physicsEnabled=false;
   const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
@@ -172,41 +184,62 @@ async function init(){
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
   };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
-  $("showPlayerBodyCollider").onchange=$("showRagdollColliders").onchange=updateColliderLayers;
+  $("showPlayerBodyCollider").onchange=$("showRagdollColliders").onchange=$("hitOnlyColliders").onchange=updateColliderLayers;
+  $("hitStrength").oninput=()=>$("hitStrengthValue").textContent=Math.round(+$("hitStrength").value*100)+" %";
+  $("triggerHit").onclick=()=>{
+    const actorId=$("hitActor").value,region=$("hitRegion").value;
+    const vectors={"x+":[1,0,0],"x-":[-1,0,0],"z+":[0,0,1],"z-":[0,0,-1],"y+":[0,1,0]};
+    const direction=$("hitDirection").value;
+    demo.setVisualHitOptions({animation:$("hitAnimation").checked,impulse:$("hitImpulse").checked,slack:$("hitSlack").checked});
+    const id=(demo.visualHitStatus(actorId).lastAcceptedId??-1)+1;
+    const result=demo.onHit(actorId,{id,region,intensity:+$("hitStrength").value,directionWorld:direction==="away"?(actorId==="A"?[-1,0,0]:[1,0,0]):vectors[direction]});
+    $("hitMessage").textContent=result.ok?"Host-Cue "+actorId+" / "+region+" angenommen"+(frozen?" · +1 Tick oder Physik fortsetzen.":"."):"Cue nicht angenommen: "+result.reason;
+    updateStats();
+  };
   $("compliance").oninput=()=>{demo.setCompliance(+ $("compliance").value);$("complianceValue").textContent=Math.round(+ $("compliance").value*100)+" %";};
   $("torsoResponse").oninput=()=>{demo.setTorsoResponse(+ $("torsoResponse").value);$("torsoResponseValue").textContent=Math.round(+ $("torsoResponse").value*100)+" %";};
   const tolerances=()=>{demo.setTolerance(+($("handSlack").value),+($("footSlack").value));$("handSlackValue").textContent=cm(+$("handSlack").value);$("footSlackValue").textContent=cm(+$("footSlack").value);};
   $("handSlack").oninput=$("footSlack").oninput=tolerances;
   $("play").onclick=()=>play(!playing);
   function freeze(on){
-    frozen=on;scene.physicsEnabled=!on;if(on)play(false);
+    frozen=on;accumulator=0;if(on)play(false);
     $("freeze").textContent=on?"Physik fortsetzen":"Physik anhalten";$("freeze").classList.toggle("active",on);$("step").disabled=!on;$("play").disabled=on;
   }
   $("freeze").onclick=()=>freeze(!frozen);
+  const hostHeld=()=>!$("hitPanel").hidden&&$("hitHostHold").checked&&demo.actors.some(a=>{
+    const s=demo.visualHitStatus(a.name);return s.visualReactionActive||s.pendingId!==null;
+  });
   $("step").onclick=()=>{if(frozen){
-    if(timelineDuration()){
+    if(timelineDuration()&&!hostHeld()){
       elapsed=(elapsed+1/60)%timelineDuration();
       $("approach").value=elapsed/timelineDuration();inputs();
     }
     demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();updateStats();
   }};
-  $("reset").onclick=()=>{play(false);elapsed=0;$("approach").value=0;demo.reset();inputs();};
+  $("reset").onclick=()=>{play(false);elapsed=0;$("approach").value=0;demo.reset();$("hitMessage").textContent="Host-Cues zurückgesetzt.";inputs();updateStats();};
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
   for(const id of ["preset","approach","height","offset","contact","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
-  let ui=0;
+  let ui=0,accumulator=0;
   engine.runRenderLoop(()=>{
     const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;
-    if(playing){
-      elapsed+=dt*Number($("speed").value);
-      if(timelineDuration())$("approach").value=(elapsed%timelineDuration())/timelineDuration();
-      else {
-        const t=elapsed%4.5,ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
-        $("approach").value=t<1.6?ease(t/1.6):t<2.8?1:1-ease((t-2.8)/1.7);
+    if(!frozen){
+      accumulator+=dt*Number($("speed").value);
+      while(accumulator+1e-9>=1/60){
+        accumulator-=1/60;
+        if(playing&&!hostHeld()){
+          elapsed+=1/60;
+          if(timelineDuration())$("approach").value=(elapsed%timelineDuration())/timelineDuration();
+          else {
+            const t=elapsed%4.5,ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+            $("approach").value=t<1.6?ease(t/1.6):t<2.8?1:1-ease((t-2.8)/1.7);
+          }
+          inputs();
+        }
+        demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();
       }
-      inputs();
     }
     scene.render();if(now-ui>100){ui=now;updateStats();}
   });
