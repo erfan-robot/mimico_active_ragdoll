@@ -5,7 +5,7 @@
   "title": "Validate and route a host-provided visual onHit cue",
   "kind": "task",
   "description": "Introduce a small lab-local cue interface per actor. Host passes cue ID, robot rig region, normalized visual reaction direction and intensity. Reject invalid or non-finite fields, unknown regions or actor, and repeated cue ID; route to the selected actor only. Define region-to-existing-visual-proxy map, no Havok contact callback treated as a gameplay hit. Report reaction status to host but never lock host controls. Use the contract in ON-HIT-PREVIEW.md.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -37,5 +37,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.469Z",
-  "updatedAt": "2026-12-24T22:40:10.300Z"
+  "updatedAt": "2026-12-24T23:21:59.506Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T23:21:59.432Z",
+    "expiresAt": "2026-12-25T00:21:59.432Z"
+  }
 }
