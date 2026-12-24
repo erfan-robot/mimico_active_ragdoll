@@ -310,3 +310,25 @@ all motion, hardware, scenes or frame rates. Actual Windows/browser
 rendering and convincing visual feel remain the owner's RAG-45 check.
 
 Full Deno suite after adding the regression: **31 passed, 0 failed**.
+
+## RAG-54 — Live read-only actor HUD (2026-12-25)
+
+The new compact collapsible HUD reads the actual source profile, per-actor
+current/queued host cue, active region/progress and active options, applied
+impulse and available Receive clip, host position and root offset, debug
+mesh visibility counts and actual simulated fixed-tick time. Changing the
+next-cue form options does not change the active status snapshot. An
+inactive actor does not display stale region, cue or profile from previous
+reactions. Non-host presets explicitly display the absence of PlayerBody.
+
+The focused native Havok regression in `tests/actor-status.test.mjs`
+verified queued/reaction/recovery/idle transitions, two independent actors,
+changed next-cue options, pause/slow values, 2 host/13 active visual debug
+meshes, recovery/reset/preset changes, and unchanged snapshots before/after
+read. All native bodies disposed. Browser visual review remains RAG-45.
+
+Full Deno suite: **32 passed, 0 failed**. Startup HTTP smoke initially
+found the new module missing from the explicit server allowlist; added
+only `/src/actor-status.mjs`, then confirmed 200 for HUD HTML (all 16
+control/diagnostic IDs), stylesheet, four modules, combat clip and exact
+SHA-256 scene. No broader server file access was enabled.

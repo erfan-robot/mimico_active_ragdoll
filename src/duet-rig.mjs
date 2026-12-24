@@ -53,7 +53,7 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     return Object.freeze({visualReactionActive:active,reactionPhase:active?(progress<.5?"reaction":"recovery"):"idle",
       progress,cueId:r?.cue.id??null,region:r?.cue.region??null,
       envelope:active?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0,
-      impulseApplied:r?.impulseApplied??false,coalescedCount:r?.coalescedCount??0,options:r?Object.freeze({...r.options}):null});
+      animationSource:r?.options.animation&&r.receiveClip?"Receive":null,impulseApplied:r?.impulseApplied??false,coalescedCount:r?.coalescedCount??0,options:r?Object.freeze({...r.options}):null});
   }
   reactionSlack(){
     const r=this.hitReaction;
@@ -333,6 +333,18 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(!enabled||!hostMode(state.preset))return Object.freeze({ok:false,reason:"host-mode-inactive"});
     return visualHitRouter.submit(actorId,cue);
   }
+  function sourceProfile(actorId){
+    const index=actors.findIndex(a=>a.name===actorId);
+    if(index<0)return null;
+    if(state.preset==="onhit"||state.preset==="playerbody")return combatClips?"Punching · Guard":"Bind pose";
+    if(state.preset==="authored"){
+      const f=state.authored;
+      if(f?.actor>=0&&f.actor===index&&f.punchBlend>0)return "Punching";
+      if(f?.actor>=0&&f.actor!==index&&f.receiveBlend>0)return "Receive";
+      return "Punching · Guard";
+    }
+    return state.preset==="sparring"?"Prozedurales Sparring":"IK · Zielpose";
+  }
   function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
   function visualHitStatus(actorId){
     const routed=visualHitRouter.status(actorId),actor=actors.find(a=>a.name===actorId);
@@ -411,7 +423,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

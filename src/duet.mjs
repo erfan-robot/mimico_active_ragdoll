@@ -3,9 +3,10 @@ import {createDuet,SPARRING_DURATION,AUTHORED_DURATION} from "./duet-rig.mjs";
 import {COMBAT_CLIP_URL} from "./combat-clips.mjs";
 import {worldPosition} from "./rig.mjs";
 import {createColliderDebug} from "./collider-debug.mjs";
+import {readActorStatus} from "./actor-status.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const engine=new B.Engine($("canvas"),true,{preserveDrawingBuffer:true,stencil:true});
-let scene,demo,mode="ragdoll",playing=false,frozen=false,elapsed=0,last=0;
+let scene,demo,mode="ragdoll",playing=false,frozen=false,elapsed=0,last=0,simTicks=0;
 const cm=x=>(x*100).toFixed(1)+" cm";
 let colliderDebug;
 const lines=[],contactMarkers=[],wristMarkers=[];
@@ -127,6 +128,25 @@ function inputs(){
   $("heightValue").textContent=Math.round(state.height*100)+" cm";
   $("offsetValue").textContent=Math.round(state.offset*100)+" cm";
 }
+const REGION_NAMES={torso:"Oberkörper",leftArm:"Linker Arm",rightArm:"Rechter Arm",leftLeg:"Linkes Bein",rightLeg:"Rechtes Bein",head:"Kopf → Oberkörper"};
+const PHASE_NAMES={tracking:"Tracking",queued:"Cue wartet",reaction:"Reaktion",recovery:"Rückkehr"};
+function updateHud(){
+  if(!demo||!colliderDebug)return;
+  const snapshot=readActorStatus(demo,{ticks:simTicks,frozen,speed:+$("speed").value,overlays:colliderDebug.counts()});
+  const t=snapshot.transport,o=snapshot.overlays;
+  $("hudTransport").textContent=(t.frozen?"Pausiert":t.speed===1?"Läuft":"Zeitlupe "+t.speed.toLocaleString("de-DE")+"×")+" · "+t.seconds.toFixed(2)+" s · Tick "+t.ticks;
+  $("hudColliders").textContent="Collider sichtbar: PlayerBody "+o.shownPlayerBody+"/"+o.playerBody+" · Ragdoll "+o.shownRagdoll+"/"+o.ragdoll;
+  for(const a of snapshot.actors){
+    const id=a.id,c=a.current,q=a.queued;
+    $("hudPhase"+id).textContent=PHASE_NAMES[a.phase];$("hudPhase"+id).dataset.phase=a.phase;
+    $("hudSource"+id).textContent="Zielpose: "+(a.source??"–");
+    const text=c?"#"+c.cueId+" · "+(REGION_NAMES[c.region]??c.region)+" · "+Math.round(c.progress*100)+" %":"Kein aktiver Cue";
+    $("hudCue"+id).textContent=text+(q?" · wartet #"+q.cueId+" ("+(REGION_NAMES[q.region]??q.region)+")":"");
+    $("hudProgress"+id).value=c?.progress??0;
+    $("hudEffects"+id).textContent=c?"Animation: "+(c.animationSource??(c.animationRequested?"nicht verfügbar":"aus"))+" · Impuls: "+(c.impulseApplied?"angewandt":c.impulseRequested?"nicht angewandt":"aus")+" · Spielraum: "+(c.slack?"an":"aus")+" · Wiederholungen: "+c.coalescedCount:"Keine aktiven OnHit-Effekte";
+    $("hudRoot"+id).textContent=a.authority==="playerbody"?"PlayerBody "+a.hostPosition.map(x=>x.toFixed(2)).join(", ")+" m · Root Δ "+cm(a.rootOffset):"Demo-Zielpose · kein PlayerBody";
+  }
+}
 function updateStats(){
   const s=demo.state;
   $("contactCount").textContent=String(s.pairEvents);
@@ -154,6 +174,7 @@ function updateStats(){
     $("hitStatus"+id).textContent=pending?"Cue "+status.pendingId+" wartet":status.visualReactionActive?phase+" · "+status.region+" · "+Math.round(status.progress*100)+" %":phase;
   }
   $("fps").textContent=Math.round(engine.getFps())+" FPS";
+  updateHud();
 }
 async function init(){
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
@@ -178,7 +199,7 @@ async function init(){
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   $("preset").onchange=()=>{
-    play(false);elapsed=0;demo.setPreset($("preset").value);$("approach").value=0;
+    play(false);elapsed=0;simTicks=0;demo.setPreset($("preset").value);$("approach").value=0;
     if(demo.playerBodies.length)$("showPlayerBodyCollider").checked=true;
     updateColliderLayers();
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
@@ -203,7 +224,7 @@ async function init(){
   $("play").onclick=()=>play(!playing);
   function freeze(on){
     frozen=on;accumulator=0;if(on)play(false);
-    $("freeze").textContent=on?"Physik fortsetzen":"Physik anhalten";$("freeze").classList.toggle("active",on);$("step").disabled=!on;$("play").disabled=on;
+    $("freeze").textContent=on?"Physik fortsetzen":"Physik anhalten";$("freeze").classList.toggle("active",on);$("step").disabled=!on;$("play").disabled=on;updateHud();
   }
   $("freeze").onclick=()=>freeze(!frozen);
   const hostHeld=()=>!$("hitPanel").hidden&&$("hitHostHold").checked&&demo.actors.some(a=>{
@@ -214,9 +235,9 @@ async function init(){
       elapsed=(elapsed+1/60)%timelineDuration();
       $("approach").value=elapsed/timelineDuration();inputs();
     }
-    demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();updateStats();
+    demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();simTicks++;updateColliderLayers();updateStats();
   }};
-  $("reset").onclick=()=>{play(false);elapsed=0;$("approach").value=0;demo.reset();$("hitMessage").textContent="Host-Cues zurückgesetzt.";inputs();updateStats();};
+  $("reset").onclick=()=>{play(false);elapsed=0;simTicks=0;$("approach").value=0;demo.reset();$("hitMessage").textContent="Host-Cues zurückgesetzt.";inputs();updateStats();};
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
@@ -238,7 +259,7 @@ async function init(){
           }
           inputs();
         }
-        demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();
+        demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();simTicks++;
       }
     }
     scene.render();if(now-ui>100){ui=now;updateStats();}

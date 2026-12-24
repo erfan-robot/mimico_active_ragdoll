@@ -685,3 +685,23 @@ Der Host-PlayerBody bleibt die einzige autoritative Position. Das OnHit
 ist ein äußerer Test-Cue, keine Treffererkennung, Schadensberechnung,
 Spielsteuerung oder Input-Sperre. Die anderen Sparring-Beispiele bleiben
 erhalten. Die visuelle Freigabe am echten Browser folgt separat in RAG-45.
+
+### RAG-54 — Live Actor-Status
+
+Oberhalb der 3D-Ansicht im 2-Figuren-Lab ist jetzt ein einklappbarer
+**Live Actor-Status** für A und B verfügbar. Er zeigt die tatsächlich
+aktive Zielpose, Tracking / wartenden Cue / Reaktion / Rückkehr,
+aktive Cue-ID, Körperregion und Fortschritt, angewandte Animation/
+Impuls/Spielraum sowie zusammengefasste Wiederholungen. Die Schalter
+im OnHit-Formular konfigurieren den nächsten Cue; der Status zeigt
+hingegen die laufende Reaktion.
+
+Zusätzlich sind die aktuelle native PlayerBody-Position und der Abstand
+zum Actor-Root, die tatsächlichen sichtbaren Collider-Anzahlen und der
+Simulations-Tick mit Pause/Zeitlupe sichtbar. Die Anzeige liest nur
+Diagnosedaten; sie beeinflusst keine Physik oder Gameplay-Entscheidungen.
+Außerhalb der Host-Modi steht ausdrücklich „kein PlayerBody“.
+
+Den Entwicklungsstand der Roadmap/Tickets kannst du unabhängig davon
+nach `git pull` mit `deno task plan serve` im Plantool auf
+`http://127.0.0.1:4000` sehen.

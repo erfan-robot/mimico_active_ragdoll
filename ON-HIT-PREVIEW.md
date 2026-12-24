@@ -46,6 +46,7 @@ Tests verify each receiver and region, no effect on other actor, input validatio
 - RAG-42 — temporary slack, visual reaction, and smooth recovery to current host pose
 - RAG-43 — OnHit lab UI and compare/step controls
 - RAG-44 — fixed-step stress tests and evidence
+- RAG-54 — compact live Actor A/B state, reaction diagnostics and collider visibility
 - RAG-45 — owner visual acceptance **manual gate before RAG-9**
 - RAG-49/RAG-50 — prepare remaining supplied punch/block/movement clips after M1 pose playback
 - RAG-46 — consolidate verified preview later, after M1 extraction and asset catalog (before M2)

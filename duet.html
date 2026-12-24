@@ -6,6 +6,20 @@
 <main>
 <section class="center">
 <div class="viewbar"><div class="view-tabs" role="group" aria-label="Ansicht"><button data-view="target" aria-pressed="false" title="Originale IK-Zielpose ohne Ragdoll">Zielpose</button><button data-view="ragdoll" aria-pressed="true" class="active" title="Sichtbare Figur nach physikalischer Reaktion und IK">Ragdoll</button><button data-view="compare" aria-pressed="false" title="Zielpose, echte Collider und sichtbares Skelett übereinander">Vergleich</button><button data-view="colliders" aria-pressed="false" title="Rohe Havok-Körper ohne Skin und ohne visuelle IK">Havok-Collider</button></div><div class="view-actions"><button id="front">Front</button><button id="orbit">3D</button><button id="focusHands">Hände</button></div></div>
+<details class="actor-hud" id="actorHud" open>
+  <summary>Live Actor-Status <span id="hudTransport">Warte auf Havok…</span></summary>
+  <div class="hud-grid">
+    <article><header><strong class="actor-a">A · Blau</strong><strong id="hudPhaseA" class="hud-phase">–</strong></header>
+      <div id="hudSourceA">–</div><div id="hudCueA">–</div><progress id="hudProgressA" max="1" value="0" aria-label="Reaktion A"></progress>
+      <div id="hudEffectsA" class="hud-muted">–</div><div id="hudRootA" class="hud-muted">–</div>
+    </article>
+    <article><header><strong class="actor-b">B · Orange</strong><strong id="hudPhaseB" class="hud-phase">–</strong></header>
+      <div id="hudSourceB">–</div><div id="hudCueB">–</div><progress id="hudProgressB" max="1" value="0" aria-label="Reaktion B"></progress>
+      <div id="hudEffectsB" class="hud-muted">–</div><div id="hudRootB" class="hud-muted">–</div>
+    </article>
+  </div>
+  <div class="hud-muted" id="hudColliders">Collider-Overlays: –</div>
+</details>
 <div class="viewport">
   <canvas id="canvas" tabindex="0" aria-label="Zwei 3D-Figuren im Kontakttest"></canvas>
   <div class="overlay top-left duet-tags"><span class="actor-a">A · Blau</span><span class="actor-b">B · Orange</span></div>

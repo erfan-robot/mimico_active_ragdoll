@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa7d-928b-751f-ba2d-8af844900ad1",
+  "ticketId": "01a2aa79-608d-70c1-9ce0-463157cf3306",
+  "body": "HUD above viewport reads actual per-actor A/B state: tracking, queued cue, reaction, recovery; live source, consumed options, animation availability, impulse application, region/ID/progress, authority and root delta, actual overlay counts and simulation tick/time. Read-only native test passed, validation 32/32 and HTTP served all HUD IDs/modules/assets. Browser review remains RAG-45.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:58:05.963Z"
+}

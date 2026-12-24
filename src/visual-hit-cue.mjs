@@ -51,7 +51,7 @@ export function createVisualHitRouter(actorIds){
   }
   function status(actorId){
     const state=actors.get(actorId);
-    return state?Object.freeze({actorId,phase:state.phase,lastAcceptedId:state.lastId,pendingId:state.pending?.id??null,
+    return state?Object.freeze({actorId,phase:state.phase,lastAcceptedId:state.lastId,pendingId:state.pending?.id??null,pendingRegion:state.pending?.region??null,
       visualReactionActive:false}):null;
   }
   function reset(){for(const id of actors.keys())actors.set(id,fresh());}
