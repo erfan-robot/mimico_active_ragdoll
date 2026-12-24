@@ -5,7 +5,7 @@
   "title": "Validate and route a host-provided visual onHit cue",
   "kind": "task",
   "description": "Introduce a small lab-local cue interface per actor. Host passes cue ID, robot rig region, normalized visual reaction direction and intensity. Reject invalid or non-finite fields, unknown regions or actor, and repeated cue ID; route to the selected actor only. Define region-to-existing-visual-proxy map, no Havok contact callback treated as a gameplay hit. Report reaction status to host but never lock host controls. Use the contract in ON-HIT-PREVIEW.md.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Accepted torso and left/right arm/leg cues select only the requested actor and named region",
-      "met": false
+      "met": true
     },
     {
       "text": "Invalid/duplicate cues are no-ops and leave both host and other actor untouched",
-      "met": false
+      "met": true
     },
     {
       "text": "Focused cue validation/routing unit tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "head region behavior explicitly documented (pinned default)",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -37,10 +37,11 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.469Z",
-  "updatedAt": "2026-12-24T23:21:59.506Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T23:21:59.432Z",
-    "expiresAt": "2026-12-25T00:21:59.432Z"
-  }
+  "updatedAt": "2026-12-24T23:23:48.659Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Validated monotonic host-supplied visual onHit cues per actor with region mapping, normalized direction, one pending slot and reset. No actual reaction, host mutation or gameplay hit detection.",
+    "verifiedBy": "3 focused cue/unit/actual Havok integration tests plus full 25/25 Deno tests; actual contacts do not generate cues, source/body/masks unchanged, HTTP 200 on updated module. Head cue documented; visual animation later."
+  },
+  "completedAt": "2026-12-24T23:23:48.659Z"
 }

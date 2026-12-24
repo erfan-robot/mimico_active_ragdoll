@@ -172,3 +172,24 @@ remains unverified. Only visibility changes are implemented; potential
 OnHit-only visibility is a later presentation choice in RAG-43.
 
 Full suite: 22/22 Deno tests passed.
+
+## RAG-39 — Host-provided visual OnHit cue routing (2026-12-25)
+
+Implemented a lab-local validated cue contract, with explicit actor and
+region routing, monotonic per-actor IDs and one pending cue slot each.
+Direction must be a finite nonzero three-number vector and is normalized;
+intensity is validated 0..1. Unknown actor/region/invalid/non-finite fields
+and duplicate/older IDs are no-ops. Head cue routes to a documented torso
+visual fallback, preserving the existing kinematic head. No impulse,
+animation, player input lock, or game hit detection was added in this step.
+The later fixed-step visual reaction layer consumes the validated pending cue.
+
+Three focused Deno tests passed: region mapping and validation; per-actor
+deduplication/replacement/consume/reset; native Babylon/Havok lab integration
+showed no mutation of PlayerBody, reference/visual poses, physics masks or
+body counts when cues are accepted/rejected/consumed. A real cosmetic contact
+trace without an explicit host cue left both cue statuses idle. The user
+entry point served the new module, lab host module and authored clip data
+with HTTP 200. No change in browser appearance yet.
+
+Full suite: 25/25 Deno tests passed.

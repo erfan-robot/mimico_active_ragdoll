@@ -2,6 +2,7 @@ import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
 import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody} from "./lab-player-body.mjs";
+import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -135,6 +136,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     });
     actor.ragdoll.contactCompliance=.85;
   }
+  const visualHitRouter=createVisualHitRouter(actors.map(a=>a.name));
   let playerBodies=[];
   const hostMode=preset=>preset==="playerbody"||preset==="authored";
   function ensurePlayerBodies(){
@@ -253,6 +255,16 @@ export function createDuet(B,scene,{combatData=null}={}){
   function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
+  // Host-provided visual cues are separate from physical peer callbacks.
+  // This ticket routes only; animation/impulse/recovery will consume the cue
+  // at a later fixed-step stage, never inside a Havok collision callback.
+  function onHit(actorId,cue){
+    if(!enabled||!hostMode(state.preset))return Object.freeze({ok:false,reason:"host-mode-inactive"});
+    return visualHitRouter.submit(actorId,cue);
+  }
+  function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
+  function visualHitStatus(actorId){return visualHitRouter.status(actorId);}
+
   function enable({observers:automatic=true}={}){
     if(enabled)return;
     try{actors.forEach(a=>a.ragdoll.enable({observers:false}));}catch(e){actors.forEach(a=>a.ragdoll.disable());throw e;}
@@ -294,6 +306,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     for(const a of actors)a.ragdoll.setPeerContact(on);
   }
   function reset(){
+    visualHitRouter.reset();
     pose(0,state.height,state.offset);clearContactStats();
     for(const a of actors)a.ragdoll.reset();
   }
@@ -310,10 +323,11 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
   }
   function dispose(){
+    visualHitRouter.reset();
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),
