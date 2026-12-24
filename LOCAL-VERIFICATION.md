@@ -193,3 +193,17 @@ entry point served the new module, lab host module and authored clip data
 with HTTP 200. No change in browser appearance yet.
 
 Full suite: 25/25 Deno tests passed.
+
+## RAG-40 — Authored, region-specific cosmetic animation sampling (2026-12-25)
+
+The supplied Receive rotation samples are now used as an additive visual
+reaction layer, rebased relative to the first clip sample with region masks
+for torso, mirrored arms/legs and the pinned-head torso fallback. The
+short preview timing is 0.72 s with eased zero-delta start and return,
+bounded local artistic offsets (up to 40° on the servo target). A small
+mirrored primary-region accent distinguishes the regional profiles.
+No writes to source nodes, host transform, local position or bone scale.
+Two focused Deno tests verify every supported region, finite normalized
+quaternions, bounds, distinct region mapping, zero-intensity/endpoint
+identity and nonmutating goal composition. This is a pure sampled visual
+goal layer; impulse and fixed-step orchestration follow in RAG-41/42.

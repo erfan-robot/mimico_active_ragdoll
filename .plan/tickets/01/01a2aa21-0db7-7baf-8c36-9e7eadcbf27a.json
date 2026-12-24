@@ -5,7 +5,7 @@
   "title": "Author short regional cosmetic reaction animations",
   "kind": "task",
   "description": "Use the validated owner-supplied Receive Uppercut To The Face clip from RAG-48 as the primary source for the short visual onHit response. Author small procedural/additive region variants only where needed for torso and mirrored left/right arm and leg and documented head-cue fallback; preserve default head lock. Source clip/target pose stays unmodified, additive visual layer has short eased phases and neutral return. User-provided clip provenance and PlayerBody root isolation are explicit.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Region-specific pose deltas are visibly distinct, mirrored where appropriate and sampled by explicit time",
-      "met": false
+      "met": true
     },
     {
       "text": "Animation applies only to cosmetic target layer and returns to zero delta without bone stretching, invalid quaternions or source/root changes",
-      "met": false
+      "met": true
     },
     {
       "text": "Tests sample start, peak, end and unsupported region behavior",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,11 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.647Z",
-  "updatedAt": "2026-12-24T23:24:44.437Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T23:24:44.357Z",
-    "expiresAt": "2026-12-25T00:24:44.357Z"
-  }
+  "updatedAt": "2026-12-24T23:25:42.418Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Region-specific short additive cosmetic animation sampler using retargeted original Receive clip, with isolated visual goal composition.",
+    "verifiedBy": "2 focused tests sample all regions, mirrored mapping distinct, finite bounded rotations, exact zero-intensity/endpoints and no source/target mutation. Integration orchestration pending RAG-42."
+  },
+  "completedAt": "2026-12-24T23:25:42.418Z"
 }

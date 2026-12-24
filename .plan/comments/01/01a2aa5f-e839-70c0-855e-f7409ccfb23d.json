@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa5f-e839-70c0-855e-f7409ccfb23d",
+  "ticketId": "01a2aa21-0db7-7baf-8c36-9e7eadcbf27a",
+  "body": "RAG-48 actual supplied Receive data sampled and rebased against first frame. Region masks and bounded visual accent, 0.72s eased identity at start/end, no head/neck override. Pure goal composition does not mutate source pose/position/scale. 2 focused Deno tests pass.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T23:25:41.818Z"
+}
