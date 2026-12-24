@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "01a2aa28-823b-735c-9c5c-a3a5f3f52201",
   "number": 48,
-  "title": "Retarget the supplied Receive reaction clip to Mimico",
+  "title": "Retarget two supplied punch and receive clips for immediate preview",
   "kind": "task",
-  "description": "Use owner-provided Receive Uppercut To The Face FBX as a real source for the short visual onHit reaction. Offline convert or sample to an animation-only artifact consumable under Deno; rebase against Mimico actual bind pose, preserve bone lengths and animation/source pose isolation, handle root motion as visual local offset or metadata rather than moving PlayerBody. Validate one clip first; keep appropriate head-lock default and document any unsupported channels.",
-  "status": "todo",
-  "priority": "high",
+  "description": "Owner wants to see authored clips interacting now. Offline convert Punching.fbx and Receive Uppercut To The Face.fbx into animation-only target rotation samples calibrated to the actual Mimico rest frames. Preserve all target local translations, scales, rig lengths and host root pose; ignore source root translation in this first visual preview. Validate sampling via Deno/Babylon. The later OnHit host cue reuses the converted Receive clip.",
+  "status": "in_progress",
+  "priority": "urgent",
   "labels": [
     "priority-first",
     "animation-assets"
@@ -26,6 +26,10 @@
     {
       "text": "Document offline conversion and comparison limitations, with actual interactive review later",
       "met": false
+    },
+    {
+      "text": "Both supplied punch and receive clips are represented as reusable target-rig animation data with source provenance",
+      "met": false
     }
   ],
   "size": "s",
@@ -36,5 +40,10 @@
     "src/rig.mjs"
   ],
   "createdAt": "2026-12-24T22:25:11.227Z",
-  "updatedAt": "2026-12-24T22:25:11.227Z"
+  "updatedAt": "2026-12-24T22:34:08.989Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T22:34:08.930Z",
+    "expiresAt": "2026-12-24T23:34:08.930Z"
+  }
 }

@@ -10,7 +10,7 @@ Owner clarification 24.12.2026 23:14: demonstrate a working, stable actor intera
 
 ## Supplied animation source (owner upload 24.12.2026 23:22)
 
-See [docs/COMBAT-ANIMATION-INVENTORY.md](docs/COMBAT-ANIMATION-INVENTORY.md). RAG-47 completed the FBX/target rig audit: 12 files, 33/33 bone names and matching hierarchy, 28 animated joints. RAG-48 retargets the supplied Receive clip before RAG-40 authors region variants. Use original authored clip data where feasible, not arbitrary synthetic pose trajectories. Never apply the source root motion to the host PlayerBody automatically.
+See [docs/COMBAT-ANIMATION-INVENTORY.md](docs/COMBAT-ANIMATION-INVENTORY.md). RAG-47 completed the FBX/target rig audit: 12 files, 33/33 bone names and matching hierarchy, 28 animated joints. Owner update 23:32: RAG-48 retargets both supplied Punching and Receive clips first. RAG-51 previews them together before RAG-38 continues the host/onHit integration. RAG-40 then reuses the verified Receive clip. Use original authored clip data where feasible, not arbitrary synthetic pose trajectories. Never apply the source root motion to the host PlayerBody automatically.
 
 ## Proposed laboratory cue (not a stable public game API yet)
 

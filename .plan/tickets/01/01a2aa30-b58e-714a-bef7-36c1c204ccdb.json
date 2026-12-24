@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa30-b58e-714a-bef7-36c1c204ccdb",
+  "number": 51,
+  "title": "Show supplied punch and receive clips together in the sparring lab",
+  "kind": "task",
+  "description": "Create a separate authored-animation sparring example that uses the tested retargeted clips for both independent visual actors, alternates roles and smoothly returns to the preview rest. Use real cosmetic Havok contact response and the existing compare/slow/step UI. Scripted visual host cue only, not game hit logic. Keep existing procedural examples and host ownership unchanged.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [
+    "priority-first",
+    "visual-only",
+    "animation-assets"
+  ],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "Let the owner see the real provided animation source interacting before adding general OnHit infrastructure.",
+  "acceptance": [
+    {
+      "text": "Both independent actors play the actual supplied animation data, with alternating authored roles and repeatable recovery",
+      "met": false
+    },
+    {
+      "text": "Actual cosmetic contact and receiving response measured or the limitation clearly exposed, with contact off keeping target animation unchanged",
+      "met": false
+    },
+    {
+      "text": "Deno regression and startup checks pass, user has clear instructions for the authored example",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "docs/COMBAT-ANIMATION-INVENTORY.md"
+  ],
+  "createdAt": "2026-12-24T22:34:08.654Z",
+  "updatedAt": "2026-12-24T22:34:08.654Z"
+}
