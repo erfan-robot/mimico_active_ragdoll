@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa32-7fcc-7cda-8fec-db658a8f7b64",
+  "ticketId": "01a2aa28-823b-735c-9c5c-a3a5f3f52201",
+  "body": "Baked rotation-only supplied Punching and Receive assets for actual Mimico rest frames; reusable Deno sampler and validation. No root-motion or scale imported.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:36:05.964Z"
+}

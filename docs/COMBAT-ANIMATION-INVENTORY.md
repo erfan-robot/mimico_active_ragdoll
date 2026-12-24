@@ -34,3 +34,29 @@ The files `Punching (1).fbx` and `Punching (2).fbx` have different binary hashes
 - Prepare the other supplied motion clips once the reusable animation-source interface exists. Use a single conversion pipeline and retain provenance/checksum for each processed clip. Do not duplicate the matching Punching variants unnecessarily.
 - Babylon runtime remains Deno-only. Offline FBX conversion/retargeting may be done once with Blender then produce a Deno-consumable animation-only asset or validated pose samples; the user does not need Blender installed to run the lab. Prefer reusable source animation input over the current hardcoded demonstration gestures.
 - Do not introduce game rules, hit calculation, scoring, damage, input authority, or make the asset bundle public. Interactive visual quality must still be checked in the owner's browser.
+
+## RAG-48 — Verified rotation-only conversion of two original clips
+
+The owner-priority pair is now baked into assets/animations/combat-preview.json
+using tools/sample-combat-fbx.py (offline Blender authoring, no runtime dependency)
+and tools/retarget-combat-preview.mjs (Deno/Babylon). The artifact includes source
+file and archive SHA-256 provenance, exact 30 fps samples, target joint order,
+normalized local quaternions, and duration. Original FBX is retained in Library.
+
+The bake uses source world rotation deltas from source rest, reorients those
+deltas between the source and actual Babylon target skeleton frames, then
+reconstructs target local rotations. Local target translations/scaling and
+host root position/rotation are not imported. This intentionally omits animated
+source hips translation in the initial preview; source motion is still
+available for a future explicit host-controlled decision.
+
+- Punching.fbx: 31 samples, 1.0 seconds; mean major-bone direction difference
+  from the aligned source 3.19°, maximum 19.86° due to differing rest geometry.
+- Receive Uppercut To The Face.fbx: 38 samples, 1.23 seconds; mean difference
+  3.19°, maximum 19.86°. Maximum target world orientation rebase discrepancy
+  for both clips under 0.001° (numerical reconstruction, not visual quality).
+
+Deno tests/combat-clips.test.mjs validated interpolation, rotation
+normalization, independent target rigs, unchanged source local translations,
+scale and host root transforms, nontrivial animated motion, and finite world
+positions. Actual artist-facing browser quality is still to be reviewed.

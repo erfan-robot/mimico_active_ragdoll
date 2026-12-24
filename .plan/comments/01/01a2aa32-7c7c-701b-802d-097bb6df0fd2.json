@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa32-7c7c-701b-802d-097bb6df0fd2",
+  "ticketId": "01a2aa28-823b-735c-9c5c-a3a5f3f52201",
+  "body": "Two supplied clips baked using actual source FBX quaternion world deltas, target rest alignment and local rotation rebase, no source translation. Punch 31 samples/1.0s; Receive 38/1.23s; mean major-bone direction difference 3.19°, max world rebase error <.001°. Deno clip test passed. Provenance attached to data.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:36:05.117Z"
+}
