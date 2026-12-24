@@ -4,7 +4,7 @@
   "number": 19,
   "title": "Add localized receiving upper-body visual response",
   "kind": "task",
-  "description": "Extend the existing contact compliance beyond source hand to receiving shoulder/torso visual regions, with bounded secondary motion and damped recovery. Use current visual bodies/constraints first; any extra body/constraint needs its own review. Keep locked head default and root/reference pose untouched.",
+  "description": "Generalize the optional body reaction prototype from RAG-35 and RAG-36 to the reused actor interface after M1–M2. Extend contact compliance to actor-scoped receiving shoulder/torso regions with bounded secondary motion and damped recovery; reuse verified mechanisms instead of duplicating them. Keep locked head default, source pose and host root untouched. Any added bodies/constraints need separate review.",
   "status": "todo",
   "priority": "normal",
   "labels": [],
@@ -34,5 +34,5 @@
     "tests/neutral.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.331Z",
-  "updatedAt": "2026-12-24T21:34:14.331Z"
+  "updatedAt": "2026-12-24T21:45:38.330Z"
 }

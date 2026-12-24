@@ -5,6 +5,7 @@ Owner clarification (24.12.2026): **the product is the reusable visual actor, no
 | Milestone | Tickets | Exit condition |
 | --- | --- | --- |
 | M0 Baseline | RAG-1 to RAG-6 | Scope, imported baseline and Deno/Plantool verification complete |
+| Interaction preview (priority) | RAG-35–RAG-36 | Visible upper-body reaction, then a short contact/recovery showcase |
 | M1 Reusable foundation | RAG-8: RAG-9–RAG-12 | Two independent host-driven actor instances with clean lifecycle |
 | M2 Animation tracking | RAG-13: RAG-14–RAG-16 | Stable tracking, measured baseline and smooth pose/recovery transitions |
 | M3 Visual contacts | RAG-17: RAG-18–RAG-21 | Receiving body visibly reacts; grounded/playful profiles; isolated bounded contacts |
@@ -12,7 +13,7 @@ Owner clarification (24.12.2026): **the product is the reusable visual actor, no
 | M5 Integratable release | RAG-27: RAG-28–RAG-31 | Reusable Babylon entry point, example, editor checks, multi-instance evidence and docs |
 | Future Godot | RAG-32: RAG-33–RAG-34 | Later separate engine-native project; design/owner gate only |
 
-Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. The immediate next action is RAG-9 (design contract only). The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
+Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. Owner priority update: RAG-35 then RAG-36 are the immediate work before RAG-9. Later M3 reuses the verified preview effect. The preview is still actor-only, not a game. The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
 
 ## Verification
 

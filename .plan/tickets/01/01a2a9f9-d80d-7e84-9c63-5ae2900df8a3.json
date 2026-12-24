@@ -4,7 +4,7 @@
   "number": 9,
   "title": "Specify the minimal actor/host contract",
   "kind": "task",
-  "description": "Inspect CharacterRig, ActiveVisualRagdoll and createDuet. Document a small versioned API: instantiate from scene/rig binding, set target pose or clip sample and external root, before/after fixed physics step, visual pose/diagnostics, set profile, reset/dispose. Define coordinate spaces, units, ownership, failure modes and host responsibility. Design only; no code or new dependencies.",
+  "description": "After the interaction-first preview RAG-35/36, inspect CharacterRig, ActiveVisualRagdoll and createDuet. Document a small versioned API: instantiate from scene/rig binding, set target pose or clip sample and external root, before/after fixed physics step, visual pose/diagnostics, set profile, reset/dispose. Define coordinate spaces, units, ownership, failure modes and host responsibility. Design only; no code or new dependencies. Incorporate the preview interaction findings into later M3 tickets rather than rewriting the effect.",
   "status": "todo",
   "priority": "urgent",
   "labels": [
@@ -36,5 +36,5 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.005Z",
-  "updatedAt": "2026-12-24T21:34:13.005Z"
+  "updatedAt": "2026-12-24T21:45:38.182Z"
 }

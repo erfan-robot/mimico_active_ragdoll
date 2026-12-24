@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa04-4b1e-7ee9-92ae-3fe5e75427e3",
+  "number": 35,
+  "title": "Preview: expressive receiving torso response in the existing duet lab",
+  "kind": "task",
+  "description": "Owner prioritizes more expressive interactions before Actor extraction. In the existing torso-contact lab, drive an opt-in bounded cosmetic receiving torso response from real peer contacts with a damped return; keep head orientation locked, bones/target pose, host root and gameplay layer unchanged. Add an adjustable off-to-expressive control and measured visual torso angle for A/B testing. No game rules.",
+  "status": "in_progress",
+  "priority": "urgent",
+  "labels": [
+    "interaction-first",
+    "visual-only"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Let the owner compare the visual actor response now rather than waiting until after refactoring.",
+  "acceptance": [
+    {
+      "text": "Torso-contact fixture shows measurable additional visible receiving torso motion versus the same trace with expressive response set to 0",
+      "met": false
+    },
+    {
+      "text": "Response smoothly decays on separation and clears on disable/reset without mutating target pose, root, joint lengths, locked head or gameplay layer",
+      "met": false
+    },
+    {
+      "text": "Deno regression tests pass and lab UI exposes response level and visual torso deviation",
+      "met": false
+    },
+    {
+      "text": "Visual browser limitations recorded",
+      "met": false
+    },
+    {
+      "text": "existing contact scripts keep working",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "tests/duet.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:45:37.822Z",
+  "updatedAt": "2026-12-24T21:45:38.474Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T21:45:38.419Z",
+    "expiresAt": "2026-12-24T22:45:38.419Z"
+  }
+}

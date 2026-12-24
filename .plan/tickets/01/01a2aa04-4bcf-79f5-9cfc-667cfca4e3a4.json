@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa04-4bcf-79f5-9cfc-667cfca4e3a4",
+  "number": 36,
+  "title": "Preview: short contact and recovery showcase",
+  "kind": "task",
+  "description": "Add a repeatable short-contact and release animation example to the existing duet test harness with current visual response control; expose a simple compare sequence and record owner-facing viewing instructions. No combat state machine or game logic. Reuse RAG-35 behavior rather than duplicating it.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [
+    "interaction-first",
+    "visual-only"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "A dynamic animation example makes the new visual reaction and recovery easier to judge than only a held pose.",
+  "acceptance": [
+    {
+      "text": "Repeatable approach/contact/separation trace uses existing visual actor physics",
+      "met": false
+    },
+    {
+      "text": "Can pause, step and compare response 0 versus higher level",
+      "met": false
+    },
+    {
+      "text": "Focused fixed-step test records contact/recovery and unchanged target pose",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "tests/duet.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:45:37.999Z",
+  "updatedAt": "2026-12-24T21:45:37.999Z"
+}
