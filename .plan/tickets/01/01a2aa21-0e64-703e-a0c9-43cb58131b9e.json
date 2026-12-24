@@ -5,7 +5,7 @@
   "title": "Apply a bounded onHit impulse only to visual Havok bodies",
   "kind": "task",
   "description": "Accept the validated host cue and map normalized artistic intensity/direction to a bounded cosmetic impulse on the selected existing native visual proxy. Apply once per accepted cue, never to PlayerBody, original animation or gameplay bodies. If a region has an animated/pinned follower, use the documented cosmetic fallback rather than forcing it dynamic. Provide off/level comparison for diagnostics. No gameplay damage or real-world force model.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.819Z",
-  "updatedAt": "2026-12-24T22:17:02.819Z"
+  "updatedAt": "2026-12-24T23:26:10.505Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T23:26:10.436Z",
+    "expiresAt": "2026-12-25T00:26:10.436Z"
+  }
 }
