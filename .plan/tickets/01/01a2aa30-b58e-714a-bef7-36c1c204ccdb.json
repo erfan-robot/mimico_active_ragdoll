@@ -5,7 +5,7 @@
   "title": "Show supplied punch and receive clips together in the sparring lab",
   "kind": "task",
   "description": "Create a separate authored-animation sparring example that uses the tested retargeted clips for both independent visual actors, alternates roles and smoothly returns to the preview rest. Use real cosmetic Havok contact response and the existing compare/slow/step UI. Scripted visual host cue only, not game hit logic. Keep existing procedural examples and host ownership unchanged.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -38,5 +38,10 @@
     "docs/COMBAT-ANIMATION-INVENTORY.md"
   ],
   "createdAt": "2026-12-24T22:34:08.654Z",
-  "updatedAt": "2026-12-24T22:34:08.654Z"
+  "updatedAt": "2026-12-24T22:36:39.462Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T22:36:39.387Z",
+    "expiresAt": "2026-12-24T23:36:39.387Z"
+  }
 }
