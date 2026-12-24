@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa28-7f90-720e-8048-0652701c993c",
+  "number": 47,
+  "title": "Audit owner-supplied combat FBX animation-only clips",
+  "kind": "task",
+  "description": "Inspect the owner-provided combat.zip offline; map names/parent hierarchy against the imported Mimico GLB rig, enumerate actual clips, frame counts, channel coverage, scale/root motion and possible duplicates. Record file provenance and compatibility limits. No game logic or runtime dependency.",
+  "status": "done",
+  "priority": "high",
+  "labels": [
+    "animation-assets",
+    "verified"
+  ],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "Real supplied animation source is preferable to guessing pose curves when possible.",
+  "acceptance": [
+    {
+      "text": "Inventory every clip and actual rig hierarchy",
+      "met": true
+    },
+    {
+      "text": "Record source compatibility and root-motion limitations",
+      "met": true
+    },
+    {
+      "text": "Identify first reaction clip for the OnHit preview and applicable later punch/block clips",
+      "met": true
+    }
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "refs": [
+    "docs/COMBAT-ANIMATION-INVENTORY.md",
+    "ON-HIT-PREVIEW.md"
+  ],
+  "createdAt": "2026-12-24T22:25:10.543Z",
+  "updatedAt": "2026-12-24T22:25:11.062Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "12 animation-only FBX clips, 33/33 normalized Mixamo bones and matching hierarchy, 28 animated joints each. First candidate Receive Uppercut To The Face. Punching (1)/(2) matching sampled poses. Raw assets retained in owner Library; no conversion yet.",
+    "verifiedBy": "Blender 4.3.2 imported all 12 and target GLB; duration/channel inventory, actual parent hierarchy comparison, 2.62 cm bind bone-distance difference and up to 51.1 cm horizontal source hips excursion recorded. See docs/COMBAT-ANIMATION-INVENTORY.md."
+  },
+  "completedAt": "2026-12-24T22:25:11.062Z"
+}

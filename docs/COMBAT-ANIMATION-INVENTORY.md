@@ -1,0 +1,36 @@
+# Supplied combat animation tracks — asset inventory
+
+Source: owner-uploaded combat.zip (24.12.2026), 640,634 bytes.
+SHA-256: `a047f530634a495acefa5cc7a5411caa7039dc396d5d207c310161330c57658a`.
+The original is retained in the owner's Library; do not fetch alternative assets or assume redistribution rights. This inventory does not include raw FBX binaries in the repository.
+
+## Compatibility inspection (Blender 4.3.2, offline)
+
+All 12 files are binary FBX v7700, animation-only (zero mesh objects), with a single armature and one clip at 30 fps. Every source has 33 bones whose normalized Mixamo names match all 33 bones of `assets/character.glb`; all parent relationships match. Each action animates 28 target bones; the five unanimated terminal bones are HeadTop_End, LeftHandIndex4, RightHandIndex4, LeftToe_End and RightToe_End.
+
+The bind-pose parent distances differ by up to about 2.62 cm in Blender world coordinates. Source armature object scale is 0.01; common names/hierarchy do **not** justify blindly copying local rotations or positions across FBX/glTF. Retarget/rebase using actual bind transforms, keep target Mimico local bone lengths, validate orientation/handedness and finite values. A working target conversion is not yet demonstrated.
+
+| FBX | Duration (s) | Bone name match | Animated mapped bones | Max horizontal hips excursion from first frame (cm) |
+| --- | ---: | ---: | ---: | ---: |
+| Body Block.fbx | 3.43 | 33/33 | 28 | 11.0 |
+| Hook Punch.fbx | 2.17 | 33/33 | 28 | 14.0 |
+| Inward Block.fbx | 1.47 | 33/33 | 28 | 6.2 |
+| Mutant Punch.fbx | 1.10 | 33/33 | 28 | 13.9 |
+| Outward Block.fbx | 2.53 | 33/33 | 28 | 7.6 |
+| Punching (1).fbx | 1.03 | 33/33 | 28 | 3.4 |
+| Punching (2).fbx | 1.03 | 33/33 | 28 | 3.4 |
+| Punching (3).fbx | 1.27 | 33/33 | 28 | 7.2 |
+| Punching Bag.fbx | 3.23 | 33/33 | 28 | 4.2 |
+| Punching.fbx | 1.00 | 33/33 | 28 | 6.0 |
+| Receive Uppercut To The Face.fbx | 1.23 | 33/33 | 28 | 6.7 |
+| Roundhouse Kick.fbx | 2.50 | 33/33 | 28 | 51.1 |
+
+The files `Punching (1).fbx` and `Punching (2).fbx` have different binary hashes but identical sampled pose matrices across their 32 frames (rounded to 5 decimals); treat as a single motion candidate unless a later exact comparison finds meaningful differences. Retain the original archive unchanged.
+
+## Usage and priorities
+
+- For the OnHit preview, start with **Receive Uppercut To The Face.fbx** (1.23 s in source). It is a useful provided visual reaction clip, not hit detection or a gameplay event. Validate and retarget it onto Mimico's actual rig; use it for the short visual target/reaction layer alongside the bounded cosmetic impulse and recovery. Preserve head-lock default unless a separately reviewed profile explicitly permits a visual head reaction; other region reactions may still need authored additive pose profiles.
+- PlayerBody remains authoritative. The source clips contain local hips movement; the maximum horizontal excursion is about 51.1 cm in the longest excursion clip. Root translation/orientation is not to be applied to PlayerBody automatically. Keep desired local pelvis motion visually separate or expose root-motion information for a host decision. Do not copy animated bone translations/scaling blindly or change skin weights.
+- Prepare the other supplied motion clips once the reusable animation-source interface exists. Use a single conversion pipeline and retain provenance/checksum for each processed clip. Do not duplicate the matching Punching variants unnecessarily.
+- Babylon runtime remains Deno-only. Offline FBX conversion/retargeting may be done once with Blender then produce a Deno-consumable animation-only asset or validated pose samples; the user does not need Blender installed to run the lab. Prefer reusable source animation input over the current hardcoded demonstration gestures.
+- Do not introduce game rules, hit calculation, scoring, damage, input authority, or make the asset bundle public. Interactive visual quality must still be checked in the owner's browser.

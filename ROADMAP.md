@@ -6,15 +6,15 @@ Owner clarification (24.12.2026): **the product is the reusable visual actor, no
 | --- | --- | --- |
 | M0 Baseline | RAG-1 to RAG-6 | Scope, imported baseline and Deno/Plantool verification complete |
 | Interaction preview (priority) | RAG-35–RAG-36 | Visible upper-body reaction, then a short contact/recovery showcase |
-| OnHit and PlayerBody preview (new priority) | RAG-37: RAG-38–RAG-45 | Host-owned PlayerBody, region-specific cue/animation, cosmetic impulse, slack, recovery and owner acceptance |
-| M1 Reusable foundation | RAG-8: RAG-9–RAG-12 | Two independent host-driven actor instances with clean lifecycle, then RAG-46 delayed cleanup of the verified OnHit preview |
+| OnHit and PlayerBody preview (new priority) | RAG-37: RAG-38–RAG-45 + RAG-47/48 | Host-owned PlayerBody, region-specific cue/animation, cosmetic impulse, slack, recovery and owner acceptance |
+| M1 Reusable foundation | RAG-8: RAG-9–RAG-12 | Two independent host-driven actor instances with clean lifecycle, then RAG-49/50 supplied clip ingestion and RAG-46 delayed cleanup of the verified OnHit preview |
 | M2 Animation tracking | RAG-13: RAG-14–RAG-16 | Stable tracking, measured baseline and smooth pose/recovery transitions |
 | M3 Visual contacts | RAG-17: RAG-18–RAG-21 | Receiving body visibly reacts; grounded/playful profiles; isolated bounded contacts |
 | M4 Visual showcase | RAG-22: RAG-23–RAG-26 | Actor-only demo and owner review of animation quality |
 | M5 Integratable release | RAG-27: RAG-28–RAG-31 | Reusable Babylon entry point, example, editor checks, multi-instance evidence and docs |
 | Future Godot | RAG-32: RAG-33–RAG-34 | Later separate engine-native project; design/owner gate only |
 
-Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. Owner priority update: RAG-35 and RAG-36 are complete. RAG-37 now has highest priority, starting with RAG-38; the owner's RAG-45 visual review is required before RAG-9. Read [ON-HIT-PREVIEW.md](ON-HIT-PREVIEW.md) for scope and acceptance. Later M1 cleanup RAG-46 and M3 reuse the verified preview rather than generalizing before it works. The preview is still actor-only, not a game. The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
+Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. Owner priority update: RAG-35 and RAG-36 are complete. RAG-37 now has highest priority, starting with RAG-38; the owner's RAG-45 visual review is required before RAG-9. Read [ON-HIT-PREVIEW.md](ON-HIT-PREVIEW.md) for scope and acceptance. The supplied 12 FBX clips are audited in RAG-47; RAG-48 validates the source reaction animation before RAG-40, and RAG-49/50 prepare the remaining actor source clips. Later M1 cleanup RAG-46 and M3 reuse the verified preview rather than generalizing before it works. The preview is still actor-only, not a game. The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
 
 ## Verification
 

@@ -8,6 +8,10 @@ Owner clarification 24.12.2026 23:14: demonstrate a working, stable actor intera
 - **Active Ragdoll (visual):** reads PlayerBody and current target pose; owns separate visual nodes, bodies, constraints, cosmetic animation/impulse, damping/slack and diagnostics. Collision isolation remains in force. Only changes the rendered robot; it does not calculate gameplay hits, damage, input lockout, scoring or match state.
 - **Reacquire current pose:** a cue is not a request to snap back to an old world position. Recovery follows the latest host root and target animation, even if they changed during the reaction.
 
+## Supplied animation source (owner upload 24.12.2026 23:22)
+
+See [docs/COMBAT-ANIMATION-INVENTORY.md](docs/COMBAT-ANIMATION-INVENTORY.md). RAG-47 completed the FBX/target rig audit: 12 files, 33/33 bone names and matching hierarchy, 28 animated joints. RAG-48 retargets the supplied Receive clip before RAG-40 authors region variants. Use original authored clip data where feasible, not arbitrary synthetic pose trajectories. Never apply the source root motion to the host PlayerBody automatically.
+
 ## Proposed laboratory cue (not a stable public game API yet)
 
 Host calls `actor.onHit({ id, region, directionWorld, intensity })` for exactly one visual actor. `id` uniquely identifies a host cue, reused IDs are ignored for that actor; `region` maps to existing robot visual rig regions (torso, left/right arm, left/right leg, head cue); `directionWorld` is a finite normalized visual reaction vector, not a calibrated physical force; `intensity` is a bounded artistic value 0..1. Region routing is explicit; the actor never infers an authoritative game hit from its collision callbacks. Unknown region, non-finite or invalid data is a no-op. The pinned head remains the default; head cue has documented bounded upper-body cosmetic fallback, not an impulse applied to a kinematic head. No health or damage fields. No external actions on the PlayerBody.
@@ -30,12 +34,15 @@ Tests verify each receiver and region, no effect on other actor, input validatio
 - RAG-37 — priority host-driven OnHit preview
 - RAG-38 — PlayerBody mock and read-only following (ready first)
 - RAG-39 — validate and route the visual cue
-- RAG-40 — short region-specific cosmetic animations
+- RAG-47 — supplied-animation audit (done)
+- RAG-48 — retarget and verify the supplied Receive reaction clip (after RAG-39, before RAG-40)
+- RAG-40 — short region-specific cosmetic animations using the validated source clip and additive variants
 - RAG-41 — bounded cosmetic Havok impulse
 - RAG-42 — temporary slack, visual reaction, and smooth recovery to current host pose
 - RAG-43 — OnHit lab UI and compare/step controls
 - RAG-44 — fixed-step stress tests and evidence
 - RAG-45 — owner visual acceptance **manual gate before RAG-9**
-- RAG-46 — consolidate verified preview later, after M1 extraction (before M2)
+- RAG-49/RAG-50 — prepare remaining supplied punch/block/movement clips after M1 pose playback
+- RAG-46 — consolidate verified preview later, after M1 extraction and asset catalog (before M2)
 
 No general game systems, no Godot implementation, no asset recreation. Small direct fixes are preferred; preserve all invariants and test evidence despite deferred cleanup.

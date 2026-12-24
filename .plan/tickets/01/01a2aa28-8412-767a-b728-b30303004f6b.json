@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa28-8412-767a-b728-b30303004f6b",
+  "number": 50,
+  "title": "Prepare remaining block and movement clips for actor playback",
+  "kind": "task",
+  "description": "Convert Body Block, Inward Block, Outward Block and Roundhouse Kick using the same tested animation-only pipeline. Explicitly inspect stronger local pelvis movement and root-motion metadata, and preserve host ownership. Do not build game blocking, hit logic, damage or any gameplay state.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [
+    "animation-assets"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "A broader supplied clip library will allow later visual actor demos without implementing combat systems.",
+  "acceptance": [
+    {
+      "text": "Real supplied clips prepared with duration and provenance, mapped to target skeleton",
+      "met": false
+    },
+    {
+      "text": "Deno sampling and isolation checks pass",
+      "met": false
+    },
+    {
+      "text": "Document any retarget limitations or intentionally excluded channels",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "docs/COMBAT-ANIMATION-INVENTORY.md",
+    "src/rig.mjs"
+  ],
+  "createdAt": "2026-12-24T22:25:11.698Z",
+  "updatedAt": "2026-12-24T22:25:11.698Z"
+}

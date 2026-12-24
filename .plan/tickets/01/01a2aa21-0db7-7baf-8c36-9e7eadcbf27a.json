@@ -4,7 +4,7 @@
   "number": 40,
   "title": "Author short regional cosmetic reaction animations",
   "kind": "task",
-  "description": "Create small procedural/additive animation profiles for existing robot visual rig regions: torso and mirrored left/right arm and leg, plus a bounded head-cue whole-upper-body visual reaction that preserves default head lock. Use short eased phases and a neutral return; choose per region without modifying original clips, asset files or authoritative source rig. Preview may use local keyframe tables or existing solver hooks rather than a new animation framework.",
+  "description": "Use the validated owner-supplied Receive Uppercut To The Face clip from RAG-48 as the primary source for the short visual onHit response. Author small procedural/additive region variants only where needed for torso and mirrored left/right arm and leg and documented head-cue fallback; preserve default head lock. Source clip/target pose stays unmodified, additive visual layer has short eased phases and neutral return. User-provided clip provenance and PlayerBody root isolation are explicit.",
   "status": "todo",
   "priority": "high",
   "labels": [],
@@ -33,5 +33,5 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.647Z",
-  "updatedAt": "2026-12-24T22:17:02.647Z"
+  "updatedAt": "2026-12-24T22:25:11.380Z"
 }

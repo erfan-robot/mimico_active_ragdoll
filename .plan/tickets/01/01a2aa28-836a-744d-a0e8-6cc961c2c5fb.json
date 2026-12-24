@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa28-836a-744d-a0e8-6cc961c2c5fb",
+  "number": 49,
+  "title": "Prepare the supplied punch animation clips for reusable pose playback",
+  "kind": "task",
+  "description": "Reuse the validated offline retarget/conversion method for the supplied Hook Punch, Mutant Punch, Punching variants and Punching Bag, avoiding duplicate sampled Punching (1)/(2) motion unless a meaningful difference is discovered. Produce a small versioned Deno-consumable animation catalog with provenance and no automatic root-motion mutation. Actor source animation samples clips, not combat rules.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [
+    "animation-assets"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "Use authored motion as the actor's target input rather than hardcoded test hand movement.",
+  "acceptance": [
+    {
+      "text": "Usable converted punch clips are mapped and named in the catalog with duplicate handling",
+      "met": false
+    },
+    {
+      "text": "Deno target samples keep rig lengths and host root isolation",
+      "met": false
+    },
+    {
+      "text": "Document independent per-actor playback and actual tests",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "docs/COMBAT-ANIMATION-INVENTORY.md",
+    "src/rig.mjs"
+  ],
+  "createdAt": "2026-12-24T22:25:11.529Z",
+  "updatedAt": "2026-12-24T22:25:11.529Z"
+}
