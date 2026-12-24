@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa11-cef1-7560-aa86-3810a6f641a3",
+  "ticketId": "01a2aa04-4bcf-79f5-9cfc-667cfca4e3a4",
+  "body": "Scripted sparring example now has four alternating actor/hand animation gestures and a 7.2 s continuous preview. Fixed-step test: 128 peer callbacks and 62/66 receiver region callbacks at 100%, 0 callbacks with contact disabled; peak torso 32.36°/32.66° vs 20.80°/20.95° at 0% extra response, recovers to ~1.7°/1.5°. Browser look not yet manually reviewed.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:00:23.537Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa11-d24f-7366-a470-6359ba0a8a87",
+  "ticketId": "01a2aa04-4bcf-79f5-9cfc-667cfca4e3a4",
+  "body": "Added scripted sparring preview with paired alternating arm gestures, real cosmetic contacts and recovery. Timeline scrub, speed, pause and single physics/animation tick use the existing demo; no game rules.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:00:24.399Z"
+}

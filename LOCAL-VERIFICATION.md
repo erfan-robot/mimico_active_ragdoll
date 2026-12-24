@@ -72,3 +72,26 @@ with HTTP 200; new control/diagnostic IDs were checked. Interactive Browser
 WebGL and Windows visual quality were not observed here; owner review remains
 necessary. The headless angular/displacement results establish a measurable
 effect, not a subjective guarantee about style.
+
+## RAG-36 — Alternating visual sparring preview (2026-12-24)
+
+Deno 2.9.10, original asset hash matched; actual Babylon NullEngine/Havok
+fixed-step test on a 7.2 s, four-gesture scene trace (A-left, B-right,
+A-right, B-left), followed by 90 separated settle steps:
+
+| Mode | Peer callback count (not hits) | Receiver region callback counts A / B | Peak torso deviation A / B | Settled A / B |
+| --- | ---: | ---: | ---: | ---: |
+| 0% extra response, contact on | 114 | 58 / 56 | 20.80° / 20.95° | 1.58° / 1.54° |
+| 100% response, contact on | 128 | 62 / 66 | 32.36° / 32.66° | 1.70° / 1.54° |
+| 100% response, contact off | 0 | 0 / 0 | 20.91° / 20.87° | 1.56° / 1.53° |
+
+Both actors receive real cosmetic hand-to-torso/hips contacts from both
+hands across the sequence. Contact envelopes clear in the final rest;
+target poses, local joint positions and host roots remain unchanged.
+All **18 Deno tests passed**, including the new sequence and Havok contact
+tests; original contact and torso response regressions still pass.
+`deno task start` HTTP 200 on updated duo page, source modules, unchanged
+scene and Havok WASM; option, response slider, speed and step controls
+present. Interactive browser visual feel on Windows was not observed in
+this environment. No assets, editor scripts, dependencies, game logic or
+gameplay-physics layers changed.

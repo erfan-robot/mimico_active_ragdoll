@@ -54,6 +54,22 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
   disable(){this.clearTorsoContact();super.disable();}
 }
 
+// A repeatable actor-animation showcase. The host supplies a normalized
+// timeline; these are stylized IK target gestures, not game actions or rules.
+export const SPARRING_DURATION=7.2;
+const SPARRING_GESTURES=[
+  {actor:0,hand:"LeftHand"},{actor:1,hand:"RightHand"},
+  {actor:0,hand:"RightHand"},{actor:1,hand:"LeftHand"},
+];
+const ease01=t=>.5-.5*Math.cos(Math.PI*clamp(t,0,1));
+export function sparringFrame(progress){
+  const time=clamp(progress,0,1)*SPARRING_DURATION,beat=Math.floor(time/1.5);
+  if(beat>=SPARRING_GESTURES.length)return {actor:-1,hand:null,extension:0,gesture:"recovery"};
+  const u=(time-beat*1.5)/1.5;
+  const extension=u<.30?ease01(u/.30):u<.48?1:u<.84?1-ease01((u-.48)/.36):0;
+  return {...SPARRING_GESTURES[beat],extension,gesture:u<.30?"approach":u<.48?"contact example":"recovery"};
+}
+
 // A second independent reference rig and two independently linked skins.
 // Geometry and textures are shared; skeletons, transforms, IK and bodies aren't.
 function cloneActor(B,scene,source,sourceMeshes,root){
@@ -106,15 +122,44 @@ export function createDuet(B,scene){
     });
     actor.ragdoll.contactCompliance=.85;
   }
-  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:""};
+  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null};
   function pose(approach=state.approach,height=state.height,offset=state.offset){
     state.approach=clamp(approach,0,1);state.height=clamp(height,.9,1.35);state.offset=clamp(offset,-.25,.25);
+    if(state.preset==="sparring"){
+      const frame=state.sparring=sparringFrame(state.approach);
+      // The scripted demo host controls roots; each actor still owns independent
+      // source nodes and visual Havok bodies. Smooth in/out motion leaves room
+      // for real peer contact response and recovery.
+      const half=.46-.04*frame.extension;
+      for(const [index,a] of actors.entries()){
+        const sign=index?1:-1;
+        a.root.position.set(sign*half,0,0);
+        a.root.rotationQuaternion=B.Quaternion.RotationAxis(B.Axis.Y,-sign*Math.PI/2);
+        const local=(x,y,z)=>B.Vector3.TransformCoordinates(new B.Vector3(x,y,z),a.root.computeWorldMatrix(true));
+        a.rig.resetOffsets();
+        for(const [hand,side] of [["LeftHand",1],["RightHand",-1]]){
+          const t=frame.actor===index&&frame.hand===hand?frame.extension:0;
+          const p=local(side*(.26-.18*t),.73+(state.height-.73)*t,.11+.45*t);
+          if(index)p.z+=state.offset;
+          a.rig.controls.get(hand).position.copyFrom(p);
+          a.rig.controls.get(hand+"Pole").position.copyFrom(local(side*.55,.95+.07*t,-.10+.18*t));
+          a.rig.weights[hand]=1;
+        }
+        // Keep existing readouts on the currently animated hand when active.
+        a.hand=frame.actor===index?frame.hand:(index?"RightHand":"LeftHand");
+        a.rig.evaluate("Bind pose",0);
+        a.ragdoll.syncHead();
+      }
+      return;
+    }
+    state.sparring=null;
     const t=state.approach,torso=state.preset==="torso",sweep=state.preset==="sweep",half=.70-(torso?.28:sweep?.20:.23)*t;
     for(const [index,a] of actors.entries()){
       const sign=index?1:-1;
       a.root.position.set(sign*half,0,0);
       a.root.rotationQuaternion=B.Quaternion.RotationAxis(B.Axis.Y,-sign*Math.PI/2);
       const local=(x,y,z)=>B.Vector3.TransformCoordinates(new B.Vector3(x,y,z),a.root.computeWorldMatrix(true));
+      a.hand=index?"RightHand":"LeftHand";
       const inHand=a.hand,freeHand=index?"LeftHand":"RightHand";
       a.rig.resetOffsets();
       const p=torso&&index?local(-sign*.26,.73,.11):
@@ -131,7 +176,7 @@ export function createDuet(B,scene){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso"].includes(preset))throw Error("Unknown contact preset");state.preset=preset;reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring"].includes(preset))throw Error("Unknown contact preset");state.preset=preset;reset();}
   pose();
   let observers=[],enabled=false;
   function enable({observers:automatic=true}={}){

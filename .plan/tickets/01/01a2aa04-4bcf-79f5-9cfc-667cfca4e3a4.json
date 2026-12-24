@@ -5,7 +5,7 @@
   "title": "Preview: short contact and recovery showcase",
   "kind": "task",
   "description": "Owner requests two robots boxing against each other to see more expressive interaction. Add a repeatable, scripted sparring animation example to the existing duet actor test harness: alternating left/right animation gestures, approach/contact/separation and recovery with real cosmetic Havok contacts on both actors. Use existing RAG-35 response slider, pause, slow motion and fixed-step controls. No game rules, autonomous fighters, hit detection, score or damage.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [
     "interaction-first",
@@ -17,19 +17,19 @@
   "acceptance": [
     {
       "text": "Repeatable approach/contact/separation trace uses existing visual actor physics",
-      "met": false
+      "met": true
     },
     {
       "text": "Can pause, step and compare response 0 versus higher level",
-      "met": false
+      "met": true
     },
     {
       "text": "Focused fixed-step test records contact/recovery and unchanged target pose",
-      "met": false
+      "met": true
     },
     {
       "text": "In a repeated scripted trace each actor exhibits real peer contact and visible receiving response, with multiple animation gestures and no host state mutation",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -41,10 +41,11 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T21:45:37.999Z",
-  "updatedAt": "2026-12-24T21:58:05.871Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T21:58:05.820Z",
-    "expiresAt": "2026-12-24T22:58:05.820Z"
-  }
+  "updatedAt": "2026-12-24T22:00:24.364Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Added scripted sparring preview with paired alternating arm gestures, real cosmetic contacts and recovery. Timeline scrub, speed, pause and single physics/animation tick use the existing demo; no game rules.",
+    "verifiedBy": "18 Deno tests passed; actual fixed-step NullEngine/Havok contacts both actors, 128 callbacks on vs 0 off; source pose, root, lengths unchanged, both recover, expressive peak angle increased. Deno start HTTP 200; interactive browser quality unverified."
+  },
+  "completedAt": "2026-12-24T22:00:24.364Z"
 }

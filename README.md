@@ -585,3 +585,22 @@ physikalischen Winkels. Die bisherigen Kollisionsformen und Constraints bleiben
 unverändert. Kein Schreibzugriff auf Zielpose, Root-Position, Spielphysik oder
 Kopf-Weltrotation. Der Effekt ist zunächst bewusst auf das Duo-Lab beschränkt,
 bis der wiederverwendbare Actor die geprüfte Funktion übernimmt.
+
+### RAG-36 — Sparring als wiederholbare Actor-Animation
+
+Im **2-Figuren-Lab** unter Bewegungsbeispiel **Sparring · Wechselnde Animation**
+auswählen und **Abspielen** drücken. Eine 7,2-s-Schleife animiert abwechselnd
+beide Roboter und beide Hände; am Ende folgt eine Ruhephase. Die prozeduralen
+IK-Zielbewegungen gehören ausschließlich zum Demo-Host. Die bestehende
+Havok-Ragdoll-Reaktion entsteht aus realen kosmetischen Kontakten; es gibt
+kein Kampfsystem, keine Trefferwertung und keine Spielphysik-Auswirkungen.
+
+- **Oberkörper-Reaktion 0 / 100 %** vergleichen; Kontakt-Nachgiebigkeit der Hände separat einstellen.
+- **Gegenseitige Havok-Kollision** an/aus: gleiche Zielanimation, aber ohne/mit Kontaktreaktion.
+- **Ablauf** zeigt die Zeitposition und aktuelle animierte Figur/Hand. Mit
+  0,25× oder 0,5× verlangsamen, pausieren oder **Physik anhalten → +1 Tick**
+  für einen festen Animations-/Physikschritt (1/60 s) nutzen.
+- In der Ansicht **Vergleich** Zielpose und kosmetische Reaktion untersuchen.
+
+Die Sequenz ist ein wiederholbarer Bewegungstest, keine autonome
+Kampfsteuerung. Die statischen drei Kontaktbeispiele bleiben erhalten.

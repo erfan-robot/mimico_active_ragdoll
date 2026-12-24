@@ -1,5 +1,5 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
-import {createDuet} from "./duet-rig.mjs";
+import {createDuet,SPARRING_DURATION} from "./duet-rig.mjs";
 import {worldPosition,shortestArc} from "./rig.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const engine=new B.Engine($("canvas"),true,{preserveDrawingBuffer:true,stencil:true});
@@ -9,7 +9,8 @@ const debugMeshes=[],lines=[],contactMarkers=[],wristMarkers=[];
 const PRESETS={
   press:["Hand an Hand","Beide Hände treffen direkt aufeinander."],
   sweep:["Seitlicher Handkontakt","A führt eine Hand seitlich an Bs ausgestreckte Hand."],
-  torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."]
+  torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
+  sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."]
 };
 const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
 function material(name,color,alpha=1){
@@ -98,7 +99,14 @@ function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Paus
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
-  $("approachValue").textContent=Math.round(state.approach*100)+" %";
+  const sparring=state.preset==="sparring";
+  $("approachLabel").textContent=sparring?"Ablauf":"Annäherung";
+  $("approachValue").textContent=sparring?(state.approach*SPARRING_DURATION).toFixed(2)+" s":Math.round(state.approach*100)+" %";
+  $("sequenceInfo").hidden=!sparring;
+  if(sparring){
+    const frame=state.sparring,who=frame.actor===0?"A":frame.actor===1?"B":null;
+    $("sequenceInfo").textContent=who?who+" · "+(frame.hand==="LeftHand"?"links":"rechts")+" · "+(frame.gesture==="approach"?"Annäherung":frame.gesture==="contact example"?"Kontaktphase":"Rückkehr"):"Ruhephase";
+  }
   $("heightValue").textContent=Math.round(state.height*100)+" cm";
   $("offsetValue").textContent=Math.round(state.offset*100)+" cm";
 }
@@ -133,7 +141,7 @@ async function init(){
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
-  for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
+  for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=demo.state.preset==="sparring"?SPARRING_DURATION*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   $("preset").onchange=()=>{
     play(false);elapsed=0;demo.setPreset($("preset").value);$("approach").value=0;
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
@@ -149,7 +157,13 @@ async function init(){
     $("freeze").textContent=on?"Physik fortsetzen":"Physik anhalten";$("freeze").classList.toggle("active",on);$("step").disabled=!on;$("play").disabled=on;
   }
   $("freeze").onclick=()=>freeze(!frozen);
-  $("step").onclick=()=>{if(frozen){demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();updateStats();}};
+  $("step").onclick=()=>{if(frozen){
+    if(demo.state.preset==="sparring"){
+      elapsed=(elapsed+1/60)%SPARRING_DURATION;
+      $("approach").value=elapsed/SPARRING_DURATION;inputs();
+    }
+    demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();updateStats();
+  }};
   $("reset").onclick=()=>{play(false);elapsed=0;$("approach").value=0;demo.reset();inputs();};
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
@@ -160,9 +174,12 @@ async function init(){
   engine.runRenderLoop(()=>{
     const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(playing){
-      elapsed+=dt*Number($("speed").value);const t=elapsed%4.5;
-      const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
-      $("approach").value=t<1.6?ease(t/1.6):t<2.8?1:1-ease((t-2.8)/1.7);
+      elapsed+=dt*Number($("speed").value);
+      if(demo.state.preset==="sparring")$("approach").value=(elapsed%SPARRING_DURATION)/SPARRING_DURATION;
+      else {
+        const t=elapsed%4.5,ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+        $("approach").value=t<1.6?ease(t/1.6):t<2.8?1:1-ease((t-2.8)/1.7);
+      }
       inputs();
     }
     scene.render();if(now-ui>100){ui=now;updateStats();}
