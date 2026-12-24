@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9c7-d152-7b89-9eab-f5ee36b2dd47",
+  "number": 5,
+  "title": "Import and verify the uploaded Character Lab 0.2.6 baseline",
+  "kind": "task",
+  "description": "Preserve the complete HandContactLab source and Browser Update notes, merge the planning setup, store the large scene losslessly and verify its restoration and existing regression tests.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9be-f837-7b15-92ae-f884490829b3",
+  "why": "Preserve the owner-provided current implementation before changing behavior.",
+  "acceptance": [
+    {
+      "text": "Overlapping archive files verified and all source assets preserved",
+      "met": true
+    },
+    {
+      "text": "Large Babylon scene restores byte-for-byte",
+      "met": true
+    },
+    {
+      "text": "Existing Deno-compatible tests and plan checked and results recorded",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "README.md",
+    "LOCAL-VERIFICATION.md",
+    "UI-UPDATE.txt",
+    "UPDATE.txt"
+  ],
+  "createdAt": "2026-12-24T20:39:34.482Z",
+  "updatedAt": "2026-12-24T20:39:35.029Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Imported full 0.2.6 and matching browser overlay. Preserved original assets including the byte-identical gzip-restored scene, and retained planning files. No gameplay logic changed.",
+    "verifiedBy": "SHA-256 restored scene verified; Deno 2.9.10 lab:test 14/14; HTTP index, duet, scene, and Havok WASM succeed; plan validate and check pass. See LOCAL-VERIFICATION.md."
+  },
+  "completedAt": "2026-12-24T20:39:35.029Z"
+}

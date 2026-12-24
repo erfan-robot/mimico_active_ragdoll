@@ -1,6 +1,4 @@
-# Mimico Active Ragdoll
-
-This repository is initialized with a shared project plan. No prototype or engine implementation has been imported yet; define the intended scope and runtime or supply the existing code before making implementation decisions.
+# Scriptfighter — Character Lab 0.2.6
 
 ## Shared project plan
 
@@ -17,4 +15,542 @@ deno task plan serve
 
 Open http://127.0.0.1:4000/ to view the local plan. The one-time setup requires access to the npm registry and installs the pinned Plantool package into ignored `node_modules/`. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
 
-Read [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md) for the incremental planning and collaboration rules. The first planning ticket, RAG-3, captures the project scope and existing prototype requirements before coding starts.
+Read [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md) for the incremental planning and collaboration rules. RAG-3 captures the project scope and remaining requirements; the uploaded 0.2.6 Character Lab is now the preserved source baseline.
+
+---
+
+Eigenständiges Babylon.js-Projekt für den von dir gelieferten Godot-Player `player_actor_3d`.
+Es enthält eine bereits gespeicherte 3D-Szene und den Original-Skin (Mimico High Poly), einen
+kompakten IK/FK-Controller, ein Replay-Labor und einen zuschaltbaren kosmetischen Havok Active Ragdoll. Kein React, Next, Vite oder zusätzlicher Webserver
+als npm-Paket erforderlich.
+
+## Repository import — scene restoration and Deno
+
+The full Character Lab 0.2.6 and its Browser Update were imported together. All overlapping update files are byte-identical; `UPDATE.txt` preserves the separate update notes. The original 19,402,551-byte `assets/character-lab.babylon` is tracked losslessly as `assets/character-lab.babylon.gz` because the repository connector cannot transfer the uncompressed blob in one request. Restore the exact original from Git with:
+
+```powershell
+deno task assets:restore
+```
+
+The restore verifies SHA-256 (`474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2`) and never overwrites a different local scene. Use `deno task lab:setup`, `deno task lab:start` and `deno task lab:test` for the Deno-based browser lab workflow. The original npm instructions below are retained for historical reference; if using those, restore the scene first. The native editor files and all other uploaded assets are preserved.
+
+## 1. Character Lab starten (empfohlen für Replay-Tests)
+
+1. Das ZIP vollständig entpacken.
+2. Im entpackten Ordner `Scriptfighter-CharacterLab` ein Terminal öffnen.
+3. Node.js (empfohlen 22 oder neuer) und npm verwenden.
+
+```bash
+npm ci --ignore-scripts
+npm start
+```
+
+Dann im Browser **http://127.0.0.1:5173** öffnen. Der Server lauscht nur lokal und braucht keine
+Internetverbindung, nachdem die npm-Pakete installiert wurden. Stoppen mit Strg+C.
+
+### Erste Schritte — IK (neue Browser-UI in 0.2.1)
+
+1. Das Lab startet in der **Bind pose** und mit der Ansicht **Zielpose**. Damit
+   siehst du die direkte Bewegung ohne kosmetische Physik.
+2. Wähle **Linke Hand** oder **Rechte Hand** links, oder ziehe den farbigen
+   Steuerpunkt direkt mit gedrückter linker Maustaste in der 3D-Ansicht.
+   Die ausgewählte Kette wird beim ersten Ziehen automatisch auf 100 % IK gesetzt
+   (bereits gesetzte Teilgewichte bleiben erhalten). Kein zusätzlicher Regler nötig.
+3. Per Achsengizmo (X/Y/Z-Pfeile) oder Zahlenfeld kannst du ebenfalls bewegen.
+   **IK aktivieren / IK lösen** und der Gewichtsregler sind sofort im oberen
+   Inspector. Freie Steuerpunkte folgen der aktuellen Animationspose.
+4. Über Ellenbogen/Knie-Punkte änderst du die Beugerichtung; sie gehören zur
+   jeweiligen Hand-/Fußkette. Blickrichtung und Becken sind ebenfalls ziehbar.
+   **Einzelne Bones (FK)** links aufklappen, um einzelne Gelenke zu drehen.
+5. Animation wählen, wenn du eine Clip-Pose bearbeiten willst. Bei Clip-Wechsel
+   werden die IK-Ziele gelöst und neu ausgerichtet. Sobald du ziehst,
+   pausiert die Timeline, damit du präzise posieren kannst.
+6. **Punkte an Pose** setzt die Targets auf die aktuelle Pose. **IK lösen** im
+   Animationsabschnitt löst alle IK/FK-Offsets. Die Schaltfläche für den
+   ausgewählten Punkt löst nur diese Kette. „Pose zurücksetzen“ startet
+   den ausgewählten Clip erneut ohne Offsets.
+7. Leere Fläche ziehen: Kamera orbitieren. Mausrad: Zoom. Front/Seite/3D:
+   Kameraansichten. IK-Punkte und Skelett sind separat einblendbar.
+
+### Active Ragdoll — Ansichten (neu in 0.2.1)
+
+Oberhalb der 3D-Ansicht steht:
+- **Zielpose**: Original-Skin auf dem Animations-/IK-/Replay-Skelett.
+- **Ragdoll**: derselbe Skin folgt dem physikalisch beeinflussten Skelett.
+- **Vergleich**: Ragdoll-Skin mit beiden Skeletten übereinander;
+  gelb = Ziel, mint = tatsächlich dargestelltes Skelett.
+- **Collider**: die 13 echten Havok-Kollisionsformen als Drahtgitter,
+  der Skin ist ausgeblendet. Die Debug-Meshes selbst sind keine Physikkörper.
+
+Mit Ragdoll/Vergleich/Collider wird Havok bei Bedarf lokal geladen.
+**Simulation** oben rechts startet/stoppt die Physik. Du kannst während
+laufender Physik jederzeit zur Zielpose wechseln; das ändert nur den Skin-Link
+und setzt die simulierten Körper nicht zurück. Auch im pausierten Clip läuft
+die Simulation weiter. **Wackeltest** gibt einen kosmetischen Drehimpuls auf Rumpf und Unterarm.
+
+Im rechten Inspector unter Active Ragdoll:
+- **Pose-Treue**: höher = das visuelle Skelett folgt der Zielpose energischer.
+- **Dämpfung**: wie schnell die Servo-Bewegung auf die gewünschte Winkelgeschwindigkeit reagiert.
+- **Visual-Mix**: 0 % = Originalpose, 100 % = physikalische Gelenkrotationen.
+- **Physik an Zielpose setzen**: Physik an die aktuelle Pose zurücksetzen.
+  Beim expliziten Scrubbing werden die Ragdoll-Körper ebenfalls neu synchronisiert.
+- Die Anzeige zeigt laufende CPU-Zeit für Servo, Physikschritt und visuelle
+  Synchronisation (in dieser Szene), Körper/Gelenke und mittleren Winkelfehler.
+
+Das Lab besitzt noch keine autoritative Gameplay-Physik; die Zielpose ist
+die Referenz für eine spätere Integration und nicht eine zweite simulierte Figur.
+
+### Neutral Body Posture (NBP) — Spielprofil und 0g-Test
+
+Die NASA-Skylab-Daten dienen als weiche Ruhereferenz (keine anatomischen
+Bewegungsgrenzen): Ellenbogen-Innenwinkel 122°, Hüfte 128°, Knie 133°,
+entsprechend 58°, 52° und 47° Beugung. Schulter 36° nach vorn, 15° seitlich
+und Hüfte 8° seitlich sind rig-spezifische Anpassungen. Ellenbogen und Knie
+haben kalibrierte asymmetrische Gelenkgrenzen. Hand- und Fußgelenke sind
+weiterhin keine eigenen dynamischen Physikkörper.
+
+- **Neutralhaltung**: 0 % = nur Zielpose; 15 % = Spielprofil; 100 % =
+  vollständige NBP-Ruhereferenz für den Körper unterhalb des Halses.
+- **Visuelle Schwerkraft**: 1 g normal, 0 g ausschließlich kosmetische
+  Physikkörper schwerelos. Die globale Havok-Schwerkraft bleibt unverändert.
+- **NBP 0g** oben öffnet den Test (Neutralhaltung 100 %, Gravitation 0).
+  **Spielprofil** wechselt zu 15 % und 1 g zurück. Die Original-Animation
+  und die Replay-Daten werden nicht geändert.
+- Native Editor-Einstellungen: `ragdollNeutral` 0..1 und
+  `ragdollGravity` 0..1 am Script von IK Controls.
+
+NASA-Quellen:
+https://spinoff.nasa.gov/Spinoff2013/t_4.html
+https://ntrs.nasa.gov/api/citations/19850021247/downloads/19850021247.pdf
+
+### Kopf-Fix (0.2.3)
+
+Der Hals und der Kopf bleiben **100 % in der ursprünglichen Weltrotation**,
+auch bei aktiver Blickrichtungs-IK, NBP, Impulsen und Walk. Die lokalen
+Positionen und Skalierungen bleiben erhalten, sodass der Kopf mit dem
+simulierten Oberkörper verbunden bleibt. Er wird nicht auf eine feste
+Weltposition genagelt. Das sichtbare Originalgesicht folgt demselben
+visuellen Gelenkbaum.
+
+Die Kopfmasse ist nicht mehr mit einer dynamischen 6DoF-Verbindung an die
+Wirbelsäule gekoppelt. Der Kopfcollider ist ein animierter, separater
+Follower (gelbes Drahtgitter); die neun dynamischen Rumpf-/Limb-Körper
+(Mint) bleiben unverändert steuerbar. Der Follower folgt dem visuellen
+Kopf im festen Physiktakt, während die sichtbare Hals-/Kopfausrichtung
+zusätzlich nach jeder Zielpose-Auswertung aktualisiert wird. Der
+Wackeltest gibt nur Rumpf und Unterarm einen Impuls.
+
+Messung: 342 gerenderte Browser-Frames mit Blickrichtungs-IK, Impuls,
+NBP und Walk: maximale sichtbare Hals-/Kopf-Rotationsabweichung
+< 0,001°. Auch der native LH-Editor-Script-Smoke-Test meldete 0,00000°.
+Bei stoßartiger Bewegung lag der animierte Kopfcollider höchstens rund
+6 cm hinter der sichtbaren Kopfposition im Node-Test. Keine Rückwirkung
+auf die Zielpose oder Gameplay-Physik. NBP-Beugung der dynamischen
+Gelenke blieb im 0g-Test bei 58,3–58,4° Ellenbogen, 53,2° Hüfte und
+47,9° Knie. Das tatsächliche native Desktop-Play auf macOS bleibt
+weiterhin auf dem Zielgerät zu prüfen.
+
+Insgesamt gibt es 33 originale Ziel-TransformNodes, 33 VIS_-TransformNodes, 13
+PHY_-Proxies (1 animiertes Becken, 1 animierter Kopf-Follower, 11 dynamische Körper) und 11 begrenzte 6DoF-Gelenke.
+Ein separater statischer Testboden ist gemeinsam nutzbar. Es gibt keine zweite
+Havok-Welt; die kosmetischen Körper werden über explizite Kollisionsmasken getrennt.
+Ein begrenzter Quaternion-Winkelservo mit Trägheit, Dämpfung und physikalischen
+Drehimpulsen zieht die Proxies zur Zielpose. Die Skin-Kopie übernimmt die physikalischen Rotationen unterhalb des Halses und behält die originalen Gelenklängen. Hals und Kopf sind von der dynamischen Rotation ausgenommen.
+
+| Layer | Membership | Collide with |
+| --- | ---: | ---: |
+| Gameplay (vorgesehen) | 1 | 2 |
+| Gameplay World (vorgesehen) | 2 | 1 |
+| Visual Ragdoll | 4 | 8 |
+| Visual World | 8 | 4 |
+
+Alle Layer in einer späteren Spielintegration müssen ausdrücklich gesetzt werden
+(auch die Filter von Treffern/Raycasts). Die Tabelle ist ein Startschema, kein
+vollständiges Gameplay-Kollisionssystem. Visual Ragdolls kollidieren nicht miteinander
+oder mit sich selbst. Der Testboden ist noch keine Spiegelung eines komplexen Levels.
+
+### Replay
+
+- In Pose bearbeiten an einen Tick gehen und **Pose-Key setzen** wählen.
+- Eine andere Pose und einen anderen Tick einstellen, einen weiteren Key setzen.
+- Auf **Replay** wechseln. Zwischen den Keys werden lokale Positionen/Skalen linear und
+  Rotationen per Quaternion-Slerp interpoliert.
+- **Clip backen** sampelt den kompletten Clip einschließlich aktueller IK/FK-Offsets bei 60 Ticks/s.
+  Dieser Vorgang ersetzt die vorhandenen Replay-Keys.
+- Mit Replay exportieren/importieren lokale JSON-Dateien speichern und laden.
+- Beispiel `examples/walk.replay.json` per Replay importieren laden, dann Start drücken.
+- Der Frame-Schritt -1/+1, Scrubbing, Loop und 0.25×–2× funktionieren im Clip- und Replay-Modus.
+
+Die IK-Ziele sind in Metern gespeichert; die lokalen Mixamo-Gelenk-Positionen sind im
+originalen Armature-Raum (Armature-Skalierung 0.01). Daher **nicht** einfach die rohen
+lokalen Hips-Positionen als Weltposition für die Physics verwenden.
+
+## 2. Nativer Babylon.js Editor (5.x)
+
+Die native Projektstruktur liegt unter `editor/`. Die Szene wurde in der Editor-5-Ordnerstruktur
+vorgebaut:
+
+- `editor/project.bjseditor` — importierbares Projekt
+- `editor/assets/Character Lab.scene/` — Meshes, TransformNodes, 2 Skelette, Materialien,
+  Lichter, Kamera, 17 AnimationGroups, alle Kontrollpunkte
+- `editor/assets/materials/` — separate Material-Assets
+- `editor/src/characterController.ts` — Editor-Script, bereits am TransformNode **IK Controls** hinterlegt
+- `editor/src/rig.ts` — generierte TypeScript-Fassung des gemeinsamen Solvers
+- `editor/src/active-ragdoll.ts` — gemeinsamer Active-Ragdoll-Controller
+- `VIS_*` und `PHY_*` — gespeicherte Gelenkbäume und Physik-Proxies
+
+### Öffnen
+
+Nach der Installation der Root-Abhängigkeiten:
+
+```bash
+cd editor
+npm ci --ignore-scripts
+```
+
+Im Desktop-Editor **Import project** auswählen und `editor/project.bjseditor` öffnen.
+Das Projekt ist auf das öffentlich dokumentierte Editor-5-Format abgestimmt. Die einzelnen
+Objekte befinden sich schon in der Szene; der Controller erstellt keine Model-Meshes.
+
+Im Edit-Modus kannst du Meshes, Bones, Materialien und Ziele im Graph/Inspector bearbeiten.
+Der Controller ist als Script an **IK Controls** gebunden. Beim „Play current scene“
+soll der Script-Controller laufen; IK-Ziel anklicken und via Translate-Gizmo verschieben.
+Im Script-Inspector lassen sich Base clip / Godot state, Speed und IK-Gewichte einstellen.
+Standardmäßig wird die Bind-Pose mit vier aktiven Limb-IK-Ketten dargestellt; HeadLook und
+Hips sind deaktiviert, bis ihr Gewicht erhöht wird. Für reine Clip-Animation alle IK-Gewichte
+auf 0 setzen. Active Ragdoll ist im Editor-Play standardmäßig aktiviert; im Script-Inspector von **IK Controls** lassen sich Active Ragdoll, Pose tracking, Damping und Visual mix ändern. Der Controller verwendet die Havok-V2-Welt des Editors; ohne sie bleiben die Originalanimationen aktiv. Das detaillierte Replay-Panel ist bewusst die separate Browser-App (Abschnitt 1).
+„Play project as-is“ / `npm run dev` im editor-Ordner startet ebenfalls die Browser-App.
+
+**Wichtig:** Die native Editor-Szene (left-handed) und die Browser-Lab-Szene (right-handed)
+sind zwei gespeicherte Ausprägungen desselben Assets. Änderungen im nativen Editor werden
+nicht automatisch in die Browser-Szene übertragen. Der native Editor ist nicht in dieser
+Testumgebung installiert gewesen; Import, Vorschau und Play müssen auf deiner konkreten
+Editor-Version abschließend geprüft werden. Typcheck, Laden der gesplitteten Szene und
+Anwendung des echten Editor-Scripts inklusive Decorators, Start, Havok-Physics-Schritten,
+An/Aus und Stop wurden in Babylon NullEngine getestet.
+
+## 3. Rig / Architektur
+
+Original: `assets/character.glb` ist bytegenau dein
+`mimico_high_poly_animated.glb` aus der gelieferten Godot-ZIP.
+
+- 33 originale Mixamo-Joints, zwei Skin-Meshes (body und face), zwei Skeleton-Instanzen,
+  beide an dieselben TransformNodes gekoppelt.
+- Kein Neugewichten, keine künstlichen neuen Finger-Bones.
+- Vier analytische Two-Bone-IK-Ketten mit Endziel, Pole, Gewicht und maximalem Beugewinkel.
+- Über FK bleiben auch einzelne Kopf-, Wirbelsäulen-, Finger- und Fuß-Joints steuerbar.
+- Look-at als begrenzte Kopfrotation (maximal 60 Grad) und Becken-Positionssteuerung.
+- Unreachable Targets werden auf erreichbare Längen begrenzt; im Lab wird die Distanz angezeigt.
+- Vor jedem Auswerten wird die Ausgangspose / Clip-Pose neu aufgebaut. Dadurch
+  akkumulieren sich die IK/FK-Rotationen nicht unkontrolliert.
+- Keine vollständige anatomische Joint-Collision/Constraints, kein Full-Body-IK-Solver,
+  keine automatische Terrain-Fußplatzierung oder vollständige Gameplay-Physics-Simulation.
+  Für einen eigenständigen Fuß auf dem Boden Fuß-Target und Becken entsprechend setzen.
+
+### Godot-Zustände
+
+| PlayerActor3D-Zustand | In der GLB verwendeter Clip |
+| --- | --- |
+| idle | idle_02 |
+| walk | Walk |
+| run | running |
+| jump | jump |
+| fall | fall |
+| flying | flying |
+| taunt | taunt |
+| punch | punch |
+| stunned | stunned |
+
+Die übrigen acht GLB-Clips sind ebenfalls auswählbar. Der Godot AnimationTree,
+FSM-Übergänge (OneShot/BlendTree), Outline-Shader, Talking-Timer, Boxhandschuhe, Rucksack
+und Shield sind **noch nicht portiert**. Die fünf originalen Gesichter und die Körperfarbe
+sind in der Browser-UI manuell umstellbar.
+
+## 4. Replay-Vertrag für spätere Spielintegration
+
+`src/rig.mjs`: engine-unabhängige Steuerlogik mit injizierter Babylon-Math-API.
+`CharacterRig.evaluate(clip, seconds)` stellt die Pose aus Clip-Zeit und Overrides her.
+`CharacterRig.capture()` gibt die Pose zurück. `CharacterRig.apply(pose)` stellt sie her.
+
+Beispiel schematisch:
+```json
+{
+  "format": "scriptfighter.pose-replay/v1",
+  "tickRate": 60,
+  "joints": ["Head", "HeadTop_End", "..."],
+  "frames": [
+    {"tick": 0, "pose": [[0, 0, 0, 0, 0, 0, 1, 1, 1, 1]]}
+  ]
+}
+```
+
+Die reale Datei enthält pro Frame genau 33 Transform-Arrays in der Reihenfolge von
+`joints`. Arrayformat: `[px,py,pz,qx,qy,qz,qw,sx,sy,sz]`. Position und Rotation
+sind lokal im parent space; Quaternionen sind normalisiert, Skalierung positiv.
+Ticks sind ganzzahlig, strikt aufsteigend. Importvalidierung überprüft Schema, Rig,
+Grenzwerte und finite Zahlen. Der Parser akzeptiert maximal 36.001 Keys
+und maximal 600 Sekunden je Replay.
+
+Replays enthalten **nur visuelle Skeleton-Pose-Snapshots**, noch keine
+Spieler-Weltposition, Bewegungsgeschwindigkeit, Treffer, Eingaben, Face-/Farbänderungen
+oder Physik. Für Scriptfighter würde ich als nächsten Schritt die Actor-Root-Transformation,
+State-Events und feste Physics-Ticks separat serialisieren und die Pose als visuelle Ebene
+interpolieren. Die aufgezeichneten Posen sind unabhängig von der Render-FPS.
+
+## 5. Build und Tests
+
+```bash
+npm test
+npm run build:scene
+```
+
+`build:scene` regeneriert beide gespeicherten Szenen aus `assets/character.glb`;
+dies überschreibt die generierten Szenendateien, **einschließlich manueller Szenenedits**.
+Vor Ausführung bearbeitete Szenen sichern. Das native `editor/src/rig.ts` wird dabei aus
+`src/rig.mjs` neu erzeugt, `editor/src/active-ragdoll.ts` aus `src/active-ragdoll.mjs`; Änderungen an den gemeinsamen Solvern in `src/` vornehmen.
+
+Prüfstatus dieser Version (24.12.2026):
+- 14 automatisierte Node/Babylon NullEngine-Tests bestanden (inklusive Havok Active-Ragdoll
+  mit Original-Mimico, Source-Pose-Isolation, überlappendem Gameplay-Testkörper und
+  sauberem Abbau der Physik), einschließlich nativer Szenenstruktur,
+  Gelenk-/Skin-Links, Clip-Sampling, Two-Bone-IK (auch mit LH-Root), Reach-Clamping,
+  FK/Look-at/Hips und Replay-Im-/Export-Kompatibilität.
+- Chromium/WebGL2 praktisch geprüft: Auswahl und Pose-Änderung, Links-Hand-IK,
+  Scrubbing, zwei Keyframes, 63 Walk-Samples gebacken, JSON-Export/Import und Play/Pause,
+  Gesichtstextur-Wechsel. Neu: echter Havok-WASM-Start, Ragdoll An/Aus, Impuls, Walk
+  und Reset im Browser. Keine JS-Laufzeitfehler im Test.
+- Native TypeScript-Dateien mit tsc geprüft, keine Typfehler.
+- npm audit --omit=dev: 0 gemeldete Schwachstellen im Root und in editor/ zum Prüfzeitpunkt.
+  Keine Garantie für zukünftige Updates oder die externe Desktop-Editor-Installation.
+- Keine node_modules im ZIP; exakte Versions-Pins und package-lock.json sind enthalten.
+  Die Root-App hat 3 direkte Pakete (Babylon, Loader, Havok; + 1 transitive glTF-Typ-Bibliothek).
+  Der native Editor-Teil hat 4 direkte Pakete für Core, GUI/Addons und Editor-Tools.
+  Der Desktop-Editor kann seine Projektdependencies beim Import prüfen und aktualisieren.
+
+Offizielle Dokumentation für das Öffnen und Skripte:
+https://editor.babylonjs.com/documentation/basics/creating-project
+https://editor.babylonjs.com/documentation/basics/adding-scripts
+https://editor.babylonjs.com/documentation/basics/running-project
+
+### Hotfix 0.1.1: Babylon.js Editor Play
+Die acht Inspector-Einstellungen des Character Controllers werden im Script-Metadatenblock
+als `values` gespeichert. Der Fehler „No values found for script with key characterController.ts“
+wurde anhand der tatsächlichen `_applyScriptsForObject`-Funktion der installierten
+Editor-Tools 5.5.3 reproduzierbar behoben: Decorator-Anwendung, Controller-Start und
+zwei Update-Durchläufe wurden gemeinsam mit der geladenen nativen Szene in Babylon NullEngine
+geprüft. Ein echter Desktop-Play-Durchlauf auf macOS bleibt noch offen.
+
+### CPU-Benchmark Havok (0.2.0)
+
+```bash
+npm run benchmark:ragdoll
+```
+
+Messbeispiel aus Node NullEngine auf der Entwicklungsumgebung (60 Hz, jeweils
+120 Warmlauf- und 300 Messschritte): Zeit für alle Winkelservos, den gemeinsamen
+Physikschritt und alle visuellen Gelenk-Synchronisierungen. Keine GPU, keine
+zusätzlichen Skin-Meshes, kein sonstiges Gameplay und keine Pose-Evaluation in
+der Messung.
+
+| Figuren | Bodies inkl. Testboden | Median ms | P95 ms |
+| ---: | ---: | ---: | ---: |
+| 1 | 12 | 0.186 | 0.338 |
+| 2 | 23 | 0.307 | 0.550 |
+| 4 | 45 | 0.501 | 0.889 |
+| 8 | 89 | 0.952 | 1.104 |
+
+Das ist kein FPS-Versprechen: Browser, Geräte, Weltkollisionen und zusätzliche
+Spiel-Physics können abweichen. Für die spätere Integration: feste Ticks,
+lokale physikalische Darstellung unabhängig vom autoritativen Replay, Visual
+LOD für entfernte Figuren, explizite Masks und Profiling auf Zielgeräten.
+Visuelle Havok-Simulation ist nicht als bitgenaues Replay oder Netzwerk-Sync
+vorgesehen. Screenshot-genaue visuelle Replays benötigen zusätzlich gespeicherte
+VIS_-Posen. Schulter-, Hüft- und Wirbelsäulenlimits sind bewusst noch grob; unterschiedliche
+Animationen, Hände/Füße und Kontaktverhalten müssen im echten Spiel kalibriert werden.
+
+### Browser-UI-Fix 0.2.1
+
+Die direkte Mausbewegung eines inaktiven und bereits ausgewählten IK-Punkts,
+das automatische IK-Gewicht, die Zielabweichung, vier Ansichten, die elf
+Collider-Debug-Meshes, unveränderte Zielpose und weiterlaufende Havok-Schritte
+beim Ansichtswechsel wurden in Chromium/WebGL2 praktisch geprüft. IK-Koordinaten,
+Keyframes, Replay-Bake (63 Walk-Samples), Import/Export und Play/Pause wurden
+ebenfalls erneut geprüft. Alle neun automatisierten Node-Tests bestanden.
+Keine neuen npm-Abhängigkeiten; die native Editor-Szene und ihre Skripte wurden
+für dieses Browser-UI-Update nicht geändert.
+
+
+### Positionspriorität Hände/Füße (0.2.4)
+
+Im Inspector unter **Active Ragdoll** stehen zwei neue Regler:
+**Hand-Position 90 %**, **Fuß-Position 97 %**. Einstellbar von 0 bis 100 %.
+Bei 0 % entspricht die Positionsregelung der alten Version. Die Werte regeln
+sowohl die physikalische Positionsbindung als auch die abschließende visuelle IK.
+
+Vier Endpunktregler wenden begrenzte Havok-Impulse an den Handgelenken und
+Knöcheln der vorhandenen Körper an (einschließlich wirksamer Masse und
+Hebelarm). Die relative Priorität der Arm-/Bein-Winkelservos wird reduziert.
+Ein anschließender Two-Bone-IK-Pass führt die sichtbaren Hände/Füße näher an
+die Zielpose und nutzt die simulierte Beugerichtung der Ellenbogen/Knie.
+Die Knochenlängen bleiben konstant, unerreichbare Ziele werden begrenzt.
+Es entstehen keine weiteren Physikkörper oder Constraints. Das ursprüngliche
+Rig, die Layer-Isolation und die feste Kopfausrichtung bleiben unverändert.
+Je näher Neutralhaltung an 100 % ist, desto schwächer ist die Positionsbindung;
+im NBP-0g-Test ist sie aus.
+
+Der Inspector zeigt die mittlere Abweichung der zwei Hände bzw. zwei Füße in
+cm separat für Skin und rohe Havok-Endpunkte. Die Zielpose ist hier das
+originale IK-/Replay-Rig; die tatsächliche Spielphysik ist noch nicht integriert.
+Die Visual-IK korrigiert nur die Darstellung und kann von den Kollidern
+abweichen. Insbesondere bei abrupten Posesprüngen kann die rohe Physik
+größere Abweichungen zeigen. Das ist keine garantierte Kontakt-/Trefferposition.
+
+Gemessen mit Original-Mimico, echtem Havok, 60 Hz, 120 Warmlauf- und
+600 Messschritten in Walk/running mit Impulsen. Gleiche Testbedingungen,
+Regler 0/0 gegenüber 90/97:
+
+| Mittlere Positionsabweichung | Vorher | Neu |
+| --- | ---: | ---: |
+| Sichtbare Hände | 28,18 cm | 0,57 cm |
+| Sichtbare Füße | 32,68 cm | 0,24 cm |
+| Havok-Handgelenke | 27,33 cm | 2,79 cm |
+| Havok-Knöchel | 32,69 cm | 6,89 cm |
+
+`npm run benchmark:endpoints` wiederholt den Test. Maximalabweichungen
+bei Test-Posesprüngen: Skin ca. 7,6 cm Hände / 3,7 cm Füße, rohe Physik
+ca. 77 cm / 52 cm. Die neuen Tests prüfen die Verbesserung, unveränderte
+Quellpose, Knochenlängen und weiterhin bewegliche Zwischengelenke.
+Native Decorator-Einstellungen, Havok LH und Skript-Lebenszyklus geprüft;
+der macOS-Desktop-Editor selbst wurde nicht gestartet.
+
+CPU-Beispiel, gleicher NullEngine-Test wie 0.2.0, inkl. Endpunktregler + IK:
+1 Figur 0,360 ms Median / 0,508 ms P95; 8 Figuren 2,182 ms / 3,668 ms.
+Keine zusätzlichen Bodies. Nicht als FPS-Garantie zu verstehen.
+
+
+### 0.2.5 — Positions-Spielraum und Interaktion zweier Figuren
+
+Im normalen Character Lab stehen **Hand-Spielraum (2,5 cm)** und
+**Fuß-Spielraum (1,5 cm)** unter Active Ragdoll. Die Prioritäten 90 / 97 %
+bleiben bestehen. Der Positionsregler und die visuelle IK korrigieren nur die
+über die Toleranz hinausgehende Distanz. Die Winkeldämpfung und physikalischen
+Verbindungen bleiben aktiv. Die Werte sind ein weicher Toleranzbereich, keine
+harte Maximalabweichung. 0 cm stellt das Verhalten von 0.2.4 wieder her.
+Native Editor: Hand tolerance (cm) / Foot tolerance (cm) am Character Controller.
+
+Der neue Button **2-Figuren-Lab** im Browser öffnet
+http://127.0.0.1:5173/duet.html. Drücke **Abspielen**, oder setze **Annäherung**
+manuell auf 100 %. Mit Handhöhe und seitlichem Versatz kannst du die Kontaktpose
+ändern. Deaktiviere **Gegenseitige Havok-Kollision** zum direkten Vergleich.
+Die vier Ansichten Zielpose, Ragdoll, Vergleich und Collider ändern ausschließlich
+die Darstellung. Die Live-Statistik zählt echte Havok-Kollisionsmeldungen pro Tick
+und kumuliert; das sind keine einzigartigen Kontaktereignisse. Handabstände werden
+für die sichtbaren Gelenke und die rohen Havok-Gelenkpunkte getrennt gemessen.
+
+Die zweite Figur wird aus demselben Original-Mimico aufgebaut; beide haben
+eigene TransformNodes, IK-Ziele, Skeletons, Kollisionskörper und Constraints.
+Die vorhandene Mesh-Geometrie und Texturen werden geteilt. Die Testpose ist eine
+prozedurale, reproduzierbare Annäherung im gemeinsamen Raum; keine synchronisierte
+Gameplay-Simulation. Zur Illustration verwendet der Handkontakt die vorhandenen
+Unterarm-Capsules (keine separaten Handflächen-/Finger-Collider). Die Hand-Meshes
+können sich deshalb berühren oder überschneiden. Der kinematische Root folgt
+der Referenz; es gibt keine Fußgleit-/Schrittplanung für die Annäherung.
+
+| Gruppe | Membership | Collide Mask bei Kontakt an |
+| --- | ---: | ---: |
+| Figur A | 4 | 8 + 16 |
+| Figur B | 16 | 8 + 4 |
+| Visueller Boden | 8 | 4 + 16 |
+| Gameplay | 1 | 2 |
+
+Bei Kontakt aus haben A/B jeweils nur Mask 8, keine Selbstkollision. Ein
+gemeinsamer Havok-Boden; 22 Figurenkörper + 1 Boden, 18 Constraints.
+Die referenzierten Posen bleiben unverändert. Skalierung auf viele Figuren
+benötigt eine allgemeine Filter-/Gruppenstrategie; dies ist ein Zwei-Figuren-Beispiel.
+
+Code: `src/duet-rig.mjs` exportiert `createDuet(B,scene)`, die Methode
+`pose(approach,height,offset)` setzt die Referenzpose, `setContact(bool)`
+schaltet die Peer-Masks, `setTolerance(handMeters,footMeters)` passt den
+Spielraum an. `enable()` registriert feste Physikschritte; `dispose()` entfernt
+die zugehörigen Physikobjekte und Beobachter. Die Browser-Demo ist getrennt von
+der nativen Single-Character-Szene; der native Editor enthält die neuen
+Spielraumregler, nicht das separate Zwei-Figuren-Lab.
+
+Messungen: Walk/running 600 Messschritte bei 60 Hz. Sichtbare mittlere
+Abweichung mit Spielraum: 2,68 cm Hände / 1,45 cm Füße. Raw Havok:
+3,99 cm / 6,03 cm. Zwei-Figuren-Test: 244 echte Peer-Kontaktmeldungen in
+360 Schritten mit Kontakt an, 0 mit Kontakt aus, 244 nach Wieder-Einschalten.
+Der überlappende Gameplay-Testkörper und beide Referenzposen blieben unverändert.
+13 Node-Tests bestanden. Browser-WebGL-Test der beiden Figuren, Regler, Ansichten
+und Kollisionsschalter bestanden. Native TypeScript- und Decorator/Play-Smoke-Prüfung
+bestanden, macOS-Desktop-Editor selbst nicht gestartet. Keine neuen Abhängigkeiten.
+
+
+### 0.2.6 — Eigene Hand-Collider und sichtbare Kontaktanalyse
+
+Jede Hand erhält einen **dynamischen Havok-Capsule-Körper**, kalibriert vom
+Mixamo-Handgelenk bis HandIndex4 des vorhandenen Mimico-Modells. Radius
+6,5 cm, Masse 0,18 kg je Hand; ein begrenztes 6DoF-Handgelenk verbindet sie
+mit dem Unterarm. Die Handrotation kann physikalisch reagieren und bleibt
+außerhalb von Kontakten an die Referenzpose gebunden. Die Finger haben keine
+einzelnen Collider. Die Capsule ist eine bewusste geometrische Näherung.
+Alle bisherigen Gelenke, die Layer-Isolation und die Kopfbindung bleiben erhalten.
+
+Im Browser: **2-Figuren-Lab** → Bewegungsbeispiel auswählen:
+- **Hand an Hand:** beide Hände treffen aufeinander.
+- **Seitlicher Handkontakt:** eine Hand bewegt sich seitlich an die andere.
+- **Hand an Oberkörper:** eine Hand berührt den kosmetischen Rumpf-Collider.
+
+Mit **Abspielen** (0,25× / 0,5× / 1×) oder Annäherung manuell bis 100 % bewegen.
+Physik läuft bei pausiertem Abspielen weiter. **Physik anhalten** friert Havok ein;
+**+1 Tick** führt genau einen 60-Hz-Schritt aus. Die Schaltfläche **Hände** zoomt
+in den Kontaktbereich. Die Annäherungsbewegung ist ein prozeduraler Test
+mit kinematisch geführten Roots, noch keine Gang-/Schrittplanung.
+
+Die vier Ansichten:
+1. **Zielpose:** originales IK-/Animations-Rig (die autoritative Spiel-Physik
+   ist hier noch nicht eingebunden).
+2. **Ragdoll:** sichtbarer Skin nach Havok und Positions-IK.
+3. **Vergleich:** beide Skelette, tatsächliche Collider, Positionsmarkierungen
+   und Fehlerlinien am aktiven Handgelenk. Gelb = Soll, hellblau = rohes
+   Havok-Handgelenk, mint = Skin/IK.
+4. **Havok-Collider:** tatsächliche Körperformen ohne Skin und ohne sichtbare
+   Nachkorrektur. Die Hand-Capsules sind besonders hervorgehoben.
+
+Rote Punkte markieren echte Havok-Ereignispunkte und Linien ihre
+Kontaktnormalen (Länge proportional skaliert). Die Markierungen bleiben
+18 Physikticks sichtbar, um kurze Kontakte zu analysieren. Die Anzeige nennt
+das Collider-Paar, aktuelle/gespeicherte Peak-Impulse, Handabstände sowie
+Havok- und sichtbare Abweichung zur Zielpose je Figur. Kontaktmeldungen
+sind nicht eindeutige Kontaktanfänge, sondern enthalten Meldungen pro Tick.
+
+**Kontakt-Nachgiebigkeit** (im Duo standardmäßig 85 %, 0–100 %): nur echte
+Peer-Kontakte reduzieren kurz die Positions-/Rotationsbindung des getroffenen
+Arms. Die sichtbare IK bezieht die gemessene reale Handkörperposition ein
+und kehrt nach dem Kontakt mit kurzer Abklingzeit zur normalen Bindung zurück.
+Dies ist eine rein kosmetische Darstellung. Die unveränderten Referenzposen
+bestimmen weiterhin die Gameplay-Zielzustände. Beim Einzelfigur-Lab bleibt
+die ursprüngliche Positionspriorität standardmäßig unverändert. Bone-Lengths
+bleiben konstant, Handpositionen können bei Kollision über den Grundspielraum
+hinaus abweichen; keine garantierte Kontaktauflösung des Skin-Meshes.
+
+Test: 360 Schritte je Durchlauf mit identischer Annäherung. Hand an Hand:
+535 echte Peer-Meldungen an, 0 aus, 535 nach erneutem Aktivieren. Die mittlere
+Walk/Run-Skin-Abweichung ohne Peer-Kontakt beträgt 2,75 cm Hände / 1,45 cm
+Füße bei 60 Hz. Im stationären Handkontakt-Test stieg der sichtbare
+Handgelenkabstand von ca. 1,85 cm (Kollision aus) auf 13,27 cm (an).
+Seitlicher Kontakt: Hand/Hand. Oberkörper: Hand/Spine2 und Hand/Hips.
+Der Spielphysik-Testkörper wird nicht beeinflusst. 14 Node-Tests, Browser-
+WebGL-Test der drei Presets, vier Ansichten, Marker, Freeze/Einzelschritt,
+und native TypeScript-/Havok-LH-Play-Smoke-Prüfung bestanden. Der macOS-Editor
+selbst wurde nicht gestartet. Das Duo bleibt ein Browser-Lab.
+
+Jetzt 13 Figurenkörper und 11 Constraints pro Figur, 27 Bodies inkl. gemeinsamem
+Testboden für zwei. NullEngine-CPU-Benchmark ohne Peer-Kontakt und ohne Rendering:
+1 Figur 0,708 ms Median (P95 0,873 ms); 2 Figuren 1,171 ms (P95 1,447 ms);
+8 Figuren 2,825 ms (P95 5,835 ms). Kein FPS-Versprechen. Keine neue npm-Abhängigkeit.
+
+Der kleine Browser-Patch für 0.2.5 muss das große .babylon-Asset nicht
+ersetzen: `hand-proxy-data.mjs` wird aus den gespeicherten RH-Szenendaten
+generiert; `hand-proxies.mjs` fügt nur fehlende Hand-Proxies hinzu. Die
+vollständige native Editor-Szene enthält sie bereits als gespeicherte Nodes.

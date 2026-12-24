@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Scriptfighter | Character Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>Character Lab</span></div></div><div class="head-status"><span class="dot"></span><span id="status" role="status">Szene wird geladen…</span></div><div class="header-actions"><a class="button-link" href="/duet.html">2-Figuren-Lab</a><button id="reset">Pose zurücksetzen</button><button id="saveReplay" class="primary">Replay exportieren</button></div></header>
+<main>
+<aside class="left">
+<div class="panel-title">Steuerpunkte <span>IK</span></div>
+<div class="section target-section"><small class="muted">Punkt auswählen und in der 3D-Ansicht ziehen. IK wird dabei automatisch aktiv.</small><div id="targets" class="list"></div></div>
+<details class="section bone-section"><summary>Einzelne Bones (FK)</summary><input id="filter" placeholder="Bone suchen…" type="search"><div id="bones" class="list"></div></details>
+</aside>
+<section class="center">
+<div class="toolbar"><div class="tabs"><button class="active" id="clipMode">Pose bearbeiten</button><button id="replayMode">Replay</button></div><div class="view-actions"><button id="front" title="Vorderansicht">Front</button><button id="side" title="Seitenansicht">Seite</button><button id="orbit" title="Perspektive">3D</button></div></div>
+<div class="viewbar"><div class="view-tabs" role="group" aria-label="Darstellungsart"><button id="viewTarget" class="active" aria-pressed="true" title="Original-Skin mit Animations- und IK-Zielpose">Zielpose</button><button id="viewRagdoll" aria-pressed="false" title="Skin folgt aktiver Havok-Physik">Ragdoll</button><button id="viewCompare" aria-pressed="false" title="Physikalischer Skin und beide Skelette als Overlay">Vergleich</button><button id="viewColliders" aria-pressed="false" title="Tatsächliche Havok-Kollisionskörper">Collider</button></div><div class="sim-actions"><span id="viewStatus">Havok aus</span><button id="ragNbp" aria-pressed="false" title="NASA-inspirierte Neutralpose unter 0g testen · erneut klicken für Spielprofil">NBP 0g</button><button id="ragNudge" title="Kosmetischen Drehimpuls auf Rumpf und Arm geben" hidden>Wackeltest</button><label class="sim-toggle"><input id="ragEnabled" type="checkbox"> Simulation</label></div></div>
+<div class="viewport"><canvas id="canvas" tabindex="0" aria-label="3D Ansicht der Figur"></canvas><div class="overlay top-left"><span class="view-label" id="viewLabel">ZIELPOSE</span><span id="clipLabel">Bind pose</span></div><div class="overlay top-right"><label id="bonesOption"><input id="showBones" type="checkbox"> Skelett</label><label><input id="showTargets" type="checkbox" checked> IK-Punkte</label></div><div id="loading" class="loading">Lade gespeicherte Babylon-Szene…</div><div class="overlay legend" id="compareLegend" hidden><span><i class="legend-dot target-dot"></i>Ziel-Skelett</span><span><i class="legend-dot visual-dot"></i>Visuelles Skelett</span></div><div class="overlay bottom-left" id="viewHelp">Punkt ziehen = IK · Leere Fläche ziehen = Kamera · Mausrad = Zoom</div><div class="overlay bottom-right" id="fps">– FPS</div></div>
+<div class="timeline">
+<div class="timeline-top"><div><strong id="timelineTitle">Animation</strong><span id="frameLabel">00:00 · Tick 0</span></div><div class="transport"><button id="first" title="Zum Anfang">|◀</button><button id="prev" title="Ein Tick zurück">−1</button><button id="play" class="primary" aria-label="Wiedergabe starten">▶ Start</button><button id="next" title="Ein Tick weiter">+1</button><select id="speed" aria-label="Geschwindigkeit"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
+<div class="ruler"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><input id="seek" type="range" min="0" max="104" step="1" value="0" aria-label="Timeline abspielen"><div id="keyTrack" class="key-track"></div>
+<div class="timeline-bottom"><label><input id="loop" type="checkbox" checked> Loop</label><span id="duration">60 Ticks/s</span><div class="key-actions"><button id="addKey">Pose-Key setzen</button><button id="bake">Clip backen</button><button id="deleteKey" title="Key am aktuellen Tick löschen">Key löschen</button></div></div>
+</div>
+</section>
+<aside class="right">
+<div class="panel-title">Inspector <span id="selectionType">IK</span></div>
+<div class="section selection-panel"><div class="subhead">Ausgewählt</div><h2 id="selectedName">Linke Hand</h2><div id="inspector"></div></div>
+<div class="section"><div class="subhead">Animation</div><label for="clip">Clip / Zustand</label><select id="clip"></select><div class="row"><button id="snap" class="grow">Punkte an Pose</button><button id="zeroIK">IK lösen</button></div><small>Ein Clip-Wechsel löst bisherige IK-Ziele. Ziehe einen Punkt, um ihn wieder zu fixieren.</small></div>
+<div class="section ragdoll-panel"><div class="subhead">Active Ragdoll <span id="ragMode">AUS</span></div><small id="ragOffInfo">Simulation oben einschalten oder Ragdoll-Ansicht wählen.</small>
+<div id="ragSettings" hidden>
+<label for="ragHandPosition" class="row"><strong>Hand-Position</strong> <output id="ragHandPositionValue">90%</output></label><input id="ragHandPosition" type="range" min="0" max="1" step=".01" value=".9">
+<label for="ragFootPosition" class="row"><strong>Fuß-Position</strong> <output id="ragFootPositionValue">97%</output></label><input id="ragFootPosition" type="range" min="0" max="1" step=".01" value=".97">
+<label for="ragHandSlack" class="row">Hand-Spielraum <output id="ragHandSlackValue">2.5 cm</output></label><input id="ragHandSlack" type="range" min="0" max=".1" step=".005" value=".025">
+<label for="ragFootSlack" class="row">Fuß-Spielraum <output id="ragFootSlackValue">1.5 cm</output></label><input id="ragFootSlack" type="range" min="0" max=".1" step=".005" value=".015">
+<small>Höher = Hände und Füße folgen der Zielposition enger. Ellenbogen und Knie bleiben dynamisch. Im NBP-0g-Test wird die Positionsbindung ausgeblendet.</small>
+<label for="ragStiffness" class="row">Pose-Treue <output id="ragStiffnessValue">13</output></label><input id="ragStiffness" type="range" min="4" max="30" step="1" value="13">
+<label for="ragDamping" class="row">Dämpfung <output id="ragDampingValue">16</output></label><input id="ragDamping" type="range" min="4" max="28" step="1" value="16">
+<label for="ragNeutral" class="row">Neutralhaltung <output id="ragNeutralValue">15%</output></label><input id="ragNeutral" type="range" min="0" max="1" step=".05" value=".15">
+<label for="ragGravity" class="row">Visuelle Schwerkraft <output id="ragGravityValue">1.00 g</output></label><input id="ragGravity" type="range" min="0" max="1" step=".05" value="1">
+<small>NBP 0g: Entspannung unterhalb des Halses. Hals und Kopf bleiben 100 % an der Zielpose ausgerichtet.</small>
+<label for="ragBlend" class="row">Visual-Mix <output id="ragBlendValue">100%</output></label><input id="ragBlend" type="range" min="0" max="1" step=".05" value="1">
+<button id="ragReset" class="full">Physik an Zielpose setzen</button>
+<div class="rag-stats"><span>Physik + Pose</span><strong id="ragMs">– ms</strong><span>Ø Körper-Abweichung</span><strong id="ragError">–°</strong><span>Skin Hände / Füße</span><strong id="ragEndpointVisual">– / – cm</strong><span>Havok Hände / Füße</span><strong id="ragEndpointRaw">– / – cm</strong><span>Körper / Gelenke</span><strong id="ragBodies">13 / 11</strong><span>Hals &amp; Kopf</span><strong>Original</strong></div>
+<small>Ansichten oben wechseln, ohne die laufende Simulation zurückzusetzen. IK und Replay bleiben unverändert.</small>
+</div></div>
+
+<div class="section"><div class="subhead">Darstellung</div><div class="row"><label for="color">Körperfarbe</label><input type="color" id="color" value="#73bdf3"></div><label for="face">Gesicht</label><select id="face"><option>01</option><option>04</option><option>10</option><option>12</option><option>15</option></select></div>
+<div class="section"><div class="subhead">Replay <span id="keyCount">0 Keys</span></div><button id="loadReplay" class="full">Replay importieren</button><input id="replayFile" type="file" accept=".json,application/json" hidden><button id="clearReplay" class="full">Replay leeren</button><small>Pose-Snapshots mit 60 Ticks/s, lokal als JSON. Kein Netzwerk oder Game-Simulation nötig.</small></div>
+</aside>
+</main><footer><span>Babylon.js · Mixamo Rig</span><span id="info">Punkt ziehen, um IK zu aktivieren</span></footer>
+<script src="/node_modules/babylonjs/babylon.js"></script><script type="module" src="/src/main.mjs"></script>
+</body></html>

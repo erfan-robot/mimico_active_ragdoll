@@ -1,0 +1,10 @@
+Scriptfighter Character Lab 0.2.6 — Browser-Update für 0.2.5 Duet Lab
+Sichere eigene Änderungen. Entpacke die ZIP direkt in den vorhandenen Projektordner,
+überschreibe die vorhandenen Dateien. Die große Szene und das Modell bleiben unverändert.
+Neue Hand-Proxies werden bei Bedarf aus den originalen gespeicherten RH-Szenendaten ergänzt.
+Server stoppen (Strg+C), npm start erneut ausführen und Seite neu laden.
+Keine neuen Pakete nötig.
+2-Figuren-Lab: Hand an Hand, Seitlicher Handkontakt, Hand an Oberkörper.
+Annäherung auf 100 %, Kollision an/aus, Vergleich / Havok-Collider, rote Kontaktpunkte.
+Hände = Zoom, Physik anhalten und +1 Tick für Einzelschritte.
+Vollständiges Projekt verwenden, um die gespeicherten neuen Hand-Collider im nativen Editor zu öffnen.

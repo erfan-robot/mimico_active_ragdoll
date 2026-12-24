@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ESNext","module":"ESNext","moduleResolution":"bundler","allowSyntheticDefaultImports":true,"esModuleInterop":true,"noEmit":true,"isolatedModules":true,"experimentalDecorators":true,"skipLibCheck":true}}

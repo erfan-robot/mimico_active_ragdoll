@@ -8,3 +8,11 @@ vendor/
 *.log
 .DS_Store
 Thumbs.db
+
+# Character Lab editor-local files
+editor/node_modules/
+editor/public/
+editor/.cache/
+
+# Restored byte-identical scene (tracked as gzip to fit GitHub import limits)
+/assets/character-lab.babylon

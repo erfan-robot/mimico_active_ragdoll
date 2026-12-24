@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9c7-d382-7661-8b80-a0a258338cdd",
+  "ticketId": "01a2a9c7-d152-7b89-9eab-f5ee36b2dd47",
+  "body": "Imported full 0.2.6 and matching browser overlay. Preserved original assets including the byte-identical gzip-restored scene, and retained planning files. No gameplay logic changed.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:39:35.042Z"
+}
