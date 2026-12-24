@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d80d-7e84-9c63-5ae2900df8a3",
+  "number": 9,
+  "title": "Specify the minimal actor/host contract",
+  "kind": "task",
+  "description": "Inspect CharacterRig, ActiveVisualRagdoll and createDuet. Document a small versioned API: instantiate from scene/rig binding, set target pose or clip sample and external root, before/after fixed physics step, visual pose/diagnostics, set profile, reset/dispose. Define coordinate spaces, units, ownership, failure modes and host responsibility. Design only; no code or new dependencies.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [
+    "design-only",
+    "ready"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "Prevent game logic, global scene assumptions and engine-agnostic physics abstractions from leaking into the actor.",
+  "acceptance": [
+    {
+      "text": "Document host-owned root, source pose and physics scene versus actor-owned visual nodes/bodies",
+      "met": false
+    },
+    {
+      "text": "Define one concrete minimal lifecycle/API and 2-instance example with explicit time/units",
+      "met": false
+    },
+    {
+      "text": "Document non-goals and acceptance cases before implementation",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/rig.mjs",
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.005Z",
+  "updatedAt": "2026-12-24T21:34:13.005Z"
+}

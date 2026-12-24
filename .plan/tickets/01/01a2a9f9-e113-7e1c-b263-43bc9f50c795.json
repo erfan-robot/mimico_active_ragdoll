@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e113-7e1c-b263-43bc9f50c795",
+  "number": 26,
+  "title": "Owner visual quality review and preset decision",
+  "kind": "task",
+  "description": "Owner runs the browser showcase and compares default/grounded/playful. Agree acceptable feel and any remaining tuning; record choices, observed issues and small follow-up tickets. Do not mark complete without owner confirmation.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [
+    "owner-review",
+    "manual-gate"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-ded1-7b70-829a-dbd46357e4f0",
+  "why": "Animation taste and game art direction cannot be inferred solely from metrics.",
+  "acceptance": [
+    {
+      "text": "Owner reviews real browser on target device",
+      "met": false
+    },
+    {
+      "text": "Owner accepts the quality or identifies concrete tuning follow-ups",
+      "met": false
+    },
+    {
+      "text": "Chosen preset/default and remaining limitations recorded",
+      "met": false
+    }
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "refs": [
+    "README.md",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T21:34:15.315Z",
+  "updatedAt": "2026-12-24T21:34:15.315Z"
+}

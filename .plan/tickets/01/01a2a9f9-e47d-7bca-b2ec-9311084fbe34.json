@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e47d-7bca-b2ec-9311084fbe34",
+  "number": 32,
+  "title": "Future — Godot-native Active Ragdoll Actor",
+  "kind": "feature",
+  "description": "After Babylon Actor v1 is accepted, prepare a separate Godot-native actor project with analogous host-facing behavior but the Godot-specific animation, skeleton and physics APIs. Do not port Havok bodies/solver wholesale or require identical engine internals. No Godot implementation in this repository yet.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [
+    "future",
+    "godot",
+    "owner-decision"
+  ],
+  "properties": {},
+  "parentId": null,
+  "why": "Other Godot games should reuse actor behavior and configuration concepts with their engine's native capabilities.",
+  "acceptance": [
+    {
+      "text": "Owner confirms separate Godot project and target Godot version",
+      "met": false
+    },
+    {
+      "text": "Document parity at host contract, profile and fixture level, plus intentional engine-specific differences",
+      "met": false
+    },
+    {
+      "text": "Create a separate implementation roadmap after review",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:16.188Z",
+  "updatedAt": "2026-12-24T21:34:16.188Z"
+}

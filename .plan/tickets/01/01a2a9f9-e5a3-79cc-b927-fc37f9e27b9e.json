@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e5a3-79cc-b927-fc37f9e27b9e",
+  "number": 34,
+  "title": "Prepare separate Godot actor project plan",
+  "kind": "task",
+  "description": "After owner confirms target engine and scope, create a small standalone Godot actor roadmap with native implementation milestones and parity tests. Do not create a repository or start implementation without the later go-ahead.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [
+    "future",
+    "owner-decision"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-e47d-7bca-b2ec-9311084fbe34",
+  "why": "Keep this Babylon repo focused and let Godot evolve independently.",
+  "acceptance": [
+    {
+      "text": "Separate project structure and native-engine milestones proposed",
+      "met": false
+    },
+    {
+      "text": "Owner approves repository location and engine version",
+      "met": false
+    },
+    {
+      "text": "No engine-specific code mixed into Babylon actor",
+      "met": false
+    }
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:16.482Z",
+  "updatedAt": "2026-12-24T21:34:16.482Z"
+}

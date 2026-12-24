@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e362-7b89-9ef0-cd7ba61efe74",
+  "number": 30,
+  "title": "Profile multi-instance lifecycle and performance",
+  "kind": "task",
+  "description": "Measure actor creation/disposal and fixed-step visual simulation for 1, 2, 4 and 8 independent actors with existing benchmark tooling. Verify collision layer isolation and no retained observers/bodies. Record cost and optional scalable quality settings; avoid promises of device FPS.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-e1a9-7a2d-9800-af1debc94a95",
+  "why": "The reusable actor must not accumulate resources or make avoidable work for many remote characters.",
+  "acceptance": [
+    {
+      "text": "Repeatable measurements recorded for 1/2/4/8 and no residual bodies/observers after teardown",
+      "met": false
+    },
+    {
+      "text": "Headless actor playback and fixture regressions pass with selected default",
+      "met": false
+    },
+    {
+      "text": "Document limitations and potential quality/LOD strategy without premature optimization",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "tools/benchmark-ragdoll.mjs",
+    "tools/benchmark-endpoints.mjs",
+    "tests/ragdoll.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:15.906Z",
+  "updatedAt": "2026-12-24T21:34:15.906Z"
+}

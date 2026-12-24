@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e07d-7587-ab8d-dae59713e77e",
+  "number": 25,
+  "title": "Verify scripted contact scenarios and capture review checklist",
+  "kind": "task",
+  "description": "Run Deno unit/regression suites, browser lab smoke where supported and repeated fixture sequences. Record finite outputs, source isolation, recovery, contact on/off and known limitations with reproducible commands. Prepare a concise visual review checklist and links for owner.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-ded1-7b70-829a-dbd46357e4f0",
+  "why": "Do not mark animation quality done based only on numeric or headless tests.",
+  "acceptance": [
+    {
+      "text": "Automated checks documented with actual test results (not assumed browser rendering)",
+      "met": false
+    },
+    {
+      "text": "Checklist covers natural recovery, playful preset, visible receiving response, foot drift and visual clipping",
+      "met": false
+    },
+    {
+      "text": "Any blocked browser/device tests explicitly recorded",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "LOCAL-VERIFICATION.md",
+    "README.md",
+    "tests/duet.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:15.165Z",
+  "updatedAt": "2026-12-24T21:34:15.165Z"
+}

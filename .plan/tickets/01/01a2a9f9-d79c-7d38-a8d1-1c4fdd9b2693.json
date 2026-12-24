@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "number": 8,
+  "title": "M1 — Reusable actor foundation",
+  "kind": "feature",
+  "description": "Separate actor lifecycle and pose input from the Character Lab UI and fixed duet setup. Keep existing rig and native Havok.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [
+    "milestone",
+    "foundation"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Independent instances and a narrow host contract are prerequisites for realistic animation and integration.",
+  "acceptance": [
+    {
+      "text": "Actor contract documented and validated",
+      "met": false
+    },
+    {
+      "text": "Two independent instances with explicit binding, no model-specific globals",
+      "met": false
+    },
+    {
+      "text": "Host-driven target pose/root and explicit fixed-step lifecycle work without UI",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:12.892Z",
+  "updatedAt": "2026-12-24T21:34:12.892Z"
+}

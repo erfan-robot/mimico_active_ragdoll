@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d8fa-77ca-886d-2c2070fd95fc",
+  "number": 11,
+  "title": "Encapsulate fixed-step actor lifecycle",
+  "kind": "task",
+  "description": "Provide small actor wrapper around the existing ActiveVisualRagdoll. Host supplies scene, root and fixed-step orchestration. Make enable, reset, disable/dispose idempotent and avoid duplicate observers. Do not own host gameplay bodies.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "An actor must be safely reusable when spawning, despawning or resetting in a game scene.",
+  "acceptance": [
+    {
+      "text": "Two independently spawned actors can enable/reset/dispose repeatedly without residual bodies, constraints or observers",
+      "met": false
+    },
+    {
+      "text": "No shared gameplay or source pose is mutated",
+      "met": false
+    },
+    {
+      "text": "Existing regression suite and new lifecycle test pass",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.242Z",
+  "updatedAt": "2026-12-24T21:34:13.242Z"
+}

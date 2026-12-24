@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e236-7600-99c2-a4761aa74448",
+  "number": 28,
+  "title": "Expose a small reusable actor entry point and host example",
+  "kind": "task",
+  "description": "Package only the stable actor modules and config/type documentation from prior milestones. Provide a minimal Babylon scene host example which owns root/animation, clock and physics world and imports the actor. No game-specific code, global singleton or new dependencies. Keep existing lab using the same public API.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-e1a9-7a2d-9800-af1debc94a95",
+  "why": "Scriptfighter integration should require plugging in the actor, not copying a whole laboratory.",
+  "acceptance": [
+    {
+      "text": "Minimal independent host imports/creates, updates and disposes an actor using the documented interface",
+      "met": false
+    },
+    {
+      "text": "Lab and host sample use the same reusable entry point",
+      "met": false
+    },
+    {
+      "text": "Document asset/rig requirements and host/actor ownership boundaries",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/rig.mjs",
+    "src/active-ragdoll.mjs",
+    "README.md"
+  ],
+  "createdAt": "2026-12-24T21:34:15.606Z",
+  "updatedAt": "2026-12-24T21:34:15.606Z"
+}

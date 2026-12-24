@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e3e8-7591-9b17-e74522adc348",
+  "number": 31,
+  "title": "Write integration checklist and Babylon actor v1 release notes",
+  "kind": "task",
+  "description": "Document verified API, required assets, coordinate units, fixed step, animation/pose input, visual collision layers, contact diagnostics, presets, compatibility, limitations and Deno commands. Summarize acceptance against all milestones and record outstanding manual checks. No change to the actual Scriptfighter repo.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-e1a9-7a2d-9800-af1debc94a95",
+  "why": "The owner can integrate the actor into Scriptfighter later with predictable behavior and clear boundaries.",
+  "acceptance": [
+    {
+      "text": "README integration walkthrough and example reference verified against implemented code",
+      "met": false
+    },
+    {
+      "text": "Release checklist distinguishes tested versus untested and links evidence",
+      "met": false
+    },
+    {
+      "text": "All earlier milestone acceptance verified or explicitly blocked",
+      "met": false
+    },
+    {
+      "text": "no gameplay scope introduced",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "README.md",
+    "LOCAL-VERIFICATION.md",
+    "AGENTS.md"
+  ],
+  "createdAt": "2026-12-24T21:34:16.039Z",
+  "updatedAt": "2026-12-24T21:34:16.039Z"
+}

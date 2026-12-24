@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-de40-7dc4-b6e3-494c098048fb",
+  "number": 21,
+  "title": "Add grounded and playful visual reaction presets",
+  "kind": "task",
+  "description": "Provide two configurable presets using the same stable actor and contacts: subtle grounded motion and more exaggerated playful secondary motion. Avoid creating gameplay differences, bone scaling or unbounded motion. Let the host choose profile; head behavior defaults to existing lock unless separately reviewed.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "why": "The owner wants animations that can look funny and plausible, with a choice of style.",
+  "acceptance": [
+    {
+      "text": "Two named presets visibly differ at identical target/host input and contact traces",
+      "met": false
+    },
+    {
+      "text": "Both meet finite-pose, bounded response, bone-length and recovery tests",
+      "met": false
+    },
+    {
+      "text": "Expose profile parameters in the demo",
+      "met": false
+    },
+    {
+      "text": "document defaults and stylistic tradeoffs",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "duet.html",
+    "src/duet.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:14.591Z",
+  "updatedAt": "2026-12-24T21:34:14.591Z"
+}

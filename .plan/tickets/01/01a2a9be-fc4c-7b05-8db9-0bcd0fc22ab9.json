@@ -4,8 +4,8 @@
   "number": 4,
   "title": "Establish the initial reproducible project baseline",
   "kind": "task",
-  "description": "After RAG-3 is agreed, import the authorized project files or create the approved minimal structure. Record exact build/run steps and create focused verification tests before implementation work.",
-  "status": "in_planning",
+  "description": "Record the already imported Character Lab 0.2.6 baseline, Deno start/tests and evidence before incremental actor work.",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,18 +14,29 @@
   "acceptance": [
     {
       "text": "Approved source baseline present",
-      "met": false
+      "met": true
     },
     {
       "text": "Build/run steps documented",
-      "met": false
+      "met": true
     },
     {
       "text": "Initial verification evidence recorded",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T20:29:55.660Z",
-  "updatedAt": "2026-12-24T20:29:55.660Z"
+  "updatedAt": "2026-12-24T21:34:12.111Z",
+  "refs": [
+    "README.md",
+    "LOCAL-VERIFICATION.md",
+    "deno.json"
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "RAG-5 import and RAG-6 reproducible Deno entry points established the source baseline.",
+    "verifiedBy": "RAG-5 original scene/assets and RAG-6 scene HTTP 200 / 15 tests, documented in LOCAL-VERIFICATION.md. Actual Windows browser rendering remains owner verification."
+  },
+  "completedAt": "2026-12-24T21:34:12.111Z"
 }

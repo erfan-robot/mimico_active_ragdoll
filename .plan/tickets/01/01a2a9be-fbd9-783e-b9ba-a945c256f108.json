@@ -4,8 +4,8 @@
   "number": 3,
   "title": "Confirm active-ragdoll scope and existing baseline",
   "kind": "task",
-  "description": "The owner uploaded the current Scriptfighter Character Lab 0.2.6 prototype: Babylon.js/Havok browser lab, native editor scene and hand-contact/duet diagnostics. Initial baseline and target technology are now known; broader intended gameplay behavior, constraints and acceptance examples still need owner review.",
-  "status": "in_planning",
+  "description": "Owner clarified 24.12.2026: build a reusable visually driven Active Ragdoll Actor for Scriptfighter and other games, not the game itself. Babylon.js/Havok first; preserve reference animation, allow believable and playful secondary motion and actor/actor contacts; future Godot implementation is separate, with engine-native features. No gameplay rules, damage, AI, controls, network or match simulation in this library. Exact expressive tuning will require owner review of the visual demo.",
+  "status": "done",
   "priority": "high",
   "labels": [
     "owner-decision"
@@ -24,10 +24,16 @@
     },
     {
       "text": "Initial acceptance criteria and constraints reviewed",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T20:29:55.545Z",
-  "updatedAt": "2026-12-24T20:39:34.338Z"
+  "updatedAt": "2026-12-24T21:34:11.439Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Actor-only scope confirmed by owner; Babylon/Havok first, Godot later separate. Visual acceptance will be reviewed in its own milestone.",
+    "verifiedBy": "Owner message 2026-12-24 22:29 CET; existing Character Lab 0.2.6 baseline, README and RAG-6 verification."
+  },
+  "completedAt": "2026-12-24T21:34:11.439Z"
 }

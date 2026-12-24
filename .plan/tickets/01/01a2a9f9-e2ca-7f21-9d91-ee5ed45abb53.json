@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e2ca-7f21-9d91-ee5ed45abb53",
+  "number": 29,
+  "title": "Verify native Babylon Editor compatibility of actor integration",
+  "kind": "task",
+  "description": "Keep the editor scene and script interface working with the reusable actor and chosen profiles; preserve authored scene data and engine-native constraints. Run Deno editor:check and editor:smoke; document real desktop Play verification separately.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-e1a9-7a2d-9800-af1debc94a95",
+  "why": "Editor users should be able to author assets and animate without losing the browser actor contract.",
+  "acceptance": [
+    {
+      "text": "Editor typecheck and native smoke run successfully or precise external blocker documented",
+      "met": false
+    },
+    {
+      "text": "Preserve editor asset structure and expose selected profile through editor-friendly configuration",
+      "met": false
+    },
+    {
+      "text": "Host responsibilities and desktop Play verification instructions documented",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "editor/src/characterController.ts",
+    "editor/deno.json",
+    "editor/tests/native-play-smoke.ts"
+  ],
+  "createdAt": "2026-12-24T21:34:15.754Z",
+  "updatedAt": "2026-12-24T21:34:15.754Z"
+}

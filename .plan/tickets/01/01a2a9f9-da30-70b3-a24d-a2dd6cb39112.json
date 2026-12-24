@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-da30-70b3-a24d-a2dd6cb39112",
+  "number": 13,
+  "title": "M2 — Expressive and stable animation tracking",
+  "kind": "feature",
+  "description": "Improve the visual tracking quality without changing the underlying animation or gameplay state. Establish measured baselines and tune grounded/playful profiles.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [
+    "milestone",
+    "animation"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Fun, physically plausible secondary motion should not mean uncontrolled wobble or broken joints.",
+  "acceptance": [
+    {
+      "text": "Reproducible baseline measures and fixture",
+      "met": false
+    },
+    {
+      "text": "Bounded tunable tracking across limbs/torso with preserved defaults",
+      "met": false
+    },
+    {
+      "text": "Smooth transitions, hand/foot stabilization and recovery without bone-length or root drift",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:13.552Z",
+  "updatedAt": "2026-12-24T21:34:13.552Z"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-dcba-777c-97fe-2e17bfd0315d",
+  "number": 18,
+  "title": "Expose actor-scoped visual contact lifecycle",
+  "kind": "task",
+  "description": "Extract contact observations from the current duet callbacks into per-actor diagnostics: actor IDs, regions, point/normal if present, tick and bounded start/update/end or equivalent contact lifecycle. Avoid hardcoded A/B names. Distinguish repeated Havok callbacks from game events; do not generate game hits.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "why": "Visual response cannot depend on a global two-character callback or callback count.",
+  "acceptance": [
+    {
+      "text": "Independent contacts are correctly associated with both actor instances",
+      "met": false
+    },
+    {
+      "text": "Callbacks from the same continuing pair are coalesced for visual response and clear on reset/dispose",
+      "met": false
+    },
+    {
+      "text": "No contact with host gameplay layers and no health/hit logic",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/duet-rig.mjs",
+    "src/active-ragdoll.mjs",
+    "tests/duet.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:14.202Z",
+  "updatedAt": "2026-12-24T21:34:14.202Z"
+}

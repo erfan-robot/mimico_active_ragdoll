@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "number": 17,
+  "title": "M3 — Believable visual contact reactions",
+  "kind": "feature",
+  "description": "Expand the cosmetic contacts beyond the current minimal hand compliance into a readable whole-body visual response. The actor observes contacts or host visual cues, never decides game hits or damage.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [
+    "milestone",
+    "contacts"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Two animated robots should visibly respond to each other without transferring authority to Havok.",
+  "acceptance": [
+    {
+      "text": "Actor-scoped contact diagnostics and bounded local response",
+      "met": false
+    },
+    {
+      "text": "Visible torso and shoulder response with scripted regression cases",
+      "met": false
+    },
+    {
+      "text": "Contacts recover, remain stable and cannot affect host/gameplay physics",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:14.067Z",
+  "updatedAt": "2026-12-24T21:34:14.067Z"
+}

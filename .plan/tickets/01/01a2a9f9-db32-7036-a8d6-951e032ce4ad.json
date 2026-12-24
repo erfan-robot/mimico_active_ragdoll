@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-db32-7036-a8d6-951e032ce4ad",
+  "number": 15,
+  "title": "Expose bounded per-region tracking and stabilization",
+  "kind": "task",
+  "description": "Refactor tunable visual tracking profiles for torso, shoulder/arms and legs using existing servo, slack and endpoint IK. Preserve default head-lock and hand/foot weighting. Tune one region at a time; no new solver or gameplay colliders.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-da30-70b3-a24d-a2dd6cb39112",
+  "why": "Localized tracking allows more lively movement while preserving reach and actor stability.",
+  "acceptance": [
+    {
+      "text": "Profile values validated and bounded, with current defaults as a compatibility profile",
+      "met": false
+    },
+    {
+      "text": "Hand/foot stabilization and fixed bone lengths pass baseline tolerances",
+      "met": false
+    },
+    {
+      "text": "At least two visibly distinct profile levels can use the same target animation",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "tests/endpoints.test.mjs",
+    "tests/neutral.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.810Z",
+  "updatedAt": "2026-12-24T21:34:13.810Z"
+}

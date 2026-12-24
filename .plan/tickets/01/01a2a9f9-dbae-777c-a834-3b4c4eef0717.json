@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-dbae-777c-a834-3b4c4eef0717",
+  "number": 16,
+  "title": "Smooth pose transitions and visual recovery",
+  "kind": "task",
+  "description": "Add bounded interpolation of tracking weights and target changes across clips and reset/recovery; avoid abrupt visible snapping or long oscillations. Host root/target are unchanged; preserve head lock as default, not a gameplay requirement.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-da30-70b3-a24d-a2dd6cb39112",
+  "why": "Expressive animation only works when returning from motion cleanly.",
+  "acceptance": [
+    {
+      "text": "Fixed input sequence switches idle/walk/punch and recovers within documented baseline-derived tolerance",
+      "met": false
+    },
+    {
+      "text": "No cumulative offsets, non-finite poses or bone-length drift",
+      "met": false
+    },
+    {
+      "text": "Tests at supported fixed timestep and varying presentation frame cadence demonstrate invariant target processing",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/rig.mjs",
+    "src/active-ragdoll.mjs",
+    "tests/ragdoll.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.934Z",
+  "updatedAt": "2026-12-24T21:34:13.934Z"
+}

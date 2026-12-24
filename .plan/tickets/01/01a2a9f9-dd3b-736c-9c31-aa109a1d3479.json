@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-dd3b-736c-9c31-aa109a1d3479",
+  "number": 19,
+  "title": "Add localized receiving upper-body visual response",
+  "kind": "task",
+  "description": "Extend the existing contact compliance beyond source hand to receiving shoulder/torso visual regions, with bounded secondary motion and damped recovery. Use current visual bodies/constraints first; any extra body/constraint needs its own review. Keep locked head default and root/reference pose untouched.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "why": "The receiver currently has little visible reaction; body response makes the contact read naturally.",
+  "acceptance": [
+    {
+      "text": "Scripted hand-to-torso and arm-to-arm contact shows a measurable receiving torso/shoulder visual deviation compared with contact disabled",
+      "met": false
+    },
+    {
+      "text": "Recovery approaches target within baseline-derived tolerance without joint-length drift or invalid poses",
+      "met": false
+    },
+    {
+      "text": "Original pose, external root, locked head default and gameplay-layer isolation verified",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs",
+    "tests/duet.test.mjs",
+    "tests/neutral.test.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:14.331Z",
+  "updatedAt": "2026-12-24T21:34:14.331Z"
+}

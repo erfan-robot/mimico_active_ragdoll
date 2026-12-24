@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-e510-7476-b80f-fe1613d65d98",
+  "number": 33,
+  "title": "Compare Babylon actor contract with Godot-native capabilities",
+  "kind": "task",
+  "description": "When Babylon v1 is complete, review then-supported Godot skeleton/animation and native physics APIs. Map equivalent behavior, profile fields, ownership and diagnostics; identify differences and limitations. Design only, no code, no engine version assumed.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [
+    "design-only",
+    "future",
+    "owner-decision"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-e47d-7bca-b2ec-9311084fbe34",
+  "why": "Share concepts and verification cases, not backend-specific solver internals.",
+  "acceptance": [
+    {
+      "text": "Record capability mapping, intentional differences and target engine/version options",
+      "met": false
+    },
+    {
+      "text": "Identify which existing fixture/pose contracts can be reused",
+      "met": false
+    },
+    {
+      "text": "Owner reviews proposed scope before a separate Godot implementation",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T21:34:16.335Z",
+  "updatedAt": "2026-12-24T21:34:16.335Z"
+}

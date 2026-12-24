@@ -1,0 +1,19 @@
+# Active Ragdoll Actor v1 roadmap
+
+Owner clarification (24.12.2026): **the product is the reusable visual actor, not Scriptfighter itself**. Start with Babylon.js / Havok and the existing 0.2.6 Character Lab. The host owns gameplay, root transform, target pose/clip selection, fixed simulation clock, and authoritative collision/state. The actor owns its cosmetic visual bodies, constraints, response profiles and diagnostics. Keep visual contacts separate from gameplay; never compute hits, health, energy, controls, bots, scoring or networking here. Preserve Deno-only workflow, the native editor baseline and existing behavior until explicitly changed.
+
+| Milestone | Tickets | Exit condition |
+| --- | --- | --- |
+| M0 Baseline | RAG-1 to RAG-6 | Scope, imported baseline and Deno/Plantool verification complete |
+| M1 Reusable foundation | RAG-8: RAG-9–RAG-12 | Two independent host-driven actor instances with clean lifecycle |
+| M2 Animation tracking | RAG-13: RAG-14–RAG-16 | Stable tracking, measured baseline and smooth pose/recovery transitions |
+| M3 Visual contacts | RAG-17: RAG-18–RAG-21 | Receiving body visibly reacts; grounded/playful profiles; isolated bounded contacts |
+| M4 Visual showcase | RAG-22: RAG-23–RAG-26 | Actor-only demo and owner review of animation quality |
+| M5 Integratable release | RAG-27: RAG-28–RAG-31 | Reusable Babylon entry point, example, editor checks, multi-instance evidence and docs |
+| Future Godot | RAG-32: RAG-33–RAG-34 | Later separate engine-native project; design/owner gate only |
+
+Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. The immediate next action is RAG-9 (design contract only). The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
+
+## Verification
+
+Run the existing Deno tests and small focused additions. Use real browser observation for appearance; distinguish headless metrics from visual review. Compare identical host input traces with contact enabled/disabled and presets. Test no target-pose mutation, no gameplay-layer interactions, no bone-length/root drift, bounded recovery and cleanup. Performance is measured, not promised. Godot can later share behavioral contracts and fixtures, but may need different engine-specific implementation and constraints.

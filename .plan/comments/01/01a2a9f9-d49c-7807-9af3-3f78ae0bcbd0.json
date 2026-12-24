@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d49c-7807-9af3-3f78ae0bcbd0",
+  "ticketId": "01a2a9be-fc4c-7b05-8db9-0bcd0fc22ab9",
+  "body": "RAG-5 import and RAG-6 reproducible Deno entry points established the source baseline.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T21:34:12.124Z"
+}

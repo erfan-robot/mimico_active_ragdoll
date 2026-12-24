@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-dab2-77ba-b36c-b4ebfc070757",
+  "number": 14,
+  "title": "Create a baseline animation-quality fixture",
+  "kind": "task",
+  "description": "Use existing idle/walk/run/punch clips and bind pose to record fixed input sequences without touching original assets. Measure visible tracking, raw endpoint separation, per-joint error, bone lengths, invalid poses and recovery. Record baseline and reasonable acceptance tolerances before tuning.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-da30-70b3-a24d-a2dd6cb39112",
+  "why": "Choose thresholds from observable actor behavior rather than claiming visual improvement without evidence.",
+  "acceptance": [
+    {
+      "text": "Versioned small fixture with repeatable input, fixed tick count and baseline metrics",
+      "met": false
+    },
+    {
+      "text": "Track errors and finite outputs",
+      "met": false
+    },
+    {
+      "text": "preserve original target pose",
+      "met": false
+    },
+    {
+      "text": "Document which metrics are deterministic checks versus human visual review",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "tests/rig.test.mjs",
+    "tests/ragdoll.test.mjs",
+    "tools/benchmark-endpoints.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.681Z",
+  "updatedAt": "2026-12-24T21:34:13.681Z"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "number": 7,
+  "title": "Reusable Babylon.js Active Ragdoll Actor v1",
+  "kind": "feature",
+  "description": "Build an engine-native, reusable visual actor from Character Lab 0.2.6. A host supplies root transform and target animation/pose; the actor renders physically influenced motion, expressive response and contact visualization. Retain the authoritative source pose and host/game physics isolation. The browser lab is a test harness, not a game. No fighter inputs, combat state machine, damage/health, energy, AI, arena gameplay, network or deterministic Havok simulation.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [
+    "actor-only",
+    "babylon",
+    "roadmap"
+  ],
+  "properties": {},
+  "parentId": null,
+  "why": "Scriptfighter and future games should use the actor as a component, not inherit a prototype game.",
+  "acceptance": [
+    {
+      "text": "Reusable configurable Babylon/Havok actor with independent instances and lifecycle",
+      "met": false
+    },
+    {
+      "text": "Smooth, believable and playful animation response with stable defaults",
+      "met": false
+    },
+    {
+      "text": "Visible and bounded inter-actor contact reactions with target-pose and game-layer isolation",
+      "met": false
+    },
+    {
+      "text": "Owner-reviewed browser demonstration, automated evidence, documented integration example and editor compatibility",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "README.md",
+    "src/rig.mjs",
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs",
+    "LOCAL-VERIFICATION.md"
+  ],
+  "createdAt": "2026-12-24T21:34:12.771Z",
+  "updatedAt": "2026-12-24T21:34:12.771Z"
+}

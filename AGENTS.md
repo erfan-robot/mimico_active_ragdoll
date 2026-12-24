@@ -1,5 +1,6 @@
 # Working together on Mimico Active Ragdoll
 
+- Product scope (owner clarification 24.12.2026): standalone, reusable visual Active Ragdoll Actor for Babylon.js/Havok first. The host owns its game rules, movement/root, target animation/pose, simulation clock and authoritative collision/state. This repository does not implement Scriptfighter, health/damage, AI, controls, matchmaking or networking. The duo lab is an actor test harness. A later Godot-native actor is a separate project, gated on owner review. Read [ROADMAP.md](ROADMAP.md) and its versioned Plantool plan; do not broaden scope.
 - Use Deno 2 for project tooling. Use the pinned local Plantool via `deno task plan` for planning commands (no installation required); no required Node.js runtime. Use deno task start, test, build:scene and the other Deno tasks; do not reintroduce Node/npm CLI instructions.
 - Sync the current Git state, inspect the shared plan, and follow [WORKFLOW.md](WORKFLOW.md). Do not assume missing project requirements, target engine or a specific physics implementation.
 - Before any implementation, record the intended behavior, acceptance criteria, project boundaries, and source evidence. Keep decisions and open questions explicit. Work on one small ready leaf at a time; split larger tasks into bounded children.

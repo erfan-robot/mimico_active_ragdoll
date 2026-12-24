@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9f9-d9a5-7e93-8f43-dfe1403562f1",
+  "number": 12,
+  "title": "Support independent target clip and pose playback",
+  "kind": "task",
+  "description": "Allow each actor to receive an external target pose or sample a clip independently; replace the cloned actor's empty clips map with explicit instance binding. Keep animation source separate from visual Havok state. Accept external root motion without owning movement logic.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "why": "Today duet re-evaluates fixed Bind pose and hardcoded roots; actual game animation needs independent host-controlled targets.",
+  "acceptance": [
+    {
+      "text": "Actors can sample different existing clips and target poses at different times",
+      "met": false
+    },
+    {
+      "text": "Root supplied by the host is respected and reference pose/replay is unchanged by visual physics",
+      "met": false
+    },
+    {
+      "text": "Clip changes and reset are verified by a deterministic host-input trace",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/rig.mjs",
+    "src/duet-rig.mjs"
+  ],
+  "createdAt": "2026-12-24T21:34:13.413Z",
+  "updatedAt": "2026-12-24T21:34:13.413Z"
+}
