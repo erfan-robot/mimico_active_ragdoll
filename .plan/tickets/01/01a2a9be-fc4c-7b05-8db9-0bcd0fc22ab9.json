@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9be-fc4c-7b05-8db9-0bcd0fc22ab9",
+  "number": 4,
+  "title": "Establish the initial reproducible project baseline",
+  "kind": "task",
+  "description": "After RAG-3 is agreed, import the authorized project files or create the approved minimal structure. Record exact build/run steps and create focused verification tests before implementation work.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9be-f837-7b15-92ae-f884490829b3",
+  "why": "A known starting point makes incremental improvements measurable.",
+  "acceptance": [
+    {
+      "text": "Approved source baseline present",
+      "met": false
+    },
+    {
+      "text": "Build/run steps documented",
+      "met": false
+    },
+    {
+      "text": "Initial verification evidence recorded",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T20:29:55.660Z",
+  "updatedAt": "2026-12-24T20:29:55.660Z"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9be-f8a1-7cf2-a55b-baf85ce4a0d9",
+  "number": 2,
+  "title": "Initialize Deno-based Plantool planning",
+  "kind": "task",
+  "description": "Add pinned Plantool tasks, collaboration rules, and an initial project plan to the new repository.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9be-f837-7b15-92ae-f884490829b3",
+  "why": "Create a durable source of truth for the owner and coding agents.",
+  "acceptance": [
+    {
+      "text": "Plantool commands run under Deno",
+      "met": true
+    },
+    {
+      "text": "Project plan validates without warnings",
+      "met": true
+    },
+    {
+      "text": "Workflow and setup commands documented",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T20:29:54.721Z",
+  "updatedAt": "2026-12-24T20:29:55.415Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Created the initial Deno-first shared plan, README and workflow; no source prototype has been imported.",
+    "verifiedBy": "Plantool 0.1.3 ran under Deno 2.9.10; validate and check succeeded with zero warnings. Package already downloaded in the test environment."
+  },
+  "completedAt": "2026-12-24T20:29:55.415Z"
+}

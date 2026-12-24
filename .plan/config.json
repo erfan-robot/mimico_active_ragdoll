@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectId": "01a2a9be-f714-7334-a3fd-07b03d3f8abe",
+  "name": "Mimico Active Ragdoll",
+  "key": "RAG",
+  "statuses": [
+    "todo",
+    "in_planning",
+    "in_progress",
+    "done",
+    "cancelled"
+  ],
+  "properties": {},
+  "createdAt": "2026-12-24T20:29:54.326Z"
+}

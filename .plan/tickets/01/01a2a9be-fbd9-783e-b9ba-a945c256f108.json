@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9be-fbd9-783e-b9ba-a945c256f108",
+  "number": 3,
+  "title": "Confirm active-ragdoll scope and existing baseline",
+  "kind": "task",
+  "description": "Confirm whether there is an existing prototype to import or a new implementation to plan. Capture target engine/runtime, intended behavior, constraints, and initial acceptance examples with the project owner.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [
+    "owner-decision"
+  ],
+  "properties": {},
+  "parentId": "01a2a9be-f837-7b15-92ae-f884490829b3",
+  "why": "Architecture and implementation should be based on the actual desired project, not assumptions.",
+  "acceptance": [
+    {
+      "text": "Existing prototype or new-project starting point confirmed",
+      "met": false
+    },
+    {
+      "text": "Target engine/runtime and intended behavior recorded",
+      "met": false
+    },
+    {
+      "text": "Initial acceptance criteria and constraints reviewed",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-24T20:29:55.545Z",
+  "updatedAt": "2026-12-24T20:29:55.545Z"
+}

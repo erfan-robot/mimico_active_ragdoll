@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2a9be-fb67-7d2e-8e4c-ab78f01137ae",
+  "ticketId": "01a2a9be-f8a1-7cf2-a55b-baf85ce4a0d9",
+  "body": "Created the initial Deno-first shared plan, README and workflow; no source prototype has been imported.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T20:29:55.431Z"
+}
