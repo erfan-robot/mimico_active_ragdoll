@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa3c-7b90-7538-96c5-c6fca8e68136",
+  "ticketId": "01a2aa3c-7ad4-75c0-b750-10de013b13d1",
+  "body": "Actual authored metadata PHY_Head: sphere radius 0.4, visualFollower, link null; body animation follows current visual neck position and source rotation. Both kinematic heads are intentionally not mutually separating via a dynamic constraint. Existing RAG-52 isolation and current pinned-head behavior must be retained.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:47:00.241Z"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa3c-7ad4-75c0-b750-10de013b13d1",
+  "number": 53,
+  "title": "Investigate stable cosmetic head clearance without a dynamic head",
+  "kind": "task",
+  "description": "Owner observed that the large heads do not push apart in authored sparring. Current authored PHY_Head is a 0.4 m radius sphere with motion visualFollower and no dynamic link; Neck/Head world orientation is pinned to source, so two kinematic followers cannot physically repel each other. Investigate actual proxy fit against the visible head and a bounded cosmetic upper-body lean/neck-clearance response to overlap or contact, preferably reusing existing damped torso response. Keep head connected and the default head orientation lock intact; optional bounded head-rotation profile needs separate visual review. Never set the head to an unconstrained dynamic body or move PlayerBody/camera/authoritative collider. Do not rely on first-person hiding to resolve other visible characters; host can hide its own head as a presentation-only choice. Design/measurement only, implementation ticket after owner review if worthwhile.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [
+    "design-only",
+    "visual-contact",
+    "optional-head-profile"
+  ],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "why": "Reduce visible head interpenetration without bringing back detached or falling head instability. First-person may hide own head, but opponent and spectator views still benefit.",
+  "acceptance": [
+    {
+      "text": "Measure current visual head proxy fit and head-to-head overlap with a reproducible two-actor scene",
+      "met": false
+    },
+    {
+      "text": "Compare bounded visual upper-body/neck clearance versus preserving current pinned head and document limitations when host roots are too close",
+      "met": false
+    },
+    {
+      "text": "Proposed change preserves connected head, source head/camera and authoritative PlayerBody/collider, stable recovery and fixed bone lengths",
+      "met": false
+    },
+    {
+      "text": "Recommendation and focused acceptance tests for an optional implementation ticket recorded without changing runtime behavior",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs",
+    "ON-HIT-PREVIEW.md",
+    "ROADMAP.md"
+  ],
+  "createdAt": "2026-12-24T22:47:00.051Z",
+  "updatedAt": "2026-12-24T22:47:00.051Z"
+}
