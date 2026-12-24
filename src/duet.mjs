@@ -1,5 +1,6 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
-import {createDuet,SPARRING_DURATION} from "./duet-rig.mjs";
+import {createDuet,SPARRING_DURATION,AUTHORED_DURATION} from "./duet-rig.mjs";
+import {COMBAT_CLIP_URL} from "./combat-clips.mjs";
 import {worldPosition,shortestArc} from "./rig.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const engine=new B.Engine($("canvas"),true,{preserveDrawingBuffer:true,stencil:true});
@@ -10,7 +11,8 @@ const PRESETS={
   press:["Hand an Hand","Beide Hände treffen direkt aufeinander."],
   sweep:["Seitlicher Handkontakt","A führt eine Hand seitlich an Bs ausgestreckte Hand."],
   torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
-  sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."]
+  sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."],
+  authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."]
 };
 const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
 function material(name,color,alpha=1){
@@ -96,13 +98,19 @@ function updateOverlay(){
   }
 }
 function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";}
+const timelineDuration=()=>demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:0;
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
-  const sparring=state.preset==="sparring";
-  $("approachLabel").textContent=sparring?"Ablauf":"Annäherung";
-  $("approachValue").textContent=sparring?(state.approach*SPARRING_DURATION).toFixed(2)+" s":Math.round(state.approach*100)+" %";
-  $("sequenceInfo").hidden=!sparring;
+  const sparring=state.preset==="sparring",authored=state.preset==="authored",duration=timelineDuration();
+  $("approachLabel").textContent=duration?"Ablauf":"Annäherung";
+  $("approachValue").textContent=duration?(state.approach*duration).toFixed(2)+" s":Math.round(state.approach*100)+" %";
+  $("height").disabled=authored;
+  $("sequenceInfo").hidden=!duration;
+  if(authored){
+    const active=state.authored.actor;
+    $("sequenceInfo").textContent=active<0?"Ruhephase":(active?"B":"A")+" · Punching / "+(active?"A":"B")+" · Receive";
+  }
   if(sparring){
     const frame=state.sparring,who=frame.actor===0?"A":frame.actor===1?"B":null;
     $("sequenceInfo").textContent=who?who+" · "+(frame.hand==="LeftHand"?"links":"rechts")+" · "+(frame.gesture==="approach"?"Annäherung":frame.gesture==="contact example"?"Kontaktphase":"Rückkehr"):"Ruhephase";
@@ -136,12 +144,18 @@ async function init(){
   const hk=await Havok({locateFile:()=>"/node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm"});
   if(!scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk)))throw Error("Havok konnte nicht aktiviert werden.");
   scene.getPhysicsEngine().setTimeStep(1/60);scene.getPhysicsEngine().setSubTimeStep(1000/60);
-  demo=createDuet(B,scene);demo.enable();
+  demo=createDuet(B,scene);
+  const authoredOption=$("preset").querySelector('option[value="authored"]');
+  try{
+    const response=await fetch(COMBAT_CLIP_URL);if(!response.ok)throw Error("Clip HTTP "+response.status);
+    demo.setCombatClips(await response.json());authoredOption.disabled=false;
+  }catch(error){console.warn("Gelieferte Animationen konnten nicht geladen werden",error);authoredOption.textContent="Gelieferte Animationen · nicht verfügbar";}
+  demo.enable();
   const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
-  for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=demo.state.preset==="sparring"?SPARRING_DURATION*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
+  for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   $("preset").onchange=()=>{
     play(false);elapsed=0;demo.setPreset($("preset").value);$("approach").value=0;
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
@@ -158,9 +172,9 @@ async function init(){
   }
   $("freeze").onclick=()=>freeze(!frozen);
   $("step").onclick=()=>{if(frozen){
-    if(demo.state.preset==="sparring"){
-      elapsed=(elapsed+1/60)%SPARRING_DURATION;
-      $("approach").value=elapsed/SPARRING_DURATION;inputs();
+    if(timelineDuration()){
+      elapsed=(elapsed+1/60)%timelineDuration();
+      $("approach").value=elapsed/timelineDuration();inputs();
     }
     demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();updateStats();
   }};
@@ -175,7 +189,7 @@ async function init(){
     const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(playing){
       elapsed+=dt*Number($("speed").value);
-      if(demo.state.preset==="sparring")$("approach").value=(elapsed%SPARRING_DURATION)/SPARRING_DURATION;
+      if(timelineDuration())$("approach").value=(elapsed%timelineDuration())/timelineDuration();
       else {
         const t=elapsed%4.5,ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
         $("approach").value=t<1.6?ease(t/1.6):t<2.8?1:1-ease((t-2.8)/1.7);

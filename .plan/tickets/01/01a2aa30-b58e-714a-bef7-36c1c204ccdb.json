@@ -5,7 +5,7 @@
   "title": "Show supplied punch and receive clips together in the sparring lab",
   "kind": "task",
   "description": "Create a separate authored-animation sparring example that uses the tested retargeted clips for both independent visual actors, alternates roles and smoothly returns to the preview rest. Use real cosmetic Havok contact response and the existing compare/slow/step UI. Scripted visual host cue only, not game hit logic. Keep existing procedural examples and host ownership unchanged.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -18,15 +18,15 @@
   "acceptance": [
     {
       "text": "Both independent actors play the actual supplied animation data, with alternating authored roles and repeatable recovery",
-      "met": false
+      "met": true
     },
     {
       "text": "Actual cosmetic contact and receiving response measured or the limitation clearly exposed, with contact off keeping target animation unchanged",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno regression and startup checks pass, user has clear instructions for the authored example",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -38,10 +38,11 @@
     "docs/COMBAT-ANIMATION-INVENTORY.md"
   ],
   "createdAt": "2026-12-24T22:34:08.654Z",
-  "updatedAt": "2026-12-24T22:36:39.462Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T22:36:39.387Z",
-    "expiresAt": "2026-12-24T23:36:39.387Z"
-  }
+  "updatedAt": "2026-12-24T22:40:11.637Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Authored Punching/Receive clip showcase now available in duo lab; roles alternate and contact response reacts in real Havok. User can compare target/visual and speed controls. Existing examples unchanged.",
+    "verifiedBy": "Havok authored test: 122 peer callback reports on vs 0 off, both actors response, identical source animation traces, unchanged root/lengths and matching settled guard baseline. Deno full regression pass and HTTP 200 on clip data, JS and original scene. Interactive Windows appearance unverified."
+  },
+  "completedAt": "2026-12-24T22:40:11.637Z"
 }

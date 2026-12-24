@@ -604,3 +604,20 @@ kein Kampfsystem, keine Trefferwertung und keine Spielphysik-Auswirkungen.
 
 Die Sequenz ist ein wiederholbarer Bewegungstest, keine autonome
 Kampfsteuerung. Die statischen drei Kontaktbeispiele bleiben erhalten.
+
+### RAG-51 — Sparring mit gelieferten Originalanimationen
+
+Im **2-Figuren-Lab** unter Bewegungsbeispiel **Sparring · Gelieferte FBX-Animationen**
+auswählen und **Abspielen** drücken. Die beiden Figuren spielen die auf Mimico
+übertragenen Originalclips Punching und Receive Uppercut To The Face in
+wechselnden Rollen ab. Die Demo-Roots werden nur durch das Testskript
+positioniert; importierte Root-Translation bleibt deaktiviert. Die visuelle
+Havok-Simulation reagiert unabhängig auf echte kosmetische Berührungen.
+Der zusätzliche Oberkörper-Reaktionsregler bleibt steuerbar. Die
+Originalanimations-Ansicht und Vergleichsansicht helfen, die Zielbewegung
+und die physikalische Reaktion zu unterscheiden.
+
+Diese Vorschau verwendet 75 % Visual-Physics-Mix, damit die Originalbewegung
+gut erkennbar bleibt. Sie ist eine wiederholbare, inszenierte Actor-Sequenz,
+keine Spiel- oder Trefferlogik. Zeitlupe, Pausieren und Einzelschritt sind
+auch hier verfügbar. Die vorherigen prozeduralen Beispiele bleiben bestehen.

@@ -4,7 +4,7 @@ Owner clarification 24.12.2026 23:14: demonstrate a working, stable actor intera
 
 ## Ownership contract
 
-- **PlayerBody (host):** authoritative world position/rotation, movement, collision and source pose/animation, game hit decision and optional consequence such as temporary inability to act. Never move or apply cosmetic force to it from the ragdoll. The test lab uses a mock host body. The player body may still move because the host chooses to move it.
+- **PlayerBody (host):** authoritative world position/rotation, movement, its own native gameplay collider and source pose/animation, game hit decision and optional consequence such as temporary inability to act. Never move or apply cosmetic force to it from the ragdoll. The test lab uses a mock host body. The player body may still move because the host chooses to move it.
 - **Active Ragdoll (visual):** reads PlayerBody and current target pose; owns separate visual nodes, bodies, constraints, cosmetic animation/impulse, damping/slack and diagnostics. Collision isolation remains in force. Only changes the rendered robot; it does not calculate gameplay hits, damage, input lockout, scoring or match state.
 - **Reacquire current pose:** a cue is not a request to snap back to an old world position. Recovery follows the latest host root and target animation, even if they changed during the reaction.
 
@@ -15,6 +15,10 @@ See [docs/COMBAT-ANIMATION-INVENTORY.md](docs/COMBAT-ANIMATION-INVENTORY.md). RA
 ## Proposed laboratory cue (not a stable public game API yet)
 
 Host calls `actor.onHit({ id, region, directionWorld, intensity })` for exactly one visual actor. `id` uniquely identifies a host cue, reused IDs are ignored for that actor; `region` maps to existing robot visual rig regions (torso, left/right arm, left/right leg, head cue); `directionWorld` is a finite normalized visual reaction vector, not a calibrated physical force; `intensity` is a bounded artistic value 0..1. Region routing is explicit; the actor never infers an authoritative game hit from its collision callbacks. Unknown region, non-finite or invalid data is a no-op. The pinned head remains the default; head cue has documented bounded upper-body cosmetic fallback, not an impulse applied to a kinematic head. No health or damage fields. No external actions on the PlayerBody.
+
+## PlayerBody collider separation (owner clarification 23:38)
+
+RAG-52 is a strict priority gate: the PlayerBody's explicit host-owned collider is authoritative. The Active Ragdoll's proxies collide only within dedicated cosmetic layers and must not affect host body transforms, contacts or gameplay collision results. The lab displays the PlayerBody collider and the decorative visual collider layer independently. Visibility can later be set to OnHit-only in the preview UI; hiding visuals must never switch physics masks/bodies or other host behavior. Reuse existing layer separation (GAMEPLAY/GAMEPLAY_WORLD versus VISUAL and visual peer/world) and verify actual native Havok isolation. The host chooses real gameplay shapes, not this actor library.
 
 ## Reaction sequence (short, configurable visual timing)
 
@@ -33,6 +37,7 @@ Tests verify each receiver and region, no effect on other actor, input validatio
 
 - RAG-37 — priority host-driven OnHit preview
 - RAG-38 — PlayerBody mock and read-only following (ready first)
+- RAG-52 — authoritative PlayerBody collider isolation and independent debug views (after RAG-38, before RAG-39)
 - RAG-39 — validate and route the visual cue
 - RAG-47 — supplied-animation audit (done)
 - RAG-48 — retarget and verify the supplied Receive reaction clip (after RAG-39, before RAG-40)

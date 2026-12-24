@@ -95,3 +95,29 @@ scene and Havok WASM; option, response slider, speed and step controls
 present. Interactive browser visual feel on Windows was not observed in
 this environment. No assets, editor scripts, dependencies, game logic or
 gameplay-physics layers changed.
+
+## RAG-51 — Authored Punching + Receive actor showcase (2026-12-24)
+
+The original two owner-supplied FBX clips are now sampled on both Mimico
+reference rigs with alternating scripted roles. No imported root translation;
+the simple host controls staging separately. Existing cosmetic Havok collision
+masks, constraints, body counts and head-follow logic are unchanged. The
+authored mode uses 75% visual physics mix to retain readability of the authored
+animation. The actual PlayerBody collider work is a separate prioritized task.
+
+Real Deno 2.9.10 Babylon NullEngine/Havok test, same full sequence and rest:
+
+- 122 actual peer collision callback reports (not gameplay hits), both actors
+  reached full cosmetic response; contact disabled = zero callbacks and
+  zero response. The source animation trace was identical on/off.
+- Both actors swapped authored punch/receive roles. All source poses, local
+  joint positions and host roots remained unchanged through visual stepping.
+- After separated rest, both response envelopes returned to zero and visible
+  torso deviations matched the no-contact authored guard baseline (~15.54°).
+  This baseline tracking offset remains a known limitation; do not claim exact
+  visual pose reproduction. All scripted sparring and torso tests still pass.
+- deno task start HTTP 200 on duet page, authored clip JSON, both source
+  modules, exact original scene and Havok WASM; new selectable preview label
+  present. Interactive Windows/WebGL visual quality not observed here.
+
+Full suite: 20/20 Deno tests passed.

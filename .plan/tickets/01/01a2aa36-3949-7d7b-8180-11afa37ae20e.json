@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa36-3949-7d7b-8180-11afa37ae20e",
+  "number": 52,
+  "title": "Separate authoritative PlayerBody collider from cosmetic Ragdoll layers and debug views",
+  "kind": "task",
+  "description": "Owner requires a distinct engine-native PlayerBody collider as the authoritative collision representation, with host-defined shape and gameplay collision masks. Use dedicated gameplay/world layers for the mock host collider and visual-only ragdoll/world/peer layers for the Ragdoll bodies. Neither visual collider overlaps nor visual impulses or contact callbacks may affect gameplay state, transforms or masks. PlayerBody behavior remains host-owned. Show separate debug toggles for PlayerBody collider and cosmetic Ragdoll colliders, including both/none. Display visibility must not change actual bodies or masks; optionally show only during OnHit in the later test UI. No actual combat/game hit rules.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [
+    "priority-first",
+    "physics-isolation"
+  ],
+  "properties": {},
+  "parentId": "01a2aa21-0ba7-7e1c-9d21-438f4ce57674",
+  "why": "The game must trust the original collider system even if the Ragdoll is noisy, disabled or temporarily reacting. Debugging must make the separation obvious.",
+  "acceptance": [
+    {
+      "text": "Mock host has its own explicit working native collider and host collision configuration, separate from visual Ragdoll bodies",
+      "met": false
+    },
+    {
+      "text": "Real Havok tests compare host overlap/collision or movement with cosmetic ragdoll on/off and demonstrate identical host results and no cross-layer force",
+      "met": false
+    },
+    {
+      "text": "Independent PlayerBody and visual collider overlays reliably show/hide without changing native bodies, collision masks, or source pose",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "ON-HIT-PREVIEW.md",
+    "src/active-ragdoll.mjs",
+    "src/duet-rig.mjs",
+    "duet.html",
+    "tests/duet.test.mjs"
+  ],
+  "createdAt": "2026-12-24T22:40:10.057Z",
+  "updatedAt": "2026-12-24T22:40:10.057Z"
+}

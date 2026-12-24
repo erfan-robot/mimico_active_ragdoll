@@ -1,5 +1,6 @@
 import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
-import {ActiveVisualRagdoll,authorVisualRig,LAYERS} from "./active-ragdoll.mjs";
+import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
+import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -99,7 +100,18 @@ function cloneActor(B,scene,source,sourceMeshes,root){
   return {rig,meshes,root:cloneNode(root)};
 }
 
-export function createDuet(B,scene){
+export const AUTHORED_DURATION=5.4;
+export function authoredFrame(progress){
+  const time=clamp(progress,0,1)*AUTHORED_DURATION,beat=Math.floor(time/2.2);
+  if(beat>=2)return {actor:-1,punchTime:0,punchBlend:0,receiveTime:0,receiveBlend:0};
+  const t=time-beat*2.2;
+  const punchBlend=t<.10?ease01(t/.10):t<1?1:t<1.20?1-ease01((t-1)/.20):0;
+  const receiveTime=clamp(t-.35,0,1.2333333333333334);
+  const receiveBlend=t<.28?0:t<.46?ease01((t-.28)/.18):t<1.58?1:t<1.93?1-ease01((t-1.58)/.35):0;
+  return {actor:beat,punchTime:clamp(t,0,1),punchBlend,receiveTime,receiveBlend};
+}
+
+export function createDuet(B,scene,{combatData=null}={}){
   const rig=new CharacterRig(B,scene);
   const meshes=["body","face"].map(name=>scene.getMeshByName(name));
   const root=scene.getMeshByName("__root__");
@@ -122,9 +134,34 @@ export function createDuet(B,scene){
     });
     actor.ragdoll.contactCompliance=.85;
   }
-  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null};
+  let combatClips=null;
+  function setCombatClips(data){combatClips=validateCombatClips(data,rig.names);}
+  if(combatData)setCombatClips(combatData);
+  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null};
   function pose(approach=state.approach,height=state.height,offset=state.offset){
     state.approach=clamp(approach,0,1);state.height=clamp(height,.9,1.35);state.offset=clamp(offset,-.25,.25);
+    if(state.preset==="authored"){
+      if(!combatClips)throw Error("Combat preview clips not loaded");
+      state.sparring=null;
+      const frame=state.authored=authoredFrame(state.approach);
+      const guard=sampleCombatClip(B,combatClips.punch,0);
+      // The demo host stages both roots independently; no imported root motion,
+      // no game hit detection or hit timing decisions. The supplied clips
+      // drive the source rotations; existing Havok bodies supply visual lag.
+      for(const [index,a] of actors.entries()){
+        const sign=index?1:-1;
+        a.root.position.set(sign*(.54-.06*Math.max(frame.punchBlend,frame.receiveBlend)),0,index?state.offset:0);
+        a.root.rotationQuaternion=B.Quaternion.RotationAxis(B.Axis.Y,-sign*Math.PI/2);
+        a.rig.resetOffsets();a.rig.apply(a.rig.rest);
+        const isPunch=frame.actor===index,isReceive=frame.actor>=0&&!isPunch;
+        const motion=isPunch?sampleCombatClip(B,combatClips.punch,frame.punchTime):isReceive?sampleCombatClip(B,combatClips.receive,frame.receiveTime):guard;
+        const weight=isPunch?frame.punchBlend:isReceive?frame.receiveBlend:0;
+        applyCombatRotations(a.rig,guard.map((g,i)=>B.Quaternion.Slerp(g,motion[i],weight).normalize()));
+        a.hand="RightHand";a.ragdoll.syncHead();
+      }
+      return;
+    }
+    state.authored=null;
     if(state.preset==="sparring"){
       const frame=state.sparring=sparringFrame(state.approach);
       // The scripted demo host controls roots; each actor still owns independent
@@ -176,7 +213,7 @@ export function createDuet(B,scene){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring"].includes(preset))throw Error("Unknown contact preset");state.preset=preset;reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring","authored"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");state.preset=preset;for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   function enable({observers:automatic=true}={}){
@@ -238,7 +275,7 @@ export function createDuet(B,scene){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();enabled=false;
   }
-  return {actors,state,pose,setPreset,enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),
     handGap:()=>B.Vector3.Distance(...actors.map(a=>worldPosition(a.ragdoll.visual.get(a.hand)))),
