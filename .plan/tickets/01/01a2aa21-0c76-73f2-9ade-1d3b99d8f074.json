@@ -5,7 +5,7 @@
   "title": "Mock host PlayerBody and read-only ragdoll following",
   "kind": "task",
   "description": "Implement a minimal lab-only host PlayerBody representation using an explicit engine-native gameplay transform/body and its own host-defined primitive collider (mock capsule or equivalent) isolated from visual layer. Host supplies position/orientation and target pose. Actor root follows this input; visual body dynamics must never move or write back to the host. Add basic source-body diagnostics, a scripted body move and reset. RAG-52 implements separate debug views and comprehensive collision isolation evidence. Do not write a game controller.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -36,5 +36,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.326Z",
-  "updatedAt": "2026-12-24T22:40:10.627Z"
+  "updatedAt": "2026-12-24T22:52:31.690Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T22:52:31.621Z",
+    "expiresAt": "2026-12-24T23:52:31.621Z"
+  }
 }
