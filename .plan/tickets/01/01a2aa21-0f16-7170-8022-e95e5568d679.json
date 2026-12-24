@@ -5,7 +5,7 @@
   "title": "Coordinate temporary slack, reaction and smooth recovery",
   "kind": "task",
   "description": "Combine the short additive animation profile with the cosmetic cue impulse and a fixed-step reaction/recovery envelope. Briefly loosen tracking for the selected region/adjacent visual chain, then ease its original profile and pull the cosmetic rig back toward the current host target pose (never an obsolete starting world position). Coalesce bounded repeated cues, preserve locked head default, reset cleanly. Expose visual status only; host may choose its own control hold.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -37,5 +37,10 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T22:17:02.998Z",
-  "updatedAt": "2026-12-24T22:17:02.998Z"
+  "updatedAt": "2026-12-24T23:27:50.250Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T23:27:50.170Z",
+    "expiresAt": "2026-12-25T00:27:50.170Z"
+  }
 }
