@@ -4,8 +4,8 @@
   "number": 36,
   "title": "Preview: short contact and recovery showcase",
   "kind": "task",
-  "description": "Add a repeatable short-contact and release animation example to the existing duet test harness with current visual response control; expose a simple compare sequence and record owner-facing viewing instructions. No combat state machine or game logic. Reuse RAG-35 behavior rather than duplicating it.",
-  "status": "todo",
+  "description": "Owner requests two robots boxing against each other to see more expressive interaction. Add a repeatable, scripted sparring animation example to the existing duet actor test harness: alternating left/right animation gestures, approach/contact/separation and recovery with real cosmetic Havok contacts on both actors. Use existing RAG-35 response slider, pause, slow motion and fixed-step controls. No game rules, autonomous fighters, hit detection, score or damage.",
+  "status": "in_progress",
   "priority": "high",
   "labels": [
     "interaction-first",
@@ -26,6 +26,10 @@
     {
       "text": "Focused fixed-step test records contact/recovery and unchanged target pose",
       "met": false
+    },
+    {
+      "text": "In a repeated scripted trace each actor exhibits real peer contact and visible receiving response, with multiple animation gestures and no host state mutation",
+      "met": false
     }
   ],
   "size": "s",
@@ -37,5 +41,10 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T21:45:37.999Z",
-  "updatedAt": "2026-12-24T21:45:37.999Z"
+  "updatedAt": "2026-12-24T21:58:05.871Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-24T21:58:05.820Z",
+    "expiresAt": "2026-12-24T22:58:05.820Z"
+  }
 }
