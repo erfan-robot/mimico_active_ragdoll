@@ -5,7 +5,7 @@
   "title": "Separate authoritative PlayerBody collider from cosmetic Ragdoll layers and debug views",
   "kind": "task",
   "description": "Owner requires a distinct engine-native PlayerBody collider as the authoritative collision representation, with host-defined shape and gameplay collision masks. Use dedicated gameplay/world layers for the mock host collider and visual-only ragdoll/world/peer layers for the Ragdoll bodies. Neither visual collider overlaps nor visual impulses or contact callbacks may affect gameplay state, transforms or masks. PlayerBody behavior remains host-owned. Show separate debug toggles for PlayerBody collider and cosmetic Ragdoll colliders, including both/none. Display visibility must not change actual bodies or masks; optionally show only during OnHit in the later test UI. No actual combat/game hit rules.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -17,15 +17,15 @@
   "acceptance": [
     {
       "text": "Mock host has its own explicit working native collider and host collision configuration, separate from visual Ragdoll bodies",
-      "met": false
+      "met": true
     },
     {
       "text": "Real Havok tests compare host overlap/collision or movement with cosmetic ragdoll on/off and demonstrate identical host results and no cross-layer force",
-      "met": false
+      "met": true
     },
     {
       "text": "Independent PlayerBody and visual collider overlays reliably show/hide without changing native bodies, collision masks, or source pose",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -38,10 +38,11 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T22:40:10.057Z",
-  "updatedAt": "2026-12-24T22:55:38.787Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-24T22:55:38.709Z",
-    "expiresAt": "2026-12-24T23:55:38.709Z"
-  }
+  "updatedAt": "2026-12-24T22:58:22.720Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Mock native PlayerBody collider separate from cosmetic layers; authoritative witness native collision isolation verified. Independent render-only green host and blue/orange Ragdoll proxies in PlayerBody and authored sparring displays.",
+    "verifiedBy": "Havok witness 5 host contacts and identical trajectory with visual bodies on/off, max difference 0m, no cosmetic contact. Four overlay states do not change bodies/masks/source; lifecycle cleanup. 22 Deno tests, HTTP 200 on updated UI and source. Real Windows browser overlay appearance not yet reviewed; OnHit-only visibility remains later RAG-43."
+  },
+  "completedAt": "2026-12-24T22:58:22.720Z"
 }

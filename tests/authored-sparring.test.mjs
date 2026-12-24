@@ -13,7 +13,7 @@ Deno.test("authored Punching/Receive preview alternates actor roles and evaluate
   const demo=createDuet(B,scene,{combatData});demo.enable({observers:false});
   const pe=scene.getPhysicsEngine(),results=[],reference=[];
   for(const contacts of [true,false]){
-    demo.setPreset("authored");demo.setContact(contacts);demo.setTorsoResponse(1);demo.reset();
+    demo.setPreset("authored");assert.equal(demo.playerBodies.length,2);demo.setContact(contacts);demo.setTorsoResponse(1);demo.reset();
     const pairs=new Set(),roles=new Set(),responses=[0,0];
     let callbacks=0;
     for(let f=0;f<=Math.round(AUTHORED_DURATION*60)+90;f++){
@@ -25,7 +25,8 @@ Deno.test("authored Punching/Receive preview alternates actor roles and evaluate
       demo.beforeStep();pe._step(1/60);demo.afterStep();
       assert.deepEqual(demo.actors.map(x=>x.rig.capture()),source,"visual contact cannot modify source animation");
       for(const [i,a] of demo.actors.entries()){
-        assert.ok(a.root.position.equals(roots[i]));
+        assert.ok(B.Vector3.Distance(a.root.position,roots[i])<.000002);
+        assert.ok(B.Vector3.Distance(a.root.position,demo.playerBodies[i].node.position)<1e-6);
         for(const [key,ref] of a.rig.nodes){
           const vis=a.ragdoll.visual.get(key);assert.ok(vis.position.equals(ref.position));
           assert.ok(worldPosition(vis).asArray().every(Number.isFinite));

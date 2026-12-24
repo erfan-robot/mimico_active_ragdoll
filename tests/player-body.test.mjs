@@ -58,7 +58,8 @@ Deno.test("mock native PlayerBodies own independent transforms while cosmetic ri
   }
   assert.deepEqual(results[0],results[1],"contact on/off cannot affect host trajectory");
   demo.reset();assert.equal(demo.playerBodies.length,2);assert.equal(pe.getBodies().length,baselineCount+2);
-  demo.setPreset("authored");assert.equal(demo.playerBodies.length,0);assert.equal(pe.getBodies().length,baselineCount);
+  demo.setPreset("authored");assert.equal(demo.playerBodies.length,2);assert.equal(pe.getBodies().length,baselineCount+2);
+  demo.setPreset("sparring");assert.equal(demo.playerBodies.length,0);assert.equal(pe.getBodies().length,baselineCount);
   demo.setPreset("playerbody");assert.equal(pe.getBodies().length,baselineCount+2);
   demo.dispose();assert.equal(pe.getBodies().length,0);
   console.log("PlayerBody proof:",{steps,maxHostError,maxRootError});

@@ -136,6 +136,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     actor.ragdoll.contactCompliance=.85;
   }
   let playerBodies=[];
+  const hostMode=preset=>preset==="playerbody"||preset==="authored";
   function ensurePlayerBodies(){
     if(playerBodies.length)return;
     if(!scene.getPhysicsEngine())throw Error("PlayerBody preview requires native physics");
@@ -144,7 +145,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   function disposePlayerBodies(){for(const body of playerBodies)body.dispose();playerBodies=[];}
   function followPlayerBodies(){for(const [i,body] of playerBodies.entries())body.follow(actors[i].root);}
   function setPlayerBodyTransform(index,position,rotation){
-    if(state.preset!=="playerbody"||!playerBodies[index])throw Error("PlayerBody preview is not active");
+    if(!hostMode(state.preset)||!playerBodies[index])throw Error("PlayerBody preview is not active");
     playerBodies[index].setTransform(position,rotation);
     playerBodies[index].follow(actors[index].root);
   }
@@ -185,8 +186,9 @@ export function createDuet(B,scene,{combatData=null}={}){
       // drive the source rotations; existing Havok bodies supply visual lag.
       for(const [index,a] of actors.entries()){
         const sign=index?1:-1;
-        a.root.position.set(sign*(.54-.06*Math.max(frame.punchBlend,frame.receiveBlend)),0,index?state.offset:0);
-        a.root.rotationQuaternion=B.Quaternion.RotationAxis(B.Axis.Y,-sign*Math.PI/2);
+        setPlayerBodyTransform(index,
+          new B.Vector3(sign*(.54-.06*Math.max(frame.punchBlend,frame.receiveBlend)),0,index?state.offset:0),
+          B.Quaternion.RotationAxis(B.Axis.Y,-sign*Math.PI/2));
         a.rig.resetOffsets();a.rig.apply(a.rig.rest);
         const isPunch=frame.actor===index,isReceive=frame.actor>=0&&!isPunch;
         const motion=isPunch?sampleCombatClip(B,combatClips.punch,frame.punchTime):isReceive?sampleCombatClip(B,combatClips.receive,frame.receiveTime):guard;
@@ -248,7 +250,7 @@ export function createDuet(B,scene,{combatData=null}={}){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(preset!=="playerbody")disposePlayerBodies();state.preset=preset;if(preset==="playerbody")ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   function enable({observers:automatic=true}={}){
@@ -280,12 +282,12 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(automatic)observers=[scene.onBeforePhysicsObservable.add(beforeStep),scene.onAfterPhysicsObservable.add(afterStep)];
   }
   function beforeStep(){
-    if(state.preset==="playerbody")followPlayerBodies();
+    if(hostMode(state.preset))followPlayerBodies();
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
     state.recentContacts=state.recentContacts.filter(c=>--c.ttl>0);
     for(const a of actors)a.ragdoll.beforeStep();
   }
-  function afterStep(){if(state.preset==="playerbody")followPlayerBodies();for(const a of actors)a.ragdoll.afterStep();}
+  function afterStep(){if(hostMode(state.preset))followPlayerBodies();for(const a of actors)a.ragdoll.afterStep();}
   function clearContactStats(){state.stepContacts=0;state.pairEvents=0;state.lastPairs=[];state.lastImpulse=0;state.peakImpulse=0;state.recentContacts=[];state.lastPair="";}
   function setContact(on){
     state.contact=Boolean(on);clearContactStats();

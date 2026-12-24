@@ -638,3 +638,25 @@ Die Host-Bewegung kann abgespielt, gescrubbt oder schrittweise getestet
 werden. Contact an/aus beeinflusst die visuelle Bewegung, nicht die
 PlayerBody-Position. Bei Wechsel des Modus werden die zwei Mock-Bodies
 wieder entfernt. Separate native Collider-Debug-Ansichten folgen mit RAG-52.
+
+### RAG-52 — PlayerBody- und Ragdoll-Collider getrennt anzeigen
+
+Im **PlayerBody · Trennungstest** und im **Sparring · Gelieferte FBX-Animationen**
+sind jetzt zwei eigenständige native Mock-PlayerBodies mit Gameplay-Capsules
+vorhanden. Sie steuern die Actor-Roots; die kosmetischen Ragdoll-Capsules
+und der Kopf-Proxy haben separate Kollisionsmasken. Die ursprüngliche
+Autorität wird niemals aus den visuellen Körpern abgeleitet.
+
+Im Inspector unter **Collider-Debug** lassen sich zwei Mesh-Overlays
+unabhängig ein-/ausblenden:
+
+- **PlayerBody-Collider (grün)**: tatsächliche kinematische Host-Capsule.
+- **Ragdoll-Collider (blau/orange)**: echte kosmetische Havok-Proxy-Geometrien.
+
+Beide, nur eines oder keines anzeigen; auch die Zielpose, Ragdoll-, Vergleichs-
+und Collider-Ansichten bleiben verfügbar. Diese Debug-Meshes haben selbst
+keine PhysicsBody-Instanz und verändern keine Kollisionsmasken. Die Schaltfläche
+für gegenseitige Havok-Kollision betrifft weiterhin nur die kosmetischen
+Figuren, nicht das Gameplay. Der Host definiert spätere echte Spielform und
+Kollisionslogik; die Mock-Capsule ist ein nachweisbarer Test der Trennung,
+kein vollständiger Bewegungscontroller.

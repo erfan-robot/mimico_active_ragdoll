@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa46-e5a5-7bd3-a679-d200f8e6c8a5",
+  "ticketId": "01a2aa36-3949-7d7b-8180-11afa37ae20e",
+  "body": "Mock native PlayerBody collider separate from cosmetic layers; authoritative witness native collision isolation verified. Independent render-only green host and blue/orange Ragdoll proxies in PlayerBody and authored sparring displays.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:58:22.757Z"
+}

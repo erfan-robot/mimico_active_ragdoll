@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aa46-e300-71af-b328-49c959c4de09",
+  "ticketId": "01a2aa36-3949-7d7b-8180-11afa37ae20e",
+  "body": "Actual Havok native gameplay witness: 5 host contacts both visual ragdoll enabled/disabled, 0 cosmetic contacts, identical 180-step witness trajectory (max diff 0m), native bodies/masks/source unchanged through all 4 independent debug overlay combinations. Mock PlayerBody capsules now also present in authored sparring. 22 Deno tests. User can compare green vs blue/orange overlays.",
+  "author": "Dot",
+  "createdAt": "2026-12-24T22:58:22.080Z"
+}

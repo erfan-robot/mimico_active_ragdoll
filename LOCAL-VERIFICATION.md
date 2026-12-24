@@ -143,3 +143,32 @@ RAG-52 will add separate overlay visibility and native host contact
 comparison against actual gameplay world geometry.
 
 Full suite: 21/21 Deno tests passed.
+
+## RAG-52 — Native collider isolation and separate debug overlays (2026-12-24)
+
+Mock host capsules are now also used by the authored sparring example.
+Game-body and Ragdoll geometry render as independent green versus blue/orange
+debug overlays. Each viewer mode can display both, either or neither; toggling
+only render-only meshes does not add/remove physics bodies, change masks or
+source poses, and changing lab modes disposes the host overlays/body objects.
+
+Real Havok NullEngine test: host capsule A moved through a dynamic
+gameplay-world witness along the same 180 fixed-step trajectory with all
+cosmetic ragdoll bodies enabled and then disabled. Both runs emitted exactly
+5 native gameplay contact callbacks (none from cosmetic bodies). The witness
+displacement and final position [2.07920265, 0.83999997, ~0] m were identical;
+maximum trajectory difference 0 m in this fixture. Cosmetic nudge and debug
+visibility changes did not affect the gameplay result. This proves native
+host collider isolation in the mock, not real Scriptfighter movement or
+gameplay collision rules.
+
+Independent render-only debug meshes verified: 2 host and 26 visual
+colliders, all four visibility combinations, unchanged masks/body count/
+source pose, and cleanup. Existing authored clip preview test still passes
+with both host collider capsules present. HTTP 200 on updated duo page,
+new debug source, host source, authored animation clip and exact original
+scene; controls present. Interactive Windows visual overlay inspection
+remains unverified. Only visibility changes are implemented; potential
+OnHit-only visibility is a later presentation choice in RAG-43.
+
+Full suite: 22/22 Deno tests passed.
