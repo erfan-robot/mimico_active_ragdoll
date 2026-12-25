@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aca0-9fc8-7037-a1de-a2117eea0ff1",
+  "number": 75,
+  "title": "Three-channel collider architecture and host hitbox-to-ragdoll bridge",
+  "kind": "feature",
+  "description": "Owner clarification 25.12.2026 10:54: distinct PlayerBody movement collider (prevents bodies intersecting), segmented PlayerBody hitbox collider set (host-authoritative query-only, active for explicit animation/attack windows), and cosmetic Ragdoll hit/physics colliders. Host detects region/contact point and submits explicit bounded visual OnHit cue/impulse to actor. Each collider set has an independent debug visibility toggle, not simulation activation. Keep reusable actor game-agnostic: only a minimal scripted host adapter/test harness, no fighting-game rules, damage, scoring, AI or networking.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Separate movement, authoritative hit queries and visual response so cosmetic physics never changes actual game results.",
+  "acceptance": [
+    {
+      "text": "All three layers have independently verified ownership/masks and no unintended physical interactions",
+      "met": false
+    },
+    {
+      "text": "Host-triggered query produces one validated region/point/direction OnHit cue to the correct visual actor",
+      "met": false
+    },
+    {
+      "text": "Three debug overlays toggle independently without changing query or physics state",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "refs": [
+    "docs/COLLIDER-LAYERS.md",
+    "ON-HIT-PREVIEW.md",
+    "docs/ACTOR-CONTRACT.md"
+  ],
+  "createdAt": "2026-12-25T09:55:37.543Z",
+  "updatedAt": "2026-12-25T09:55:37.543Z"
+}

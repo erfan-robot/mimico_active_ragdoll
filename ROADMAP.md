@@ -57,3 +57,15 @@ the scenario with more varied supplied motions. Preserve existing
 test modes, PlayerBody authority and head stability. The independent
 Actor API cleanup RAG-10/11/12/46 and validated replay import RAG-63/64/65
 continue after useful visual preview evidence.
+
+## Three collider channels — owner clarification (25.12.2026 10:54)
+
+RAG-75 (high priority) adds the complete movement / segmented host hitbox /
+cosmetic Ragdoll separation. RAG-52 implements the previous two-layer
+baseline, RAG-39/41 validate and consume explicit visual cues. RAG-46
+consolidates those cues in the component; RAG-76/77 then verify movement
+body separation and build the query-only hitbox rig; RAG-78 bridges
+host-triggered active-window queries to the actor's visual OnHit,
+RAG-79 exposes all three overlays independently in collapsed Debug.
+The actual fighting game remains outside this repository.
+See [COLLIDER-LAYERS.md](docs/COLLIDER-LAYERS.md).

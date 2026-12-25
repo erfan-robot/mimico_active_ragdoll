@@ -52,3 +52,12 @@ Tests verify each receiver and region, no effect on other actor, input validatio
 - RAG-46 — consolidate verified preview later, after M1 extraction and asset catalog (before M2)
 
 No general game systems, no Godot implementation, no asset recreation. Small direct fixes are preferred; preserve all invariants and test evidence despite deferred cleanup.
+
+## Owner clarification — three collider channels (25.12.2026 10:54)
+
+The existing two-layer collider isolation remains valid. RAG-75–79 add
+the missing host-owned segmented query hitbox rig, explicit activation
+windows and contact-to-visual cue bridge, plus independent show/hide
+controls for all three layers. The mock host demonstrates authoritative
+queries; the reusable visual actor still never decides game hits or
+writes gameplay movement. See [COLLIDER-LAYERS.md](docs/COLLIDER-LAYERS.md).

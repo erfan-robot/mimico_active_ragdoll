@@ -4,7 +4,7 @@
   "number": 7,
   "title": "Reusable Babylon.js Active Ragdoll Actor v1",
   "kind": "feature",
-  "description": "Build an engine-native, reusable visual actor from Character Lab 0.2.6. A host supplies root transform and target animation/pose; the actor renders physically influenced motion, expressive response and contact visualization. Retain the authoritative source pose and host/game physics isolation. The browser lab is a test harness, not a game. No fighter inputs, combat state machine, damage/health, energy, AI, arena gameplay, network or deterministic Havok simulation.",
+  "description": "Build an engine-native, reusable visual actor from Character Lab 0.2.6. A host supplies root transform and target animation/pose; the actor renders physically influenced motion, expressive response and contact visualization. Retain the authoritative source pose and host/game physics isolation. The browser lab is a test harness, not a game. No fighter inputs, combat state machine, damage/health, energy, AI, arena gameplay, network or deterministic Havok simulation. Owner clarification 25.12.2026: the demo may include a minimal scripted host-owned movement collider and segmented hitbox query adapter with explicit activation windows and regional OnHit forwarding (RAG-75–79). The reusable visual actor still never detects authoritative game hits, owns movement or implements combat rules.",
   "status": "todo",
   "priority": "high",
   "labels": [
@@ -46,5 +46,5 @@
     "LOCAL-VERIFICATION.md"
   ],
   "createdAt": "2026-12-24T21:34:12.771Z",
-  "updatedAt": "2026-12-25T02:12:18.908Z"
+  "updatedAt": "2026-12-25T09:56:33.254Z"
 }

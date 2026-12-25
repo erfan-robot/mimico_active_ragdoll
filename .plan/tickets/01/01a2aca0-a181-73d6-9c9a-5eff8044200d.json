@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aca0-a181-73d6-9c9a-5eff8044200d",
+  "number": 76,
+  "title": "Verify host-owned PlayerBody movement collider prevents interpenetration",
+  "kind": "task",
+  "description": "Retain the authoritative capsule/shape as the only movement collider, isolated from hitbox and ragdoll layers. In the scripted lab host, demonstrate body-body and scene/world movement separation with two mock PlayerBodies; if animated shapes do not resolve overlap natively, host owns any bounded movement-constraint or query policy. Never derive authoritative movement from the visual ragdoll or implement a game controller.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aca0-9fc8-7037-a1de-a2117eea0ff1",
+  "why": "Existing RAG-52 separates visual and gameplay; current mock mask includes only gameplay world, so actual body-body nonpenetration still needs a witness.",
+  "acceptance": [
+    {
+      "text": "Two host movement bodies cannot pass through each other in the chosen lab host movement test",
+      "met": false
+    },
+    {
+      "text": "Prove visual peer contacts or query hitbox visibility cannot change host movement result",
+      "met": false
+    },
+    {
+      "text": "Existing fixed-step and PlayerBody transform invariants preserved",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "docs/COLLIDER-LAYERS.md",
+    "src/lab-player-body.mjs",
+    "src/active-ragdoll.mjs"
+  ],
+  "createdAt": "2026-12-25T09:55:37.984Z",
+  "updatedAt": "2026-12-25T09:55:37.984Z"
+}
