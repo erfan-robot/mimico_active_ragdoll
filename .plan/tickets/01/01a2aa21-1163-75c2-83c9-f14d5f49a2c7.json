@@ -5,7 +5,7 @@
   "title": "Cleanup and consolidate accepted OnHit preview into reusable actor",
   "kind": "task",
   "description": "After the owner accepts the OnHit preview and M1 actor/host lifecycle/pose extraction is complete, consolidate lab-local cue handling, regional animation profiles, impulse and recovery into the reusable visual actor contract. Keep the demo a consuming host, preserve the verified response and tests. Defer broad cleanup until this point.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [
     "cleanup-later"
@@ -39,5 +39,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T22:17:03.587Z",
-  "updatedAt": "2026-12-24T22:25:11.841Z"
+  "updatedAt": "2026-12-25T10:15:11.308Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T10:15:11.159Z",
+    "expiresAt": "2026-12-25T11:15:11.159Z"
+  }
 }
