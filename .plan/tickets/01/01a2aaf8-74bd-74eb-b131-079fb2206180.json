@@ -5,7 +5,7 @@
   "title": "Expand the interaction preview with the complete supplied motion catalog",
   "kind": "task",
   "description": "After the first lively local choreography and all remaining supplied FBX rotations are ready, add varied authored motion pairings and transitions to a small interaction replay fixture. Mix available original punch, block, response and movement clips as visual authored animation targets. Use explicit host timing and cue events only; no automatic game decisions. Keep existing modes and independent root authority, publish as a playable test scenario with transparent source clip names, pause/slow/step/reset.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -35,5 +35,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:12:19.261Z",
-  "updatedAt": "2026-12-25T02:12:19.261Z"
+  "updatedAt": "2026-12-25T08:12:37.809Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T08:12:37.680Z",
+    "expiresAt": "2026-12-25T09:12:37.680Z"
+  }
 }
