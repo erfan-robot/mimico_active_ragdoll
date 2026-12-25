@@ -5,7 +5,7 @@
   "title": "Type visual OnHit impulse and regional reaction helpers",
   "kind": "task",
   "description": "Canonical typed bounded cue-to-visual impulse, reaction animation envelope and pure head-clearance profile. Keep lab-only sphere query separate, preserve existing response constants.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,11 +14,25 @@
   "acceptance": [
     {
       "text": "Bounded impulse, regional animation, head clearance and source isolation pass",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:13.011Z",
-  "updatedAt": "2026-12-25T13:39:13.011Z"
+  "updatedAt": "2026-12-25T15:32:24.310Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "RAG91 typed visual response helpers, priority reordered with owner's request to fix and merge independently. RAG91 depends on already completed typed profiles RAG87; RAG92 retains both RAG90 and RAG91 prerequisites. Original agent improvements retained; follow-up fixed invalid joint index and incomplete nonlinked/follower proxy rejection, added regression tests.",
+    "verifiedBy": "Deno 2.9.10: 69 tests passed incl actor strict typecheck; 6 focused tests; all six independently reproduced review cases fixed; 3618 valid region/time/intensity samples exactly equivalent to original main; 62 runtime-file web build; plan validate/check.",
+    "changedFiles": [
+      "src/actor/visual-hit-animation.ts",
+      "src/actor/visual-hit-impulse.ts",
+      "src/actor/head-clearance-profile.ts",
+      "src/actor/rotation-catalog.ts",
+      "tests/visual-hit-sampling.test.mjs",
+      "tests/visual-hit-impulse-guards.test.mjs"
+    ]
+  },
+  "completedAt": "2026-12-25T15:32:24.310Z"
 }

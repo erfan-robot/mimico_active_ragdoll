@@ -1,8 +1,8 @@
 import {clamp} from "./rig.mjs";
 import {ActiveVisualRagdoll,setWorldRotation} from "./active-ragdoll.mjs";
-import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
-import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
-import {HEAD_CLEARANCE_PROFILE} from "./head-clearance.mjs";
+import {createVisualImpulseGate} from "./actor/visual-hit-impulse.mjs";
+import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./actor/visual-hit-animation.mjs";
+import {HEAD_CLEARANCE_PROFILE} from "./actor/head-clearance-profile.mjs";
 import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 
 // Shared actor-only visual response. No gameplay hit detection, host body
