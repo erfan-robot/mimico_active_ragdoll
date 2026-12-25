@@ -5,7 +5,7 @@
   "title": "Verify host-owned PlayerBody movement collider prevents interpenetration",
   "kind": "task",
   "description": "Retain the authoritative capsule/shape as the only movement collider, isolated from hitbox and ragdoll layers. In the scripted lab host, demonstrate body-body and scene/world movement separation with two mock PlayerBodies; if animated shapes do not resolve overlap natively, host owns any bounded movement-constraint or query policy. Never derive authoritative movement from the visual ragdoll or implement a game controller.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-25T09:55:37.984Z",
-  "updatedAt": "2026-12-25T09:55:37.984Z"
+  "updatedAt": "2026-12-25T10:24:14.302Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T10:24:14.203Z",
+    "expiresAt": "2026-12-25T11:24:14.203Z"
+  }
 }
