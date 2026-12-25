@@ -24,6 +24,8 @@ on:
       - 'tools/ensure-scene.ts'
       - 'tools/restore-scene.ts'
       - '.github/workflows/pages.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -33,7 +35,7 @@ on:
         default: false
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 
 # Default to read-only; publication permissions exist only on the deploy job.
@@ -42,7 +44,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -58,12 +60,14 @@ jobs:
         with:
           deno-version: v2.9.10
       - name: Configure Pages (must already be enabled)
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Verify lab tests
         run: deno task test
       - name: Build static export
         run: deno task build:web
       - name: Upload only static runtime files
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/web

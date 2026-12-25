@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-54b7-7db4-b4cb-ab85927141d8",
+  "number": 92,
+  "title": "Type expressive visual response controller and verify physics boundary",
+  "kind": "task",
+  "description": "Migrate ExpressiveVisualRagdoll on typed ActiveVisualRagdoll and cue/router/response contracts; keep existing API, native contact and recovery behavior. Audit dependencies before closing RAG-85.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "why": "Finish typed response subsystem before final public Actor API.",
+  "acceptance": [
+    {
+      "text": "Native visual reaction, OnHit, recovery and fixed-step fixture tests pass",
+      "met": false
+    },
+    {
+      "text": "no lab/host dependency in reusable physics",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T13:39:13.206Z",
+  "updatedAt": "2026-12-25T13:39:13.206Z"
+}

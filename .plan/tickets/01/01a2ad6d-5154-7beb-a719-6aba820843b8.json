@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-5154-7beb-a719-6aba820843b8",
+  "number": 88,
+  "title": "Type authored visual rig and neutral calibration",
+  "kind": "task",
+  "description": "Extract authorVisualRig and neutral profile generation with typed rig/mesh metadata, keeping authored proxy geometry and neutral ranges as-is.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "why": "Separate asset proxy generation from native runtime lifecycle.",
+  "acceptance": [
+    {
+      "text": "Existing authoring/neutral/hand proxy tests pass",
+      "met": false
+    },
+    {
+      "text": "typed builder outputs preserve calibration",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T13:39:12.340Z",
+  "updatedAt": "2026-12-25T13:39:12.340Z"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-507b-7c0c-b6fc-2955a98bc407",
+  "number": 87,
+  "title": "Extract typed visual physics profile and reusable geometry math",
+  "kind": "task",
+  "description": "Canonical layers, segment shapes and typed visual profile constants; pure calibrated vector/quaternion helpers. Preserve existing legacy exports and exact segment/mask/profile values.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "why": "Create typed foundation before moving native body code.",
+  "acceptance": [
+    {
+      "text": "Segment/profile/mask values identical",
+      "met": false
+    },
+    {
+      "text": "native geometry and contact tests pass",
+      "met": false
+    },
+    {
+      "text": "Deno and browser emission checked",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T13:39:12.122Z",
+  "updatedAt": "2026-12-25T13:39:12.122Z"
+}

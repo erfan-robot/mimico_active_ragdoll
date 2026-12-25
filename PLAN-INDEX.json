@@ -94,6 +94,7 @@
     ".plan/comments/01/01a2ad19-76db-76d0-a111-22a7897fd9d5.json",
     ".plan/comments/01/01a2ad25-9b4e-72da-bbba-d507362dd198.json",
     ".plan/comments/01/01a2ad39-27a7-762e-a7fb-34f748cc85db.json",
+    ".plan/comments/01/01a2ad6d-4fae-74e8-b921-fe830ff765e7.json",
     ".plan/config.json",
     ".plan/decisions/01/01a2a9be-f7d4-7e49-ad31-98744d39f98a.md",
     ".plan/goals/01/01a2a9be-f776-7557-be70-fa7e717db7ca.md",
@@ -200,6 +201,11 @@
     ".plan/relationships/01/01a2ad20-edad-798b-a94e-92180a856b61.json",
     ".plan/relationships/01/01a2ad20-eec2-7d1f-8123-28ec013e4394.json",
     ".plan/relationships/01/01a2ad20-efca-7217-a463-8f514c7cd045.json",
+    ".plan/relationships/01/01a2ad6d-5171-79f6-b81a-87f438733eed.json",
+    ".plan/relationships/01/01a2ad6d-525b-7580-84eb-c733849ac036.json",
+    ".plan/relationships/01/01a2ad6d-5334-7c4a-b9c6-5851aa18644b.json",
+    ".plan/relationships/01/01a2ad6d-5409-7111-a437-3169cc89df7d.json",
+    ".plan/relationships/01/01a2ad6d-54c9-79ec-a664-d9384d3c34aa.json",
     ".plan/tickets/01/01a2a9be-f837-7b15-92ae-f884490829b3.json",
     ".plan/tickets/01/01a2a9be-f8a1-7cf2-a55b-baf85ce4a0d9.json",
     ".plan/tickets/01/01a2a9be-fbd9-783e-b9ba-a945c256f108.json",
@@ -285,6 +291,12 @@
     ".plan/tickets/01/01a2ad20-ec58-70f8-97ac-95694ea84997.json",
     ".plan/tickets/01/01a2ad20-ed8a-77e6-98a2-0ff6e1c8fba4.json",
     ".plan/tickets/01/01a2ad20-ee9c-764a-9df2-fb967132122e.json",
-    ".plan/tickets/01/01a2ad20-efa9-790b-98f8-3b01a9a63973.json"
+    ".plan/tickets/01/01a2ad20-efa9-790b-98f8-3b01a9a63973.json",
+    ".plan/tickets/01/01a2ad6d-507b-7c0c-b6fc-2955a98bc407.json",
+    ".plan/tickets/01/01a2ad6d-5154-7beb-a719-6aba820843b8.json",
+    ".plan/tickets/01/01a2ad6d-5240-7900-98dc-049de395a03f.json",
+    ".plan/tickets/01/01a2ad6d-531c-7995-9f0f-0781258508b5.json",
+    ".plan/tickets/01/01a2ad6d-53f3-7cdd-8d30-c182c65db57e.json",
+    ".plan/tickets/01/01a2ad6d-54b7-7db4-b4cb-ab85927141d8.json"
   ]
 }

@@ -102,3 +102,18 @@ Deno.test("host independently samples immutable clips and validated local poses 
     assert.throws(()=>A.applyHostPose(localFrame),/disposed/);
   }finally{A.dispose();C.dispose();engine.dispose();}
 });
+
+Deno.test("typed rotation catalog preserves original identity and rejects malformed or sparse frame data",async()=>{
+  const {validateCombatClips,copyRotationCatalog,resolveCombatClip}=await import("../src/actor/rotation-catalog.mjs");
+  const clip={fps:60,duration:1/60,frames:[[0,0,0,1],[0,0,0,1]],source:"source.fbx",sourceSHA256:"a".repeat(64)};
+  const catalog={format:"mimico.combat-catalog/v1",joints:["Hips"],sourceArchiveSHA256:"b".repeat(64),clips:{punch:clip,receive:clip},aliases:{copy:{clip:"punch",source:"copy.fbx",sourceSHA256:"c".repeat(64)}}};
+  const source={...catalog,format:"mimico.combat-rotation-clip/v1"};
+  assert.equal(validateCombatClips(source,["Hips"]).punch,clip);
+  const frozen=copyRotationCatalog(catalog,["Hips"]);assert.ok(Object.isFrozen(frozen.clips.punch.frames[0]));
+  assert.equal(resolveCombatClip(frozen,"copy"),frozen.clips.punch);
+  assert.equal(resolveCombatClip(frozen,"toString"),null);
+  clip.frames[0][0]=.2;assert.equal(frozen.clips.punch.frames[0][0],0);clip.frames[0][0]=0;
+  const invalid=structuredClone(source);delete invalid.clips.punch.frames[0][0];assert.throws(()=>validateCombatClips(invalid,["Hips"]));
+  assert.throws(()=>copyRotationCatalog({...catalog,aliases:{bad:{...catalog.aliases.copy,clip:"unavailable"}}},["Hips"]));
+  assert.throws(()=>validateCombatClips({...source,joints:["Hips|Spine"]},["Hips","Spine"]));
+});

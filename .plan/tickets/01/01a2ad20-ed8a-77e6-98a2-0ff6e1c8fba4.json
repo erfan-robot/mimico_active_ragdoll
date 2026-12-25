@@ -5,7 +5,7 @@
   "title": "Migrate clip catalog and host pose sampling to typed actor source",
   "kind": "task",
   "description": "Move/convert reusable rotation-only catalog validation, immutable clip/pose sources and sample API, maintain exact clips, alias provenance and host root isolation; separate lab-only catalog preview.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -13,25 +13,43 @@
   "acceptance": [
     {
       "text": "Typed clip/pose formats and independent samples, no source changes beyond explicit host commands",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing full catalog/clip/pose regression traces match",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno typecheck and web build pass",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T12:15:46.057Z",
-  "updatedAt": "2026-12-25T12:16:00.844Z",
+  "updatedAt": "2026-12-25T13:39:11.873Z",
   "why": "Keep authored animation sampling explicit and type-safe before replay import",
   "refs": [
     "src/actor-pose.mjs",
     "src/combat-clips.mjs",
     "tests/actor-pose.test.mjs"
-  ]
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical rotation-catalog.ts and host-pose.ts with immutable validated clip/alias provenance and typed host-only pose/source APIs. Lab fetching/picker remain outside actor; visual hit animation imports pure sampler directly. Existing JS paths forward; no changes to authored motion/root/physics.",
+    "verifiedBy": "Strict actor:check, 61 full Deno tests and 57-file static export, 7 focused catalog/host pose/browser tests and 2 native visual-hit tests; 22 independent clip selections (414 ticks, root error 0, host error 1.2157e-7m), existing native traces/recovery unchanged; actual local server both HTML and five JS modules HTTP200, TS URL 404.",
+    "changedFiles": [
+      "src/actor/host-pose.ts",
+      "src/actor/rotation-catalog.ts",
+      "src/actor-pose.mjs",
+      "src/combat-clips.mjs",
+      "src/visual-hit-animation.mjs",
+      "deno.json",
+      "tools/lab-files.mjs",
+      "tests/actor-pose.test.mjs",
+      "tests/actor-types.typecheck.ts",
+      "tests/web-export.test.ts"
+    ]
+  },
+  "completedAt": "2026-12-25T13:39:11.873Z"
 }
