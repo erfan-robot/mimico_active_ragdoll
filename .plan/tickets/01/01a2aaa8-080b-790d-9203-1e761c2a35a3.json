@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa8-080b-790d-9203-1e761c2a35a3",
+  "number": 55,
+  "title": "Prepare a static Deno web export of the existing actor lab",
+  "kind": "task",
+  "description": "Build the existing character and duet labs into a self-contained static export suitable for a repository subpath such as GitHub Pages. Restore the exact tracked scene, include required local runtime JS, WASM and asset files only, no server or Node.js runtime, verify both root and nested static paths. Keep generated build ignored and all models/assets private pending explicit publication approval. Do not deploy, change visibility or create another repository in this ticket.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested testing using a web link without a backend; prepare reusable static artifact independently of publication permission.",
+  "acceptance": [
+    {
+      "text": "Deno task creates a static allowlisted artifact with both demos, exact scene and dependencies",
+      "met": false
+    },
+    {
+      "text": "Browser paths resolve under repository subpath and plain static HTTP server serves all required assets",
+      "met": false
+    },
+    {
+      "text": "No publishing, visibility change, or unrelated data copied and actual test limitations documented",
+      "met": false
+    }
+  ],
+  "files": [
+    "deno.json",
+    "tools/build-web.ts",
+    "tools/server.mjs",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T00:44:28.554Z",
+  "updatedAt": "2026-12-25T00:44:28.737Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T00:44:28.663Z",
+    "expiresAt": "2026-12-25T01:44:28.663Z"
+  }
+}
