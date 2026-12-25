@@ -5,7 +5,7 @@
   "title": "Add three independent collider debug toggles and native isolation tests",
   "kind": "task",
   "description": "Keep Fight Lab focused; inside collapsed Advanced/Debug add independent PlayerBody movement collider, segmented PlayerBody hitbox and visual Ragdoll collider toggles. Color/label the three layers, optionally show active query windows only and transient contact point/impulse direction. Visibility never changes actual collider enable state, query windows, masks, body transforms or hits. Include checklist for both/all/none overlays and native/source isolation.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "src/collider-debug.mjs"
   ],
   "createdAt": "2026-12-25T09:55:39.235Z",
-  "updatedAt": "2026-12-25T09:55:39.235Z"
+  "updatedAt": "2026-12-25T11:18:17.444Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T11:18:17.350Z",
+    "expiresAt": "2026-12-25T12:18:17.350Z"
+  }
 }

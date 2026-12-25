@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2acec-4f0e-7a2f-beb8-2e4517ccd297",
+  "number": 80,
+  "title": "Consolidate Fight Lab into four clear test modes and grouped settings",
+  "kind": "task",
+  "description": "Owner reports duplicated and unclear UI. Keep fight replay, movement, actual hit detection, manual visual reaction as four primary choices; move older contact and raw source demonstrations into a separate technical-test selector. Single source of truth for view/collider controls; place three independent labeled layer toggles together, contextual manual OnHit controls, camera and tuning/measurement disclosures. Preserve all tested runtime demos and Deno workflow. Mobile layout, no duplicate readouts or implicit visibility coupling.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aca0-9fc8-7037-a1de-a2117eea0ff1",
+  "why": "Owner requested clear UI architecture and implementation; existing ten entries and duplicate view/overlay options obscure three collider channels.",
+  "acceptance": [
+    {
+      "text": "Four main test modes and separate legacy technical cases",
+      "met": false
+    },
+    {
+      "text": "Each collider layer has one independent toggle and clear purpose",
+      "met": false
+    },
+    {
+      "text": "Manual OnHit and technical measurements are contextual and all existing runtime modes remain accessible",
+      "met": false
+    },
+    {
+      "text": "Responsive layout and UI contract regressions tested",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "duet.html",
+    "duet.css",
+    "src/duet.mjs",
+    "docs/COLLIDER-LAYERS.md"
+  ],
+  "createdAt": "2026-12-25T11:18:17.613Z",
+  "updatedAt": "2026-12-25T11:18:17.823Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T11:18:17.721Z",
+    "expiresAt": "2026-12-25T12:18:17.721Z"
+  }
+}
