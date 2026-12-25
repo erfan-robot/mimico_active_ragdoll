@@ -5,7 +5,7 @@
   "title": "Add optional bounded cosmetic head clearance profile in duet lab",
   "kind": "task",
   "description": "Implement the optional lab profile from HEAD-CLEARANCE.md with virtual head clearance signal, stable root-based away direction, smoothed bounded torso goal and cosmetic head orientation relative to source. Keep kinematic connected head, source pose/camera and authoritative host intact, default pinned behavior unless profile enabled. Add comparison control and diagnostics to existing lab, document limitations for impossibly close roots. No reusable actor cleanup or game changes.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -36,5 +36,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:32:13.502Z",
-  "updatedAt": "2026-12-25T01:32:13.502Z"
+  "updatedAt": "2026-12-25T01:32:58.997Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:32:58.923Z",
+    "expiresAt": "2026-12-25T02:32:58.923Z"
+  }
 }
