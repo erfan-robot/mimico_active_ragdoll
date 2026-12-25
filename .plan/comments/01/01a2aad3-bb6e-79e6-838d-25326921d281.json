@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad3-bb6e-79e6-838d-25326921d281",
+  "ticketId": "01a2aa3c-7ad4-75c0-b750-10de013b13d1",
+  "body": "Actual CPU-skin fit: native head radius .4 m vs >.7 Head-weight vertices P95 .620 m/max .637 m; fixed native followers cannot repel. In authored diagnostic mean existing sphere overlap .461 m (baseline), .420 m with torso-only, .046 m with 25/35° torso/head, .0014 m with 35/45°. Poses and host invariants verified. Documented impossibly close root limitations. Propose optional bounded visual head orientation correction, retain default lock and kinematic body.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:32:12.526Z"
+}

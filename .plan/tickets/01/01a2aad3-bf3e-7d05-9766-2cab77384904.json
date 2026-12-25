@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad3-bf3e-7d05-9766-2cab77384904",
+  "number": 58,
+  "title": "Add optional bounded cosmetic head clearance profile in duet lab",
+  "kind": "task",
+  "description": "Implement the optional lab profile from HEAD-CLEARANCE.md with virtual head clearance signal, stable root-based away direction, smoothed bounded torso goal and cosmetic head orientation relative to source. Keep kinematic connected head, source pose/camera and authoritative host intact, default pinned behavior unless profile enabled. Add comparison control and diagnostics to existing lab, document limitations for impossibly close roots. No reusable actor cleanup or game changes.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested immediate head overlap improvement and wants stable rather than dynamic falling heads.",
+  "acceptance": [
+    {
+      "text": "Optional visual profile demonstrably reduces directional and native sphere overlap without altering source root/pose, bone translations or gameplay masks",
+      "met": false
+    },
+    {
+      "text": "Head stays animated and connected with bounded orientation correction, recovery/reset/toggle safe and no inverted correction for crossed heads",
+      "met": false
+    },
+    {
+      "text": "Deno regression and lab HTTP controls verified, user visual acceptance remains",
+      "met": false
+    }
+  ],
+  "files": [
+    "HEAD-CLEARANCE.md",
+    "src/duet-rig.mjs",
+    "src/active-ragdoll.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:32:13.502Z",
+  "updatedAt": "2026-12-25T01:32:13.502Z"
+}
