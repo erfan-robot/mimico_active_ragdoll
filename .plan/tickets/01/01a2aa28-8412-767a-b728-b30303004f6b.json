@@ -6,7 +6,7 @@
   "kind": "task",
   "description": "Convert Body Block, Inward Block, Outward Block and Roundhouse Kick using the same tested animation-only pipeline. Explicitly inspect stronger local pelvis movement and root-motion metadata, and preserve host ownership. Do not build game blocking, hit logic, damage or any gameplay state.",
   "status": "todo",
-  "priority": "normal",
+  "priority": "urgent",
   "labels": [
     "animation-assets"
   ],
@@ -34,5 +34,5 @@
     "src/rig.mjs"
   ],
   "createdAt": "2026-12-24T22:25:11.698Z",
-  "updatedAt": "2026-12-24T22:25:11.698Z"
+  "updatedAt": "2026-12-25T02:12:19.816Z"
 }

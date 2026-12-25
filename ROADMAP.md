@@ -43,3 +43,17 @@ documentation and Plantool-only pushes do not trigger another deployment.
 ## Verification
 
 Run the existing Deno tests and small focused additions. Use real browser observation for appearance; distinguish headless metrics from visual review. Compare identical host input traces with contact enabled/disabled and presets. Test no target-pose mutation, no gameplay-layer interactions, no bone-length/root drift, bounded recovery and cleanup. Performance is measured, not promised. Godot can later share behavioral contracts and fixtures, but may need different engine-specific implementation and constraints.
+
+## Owner priority update — interaction environment first (25.12.2026)
+
+The owner confirmed the independent integratable two-actor example as a
+concrete v1 acceptance criterion. Current isolated gestures do not convey
+the visual feel of a lively fictional sparring exchange. RAG-67 is now
+the first urgent leaf: a repeatable, host-staged interaction scenario
+with moving roots, alternating authored clip roles and explicit cosmetic
+OnHit/recovery cues. No game rules, hit detection, AI or networking.
+RAG-49/50 asset-only retarget conversion follows, then RAG-68 expands
+the scenario with more varied supplied motions. Preserve existing
+test modes, PlayerBody authority and head stability. The independent
+Actor API cleanup RAG-10/11/12/46 and validated replay import RAG-63/64/65
+continue after useful visual preview evidence.

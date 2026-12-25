@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaf8-73f8-7cb0-837a-c52160d30ac6",
+  "number": 67,
+  "title": "Build a lively repeatable two-actor interaction preview environment",
+  "kind": "task",
+  "description": "Owner feedback: isolated current examples look too rigid and do not convey the visual feel of a fictional sparring scene. First build a distinct actor-only interaction environment using the existing authored Punching/Receive and OnHit preview. A small versioned, fixed-tick choreography fixture specifies smooth mock-host root movement and turns, alternates actor roles with varied timing, blends current motion targets across beats and issues explicit pre-authored cosmetic OnHit cues with recovery and optional head clearance. No game rules or automatic hit recognition, no AI/autonomous opponents, no networking, no camera or PlayerBody writeback from effects. Use existing runtime and test on a single shared clock; preserve existing test modes; expose a clear new interaction scenario with restart, pause/slow/step and visible timeline. If too large split into two leaves: data/sampling and lab preview integration.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested immediate useful interaction environment before abstract cleanup; repeatable choreography is a visual test rather than a game.",
+  "acceptance": [
+    {
+      "text": "New repeatable 2-actor scenario with changing host root movement, authored clip roles and explicit OnHit cue/recovery, not static isolated contact",
+      "met": false
+    },
+    {
+      "text": "Head clearance and visual effects remain cosmetic, host authoritative root/masks/source pose preserved",
+      "met": false
+    },
+    {
+      "text": "Fixed-step test verifies reset, scene replay cue uniqueness and finite states",
+      "met": false
+    },
+    {
+      "text": "Deno/HTTP web mode verified and owner can visually inspect pacing",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:12:19.064Z",
+  "updatedAt": "2026-12-25T02:12:19.064Z"
+}

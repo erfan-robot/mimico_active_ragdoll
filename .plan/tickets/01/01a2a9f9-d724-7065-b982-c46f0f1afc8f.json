@@ -31,6 +31,10 @@
     {
       "text": "Owner-reviewed browser demonstration, automated evidence, documented integration example and editor compatibility",
       "met": false
+    },
+    {
+      "text": "Independent example scene creates two actors without Character Lab UI dependency, feeds authored animation and finished local replay data, triggers cosmetic OnHit and disposes both cleanly",
+      "met": false
     }
   ],
   "createdBy": "Dot",
@@ -42,5 +46,5 @@
     "LOCAL-VERIFICATION.md"
   ],
   "createdAt": "2026-12-24T21:34:12.771Z",
-  "updatedAt": "2026-12-24T21:34:12.771Z"
+  "updatedAt": "2026-12-25T02:12:18.908Z"
 }

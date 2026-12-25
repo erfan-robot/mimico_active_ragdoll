@@ -6,7 +6,7 @@
   "kind": "task",
   "description": "Reuse the validated offline retarget/conversion method for the supplied Hook Punch, Mutant Punch, Punching variants and Punching Bag, avoiding duplicate sampled Punching (1)/(2) motion unless a meaningful difference is discovered. Produce a small versioned Deno-consumable animation catalog with provenance and no automatic root-motion mutation. Actor source animation samples clips, not combat rules.",
   "status": "todo",
-  "priority": "normal",
+  "priority": "urgent",
   "labels": [
     "animation-assets"
   ],
@@ -34,5 +34,5 @@
     "src/rig.mjs"
   ],
   "createdAt": "2026-12-24T22:25:11.529Z",
-  "updatedAt": "2026-12-24T22:25:11.529Z"
+  "updatedAt": "2026-12-25T02:12:19.684Z"
 }

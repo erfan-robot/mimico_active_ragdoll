@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaf8-74bd-74eb-b131-079fb2206180",
+  "number": 68,
+  "title": "Expand the interaction preview with the complete supplied motion catalog",
+  "kind": "task",
+  "description": "After the first lively local choreography and all remaining supplied FBX rotations are ready, add varied authored motion pairings and transitions to a small interaction replay fixture. Mix available original punch, block, response and movement clips as visual authored animation targets. Use explicit host timing and cue events only; no automatic game decisions. Keep existing modes and independent root authority, publish as a playable test scenario with transparent source clip names, pause/slow/step/reset.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner wants to feel how a visually playful interaction reads rather than one repeated gesture; existing authored clips can improve variety.",
+  "acceptance": [
+    {
+      "text": "Complete catalog feeds a dynamic local scripted interaction fixture with multiple distinct source clips and actor roles",
+      "met": false
+    },
+    {
+      "text": "Stable host isolation and bounded recovery verified over repeated loops, all clip IDs validated",
+      "met": false
+    },
+    {
+      "text": "Public demo entrypoint and owner visual review instructions available",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/combat-clips.mjs",
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:12:19.261Z",
+  "updatedAt": "2026-12-25T02:12:19.261Z"
+}
