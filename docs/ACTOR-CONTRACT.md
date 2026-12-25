@@ -1,0 +1,148 @@
+# RAG-9 — Minimal Babylon/Havok Actor API v1 (design)
+
+The owner released the preview for cleanup while requesting a clearer
+animation UI, full supplied clip library and local finished-replay import.
+RAG-26 remains final visual acceptance. **This API is a design**, to be
+implemented in small steps RAG-10/11/12 and RAG-46. Do not rewrite the
+working OnHit, head-clearance or hand-contact behavior to satisfy names.
+The actor is a visual component, not a game/player controller.
+
+## Ownership and spaces
+
+| Owner | Owns / may write |
+|---|---|
+| Host | scene and Havok V2 engine; fixed simulation clock and exactly one world step; authoritative PlayerBody and masks, root translation/rotation, entity lifetime, source animation/pose selection, explicit externally authored OnHit cues; camera, game rules and eventual networking |
+| Source binding | explicit actor-local root, unique normalized joint namespace, ordered names/parent graph, controls, rest pose and per-instance animation sampling; host writes target/sample intentionally through binding, never as a result of cosmetic physics |
+| Actor | actor-scoped VIS/PHY nodes, skin linkage while enabled, cosmetic bodies/constraints/masks, endpoint/torso/OnHit/head-clearance profiles, diagnostic snapshots and release of its own native resources |
+| Demo host | A/B staging, authored sparring timing, manual host cues, optional host motion hold, visual debug meshes; no production game |
+
+Use the Babylon scene's declared handedness; web lab currently RH. A
+matching name is not a rest-axis match; validate the actual binding and
+preserve calibrated native rest transforms and target local lengths.
+World translations in meters, unit quaternions (x,y,z,w), fixed dt in
+seconds, browser presentation separately from simulation time. Supplied
+clip samples are local joint rotations and do not write root motion;
+the host owns source local pose values/translation/scale and actor root.
+Head position remains connected and kinematic; default head world
+orientation pinned to reference. The optional bounded cosmetic
+head-clearance profile may affect visual head orientation only.
+
+## Candidate explicit binding
+
+    type ActorBinding = {
+      id: string;
+      root: TransformNode;                   // host-owned transform
+      joints: ReadonlyMap<string, TransformNode>;
+      controls: ReadonlyMap<string, TransformNode>;
+      meshes: readonly AbstractMesh[];
+      skeletons: readonly Skeleton[];
+      clips: ReadonlyMap<string, ValidatedClip>; // immutable source sample data
+      visualNodes: ReadonlyMap<string, TransformNode>;
+      physicsNodes: ReadonlyMap<string, TransformNode>;
+      ownsVisualNodes: boolean;
+    };
+    type ActorEnvironment = {
+      scene: Scene;
+      visualMembership: number;
+      peerMask: number;
+      visualWorldMask: number;
+      // host-provided/shared static visual floor, owned by host/scene context.
+    };
+
+RAG-10 extracts explicit binding / clone factory from CharacterRig and
+createDuet. Reusable path must not use global scene-name lookups or
+implicit scene.skeletons. The legacy lab fixture may locate original
+asset nodes by name at its loader boundary. A/B must have separate
+mutable transforms, controls, skin/skeleton links and editable materials;
+only immutable geometry/texture/clip arrays may be shared. Validate
+required joint names and topology before allocating native bodies;
+fail with an actionable diagnostic on missing asset, mismatched pose
+schema, incorrect physics engine or invalid finite values. Keep both
+existing Character Lab and duet initialization paths working.
+
+## Proposed minimal lifecycle (RAG-11/12)
+
+    const actor = createVisualActor(BABYLON, environment, binding);
+    actor.enable();                         // allocate only its own resources
+    actor.applyHostPose(pose);               // explicitly host-provided source target
+    actor.sampleHostClip(clipId, seconds);    // host call; local target only
+    actor.setProfile(profile);               // bounded visual parameters
+    actor.onHit({id, region, directionWorld, intensity}); // validated cue
+    actor.beforeStep(1 / 60);                // no clock/scene step inside actor
+    // host steps the shared native world exactly once
+    actor.afterStep();                       // cosmetic skin + read-only diagnostics
+    const snapshot = actor.diagnostics();    // immutable/read-only values
+    actor.reset();                           // reset to current host/source target
+    actor.disable();                         // release only actor-owned native allocations
+    actor.dispose();                         // idempotent terminal cleanup
+
+applyHostPose is a deliberate host command, not physics writing
+back. Validate exact ordered joints, finiteness, unit rotations and rest
+coordinate assumptions before applying any target; invalid samples leave
+current actor state unchanged. sampleHostClip samples one instance at
+a chosen time independent of another actor, keeps authored rest bone
+translations and scale, and does not own movement/root. In RAG-12
+support explicit immutable rotation samples and validated local pose
+keys; no game state. reset clears accepted/pending visual cue,
+reaction and contact transients and rebinds/teleports native visual
+state only to the current source pose; do not reset host body.
+enable/disable are idempotent. Shared floor/context is not disposed
+when one actor despawns. Remove actor observers, constraints, bodies,
+shapes, and restore only its own skin linkage; preserve host-owned nodes.
+Reject operations after dispose. No implicit scene observers by default:
+the host owns call order; editor-specific observer adapter can remain
+separate. No automatic world stepping or setTimeout animation state.
+
+One possible two-actor host boundary (pseudocode, not implemented):
+
+    const fixedDt = 1 / 60;
+    const a = createVisualActor(B, environmentA, bindingA);
+    const b = createVisualActor(B, environmentB, bindingB);
+    a.enable(); b.enable();
+    function step(tick: number) {
+      // Mock or real game host controls both real body/root transforms.
+      hostA.updateTarget(tick); hostB.updateTarget(tick);
+      a.sampleHostClip("punch", tick * fixedDt);
+      b.sampleHostClip("receive", tick * fixedDt - 0.35);
+      // Only an explicit validated host event (or local replay test cue) enters
+      // onHit, not a Havok overlap/contact callback.
+      for (const actor of [a,b]) actor.beforeStep(fixedDt);
+      host.stepNativeWorldOnce(fixedDt);
+      for (const actor of [a,b]) actor.afterStep();
+    }
+
+No actual game behaviors implement this example. Native host transform
+follows existing PlayerBody contract. The two actors share one
+scene step, not two actor physics engines; host owns allocation of visual
+layers and peer policies. Retain the current mask witness tests: visual and
+gameplay layers are separate. Do not expose mutable native bodies to
+gameplay via diagnostics. Debug overlay meshes are a presentation consumer
+of immutable actor/host data, not collider owners.
+
+## Preservation / ordered work
+
+- RAG-10: explicit binding validation, independence and existing asset
+  loading (small factory; do not change asset geometry).
+- RAG-11: lifecycle wrapper without broad regeneration; one host clock,
+  verify repeated enable/reset/disable/dispose with two instances.
+- RAG-12: independent source clip/pose sample per instance; existing
+  rotation-only Punching/Receive and existing pose replay, then catalog
+  remaining clips RAG-49/50 and UI RAG-61. Preserve root and local rest.
+- RAG-46: consolidate current lab-only OnHit and bounded head-clearance
+  behavior into reusable actor, with explicit host cue validation,
+  single bounded response, optional component controls, recovery and
+  clear-on-reset. Preview reaction remains cosmetic, not game logic.
+- RAG-63/64/65: validated prepared local interaction timeline/import;
+  adapt existing actor pose replay as useful. Host chooses track source
+  and performs one shared physics tick; no networking or arbitrary
+  snapshot rollback. See INTERACTION-REPLAY-DESIGN.md.
+
+Acceptance cases before implementation: an invalid binding fails before
+native creation; two actors have independent node and skin/material state;
+host/world collision witness remains identical with visual rig on/off;
+repeated lifecycle cycles leave only host-owned bodies and observers;
+one actor can sample a different animation and time without changing
+other source/root; original contact, head-lock/optional clearance and
+OnHit regression results remain valid; fixed tick, pause and replay reset
+remain bounded; browser visual experience separately reviewed. The
+existing 36-test Deno suite is the regression baseline (RAG-60).

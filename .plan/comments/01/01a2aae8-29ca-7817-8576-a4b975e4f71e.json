@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae8-29ca-7817-8576-a4b975e4f71e",
+  "ticketId": "01a2a9f9-d80d-7e84-9c63-5ae2900df8a3",
+  "body": "Proposed explicit ActorBinding and environment, ownership/spaces, host-driven fixed step/lifecycle, independent pose sample, cue/profile/diagnostics and two-instance host example documented in docs/ACTOR-CONTRACT.md. RAG-10/11/12/46 implement gradually; preserve verified effects, local replay boundary and no gameplay features.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:54:31.499Z"
+}

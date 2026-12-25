@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae8-2d20-7e5e-b7d2-ea37e9b983a9",
+  "ticketId": "01a2a9f9-d80d-7e84-9c63-5ae2900df8a3",
+  "body": "Documented minimal proposed host/Actor API and explicit binding/lifecycle. Design-only; no runtime change.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:54:32.352Z"
+}
