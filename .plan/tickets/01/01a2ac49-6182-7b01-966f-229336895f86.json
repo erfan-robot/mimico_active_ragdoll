@@ -5,7 +5,7 @@
   "title": "Report unsupported WebGL instead of indefinite loading in the labs",
   "kind": "bug",
   "description": "Handle engine initialization failure in both labs, preserve a clear visible WebGL compatibility message and disabled controls. No fundamental UI redesign, no alternate render backend. Verify the ordinary supported-browser initialization path and failure path.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "low",
   "labels": [],
   "properties": {},
@@ -14,11 +14,11 @@
   "acceptance": [
     {
       "text": "Unsupported WebGL displays actionable compatibility message instead of endless loading",
-      "met": false
+      "met": true
     },
     {
       "text": "Supported initialization unchanged",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -30,7 +30,7 @@
   "size": "xs",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T08:20:19.970Z",
-  "updatedAt": "2026-12-25T11:48:36.718Z",
+  "updatedAt": "2026-12-25T11:51:35.383Z",
   "repro": {
     "steps": [
       "Open public Fight Lab in a browser lacking WebGL",
@@ -41,9 +41,19 @@
     "actual": "Page HTTP 200, disabled controls and persistent Lade gespeicherte Babylon-Szene; console Uncaught Error: WebGL not supported",
     "environment": "Cloud Chromium without WebGL support; actual owner browser still visual review gate"
   },
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T11:48:36.532Z",
-    "expiresAt": "2026-12-25T12:48:36.532Z"
-  }
+  "assignee": null,
+  "outcome": {
+    "summary": "Shared startup boundary catches both synchronous Babylon engine constructor and async scene init errors. Distinct German missing WebGL/library/scene messages, visible role=alert overlay, disable scene controls, dispose partial engine, preserve navigation/build stamp. Identical engine constructor options and existing supported init callback; no alternate renderer.",
+    "verifiedBy": "59 Deno tests; static web export 50 runtime files. Real Solo/Fight entry module imports with explicitly throwing WebGL constructor and missing library display correct errors and disable all controls; success mock verifies exact original engine options, callback, no disposal or disabled-state change; partial scene error disposes engine, restores overlay, preserves detailed error. All existing native actor/fixture/UI regressions pass. Real supported-device visual review remains RAG26.",
+    "changedFiles": [
+      "src/lab-startup.mjs",
+      "src/main.mjs",
+      "src/duet.mjs",
+      "tools/lab-files.mjs",
+      "style.css",
+      "tests/lab-startup.test.mjs",
+      "README.md"
+    ]
+  },
+  "completedAt": "2026-12-25T11:51:35.383Z"
 }

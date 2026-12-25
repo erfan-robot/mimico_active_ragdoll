@@ -2,8 +2,10 @@ import {ensureHandProxies} from "./hand-proxies.mjs";
 import {CHAINS,CONTROL_NAMES,GODOT_STATES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
 import {bindLabActor} from "./lab-actor-binding.mjs";
 import {ActiveVisualRagdoll,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
+import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
-const canvas=$("canvas"),engine=new B.Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});
+const canvas=$("canvas");
+let engine;
 let scene,rig,binding,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="Bind pose",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
 const dragBehaviors=new Map();
 const TARGET_NAMES={LeftHand:"Linke Hand",LeftHandPole:"Ellenbogen links",RightHand:"Rechte Hand",RightHandPole:"Ellenbogen rechts",LeftFoot:"Linker Fuß",LeftFootPole:"Knie links",RightFoot:"Rechter Fuß",RightFootPole:"Knie rechts",HeadLook:"Blickrichtung",Hips:"Becken"};
@@ -314,7 +316,8 @@ async function setSimulation(enabled,nextView){
     console.error(e);ragdoll?.disable();viewMode="target";$("ragEnabled").checked=false;$("ragSettings").hidden=true;$("ragMode").textContent="FEHLER";tell("Ragdoll: "+e.message);
   }finally{physicsBusy=false;$("ragEnabled").disabled=false;updateView();updateRagdollUI();}
 }
-async function init(){
+async function init(readyEngine){
+  engine=readyEngine;
   // Load the authored, pre-serialized scene, not a programmatically built stage.
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
   await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
@@ -408,4 +411,4 @@ async function init(){
   // Read-only debug API for test harness and game integration exploration.
   globalThis.characterLab={scene,rig,get ragdoll(){return ragdoll;},get viewMode(){return viewMode;},get tick(){return tick;},get frames(){return frames;},controls,seek,setMode};
 }
-init().catch(e=>{console.error(e);$("status").textContent="Ladefehler";$("loading").textContent="Szene konnte nicht geladen werden: "+e.message;});
+export const startup=startLab({BABYLON:B,doc:document,initialize:init});

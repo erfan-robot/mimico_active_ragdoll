@@ -108,3 +108,6 @@ main{grid-template-columns:205px minmax(0,1fr) 284px}
 footer .build-stamp{color:#c3d6e8;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer .build-stamp code{color:var(--mint);font-size:inherit}
 @media(max-width:720px){footer{height:auto;min-height:27px;gap:7px;padding:6px 12px;flex-wrap:wrap}footer .build-stamp{white-space:normal}}
+
+/* Startup errors must remain readable at narrow widths and without WebGL. */
+.loading[data-state="error"]{padding:24px;text-align:center;line-height:1.55;color:#ffdca5;overflow-wrap:anywhere;z-index:5}

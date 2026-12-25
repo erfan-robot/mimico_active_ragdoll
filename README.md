@@ -39,6 +39,14 @@ Der erste Start installiert fehlende, exakt versionierte Pakete und entpackt die
 Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar.
 Der Server läuft ausschließlich auf 127.0.0.1; nach der Installation ist kein Internet für den Lab-Betrieb nötig. Stoppen mit Strg+C.
 
+Wenn WebGL in einem Browser nicht verfügbar ist, zeigen beide Labs einen
+konkreten Hinweis statt eines endlosen Ladebildschirms. Die Bedienelemente
+bleiben bei fehlgeschlagenem Start deaktiviert; Lab-Navigation und die
+Build-Version sind weiterhin sichtbar. Browser-/Grafikunterstützung
+prüfen oder einen WebGL-fähigen Browser verwenden. Ein tatsächlicher
+Szenen-Ladefehler wird davon getrennt angezeigt (RAG-73).
+
+
 Der frühere HTTP-500-Fehler beim Laden von `/assets/character-lab.babylon` konnte bei einem frischen Checkout
 auftreten, wenn die unkomprimierte Szene noch fehlte. Der Deno-Server stellt die Datei jetzt vor dem Start wieder her,
 prüft beim Entpacken den SHA-256 aus `assets/character-lab.babylon.sha256` und prüft alle ausgelieferten Dateien.

@@ -4,8 +4,9 @@ import {COMBAT_CLIP_URL,loadCombatCatalog} from "./combat-clips.mjs";
 import {worldPosition} from "./rig.mjs";
 import {createColliderDebug} from "./collider-debug.mjs";
 import {readActorStatus} from "./actor-status.mjs";
+import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
-const engine=new B.Engine($("canvas"),true,{preserveDrawingBuffer:true,stencil:true});
+let engine;
 let scene,demo,mode="ragdoll",playing=false,frozen=false,elapsed=0,last=0,simTicks=0;
 const cm=x=>(x*100).toFixed(1)+" cm";
 let colliderDebug;
@@ -22,7 +23,7 @@ const PRESETS={
   hitquery:["Hitbox · Trefferfenster","Original-Punching mit festen Host-Trefferfenstern: die rechte Hand fragt die Quellpose des Partners ab. Nur bestätigte Überlappungen lösen eine visuelle Reaktion aus."],
   onhit:["OnHit · Actor-Test","Host-gesteuerte Bewegung und manuelle kosmetische Reaktion, mit unabhängigem Gameplay-Collider."]
 };
-const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
+let palette;
 function material(name,color,alpha=1){
  const mat=new B.StandardMaterial(name,scene);mat.diffuseColor=color;mat.emissiveColor=color.scale(.32);mat.specularColor=new B.Color3(.16,.16,.16);mat.alpha=alpha;mat.backFaceCulling=false;return mat;
 }
@@ -197,7 +198,9 @@ function updateStats(){
   $("fps").textContent=Math.round(engine.getFps())+" FPS";
   updateHud();
 }
-async function init(){
+async function init(readyEngine){
+  engine=readyEngine;
+  palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
   await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
@@ -345,4 +348,4 @@ async function init(){
   new ResizeObserver(()=>engine.resize()).observe($("canvas"));
   globalThis.duetLab={scene,demo,get mode(){return mode;},get frozen(){return frozen;}};
 }
-init().catch(e=>{console.error(e);$("status").textContent="Ladefehler";$("loading").textContent=e.message;});
+export const startup=startLab({BABYLON:B,doc:document,initialize:init});

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad0a-cafb-777b-81aa-bff1f74b853a",
+  "ticketId": "01a2ac49-6182-7b01-966f-229336895f86",
+  "body": "Shared startup boundary catches both synchronous Babylon engine constructor and async scene init errors. Distinct German missing WebGL/library/scene messages, visible role=alert overlay, disable scene controls, dispose partial engine, preserve navigation/build stamp. Identical engine constructor options and existing supported init callback; no alternate renderer.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T11:51:35.419Z"
+}
