@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae3-d592-78a7-977c-003779a1ef4d",
+  "number": 65,
+  "title": "Import finished local replay JSON into the duet lab",
+  "kind": "task",
+  "description": "Owner clarified that the demo should simply import and test finished replay files, not implement network reconciliation. Provide local file picker for validated versioned two-actor scenario replay, and compatibility path for existing scriptfighter.pose-replay/v1 single-actor keys (explicit assignment to A or B). Reuse existing validation and bounded fixed-step shared timeline. No external URL fetch, executable code, networking or game state; reject incompatible replays without changing the current scenario.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Let the owner quickly test small finished visual interactions instead of manually composing each animation.",
+  "acceptance": [
+    {
+      "text": "Import valid local scenario JSON and existing named-joint pose replay with explicit actor assignment",
+      "met": false
+    },
+    {
+      "text": "Malformed, oversized, incompatible and duplicate event inputs safely rejected before state change",
+      "met": false
+    },
+    {
+      "text": "Playback, pause, scrub and restart use the tested shared fixed clock and existing actor behavior",
+      "met": false
+    }
+  ],
+  "files": [
+    "duet.html",
+    "src/duet.mjs",
+    "src/rig.mjs",
+    "src/interaction-timeline.mjs",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:49:47.794Z",
+  "updatedAt": "2026-12-25T01:49:47.794Z"
+}

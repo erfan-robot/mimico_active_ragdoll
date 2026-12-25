@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae3-d671-7a54-9cbe-86f9003ee28f",
+  "ticketId": "01a2aae2-6989-7e4c-b554-9f0aa70b4af6",
+  "body": "Owner clarified: priority finished local replay files that can be imported and tested. Keep versioned explicit pose-key/clip tracks compatible with the existing local pose-replay format where feasible; avoid network reconciliation or game state.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:49:48.017Z"
+}

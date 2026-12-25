@@ -61,3 +61,11 @@ and cosmetic effects. RAG-63 defines fixtures and validation after RAG-12
 and RAG-61; RAG-64 consumes them after RAG-46 cleanup. RAG-26 remains final
 visual review. No networking, game simulation, protected source archives
 or paid services are required.
+
+Owner clarification: the priority is **import and playback of finished local
+replay files**, not a network model or interactive game. RAG-65 adds a
+bounded local JSON file picker, with a compatibility adapter for existing
+single-actor scriptfighter.pose-replay/v1 keys assigned to A or B. Two-actor
+scenario files may refer to supplied clips or explicit validated pose keys.
+Reject invalid data before replacing the current scenario. No external URL
+fetch, executable code or live-world rollback.

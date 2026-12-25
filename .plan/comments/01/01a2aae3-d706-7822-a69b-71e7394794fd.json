@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae3-d706-7822-a69b-71e7394794fd",
+  "ticketId": "01a2aae2-6a67-7061-a643-06d7e9265800",
+  "body": "Playback of prepared examples first. RAG-65 adds local replay file import, including explicit actor assignment for compatible single-actor pose replay.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:49:48.166Z"
+}
