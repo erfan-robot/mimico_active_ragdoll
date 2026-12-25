@@ -349,3 +349,17 @@ was changed. Browser rendering on real devices, Pages-specific hosting
 headers and availability of private/public Pages remain unverified.
 
 Full Deno suite: **33 passed, 0 failed**; original `deno task start` HTTP entrypoint still responds.
+
+## RAG-56 — Pages deployment workflow (2026-12-25)
+
+Prepared `.github/workflows/pages.yml` for explicitly requested public
+demo publication, from the private source repository. Validated YAML
+structure, manual-only trigger with explicit publish flag, source
+repository/main guards, minimal build/deploy permissions, no secrets and
+upload limited to `dist/web`. Re-ran `deno task build:web`: 29 files,
+32,030,538 bytes. Did not dispatch a workflow or authenticate with
+repository administration. The GitHub connector cannot set/read Pages
+configuration; user must enable the Pages Actions source if the existing
+organization plan permits it. RAG-57 remains open until actual public
+URL/deployment verification; do not make private source public or upgrade
+the GitHub plan automatically.

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aabc-104d-7944-8dd7-eef2c652f796",
+  "ticketId": "01a2aabb-5543-7d9f-b0c7-3f38d44aedeb",
+  "body": "Owner explicitly chose public demo. GitHub plugin does not expose Pages administration or workflow dispatch, and local browser permission was not granted; owner must enable Settings > Pages > Source GitHub Actions if allowed by existing plan, then run manual workflow with publish selected. Never change original repo visibility or pay for upgrade. If existing plan cannot serve private repo, obtain separate demo-only public repo permission. Verify official deployed URL and runtime assets before closing.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:06:21.390Z"
+}

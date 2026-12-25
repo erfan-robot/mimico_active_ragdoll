@@ -1,0 +1,59 @@
+name: Publish public Ragdoll demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the static lab (including models and animations) publicly"
+        type: boolean
+        required: true
+        default: false
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+# Default to read-only; publication permissions exist only on the deploy job.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.10
+      - name: Configure Pages (must already be enabled)
+        uses: actions/configure-pages@v5
+      - name: Build static export
+        run: deno task build:web
+      - name: Upload only static runtime files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/web
+  deploy:
+    needs: build
+    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

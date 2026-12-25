@@ -727,3 +727,28 @@ kann einen solchen Ordner per Actions-Artefakt ausliefern, wenn das Repo
 und der Tarif dies unterstützen. Eine öffentliche Seite macht die
 enthaltenen Modelle/Animationen sowie Browser-Code abrufbar, auch wenn
 das Quellrepository privat bleibt. Erst nach Freigabe veröffentlichen.
+
+### RAG-56 — GitHub Pages (manuell veröffentlichen)
+
+Die öffentliche Demo wurde vom Owner freigegeben, das Quellrepository
+soll jedoch privat bleiben. Der Workflow **Publish public Ragdoll demo**
+verwendet ausschließlich den statischen Runtime-Export `dist/web` und
+läuft nicht automatisch bei jedem Push, um unnötige CI-Durchläufe zu vermeiden.
+
+Falls der Organisationstarif Pages aus einem privaten Repository erlaubt:
+
+1. In GitHub im Repository **Settings → Pages**, Build and deployment –
+   Source **GitHub Actions** wählen. Das Repository selbst nicht öffentlich
+   schalten und keinen kostenpflichtigen Tarif ohne separate Entscheidung buchen.
+2. Unter **Actions → Publish public Ragdoll demo → Run workflow** den Branch
+   `main` wählen und das Kontrollkästchen `publish` explizit aktivieren.
+3. Den Build- und Deployment-Status prüfen; erst die tatsächlich bestätigte
+   Pages-URL weitergeben. Bei öffentlicher Pages ist zu erwarten, dass die
+   Demo unter `https://erfan-robot.github.io/mimico_active_ragdoll/duet.html`
+   erreichbar wird; die URL erst nach erfolgreichem Deployment verifizieren.
+
+Die Demo ist öffentlich, inklusive der geladenen Browser-Dateien,
+Modelle und Animationen. Das Repository selbst, Quellarchive, Plantool
+und Editordaten bleiben privat. Falls Pages nur durch Öffentlichstellen
+des Repos oder Upgrade angeboten wird, nicht umstellen: stattdessen
+ein separates öffentliches Demo-only-Repository erwägen.

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aabc-0e05-75eb-9413-ca851f57aaaa",
+  "ticketId": "01a2aabb-5486-7a47-9322-d462322737ff",
+  "body": "Owner chose public demo, private repo unchanged. Workflow manually dispatched with publish flag and main/repository guard, pinned Deno, minimal deploy permissions, only dist/web uploaded, bounded jobs. Local build 29 files, YAML structure verified; not dispatched.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:06:20.806Z"
+}
