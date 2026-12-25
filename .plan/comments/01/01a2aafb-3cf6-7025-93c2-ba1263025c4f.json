@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aafb-3cf6-7025-93c2-ba1263025c4f",
+  "ticketId": "01a2aafa-18c3-7428-91c7-9d86fbc0770c",
+  "body": "Versioned actor-only choreography fixture/sampler implemented. No engine state or game rules in fixture.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T02:15:21.590Z"
+}

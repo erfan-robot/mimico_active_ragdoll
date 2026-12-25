@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aafb-39ed-75ca-bab5-ed431286a0e4",
+  "ticketId": "01a2aafa-18c3-7428-91c7-9d86fbc0770c",
+  "body": "12 s / 720-tick immutable choreography: 17 root keys, alternating two authored clip tracks, 4 explicit cosmetic cue markers, smooth interpolation/fade, phase labels and finite bounded validation. Pure sampling tested for continuity, varied roles, cue IDs, loop endpoint, invalid data and no mutation. Runtime integration follows RAG-70.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T02:15:20.813Z"
+}

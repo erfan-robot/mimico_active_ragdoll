@@ -5,7 +5,7 @@
   "title": "Define and test a fixed-tick authored interaction choreography fixture",
   "kind": "task",
   "description": "Define a small local data/sampler for a varied 12-second two-actor visual scene using current authored Punching/Receive and explicit visual cue markers. Smooth mock-host root tracks, independent clip roles/times and transitions, count/tick validation and bounded sampler. No gameplay or automatic hit decisions. Fixture suitable for repeatable staging, tested pure at fixed ticks before wiring to native lab.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Finite smooth root tracks and independent authored clip roles",
-      "met": false
+      "met": true
     },
     {
       "text": "Deterministic fixed-tick cue markers and bounded sampling validated",
-      "met": false
+      "met": true
     },
     {
       "text": "No host/physics/game-state mutation by sampler",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -32,10 +32,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:14:06.787Z",
-  "updatedAt": "2026-12-25T02:14:07.225Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T02:14:07.129Z",
-    "expiresAt": "2026-12-25T03:14:07.129Z"
-  }
+  "updatedAt": "2026-12-25T02:15:21.544Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Versioned actor-only choreography fixture/sampler implemented. No engine state or game rules in fixture.",
+    "verifiedBy": "2 Deno pure tests passed, including all 721 ticks, 4 cue markers, bounded smooth motion, independent clip roles and malformed cases."
+  },
+  "completedAt": "2026-12-25T02:15:21.544Z"
 }
