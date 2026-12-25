@@ -5,7 +5,7 @@
   "title": "Report unsupported WebGL instead of indefinite loading in the labs",
   "kind": "bug",
   "description": "Handle engine initialization failure in both labs, preserve a clear visible WebGL compatibility message and disabled controls. No fundamental UI redesign, no alternate render backend. Verify the ordinary supported-browser initialization path and failure path.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "low",
   "labels": [],
   "properties": {},
@@ -30,7 +30,7 @@
   "size": "xs",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T08:20:19.970Z",
-  "updatedAt": "2026-12-25T08:20:27.241Z",
+  "updatedAt": "2026-12-25T11:48:36.718Z",
   "repro": {
     "steps": [
       "Open public Fight Lab in a browser lacking WebGL",
@@ -40,5 +40,10 @@
     "expected": "German explanatory message for unsupported WebGL, controls disabled; supported browsers run normally",
     "actual": "Page HTTP 200, disabled controls and persistent Lade gespeicherte Babylon-Szene; console Uncaught Error: WebGL not supported",
     "environment": "Cloud Chromium without WebGL support; actual owner browser still visual review gate"
+  },
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T11:48:36.532Z",
+    "expiresAt": "2026-12-25T12:48:36.532Z"
   }
 }
