@@ -5,8 +5,9 @@
 <header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>2-Figuren-Lab</span></div></div><div id="status" role="status" class="head-status">Lade Szene und Havok…</div><a class="button-link" href="./">Zum Character Lab</a></header>
 <main>
 <section class="center">
-<div class="lab-mode-bar"><div class="lab-mode-top"><div><span class="lab-kicker">ACTOR TEST LAB</span><strong>Interaktion & Animation</strong></div><div class="lab-select"><label for="preset">Bewegungsbeispiel</label><select id="preset" disabled><optgroup label="Prozedurale Kontaktbeispiele"><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option></optgroup><optgroup label="Gelieferte Animationen"><option value="authored" disabled>Sparring · Gelieferte FBX-Animationen</option></optgroup><optgroup label="Host- und OnHit-Tests"><option value="playerbody">PlayerBody · Trennungstest</option><option value="onhit">OnHit · Actor-Test</option></optgroup></select></div></div>
+<div class="lab-mode-bar"><div class="lab-mode-top"><div><span class="lab-kicker">ACTOR TEST LAB</span><strong>Interaktion & Animation</strong></div><div class="lab-select"><label for="preset">Bewegungsbeispiel</label><select id="preset" disabled><optgroup label="Prozedurale Kontaktbeispiele"><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option></optgroup><optgroup label="Gelieferte Animationen"><option value="interaction" disabled>Interaktions-Replay · Rollenwechsel</option><option value="authored" disabled>Sparring · Gelieferte FBX-Animationen</option></optgroup><optgroup label="Host- und OnHit-Tests"><option value="playerbody">PlayerBody · Trennungstest</option><option value="onhit">OnHit · Actor-Test</option></optgroup></select></div></div>
 <div class="lab-quick-modes" role="group" aria-label="Testmodus">
+<button data-lab-mode="interaction" aria-pressed="false" disabled>Interaktions-Replay</button>
 <button data-lab-mode="authored" aria-pressed="false" disabled>Original-FBX · Sparring</button>
 <button data-lab-mode="onhit" aria-pressed="false" disabled>OnHit</button>
 <button data-lab-mode="playerbody" aria-pressed="false" disabled>PlayerBody</button>
@@ -38,6 +39,7 @@
 </div>
 <div class="timeline-strip"><label for="approach" class="row"><strong id="approachLabel">Annäherung</strong><output id="approachValue">0 %</output></label><input id="approach" type="range" min="0" max="1" step="any" value="0" disabled>
 <small id="sequenceInfo" hidden>Ruhephase</small>
+<small id="interactionCueInfo" hidden>Vorbereitete visuelle Cues: –</small>
 </div>
 <div class="duet-transport"><div><strong id="demoTitle">Hand an Hand</strong><span id="demoDescription">Zwei Hände nähern sich — Referenz und echte Kollision vergleichen.</span></div><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Animations- und Physikgeschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="freeze" disabled>Physik anhalten</button><button id="step" disabled>+1 Tick</button><button id="reset" disabled>Reset</button></div>
 </section>

@@ -428,3 +428,29 @@ details added; no native physics changes. Static nested HTTP smoke passed
 for new controls and modules/assets; the full Deno suite **36 passed,
 0 failed** (includes semantic UI contract test). Real browser layout,
 animation feel and mobile rendering remain owner visual review.
+
+## RAG-69/70 — Repeatable authored interaction rehearsal (2026-12-25)
+
+Added the validated 720-tick local fixture: smooth two-actor mock-host
+root track, changing yaw, independent authored Punching/Receive tracks and
+four explicit cosmetic OnHit markers. Pure fixture tests check every tick,
+loop boundary, clip blending, monotonic markers and validation failures.
+The lab uses one shared native world clock; the cue router consumes each
+marker once per loop, even if the same tick is requested twice. The
+existing PlayerBody and visual layers are unchanged.
+
+Actual Havok two-loop regression: each 720-tick loop admitted four explicit
+cues to the intended actors/regions and recorded 35 native cosmetic
+contact events; max host position error 0.000000359 m; zero actor-root
+writeback within asserted tolerance. Source pose, local bone translations,
+collision masks, body counts and finite visual body transforms/velocities
+verified per tick. Both actors independently sample Punching and Receive;
+reset and mode change clear marker history. This does not claim subjective
+animation quality or deterministic native state across different engines.
+
+Static export: 31 allowlisted runtime files; nested HTTP 200 for new
+interaction mode controls/module and original scene/clip/WASM. Browser
+timeline scrub is a target-pose preview, not full checkpoint restore; future
+local replay import tracked separately. Manual owner visual review remains.
+
+Full Deno regression: **39 passed, 0 failed**.

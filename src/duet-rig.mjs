@@ -6,6 +6,7 @@ import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
 import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
 import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
+import {INTERACTION_PREVIEW,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -237,7 +238,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   }
   const visualHitRouter=createVisualHitRouter(actors.map(a=>a.name));
   let playerBodies=[];
-  const hostMode=preset=>preset==="playerbody"||preset==="authored"||preset==="onhit";
+  const hostMode=preset=>preset==="playerbody"||preset==="authored"||preset==="onhit"||preset==="interaction";
   function ensurePlayerBodies(){
     if(playerBodies.length)return;
     if(!scene.getPhysicsEngine())throw Error("PlayerBody preview requires native physics");
@@ -253,9 +254,27 @@ export function createDuet(B,scene,{combatData=null}={}){
   let combatClips=null;
   function setCombatClips(data){combatClips=validateCombatClips(data,rig.names);}
   if(combatData)setCombatClips(combatData);
-  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null};
+  const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null,interaction:null};
+  const emittedInteractionCues=new Set();
   function pose(approach=state.approach,height=state.height,offset=state.offset){
     state.approach=clamp(approach,0,1);state.height=clamp(height,.9,1.35);state.offset=clamp(offset,-.25,.25);
+    if(state.preset==="interaction"){
+      if(!combatClips)throw Error("Combat preview clips not loaded");
+      state.sparring=state.authored=null;
+      const frame=state.interaction=sampleInteractionPreview(state.approach*INTERACTION_PREVIEW.durationTicks);
+      const guard=sampleCombatClip(B,combatClips.punch,0);
+      for(const [index,a] of actors.entries()){
+        const sample=frame.actors[index],position=B.Vector3.FromArray(sample.position);
+        if(index)position.z+=state.offset;
+        setPlayerBodyTransform(index,position,B.Quaternion.RotationAxis(B.Axis.Y,sample.yaw));
+        a.rig.resetOffsets();a.rig.apply(a.rig.rest);
+        const motion=sampleCombatClip(B,combatClips[sample.clip],sample.seconds);
+        applyCombatRotations(a.rig,guard.map((g,i)=>B.Quaternion.Slerp(g,motion[i],sample.blend).normalize()));
+        a.hand="RightHand";a.ragdoll.syncHead();
+      }
+      return;
+    }
+    state.interaction=null;
     if(state.preset==="playerbody"||state.preset==="onhit"){
       state.sparring=state.authored=null;
       ensurePlayerBodies();
@@ -351,7 +370,7 @@ export function createDuet(B,scene,{combatData=null}={}){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody","onhit"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
+  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody","onhit","interaction"].includes(preset)||(preset==="authored"||preset==="interaction")&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=(preset==="authored"||preset==="interaction")?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   let clearanceEnabled=false,clearanceStrength=1,clearanceAmount=0,clearanceAxis=B.Axis.X.clone();
@@ -403,6 +422,9 @@ export function createDuet(B,scene,{combatData=null}={}){
     const index=actors.findIndex(a=>a.name===actorId);
     if(index<0)return null;
     if(state.preset==="onhit"||state.preset==="playerbody")return combatClips?"Punching · Guard":"Bind pose";
+    if(state.preset==="interaction"){
+      const sample=state.interaction?.actors[index];return sample?.blend>0?(sample.clip==="punch"?"Punching":"Receive"):"Punching · Guard";
+    }
     if(state.preset==="authored"){
       const f=state.authored;
       if(f?.actor>=0&&f.actor===index&&f.punchBlend>0)return "Punching";
@@ -411,6 +433,18 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
     return state.preset==="sparring"?"Prozedurales Sparring":"IK · Zielpose";
   }
+  function emitInteractionCue(tick){
+    if(!enabled||state.preset!=="interaction")return [];
+    const output=[];
+    for(const cue of interactionCuesAtTick(tick)){
+      if(emittedInteractionCues.has(cue.id))continue;
+      const id=(visualHitRouter.status(cue.actor).lastAcceptedId??-1)+1;
+      const accepted=onHit(cue.actor,{id,region:cue.region,intensity:cue.intensity,directionWorld:cue.directionWorld});
+      if(accepted.ok){emittedInteractionCues.add(cue.id);output.push({markerId:cue.id,actorId:cue.actor,cueId:id});}
+    }
+    return output;
+  }
+  function interactionStatus(){return {frame:state.interaction,cuesEmitted:emittedInteractionCues.size,cueCount:INTERACTION_PREVIEW.cues.length};}
   function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
   function visualHitStatus(actorId){
     const routed=visualHitRouter.status(actorId),actor=actors.find(a=>a.name===actorId);
@@ -469,7 +503,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     for(const a of actors)a.ragdoll.setPeerContact(on);
   }
   function reset(){
-    clearClearance();visualHitRouter.reset();
+    clearClearance();visualHitRouter.reset();emittedInteractionCues.clear();
     pose(0,state.height,state.offset);clearContactStats();
     for(const a of actors)a.ragdoll.reset();
   }
@@ -486,11 +520,11 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
   }
   function dispose(){
-    clearClearance();visualHitRouter.reset();
+    clearClearance();visualHitRouter.reset();emittedInteractionCues.clear();
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,emitInteractionCue,interactionStatus,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

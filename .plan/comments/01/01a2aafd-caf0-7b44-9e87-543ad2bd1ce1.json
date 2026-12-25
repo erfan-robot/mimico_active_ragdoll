@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aafd-caf0-7b44-9e87-543ad2bd1ce1",
+  "ticketId": "01a2aafa-1985-7a72-b830-82ab4ef3c777",
+  "body": "New 12s interaction mode wired to native host root/clip tracks and one fixed scene clock. Default preview when supplied clips load; phase and marker count, reset loop/pause/slow/step; scrubbing is target preview not full native rollback. Two native 720-tick loops yielded 4 cue markers/35 native contacts each, host error <0.00000036m, source poses, masks/body counts stable. 39/39 Deno tests; static nested HTTP controls/module served. Automatic Pages CI pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T02:18:09.009Z"
+}

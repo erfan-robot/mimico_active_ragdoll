@@ -820,3 +820,27 @@ Fertige lokale Replay-Dateien: RAG-63/64/65 planen ein versioniertes,
 validiertes Zwei-Actor-Szenarioformat mit Import und Wiedergabe. Die
 Netzwerk-Reconciliation des Multiplayer-Lira-Projekts ist hierfür nicht
 erforderlich; siehe docs/INTERACTION-REPLAY-DESIGN.md.
+
+### RAG-67 / RAG-69 / RAG-70 — Interaktions-Replay
+
+**Interaktions-Replay · Rollenwechsel** ist der neue Standardmodus des
+Duet-Labs, sofern die Original-FBX-Clips geladen wurden. Es läuft eine
+12-Sekunden-Visualisierung mit zwei bewegten/gedrehten Mock-PlayerBodies,
+wechselnden Original-Punching/Receive-Zielposen, weich ein-/ausgeblendeten
+Bewegungen und vier explizit vorbereiteten kosmetischen OnHit-Cues.
+Die Rollen wechseln, Figuren gewinnen/verlieren Abstand und die
+Kopf-Abstandsreaktion ist zuschaltbar. Kein automatischer Kampf, keine
+Treffererkennung, Schadensberechnung, AI oder Netzwerklogik.
+
+Die Timeline zeigt Phasen und vorbereitete Cue-Zeitpunkte. Play/Pause,
+Zeitlupe, Physik-Anhalten, Einzelschritt und Reset sind wie zuvor verfügbar.
+Jeder vollständige Durchlauf setzt den visuellen Zustand und die
+Cue-Historie zurück. Manuelles Scrubben zeigt die Quellpose am ausgewählten
+Zeitpunkt (keine Wiederherstellung vergangener dynamischer Havok-Zustände);
+beim Abspielen werden nur die tatsächlich erreichten Marker ausgelöst.
+RAG-63/64/65 erweitern später das lokale Import-/Replay-Format.
+
+Die vorherigen Original-FBX-, prozeduralen, OnHit- und PlayerBody-Modi
+bleiben separat auswählbar. RAG-49/50 ergänzen die restlichen gelieferten
+Clips und RAG-68 erweitert die Choreografie. Die visuelle Qualität soll
+der Owner am Web-Lab beurteilen.
