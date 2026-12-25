@@ -5,8 +5,8 @@
   "title": "Investigate stable cosmetic head clearance without a dynamic head",
   "kind": "task",
   "description": "Owner observed that the large heads do not push apart in authored sparring. Current authored PHY_Head is a 0.4 m radius sphere with motion visualFollower and no dynamic link; Neck/Head world orientation is pinned to source, so two kinematic followers cannot physically repel each other. Investigate actual proxy fit against the visible head and a bounded cosmetic upper-body lean/neck-clearance response to overlap or contact, preferably reusing existing damped torso response. Keep head connected and the default head orientation lock intact; optional bounded head-rotation profile needs separate visual review. Never set the head to an unconstrained dynamic body or move PlayerBody/camera/authoritative collider. Do not rely on first-person hiding to resolve other visible characters; host can hide its own head as a presentation-only choice. Design/measurement only, implementation ticket after owner review if worthwhile.",
-  "status": "todo",
-  "priority": "normal",
+  "status": "in_progress",
+  "priority": "high",
   "labels": [
     "design-only",
     "visual-contact",
@@ -42,5 +42,10 @@
     "ROADMAP.md"
   ],
   "createdAt": "2026-12-24T22:47:00.051Z",
-  "updatedAt": "2026-12-24T22:47:00.051Z"
+  "updatedAt": "2026-12-25T01:28:19.827Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:28:19.761Z",
+    "expiresAt": "2026-12-25T02:28:19.761Z"
+  }
 }

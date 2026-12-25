@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad0-0a92-7a43-a380-f49ad7d04c0a",
+  "ticketId": "01a2aa3c-7ad4-75c0-b750-10de013b13d1",
+  "body": "Owner reprioritized the visible head overlap immediately after first public lab deployment. Investigate within existing accepted preview mechanisms (RAG-42); RAG-19 remains later reusable actor generalization and RAG-45 remains the owner gate for general cleanup. Measurement/prototype only before a focused lab-only implementation ticket.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:28:10.642Z"
+}
