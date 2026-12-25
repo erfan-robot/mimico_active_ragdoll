@@ -87,3 +87,16 @@
  .duet .technical-panel .right{grid-template-columns:1fr;padding:8px}
  .duet footer{height:auto;padding:7px 12px;gap:7px;flex-wrap:wrap}
 }
+
+/* Optional clip editor within Fight-Replay, not another main scene. */
+.duet .clip-panel-content{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:0 20px 10px}
+.duet .clip-panel-content small{color:#b4c5d5;font-size:11px;line-height:1.45}
+.duet .clip-panel-content>button{min-height:38px}
+.duet .clip-choice-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duet .clip-choice-grid label{min-width:0;display:grid;gap:4px}
+.duet .clip-choice-grid select{min-height:40px;width:100%}
+.duet #clipAliases{grid-column:1/-1}
+@media(max-width:720px){
+ .duet .clip-panel-content{padding:0 12px 10px;grid-template-columns:1fr}
+ .duet .clip-choice-grid{grid-template-columns:1fr;gap:8px}
+}

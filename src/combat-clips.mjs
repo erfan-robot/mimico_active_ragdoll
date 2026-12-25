@@ -71,6 +71,23 @@ export async function loadCombatCatalog(names,readJSON=readCombatJSON){
   }
   return {format:manifest.format,joints:[...names],clips,aliases,sourceArchiveSHA256:manifest.sourceArchiveSHA256};
 }
+// Read-only catalog descriptors for a host clip picker. Only unique source
+// motions are options; aliases remain visible provenance, not duplicate poses.
+export function describeCombatCatalog(clips,aliases={}){
+  if(!clips||typeof clips!=="object"||!aliases||typeof aliases!=="object"||Array.isArray(aliases))
+    throw Error("Invalid preview catalog");
+  const motions=Object.entries(clips).map(([id,c])=>{
+    if(!clipIdPattern.test(id)||typeof c.source!=="string"||!c.source.trim())throw Error("Invalid clip source "+id);
+    return Object.freeze({id,source:c.source,duration:c.duration,fps:c.fps,frames:c.frames.length});
+  });
+  const duplicates=Object.entries(aliases).map(([id,a])=>{
+    if(!clipIdPattern.test(id)||Object.hasOwn(clips,id)||!Object.hasOwn(clips,a?.clip)||
+       typeof a.source!=="string"||!a.source.trim()||!hashPattern.test(a.sourceSHA256))
+      throw Error("Invalid preview alias "+id);
+    return Object.freeze({id,clip:a.clip,source:a.source,canonicalSource:clips[a.clip].source});
+  });
+  return Object.freeze({motions:Object.freeze(motions),aliases:Object.freeze(duplicates)});
+}
 export function resolveCombatClip(catalog,id){
   return catalog.clips[id]??catalog.clips[catalog.aliases[id]?.clip]??null;
 }

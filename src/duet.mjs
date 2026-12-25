@@ -16,6 +16,7 @@ const PRESETS={
   sweep:["Seitlicher Handkontakt","A führt eine Hand seitlich an Bs ausgestreckte Hand."],
   torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
   sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."],
+  clips:["Einzelclips A/B","Wähle für A und B getrennte Originalanimationen. Beide Figuren bleiben am host-gesteuerten Ort; Havok reagiert nur visuell."],
   interaction:["Interaktions-Replay · Rollenwechsel","Vorbereitete Choreografie mit unabhängigen Host-Roots, Originalanimationen und rein kosmetischen OnHit-Cues."],
   authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."],
   playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."],
@@ -116,20 +117,49 @@ function updateOverlay(){
 }
 function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";}
 const interactionMarkers=()=>demo.interactionStatus().markers.map(t=>(t/60).toFixed(2)+" s").join(" / ");
-const timelineDuration=()=>demo.state.preset==="interaction"?demo.interactionStatus().durationTicks/60:(["authored","hitquery"].includes(demo.state.preset))?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:(["playerbody","onhit","movement"].includes(demo.state.preset))?4:0;
+const timelineDuration=()=>demo.state.preset==="clips"?demo.clipPreviewStatus().durationTicks/60:demo.state.preset==="interaction"?demo.interactionStatus().durationTicks/60:(["authored","hitquery"].includes(demo.state.preset))?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:(["playerbody","onhit","movement"].includes(demo.state.preset))?4:0;
 function renderHitQueryInfo(){
   const s=demo.hitQueryStatus(),last=s.accepted.at(-1),w=s.activeWindow;
   $("sequenceInfo").textContent=w?("Trefferfenster aktiv · "+w.sourceActorId+" → "+w.targetActorId):"Trefferabfrage inaktiv";
   $("sequenceInfo").textContent+=" · "+s.accepted.length+"/"+s.windowCount+" Treffer";
   $("interactionCueInfo").textContent="Bestätigte Treffer: "+s.accepted.length+"/"+s.windowCount+(last?" · "+last.actorId+": "+REGION_NAMES[last.cue.region]+" ("+last.cue.contact.segmentId+")":"");
 }
+function renderClipPreviewInfo(){
+  const s=demo.clipPreviewStatus();
+  const sec=n=>n.toFixed(2)+" s";
+  $("approachValue").textContent=sec(s.tick/60);
+  $("sequenceInfo").textContent=s.actors.map(a=>a.actorId+" · "+a.seconds.toFixed(2)+"/"+sec(a.duration)).join(" / ");
+}
+function populateClipPicker(){
+  const s=demo.clipPreviewStatus();
+  for(const a of s.actors){
+    const select=$("clip"+a.actorId);select.replaceChildren();
+    for(const c of s.motions){
+      const option=document.createElement("option");option.value=c.id;
+      option.textContent=c.source+" · "+c.duration.toFixed(3)+" s";
+      option.title=c.frames+" Samples / "+c.fps+" FPS";
+      select.append(option);
+    }
+    select.value=a.id;select.disabled=false;
+  }
+  $("clipAliases").textContent=s.motions.length+" Originalbewegungen · "+(s.aliases.length?s.aliases.map(a=>a.source+" = "+a.canonicalSource+" (identische Motion)").join(" · "):"Keine doppelten Clips im geladenen Katalog.");
+  $("toggleClipPreview").disabled=!s.available;
+}
+function updateClipPanel(){
+  const s=demo.clipPreviewStatus(),active=s.active;
+  $("clipPanel").hidden=!s.available||![ "interaction","clips"].includes(demo.state.preset);
+  $("clipChoices").hidden=!active;
+  $("toggleClipPreview").textContent=active?"Zurück zum Fight-Replay":"Einzelclips testen";
+  $("clipPreviewHelp").textContent=active?"Beide Clips laufen auf einer gemeinsamen Zeitleiste; der kürzere bleibt am Ende stehen. Keine Root-Motion. Ansicht Zielpose oder Ragdoll unter Technik.":"Wähle einen freien Einzelclip-Test, um die importierten Bewegungen unabhängig zu vergleichen.";
+  if(active){for(const a of s.actors)$("clip"+a.actorId).value=a.id;renderClipPreviewInfo();}
+}
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
-  const sparring=state.preset==="sparring",authored=state.preset==="authored",interaction=state.preset==="interaction",hitquery=state.preset==="hitquery",duration=timelineDuration();
+  const sparring=state.preset==="sparring",authored=state.preset==="authored",interaction=state.preset==="interaction",hitquery=state.preset==="hitquery",clips=state.preset==="clips",duration=timelineDuration();
   $("approachLabel").textContent=duration?"Ablauf":"Annäherung";
   $("approachValue").textContent=duration?(state.approach*duration).toFixed(2)+" s":Math.round(state.approach*100)+" %";
-  $("height").disabled=authored||interaction||hitquery||state.preset==="playerbody"||state.preset==="onhit"||state.preset==="movement";
+  $("height").disabled=authored||interaction||hitquery||clips||state.preset==="playerbody"||state.preset==="onhit"||state.preset==="movement";
   $("hostDiagnostics").hidden=demo.playerBodies.length===0;
   $("manualReaction").hidden=$("hitPanel").hidden=state.preset!=="onhit";
   document.querySelector('label[for="height"]').hidden=$("height").hidden=$("height").disabled;
@@ -150,6 +180,7 @@ function inputs(){
     const frame=state.sparring,who=frame.actor===0?"A":frame.actor===1?"B":null;
     $("sequenceInfo").textContent=who?who+" · "+(frame.hand==="LeftHand"?"links":"rechts")+" · "+(frame.gesture==="approach"?"Annäherung":frame.gesture==="contact example"?"Kontaktphase":"Rückkehr"):"Ruhephase";
   }
+  updateClipPanel();
   $("heightValue").textContent=Math.round(state.height*100)+" cm";
   $("offsetValue").textContent=Math.round(state.offset*100)+" cm";
 }
@@ -214,7 +245,7 @@ async function init(readyEngine){
     let data,aliasCount=0;
     try{
       const names=demo.actors[0].rig.names,catalog=await loadCombatCatalog(names);
-      data={format:"mimico.combat-rotation-clip/v1",joints:names,clips:catalog.clips};
+      data={format:"mimico.combat-rotation-clip/v1",joints:names,clips:catalog.clips,aliases:catalog.aliases};
       demo.setCombatClips(data);aliasCount=Object.keys(catalog.aliases).length;
     }catch(error){
       console.warn("Vollständiger Katalog nicht verfügbar; lade das Originalpaar",error);
@@ -224,8 +255,8 @@ async function init(readyEngine){
     authoredOption.disabled=false;interactionOption.disabled=false;hitQueryOption.disabled=false;
     const status=demo.interactionStatus(),clips=Object.values(data.clips);
     interactionOption.textContent=status.expanded?"01 · Fight-Replay (26 s)":"01 · Fight-Replay (12 s)";
-    $("clipCatalogText").textContent="Echte FBX-Clips: "+clips.map(c=>c.source.replace(/\.fbx$/i,"")+" ("+c.duration.toFixed(2)+" s)").join(" · ")+" · "+clips.length+" unterschiedliche Bewegungen; "+(clips.length+aliasCount)+" von 12 Quelldateien eingebunden.";
-    $("clipCatalogText").dataset.loaded="true";
+    $("clipCatalogText").textContent=clips.length+" unterschiedliche Originalbewegungen; "+(clips.length+aliasCount)+" von 12 Quelldateien eingebunden. Einzelne Clips findest du unter „Animationen je Figur“.";
+    $("clipCatalogText").dataset.loaded="true";populateClipPicker();
   }catch(error){console.warn("Gelieferte Animationen konnten nicht geladen werden",error);authoredOption.textContent="Gelieferte Animationen · nicht verfügbar";interactionOption.textContent="01 · Fight-Replay (nicht verfügbar)";hitQueryOption.textContent="03 · Treffererkennung (nicht verfügbar)";$("clipCatalogText").textContent="Original-FBX-Clips konnten nicht geladen werden. Prozedurale Tests sind verfügbar.";}
   // The lab advances native physics explicitly at fixed ticks, so slow motion
   // scales elapsed simulation time rather than changing the solver timestep.
@@ -235,13 +266,13 @@ async function init(readyEngine){
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);
-    if((id==="approach"&&demo.state.preset==="interaction")||demo.state.preset==="hitquery"){demo.reset();$("hitMessage").textContent="Zeitpunkt-Vorschau · bei Neustart werden die Cues erneut abgespielt.";}
+    if((id==="approach"&&demo.state.preset==="interaction")||demo.state.preset==="hitquery"||demo.state.preset==="clips"){demo.reset();$("hitMessage").textContent="Zeitpunkt-Vorschau · bei Neustart werden die Cues erneut abgespielt.";}
     inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   const mainModes=["interaction","movement","hitquery","onhit"];
   function choosePreset(value){
     if(!Object.hasOwn(PRESETS,value))return;
-    if(mainModes.includes(value)){
-      $("preset").value=value;$("legacyPreset").value="";
+    if(mainModes.includes(value)||value==="clips"){
+      $("preset").value=value==="clips"?"interaction":value;$("legacyPreset").value="";
     }else{
       const opt=$("preset").querySelector('option[value="diagnostic"]');
       opt.textContent="Technik · "+PRESETS[value][0];$("preset").value="diagnostic";$("legacyPreset").value=value;
@@ -257,6 +288,7 @@ async function init(readyEngine){
     $("hitOnlyColliders").checked=false;
     $("showContactPoints").checked=["press","sweep","torso"].includes(value);
     $("layersPanel").open=["playerbody","movement","hitquery"].includes(value);
+    if(value==="clips")$("clipPanel").open=true;
     if(value!=="onhit")demo.setVisualHitOptions({animation:true,impulse:true,slack:true});
     $("demoDescription").textContent=PRESETS[value][1];
     if(value==="interaction")$("demoDescription").textContent=demo.interactionStatus().title+" · Vorbereitete Animationen und visuelle Reaktionen.";
@@ -265,6 +297,16 @@ async function init(readyEngine){
   }
   $("preset").onchange=()=>{if(mainModes.includes($("preset").value))choosePreset($("preset").value);};
   $("legacyPreset").onchange=()=>{if($("legacyPreset").value)choosePreset($("legacyPreset").value);};
+  $("toggleClipPreview").onclick=()=>choosePreset(demo.state.preset==="clips"?"interaction":"clips");
+  for(const id of ["A","B"])$("clip"+id).onchange=()=>{
+    if(demo.state.preset!=="clips")return;
+    play(false);
+    const chosen=demo.setActorPreviewClip(id,$("clip"+id).value);
+    // Keep the shared clock, but do not evaluate either actor again here:
+    // the selected actor was sampled by the host API, the partner untouched.
+    elapsed=chosen.tick/60;$("approach").value=demo.state.approach;
+    renderClipPreviewInfo();updateColliderLayers();updateStats();
+  };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
   $("headClearance").onchange=$("headClearanceStrength").oninput=setHeadClearance;
@@ -284,7 +326,12 @@ async function init(readyEngine){
   $("torsoResponse").oninput=()=>{demo.setTorsoResponse(+ $("torsoResponse").value);$("torsoResponseValue").textContent=Math.round(+ $("torsoResponse").value*100)+" %";};
   const tolerances=()=>{demo.setTolerance(+($("handSlack").value),+($("footSlack").value));$("handSlackValue").textContent=cm(+$("handSlack").value);$("footSlackValue").textContent=cm(+$("footSlack").value);};
   $("handSlack").oninput=$("footSlack").oninput=tolerances;
-  $("play").onclick=()=>play(!playing);
+  $("play").onclick=()=>{
+    if(!playing&&demo.state.preset==="clips"&&demo.clipPreviewStatus().tick>=demo.clipPreviewStatus().durationTicks){
+      elapsed=0;demo.reset();$("approach").value=0;inputs();
+    }
+    play(!playing);
+  };
   function freeze(on){
     frozen=on;accumulator=0;if(on)play(false);
     $("freeze").textContent=on?"Physik fortsetzen":"Physik anhalten";$("freeze").classList.toggle("active",on);$("step").disabled=!on;$("play").disabled=on;updateHud();
@@ -296,6 +343,12 @@ async function init(readyEngine){
   function advanceTimeline(){
     const duration=timelineDuration();
     elapsed+=1/60;
+    if(demo.state.preset==="clips"){
+      // A one-shot clip comparison holds the longest clip's final pose.
+      elapsed=Math.min(elapsed,duration);$("approach").value=elapsed/duration;inputs();
+      if(elapsed>=duration-1e-8)play(false);
+      return;
+    }
     if(duration){
       if(["interaction","hitquery"].includes(demo.state.preset)&&elapsed>=duration-1e-8){
         // A replay loop restarts its visual cue history and native visual bodies.

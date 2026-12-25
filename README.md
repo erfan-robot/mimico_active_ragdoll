@@ -714,6 +714,30 @@ Den Entwicklungsstand der Roadmap/Tickets kannst du unabhängig davon
 nach `git pull` mit `deno task plan serve` im Plantool auf
 `http://127.0.0.1:4000` sehen.
 
+### RAG-61 — Einzelclips für A und B
+
+Im Fight Lab wähle **01 · Fight-Replay**, öffne unter der Zeitleiste
+**Animationen je Figur** und drücke **Einzelclips testen**. Für A (Blau)
+und B (Orange) gibt es je eine unabhängige Auswahl aller elf tatsächlich
+gelieferten und konvertierten Bewegungen mit Original-FBX-Dateiname und
+Länge. Punching (2).fbx ist als identische Motion von Punching (1).fbx
+gekennzeichnet und nicht als zusätzliche Animation dupliziert.
+
+Die gemeinsame Zeitleiste läuft mit 60 Ticks/s bis zum Ende des längeren
+Clips; der kürzere hält seine letzte Pose. Abspielen, Pause, Scrubbing,
+Zurücksetzen und erneutes Abspielen nutzen dieselbe Host-Uhr. Beim
+Clip-Wechsel bleibt der andere Actor unverändert. Die PlayerBodies stehen
+an getrennten host-gesteuerten Positionen; die Clips liefern ausschließlich
+Rotationen, keine importierte Root-Motion oder Skalierung. In **Technik &
+Einstellungen → Ansicht & Kamera** kann zwischen Zielpose und Ragdoll
+gewechselt werden. Der normale Fight-Replay und die drei anderen
+Haupttests bleiben unverändert. Mit **Zurück zum Fight-Replay** kehrst du
+zur vorbereiteten Choreografie zurück.
+
+Falls der vollständige Katalog nicht geladen werden kann, ist nur das
+tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
+Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
+
 ### RAG-55 — Statischer Webexport (ohne Backend)
 
 ```bash

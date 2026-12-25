@@ -5,7 +5,7 @@
   "title": "Expose independent supplied clip library and preview in the duet UI",
   "kind": "task",
   "description": "Show actual available named authored motion clips and duration for A and B, choose each independently, play/pause/scrub/replay on the host's fixed timeline. Reuse catalog sampler and actor contract; identify duplicate aliases, source/visual distinction and root-motion exclusion. Preserve original sparring/OnHit entries. Only rotation-only derived runtime animation catalog is published; original FBX archives remain out of repo.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "All converted unique clips selectable per actor with exact source labels/duration and playback preview",
-      "met": false
+      "met": true
     },
     {
       "text": "No actor selection writes PlayerBody or other actor pose, duplicate aliases accurately shown",
-      "met": false
+      "met": true
     },
     {
       "text": "Actual Deno clip and UI entrypoint verification passes",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -35,10 +35,21 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:14.194Z",
-  "updatedAt": "2026-12-25T12:03:22.824Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T12:03:22.721Z",
-    "expiresAt": "2026-12-25T13:03:22.721Z"
-  }
+  "updatedAt": "2026-12-25T12:07:36.876Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Contextual Animationen je Figur disclosure in existing Fight-Replay mode, independent A/B selects all 11 unique supplied rotation clips with original filenames and duration, duplicate Punching (2) alias noted against (1). Shared quantized 60Hz one-shot timeline holds shorter clip final, play/pause/scrub/restart. Selection samples only the selected source actor, no PlayerBody/partner writes, no imported root motion/scale. Original choreography, hit and manual modes retained; original pair fallback and no-clip movement/manual still work.",
+    "verifiedBy": "60 Deno tests; static web export 50 runtime files. Actual full catalog native test 22 independent selections, exact source quaternions/rest translation/scale, 414 fixed steps in two identical host traces, max host error 1.22e-7m, root error 0, shorter final hold, reset and fallback checked. Four-mode UI contract tested with unique DOM IDs, contextual clip pane, alias and shared timeline wiring. Existing expanded replay 26s metrics unchanged. Real device visual review remains RAG26.",
+    "changedFiles": [
+      "src/combat-clips.mjs",
+      "src/duet-rig.mjs",
+      "src/duet.mjs",
+      "duet.html",
+      "duet.css",
+      "tests/clip-preview.test.mjs",
+      "tests/duet-ui.test.ts",
+      "README.md"
+    ]
+  },
+  "completedAt": "2026-12-25T12:07:36.876Z"
 }

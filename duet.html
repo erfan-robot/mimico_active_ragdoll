@@ -26,6 +26,17 @@
   </div>
   <div class="timeline-strip"><label for="approach" class="row"><strong id="approachLabel">Ablauf</strong><output id="approachValue">0 %</output></label><input id="approach" type="range" min="0" max="1" step="any" value="0" disabled><small id="sequenceInfo" hidden>Ruhephase</small></div>
   <div class="duet-transport"><div class="playback-buttons"><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Geschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="reset" disabled>Zurücksetzen</button></div></div>
+  <details class="layers-panel clip-panel" id="clipPanel" hidden><summary>Animationen je Figur <span>Einzelclips</span></summary>
+    <div class="clip-panel-content">
+      <small id="clipPreviewHelp">Wähle einen freien Einzelclip-Test, um die importierten Bewegungen unabhängig zu vergleichen.</small>
+      <button id="toggleClipPreview" disabled>Einzelclips testen</button>
+      <div id="clipChoices" class="clip-choice-grid" hidden>
+        <label><strong class="actor-a">A · Blau</strong><select id="clipA" disabled aria-label="Animation für Figur A"></select></label>
+        <label><strong class="actor-b">B · Orange</strong><select id="clipB" disabled aria-label="Animation für Figur B"></select></label>
+      </div>
+      <small id="clipAliases"></small>
+    </div>
+  </details>
   <details class="layers-panel" id="layersPanel"><summary>Collider anzeigen <span>3 unabhängige Ebenen</span></summary>
     <div class="layer-grid">
       <label class="layer-card"><input id="showPlayerBodyCollider" type="checkbox" disabled><span><strong><i class="layer-dot movement-dot"></i>Bewegung</strong><small>PlayerBody · stoppt Figuren</small></span></label>

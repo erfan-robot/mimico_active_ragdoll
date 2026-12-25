@@ -24,8 +24,14 @@ Deno.test("fight lab has four primary tests, one collider switch per channel and
   assert.ok(!view.includes(".checked"),"skin view never silently switches layer checkboxes");
   assert.ok(script.includes('if(!interactionOption.disabled)choosePreset("interaction")'));
   assert.ok(script.includes('prefers-reduced-motion'));
-  assert.ok(script.includes('(clips.length+aliasCount)+" von 12 Quelldateien eingebunden."'));
+  assert.ok(script.includes('(clips.length+aliasCount)+" von 12 Quelldateien eingebunden.'));
   for(const id of ["showContactPoints","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders"])assert.ok(!new RegExp('id="'+id+'"[^>]*\\bchecked\\b').test(html),id);
+  for(const id of ["clipPanel","toggleClipPreview","clipChoices","clipA","clipB","clipAliases"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
+  assert.ok(/<details class="layers-panel clip-panel" id="clipPanel" hidden>/.test(html));
+  assert.ok(script.includes('value==="clips"?"interaction":value'),"clip editor stays inside Fight-Replay mode");
+  assert.ok(script.includes('data={format:"mimico.combat-rotation-clip/v1",joints:names,clips:catalog.clips,aliases:catalog.aliases}'));
+  assert.ok(script.includes('demo.setActorPreviewClip(id,$("clip"+id).value)'));
+  assert.ok(script.includes('elapsed=Math.min(elapsed,duration)'));
   assert.ok(css.includes("@media(max-width:720px)")&&css.includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
 });
 Deno.test("solo keeps clip selection and playback visible, editor and ragdoll diagnostics closed",async()=>{
