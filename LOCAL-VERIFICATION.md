@@ -363,3 +363,21 @@ configuration; user must enable the Pages Actions source if the existing
 organization plan permits it. RAG-57 remains open until actual public
 URL/deployment verification; do not make private source public or upgrade
 the GitHub plan automatically.
+
+## RAG-57 — GitHub Pages deployment verified (2026-12-25)
+
+Owner manually selected public repository visibility, enabled Pages and
+triggered the opt-in manual publication workflow. No assistant visibility
+change or plan upgrade. The original source-privacy assumption changed
+due to this explicit action; repository API now reports public.
+Actions run 51700851368 (head eeb23f8d1ff4f96c4b1bc5c9c4c362c89f6ec25c):
+both build (including Deno build and upload) and deploy (Publish Pages
+artifact) completed successfully.
+Public unauthenticated GETs on Mac:
+- duet.html: 200, text/html with Actor HUD ID present.
+- src/duet.mjs and src/actor-status.mjs: 200, text/javascript.
+- assets/animations/combat-preview.json: 200, application/json (84,192 bytes).
+- HavokPhysics.wasm: 200, application/wasm (2,094,563 bytes).
+- assets/character-lab.babylon: 200, application/octet-stream (19,402,551 bytes).
+Verified URL delivered to owner. This is HTTP/deployment verification,
+not real-device interactive rendering or subjective RAG-45 acceptance.

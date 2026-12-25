@@ -4,8 +4,8 @@
   "number": 57,
   "title": "Enable and verify public GitHub Pages demo",
   "kind": "task",
-  "description": "Enable GitHub Pages using Actions if the private organization repository plan supports it. Publish only the already approved static web demo assets; keep private source repository private. No paid plan upgrade or whole-repository visibility change. If Pages unavailable, ask owner about separate public demo-only repository. Verify actual deployment and accessible browser/HTTP URL, then request visual acceptance RAG-45.",
-  "status": "in_planning",
+  "description": "Publish the owner-approved static runtime artifact through GitHub Pages Actions and verify the actual public URL. Scope change: owner manually made the repository public and enabled Pages; no assistant change to repository visibility or plan purchase. Only dist/web is deployed by workflow. Actual browser visual quality remains RAG-45.",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -13,16 +13,16 @@
   "why": "Owner explicitly chose public GitHub Pages demo.",
   "acceptance": [
     {
-      "text": "Pages source and public demo artifact deployment verified without source repository visibility change",
-      "met": false
+      "text": "Owner-configured GitHub Pages source and public static artifact deployment verified, repository visibility explicitly recorded",
+      "met": true
     },
     {
       "text": "Public URL responds for duet and required runtime assets",
-      "met": false
+      "met": true
     },
     {
       "text": "Owner receives exact verified URL",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -32,5 +32,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:05:33.506Z",
-  "updatedAt": "2026-12-25T01:05:33.506Z"
+  "updatedAt": "2026-12-25T01:23:05.256Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "First public Pages site is deployed and verified. Owner made repository public prior to dispatch; no visibility change by assistant.",
+    "verifiedBy": "Actual GitHub Actions build/deploy success and unauthenticated HTTP 200 for demo HTML/JS/animation/scene/WASM; verified URL shared; browser visual acceptance separate."
+  },
+  "completedAt": "2026-12-25T01:23:05.256Z"
 }

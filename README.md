@@ -752,3 +752,16 @@ Modelle und Animationen. Das Repository selbst, Quellarchive, Plantool
 und Editordaten bleiben privat. Falls Pages nur durch Öffentlichstellen
 des Repos oder Upgrade angeboten wird, nicht umstellen: stattdessen
 ein separates öffentliches Demo-only-Repository erwägen.
+
+### RAG-57 — Öffentliche Demo verfügbar
+
+[Active Ragdoll Online-Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+
+Der Owner hat das Repository am 25.12.2026 selbst öffentlich gestellt,
+Pages aktiviert und den manuellen Workflow ausgelöst. Das Quellrepository
+ist damit inzwischen ebenfalls öffentlich; der Workflow veröffentlicht
+weiterhin nur `dist/web`. Der erste
+[Deployment-Lauf](https://github.com/erfan-robot/mimico_active_ragdoll/actions/runs/51700851368)
+war erfolgreich. Die Demo-HTML-Datei, Hauptmodule, Animationsvorschau,
+Havok-WASM und Originalszene antworteten mit HTTP 200. Die echte visuelle
+Freigabe auf einem Zielgerät bleibt RAG-45. Keine eigene Domain nötig.

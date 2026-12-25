@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aacb-5f5d-7fdc-a2db-3d00894569e9",
+  "ticketId": "01a2aabb-5543-7d9f-b0c7-3f38d44aedeb",
+  "body": "Owner set repo public and enabled Pages/ran workflow manually. Both build and deploy succeeded in GitHub Actions run 51700851368. Public unauthenticated HTTP 200 checks verified HTML with HUD, JS, clip, WASM MIME and scene file. URL https://erfan-robot.github.io/mimico_active_ragdoll/duet.html delivered. Actual interactive visual acceptance remains RAG-45.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:23:04.669Z"
+}
