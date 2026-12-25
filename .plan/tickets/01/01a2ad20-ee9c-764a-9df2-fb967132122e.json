@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "number": 85,
+  "title": "Migrate native visual physics and reaction modules to TypeScript",
+  "kind": "task",
+  "description": "Incrementally move/convert ActiveVisualRagdoll, visual reactions, bounded impulse/animation/head-clearance helpers and their related pure types. Split large native physics/reaction work into small tested child leaves before implementation if needed. No behavior changes or replacement solver.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "acceptance": [
+    {
+      "text": "Typed native visual bodies/constraints and response modules separate from mock host",
+      "met": false
+    },
+    {
+      "text": "Existing actor/OnHit/contact/lifecycle and fixture tests pass",
+      "met": false
+    },
+    {
+      "text": "Deno check and JS distribution pass",
+      "met": false
+    }
+  ],
+  "size": "l",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T12:15:46.332Z",
+  "updatedAt": "2026-12-25T12:16:01.028Z",
+  "why": "Type safety around engine-native bodies, collision masks, and response profiles helps prevent future integration regressions",
+  "refs": [
+    "src/active-ragdoll.mjs",
+    "src/actor-reactions.mjs",
+    "src/visual-hit-impulse.mjs",
+    "src/visual-hit-animation.mjs",
+    "src/head-clearance.mjs"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "number": 81,
+  "title": "Migrate reusable Babylon actor to typed TypeScript source package",
+  "kind": "feature",
+  "description": "Owner 25.12: wants the reusable Actor code clearly separated and migrated to TypeScript, prioritized before replay import. Canonical reusable source belongs in src/actor/ with explicit types and typed entrypoint; host/demo UI stays separate. Deno 2 only, no Node/npm CLI, emit browser-safe JavaScript for local native server and static Pages. Incremental compatibility exports preserve existing paths/behavior, no duplicate maintained implementation. No solver rewrite or game development; integration release example remains RAG28.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Make the code easy to read, typecheck, reuse and integrate independently without breaking the live demo.",
+  "acceptance": [
+    {
+      "text": "Canonical reusable actor source is typed TypeScript in its own folder and host/UI imports remain one-way",
+      "met": false
+    },
+    {
+      "text": "Deno typecheck and native regression suite pass with no handwritten duplicate JS implementations",
+      "met": false
+    },
+    {
+      "text": "Local server and public static export provide only valid JS runtime, existing scenes and actor API behavior preserved",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "refs": [
+    "src/actor",
+    "docs/ACTOR-CONTRACT.md",
+    "ROADMAP.md"
+  ],
+  "createdAt": "2026-12-25T12:15:45.258Z",
+  "updatedAt": "2026-12-25T12:15:45.258Z"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad20-efa9-790b-98f8-3b01a9a63973",
+  "number": 86,
+  "title": "Expose typed reusable Actor entrypoint and verify module isolation",
+  "kind": "task",
+  "description": "Canonical src/actor entrypoint exports typed Actor/Environment/Binding/Pose/OnHit/options and supported lifecycle, no lab UI or host simulation imports. Existing lab stable compatibility exports; trace dependency boundaries and run both labs/regression suite. RAG28 later supplies final independently packaged integration example and release documentation.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "acceptance": [
+    {
+      "text": "Public Actor API and core dependencies are under typed actor folder, no host/UI dependency",
+      "met": false
+    },
+    {
+      "text": "Strict Deno check and native two-actor lifecycle/OnHit tests pass",
+      "met": false
+    },
+    {
+      "text": "Local and public Pages smoke preserve accepted UI and build identity",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T12:15:46.600Z",
+  "updatedAt": "2026-12-25T12:16:01.205Z",
+  "why": "Give the owner one discoverable TypeScript entrypoint and verify isolation",
+  "refs": [
+    "src/visual-actor.mjs",
+    "tests/visual-actor.test.mjs",
+    "docs/ACTOR-CONTRACT.md"
+  ]
+}

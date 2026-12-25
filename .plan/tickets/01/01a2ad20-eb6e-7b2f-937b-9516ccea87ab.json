@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad20-eb6e-7b2f-937b-9516ccea87ab",
+  "number": 82,
+  "title": "Establish Deno TypeScript browser emission and migrate visual cue contract",
+  "kind": "task",
+  "description": "Create canonical src/actor TypeScript source, explicit browser runtime allowlist for migrated modules and generated JS bridges, convert pure OnHit cue validation/router to strict typed TypeScript; legacy Deno JS path is a forwarding export, static/local server uses generated browser-safe JS. Typecheck and compare behavior with existing Deno tests; no npm CLI, runtime TS syntax, or tracked generated JS.",
+  "status": "in_progress",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "acceptance": [
+    {
+      "text": "TypeScript cue implementation and typed cue/router API are canonical, existing runtime consumers retain behavior",
+      "met": false
+    },
+    {
+      "text": "Deno actor typecheck, local JS serving and static export tests pass with no source TS published or duplicate JS maintained",
+      "met": false
+    },
+    {
+      "text": "All existing native and UI tests and Pages build pass",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/visual-hit-cue.mjs",
+    "tools/lab-files.mjs",
+    "tools/build-web.ts",
+    "tools/server.mjs",
+    "deno.json"
+  ],
+  "createdAt": "2026-12-25T12:15:45.518Z",
+  "updatedAt": "2026-12-25T12:16:00.425Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T12:15:46.764Z",
+    "expiresAt": "2026-12-25T13:15:46.764Z"
+  },
+  "why": "Prove Deno-only emission and typed host cue boundary with a small dependency-free module before moving larger code"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad20-ec58-70f8-97ac-95694ea84997",
+  "number": 83,
+  "title": "Migrate explicit actor binding and shared rig math to TypeScript",
+  "kind": "task",
+  "description": "Extract typed reusable Babylon source-binding and needed IK/math from legacy rig into actor folder, preserve compatibility and existing lab-specific discovery/replay utilities. Split large files into smaller leaves if needed; no behavior changes.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "acceptance": [
+    {
+      "text": "Explicit asset/joint/instance contract typed and in actor folder",
+      "met": false
+    },
+    {
+      "text": "Binding/clone and source isolation tests pass",
+      "met": false
+    },
+    {
+      "text": "Existing lab imports and runtime build work",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T12:15:45.751Z",
+  "updatedAt": "2026-12-25T12:16:00.656Z",
+  "why": "Make actor asset ownership and math reusable and statically readable",
+  "refs": [
+    "src/actor-binding.mjs",
+    "src/rig.mjs",
+    "tests/actor-binding.test.mjs"
+  ]
+}
