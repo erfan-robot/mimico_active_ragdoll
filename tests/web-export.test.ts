@@ -47,6 +47,16 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(browserRig.CONTROL_NAMES.length,10);
     assert.equal(typeof browserBinding.createActorBinding,"function");
     assert.equal(typeof browserBinding.cloneActorBinding,"function");
+    const browserPose=await import(new URL("src/actor-pose.mjs",dest).href);
+    const browserClips=await import(new URL("src/combat-clips.mjs",dest).href);
+    const browserRotation=await import(new URL("src/actor/rotation-catalog.mjs",dest).href);
+    assert.equal(browserClips.validateCombatClips,browserRotation.validateCombatClips);
+    assert.equal(typeof browserPose.createHostPoseSource,"function");
+    const smallClip={fps:60,duration:1/60,frames:[[0,0,0,1],[0,0,0,1]]};
+    const clipData={format:"mimico.combat-rotation-clip/v1",joints:["Hips"],clips:{punch:smallClip,receive:smallClip}};
+    assert.equal(browserClips.validateCombatClips(clipData,["Hips"]).punch,smallClip);
+    assert.throws(()=>browserClips.validateCombatClips({...clipData,joints:["wrong"]},["Hips"]));
+
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));

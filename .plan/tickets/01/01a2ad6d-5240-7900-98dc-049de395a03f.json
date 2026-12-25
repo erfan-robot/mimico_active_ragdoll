@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-5240-7900-98dc-049de395a03f",
+  "number": 89,
+  "title": "Type native visual body allocation, masks, constraints and lifecycle",
+  "kind": "task",
+  "description": "Extract native body/aggregate/constraint and visual-node lifecycle state from ActiveVisualRagdoll where useful. Keep engine namespace injected and source links exclusively visual; split further if needed.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "why": "Make engine-native resource ownership and isolation explicit.",
+  "acceptance": [
+    {
+      "text": "Native lifecycle, masks, enable-disable and source ownership tests unchanged",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T13:39:12.576Z",
+  "updatedAt": "2026-12-25T13:39:12.576Z"
+}

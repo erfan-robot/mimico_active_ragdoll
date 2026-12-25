@@ -58,3 +58,36 @@ function boundActor(engine:BindingEngine, scene:Scene, asset:ActorAsset):ActorBi
   return cloneActorBinding(engine,scene,first,"copy");
 }
 void boundActor;
+
+// Host motion APIs preserve exact pose formats, native and combat namespaces,
+// and readonly catalog/diagnostic contracts.
+import {
+  ACTOR_POSE_FORMAT,
+  ACTOR_ROTATION_POSE_FORMAT,
+  createHostPoseSource,
+  type HostPoseInput,
+  type HostPoseDiagnostics,
+} from "../src/actor/host-pose.mjs";
+import type { RotationCatalog, RotationTuple } from "../src/actor/rotation-catalog.mjs";
+function hostPoseContract(engine: BindingEngine, bound: ActorBinding, catalog: RotationCatalog) {
+  const host = createHostPoseSource(engine, bound, catalog);
+  const local: HostPoseInput = { format: ACTOR_POSE_FORMAT, joints: bound.rig.names, pose: bound.rig.capture() };
+  const rotations: readonly RotationTuple[] = bound.rig.capture().map(v=>[v[3],v[4],v[5],v[6]]);
+  const rotated: HostPoseInput = { format: ACTOR_ROTATION_POSE_FORMAT, joints: bound.rig.names, rotations };
+  host.applyPose(local);
+  host.applyPose(rotated);
+  host.sampleClip("Walk", .5, {source:"native"});
+  host.sampleClip("punch", .5, {source:"combat"});
+  host.setCatalog(catalog);
+  const last:HostPoseDiagnostics = host.diagnostics();
+  if(last.kind==="combat"){const canonical:string=last.canonical;void canonical;}
+  // @ts-expect-error unsupported motion namespace
+  host.sampleClip("punch", .1, {source:"ragdoll"});
+  // @ts-expect-error invalid quaternion tuple length
+  host.applyPose({format:ACTOR_ROTATION_POSE_FORMAT,joints:bound.rig.names,rotations:[[0,0,1]]});
+  // @ts-expect-error source metadata must not be mutated through returned clip
+  host.receiveClip()!.duration=4;
+  // @ts-expect-error pose data is readonly
+  catalog.clips.punch.frames[0][0]=42;
+}
+void hostPoseContract;

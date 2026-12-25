@@ -1,4 +1,4 @@
-import {sampleCombatClip} from "./combat-clips.mjs";
+import {sampleCombatClip} from "./actor/rotation-catalog.mjs";
 
 // A short source-authored visual reaction layer. This never evaluates or
 // writes an authoritative rig: consumers compose deltas into visual goals.

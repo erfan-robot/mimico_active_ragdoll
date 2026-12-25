@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-531c-7995-9f0f-0781258508b5",
+  "number": 90,
+  "title": "Type visual endpoint tracking and fixed-step ActiveVisualRagdoll",
+  "kind": "task",
+  "description": "Move remaining endpoint, goal tracking, reset, beforeStep/afterStep and class into canonical TypeScript, preserve host/source isolation; split endpoints into another leaf if needed.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-ee9c-764a-9df2-fb967132122e",
+  "why": "Complete typed core ragdoll state without changing the solver.",
+  "acceptance": [
+    {
+      "text": "Tracking, contact and fixed-step regression traces pass",
+      "met": false
+    },
+    {
+      "text": "native solver unchanged",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T13:39:12.796Z",
+  "updatedAt": "2026-12-25T13:39:12.796Z"
+}

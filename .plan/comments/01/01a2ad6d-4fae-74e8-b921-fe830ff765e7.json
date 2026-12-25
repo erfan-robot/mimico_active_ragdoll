@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad6d-4fae-74e8-b921-fe830ff765e7",
+  "ticketId": "01a2ad20-ed8a-77e6-98a2-0ff6e1c8fba4",
+  "body": "Canonical rotation-catalog.ts and host-pose.ts with immutable validated clip/alias provenance and typed host-only pose/source APIs. Lab fetching/picker remain outside actor; visual hit animation imports pure sampler directly. Existing JS paths forward; no changes to authored motion/root/physics.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T13:39:11.918Z"
+}

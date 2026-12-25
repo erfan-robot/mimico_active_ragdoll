@@ -27,6 +27,8 @@
     "./src/actor/rig-profile.mjs": "./src/actor/rig-profile.ts",
     "./src/actor/rig-math.mjs": "./src/actor/rig-math.ts",
     "./src/actor/character-rig.mjs": "./src/actor/character-rig.ts",
-    "./src/actor/actor-binding.mjs": "./src/actor/actor-binding.ts"
+    "./src/actor/actor-binding.mjs": "./src/actor/actor-binding.ts",
+    "./src/actor/rotation-catalog.mjs": "./src/actor/rotation-catalog.ts",
+    "./src/actor/host-pose.mjs": "./src/actor/host-pose.ts"
   }
 }

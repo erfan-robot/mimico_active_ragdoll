@@ -11,7 +11,11 @@ The current modules are incremental steps, not the finished migration.
 - [actor-binding.ts](actor-binding.ts): explicit asset/instance contracts and isolated cloning (RAG-83).
   Babylon types come from the pinned dependency; the runtime engine is injected.
   The legacy scene-discovery and replay adapter remains in `src/rig.mjs`.
-- RAG-84: clip catalog and host pose sampling.
+- [rotation-catalog.ts](rotation-catalog.ts): rotation clip validation, immutable
+  catalog and alias provenance, sampling with injected Babylon. Lab file
+  fetching and clip picker remain in `src/combat-clips.mjs`.
+- [host-pose.ts](host-pose.ts): explicit typed local/rotation pose input,
+  independent native/combat sampling and immutable diagnostics (RAG-84).
 - RAG-85: native visual physics and reaction modules.
 - RAG-86: typed public Actor API and complete dependency verification.
 - RAG-28: later independent integration example and release documentation.
@@ -20,7 +24,7 @@ The host/UI remain outside this folder. Source modules use browser-compatible
 relative `.mjs` specifiers; Deno resolves migrated modules through the
 explicit `imports` entries in `deno.json`. Deno transpiles these allowlisted
 TypeScript files to matching `.mjs` paths when starting the local lab or
-exporting for Pages. Existing `src/visual-hit-cue.mjs` and `src/actor-binding.mjs` are
+exporting for Pages. Existing `src/visual-hit-cue.mjs`, `src/actor-binding.mjs` and `src/actor-pose.mjs` are
 forwarding entries, not other implementations. Generated files live under
 ignored `dist/`; they are not checked into Git. Restart the local Deno server after
 a TypeScript edit to emit a fresh browser module. No Node/npm CLI needed.
