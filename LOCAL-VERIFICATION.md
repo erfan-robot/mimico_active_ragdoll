@@ -401,3 +401,16 @@ HTML controls, clip, scene and WASM. Actual browser visuals still require
 owner review. Existing public Pages site is not automatically redeployed.
 
 Full Deno suite after RAG-58: **35 passed, 0 failed**.
+
+## RAG-59 — Automatic Pages deploy verified (2026-12-25)
+
+The owner authorized automatic Pages deployment on main pushes that change
+runtime/build files. Workflow path cases, push/manual guard, test gate,
+least permissions and static artifact boundary were checked locally.
+Actual **push** run 51703230465 on commit
+a1cc969dae04bb6668178c7e9ae0b1c1abbb7f53 completed build, Verify lab
+tests, Deno export, artifact upload and deployment successfully.
+Public HTTP GET rechecked the new head-clearance control in duet.html
+and head-clearance.mjs (200 JavaScript). Current live version includes
+RAG-58. The manual option remains, while plan/docs-only pushes are excluded.
+No real-device visual acceptance was inferred.

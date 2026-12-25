@@ -5,7 +5,7 @@
   "title": "Automatically deploy Pages after runtime changes on main",
   "kind": "task",
   "description": "Owner requested automatic publication on pushes. Extend existing Pages workflow to trigger on main commits touching lab runtime/build files, skip plan/docs-only changes, keep explicit manual publish option; preserve minimal permissions, source and main guards and only dist/web artifact. Verify this push triggers actual build/deploy and new head-clearance controls on public URL.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Main runtime changes and workflow changes trigger Pages, plan/docs-only pushes do not",
-      "met": false
+      "met": true
     },
     {
       "text": "manual explicit publish remains available, no wider permissions or files deployed",
-      "met": false
+      "met": true
     },
     {
       "text": "Actual push workflow build/deploy and public newer head clearance UI are verified",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -32,10 +32,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:38:06.768Z",
-  "updatedAt": "2026-12-25T01:38:07.078Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T01:38:07.003Z",
-    "expiresAt": "2026-12-25T02:38:07.003Z"
-  }
+  "updatedAt": "2026-12-25T01:41:39.338Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Automatic Pages deployment enabled for lab runtime/build changes on main; test gate, private data excluded, manual fallback.",
+    "verifiedBy": "Path/guard/permissions YAML checks; actual push CI run 51703230465 build+deploy successful; public new head clearance controls/module HTTP verified."
+  },
+  "completedAt": "2026-12-25T01:41:39.338Z"
 }

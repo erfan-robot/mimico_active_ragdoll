@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aadc-61ac-7ff0-b251-16638383764b",
+  "ticketId": "01a2aad9-2331-77ce-8820-6838d05f5af5",
+  "body": "Automatic Pages deployment enabled for lab runtime/build changes on main; test gate, private data excluded, manual fallback.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:41:39.372Z"
+}

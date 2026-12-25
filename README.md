@@ -785,7 +785,7 @@ Bei sehr engen PlayerBody-Positionen kann eine Restüberlappung bleiben;
 die Anzeige ist keine exakte Mesh-Kollision.
 
 Die öffentliche [Demo](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
-wird durch den bestehenden manuellen Pages-Workflow aktualisiert.
+enthält diese Version; künftig wird sie bei Runtime-Änderungen automatisch aktualisiert (RAG-59).
 
 ### RAG-59 — Automatische Pages-Updates
 
