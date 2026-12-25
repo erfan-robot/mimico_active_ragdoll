@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac8e-ccb6-73d7-9a47-3dd5b5b40bdd",
+  "ticketId": "01a2a9f9-d8fa-77ca-886d-2c2070fd95fc",
+  "body": "Reusable createVisualActor fixed-step lifecycle, explicit host-owned world, floor, root and source binding, isolated visual layers. Independent enable/reset/disable/dispose; no automatic observers or world stepping, rejects duplicate binding and wrong/missing phase. Own generated cosmetic nodes only, borrow supplied maps. Partial native allocation cleanup corrected. Existing lab orchestration preserved; RAG12 explicit pose/clip commands and RAG46 effects integration next.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T09:36:09.398Z"
+}

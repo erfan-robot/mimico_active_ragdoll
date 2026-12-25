@@ -131,7 +131,7 @@ function authorNeutralProfile(B,rig,proxyPose,proxies){
   }
 }
 // Called only by the scene-authoring build tool, not by normal play.
-export function authorVisualRig(B,scene,rig,{prefix=""}={}){
+export function authorVisualRig(B,scene,rig,{prefix="",createFloor=true}={}){
   const copies=new Map(),bySource=new Map(),proxies=new Map();
   for(const [key,n] of topological(rig)){
     const copy=new B.TransformNode(prefix+VIS_PREFIX+key,scene);
@@ -163,9 +163,11 @@ export function authorVisualRig(B,scene,rig,{prefix=""}={}){
     proxyPose.set(def.key,t);proxies.set(def.key,node);
   }
   authorNeutralProfile(B,rig,proxyPose,proxies);
-  const floor=new B.TransformNode(prefix+PHY_PREFIX+"Floor",scene);
-  floor.position.set(0,-.075,0);floor.rotationQuaternion=B.Quaternion.Identity();
-  floor.metadata={visualFloor:true};
+  const floor=createFloor?new B.TransformNode(prefix+PHY_PREFIX+"Floor",scene):null;
+  if(floor){
+    floor.position.set(0,-.075,0);floor.rotationQuaternion=B.Quaternion.Identity();
+    floor.metadata={visualFloor:true};
+  }
   return {visualNodes:copies,physicsNodes:proxies,floorNode:floor};
 }
 
@@ -176,7 +178,7 @@ export class ActiveVisualRagdoll {
     const neck=rig.nodes.get("Neck");
     this.headEntries=this.entries.filter(([,n])=>{for(let p=n;p;p=p.parent)if(p===neck)return true;return false;});
     this.visualLayer=visualLayer;this.peerLayer=peerLayer;this.peerContact=Boolean(peerLayer);
-    this.ownFloor=ownFloor;this.floorNode=floorNode||scene.getTransformNodeByName(PHY_PREFIX+"Floor");
+    this.ownFloor=ownFloor;this.floorNode=floorNode||(ownFloor?scene.getTransformNodeByName(PHY_PREFIX+"Floor"):null);
     this.links=[];this.items=[];this.enabled=false;this.stiffness=13;this.damping=16;this.blend=1;this.neutralBlend=NEUTRAL_PROFILE.defaultBlend;this.gravityScale=1;this.baseGravityFactor=1;
     this.handPositionWeight=ENDPOINT_PROFILE.hands;this.footPositionWeight=ENDPOINT_PROFILE.feet;
     this.handSlack=ENDPOINT_PROFILE.handSlack;this.footSlack=ENDPOINT_PROFILE.footSlack;
@@ -204,6 +206,7 @@ export class ActiveVisualRagdoll {
     if(this.enabled)return;
     const B=this.B,scene=this.scene,pe=scene.getPhysicsEngine();
     if(!pe||pe.getPluginVersion()!==2)throw new Error("Havok Physics V2 must be enabled first.");
+    let pendingBody=null,pendingShape=null,pendingConstraint=null;
     try{
       if(this.ownFloor){
       const floorNode=this.floorNode;
@@ -226,10 +229,10 @@ export class ActiveVisualRagdoll {
         const target=pose(B,this.rig.nodes.get(def.key));
         n.position.copyFrom(target.p);n.rotationQuaternion.copyFrom(target.q);
         n.computeWorldMatrix(true);
-        const body=new B.PhysicsBody(n,link?B.PhysicsMotionType.DYNAMIC:B.PhysicsMotionType.ANIMATED,false,scene);
+        const body=pendingBody=new B.PhysicsBody(n,link?B.PhysicsMotionType.DYNAMIC:B.PhysicsMotionType.ANIMATED,false,scene);
         let s;
-        if(shape.kind==="sphere")s=new B.PhysicsShapeSphere(B.Vector3.FromArray(shape.center),shape.radius,scene);
-        else s=new B.PhysicsShapeCapsule(B.Vector3.FromArray(shape.a),B.Vector3.FromArray(shape.b),shape.radius,scene);
+        if(shape.kind==="sphere")s=pendingShape=new B.PhysicsShapeSphere(B.Vector3.FromArray(shape.center),shape.radius,scene);
+        else s=pendingShape=new B.PhysicsShapeCapsule(B.Vector3.FromArray(shape.a),B.Vector3.FromArray(shape.b),shape.radius,scene);
         // Self and gameplay never collide. Peer contact is an explicit opt-in.
         s.filterMembershipMask=this.visualLayer;s.filterCollideMask=LAYERS.VISUAL_WORLD|(this.peerContact?this.peerLayer:0);
         s.material={friction:.42,restitution:.08};
@@ -239,7 +242,7 @@ export class ActiveVisualRagdoll {
         const props=body.getMassProperties();
         const inertia=props.inertia||new B.Vector3(mass*.02,mass*.02,mass*.02);
         const item={key:def.key,node:n,body,shape:s,link,follower,neutralQ:link?.neutralRotation?B.Quaternion.FromArray(link.neutralRotation).normalize():null,inertia:inertia.clone(),inertiaQ:props.inertiaOrientation?.clone()||B.Quaternion.Identity(),mass:props.mass||mass,com:props.centerOfMass?.clone()||B.Vector3.Zero()};
-        this.items.push(item);byKey.set(def.key,item);
+        this.items.push(item);pendingBody=pendingShape=null;byKey.set(def.key,item);
         if(def.key.endsWith("Hand"))this.handItems.set(def.key,item);
         if(def.key.endsWith("ForeArm")||def.key.endsWith("Leg")&&!def.key.endsWith("UpLeg")){
           const endpoint=def.key.replace(/ForeArm$/,"Hand").replace(/Leg$/,"Foot");
@@ -255,13 +258,13 @@ export class ActiveVisualRagdoll {
             const range=link.angularLimits?.[i];
             limits.push({axis,minLimit:range?rad(range[0]):-link.limit,maxLimit:range?rad(range[1]):link.limit});
           }
-          const constraint=new B.Physics6DoFConstraint({
+          const constraint=pendingConstraint=new B.Physics6DoFConstraint({
             pivotA:B.Vector3.FromArray(link.pivotA),pivotB:B.Vector3.Zero(),
             axisA:B.Vector3.FromArray(link.axisA),axisB:B.Vector3.FromArray(link.axisB),
             perpAxisA:B.Vector3.FromArray(link.perpAxisA),perpAxisB:B.Vector3.FromArray(link.perpAxisB)
           },limits,scene);
           parent.body.addConstraint(body,constraint);
-          constraint.isCollisionsEnabled=false;this.links.push(constraint);
+          constraint.isCollisionsEnabled=false;this.links.push(constraint);pendingConstraint=null;
         }
       }
       this.stats.bodies=this.items.length;this.stats.constraints=this.links.length;
@@ -271,7 +274,10 @@ export class ActiveVisualRagdoll {
         this.beforeObserver=scene.onBeforePhysicsObservable.add(()=>this.beforeStep());
         this.afterObserver=scene.onAfterPhysicsObservable.add(()=>this.afterStep());
       }
-    }catch(error){this.disable();throw error;}
+    }catch(error){
+      pendingConstraint?.dispose();pendingBody?.dispose();pendingShape?.dispose();
+      this.disable();throw error;
+    }
   }
   reset(){
     if(!this.enabled)return;

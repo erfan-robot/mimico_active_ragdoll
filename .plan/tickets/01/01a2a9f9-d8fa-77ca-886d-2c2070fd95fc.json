@@ -5,7 +5,7 @@
   "title": "Encapsulate fixed-step actor lifecycle",
   "kind": "task",
   "description": "Provide small actor wrapper around the existing ActiveVisualRagdoll. Host supplies scene, root and fixed-step orchestration. Make enable, reset, disable/dispose idempotent and avoid duplicate observers. Do not own host gameplay bodies.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Two independently spawned actors can enable/reset/dispose repeatedly without residual bodies, constraints or observers",
-      "met": false
+      "met": true
     },
     {
       "text": "No shared gameplay or source pose is mutated",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing regression suite and new lifecycle test pass",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -32,10 +32,18 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.242Z",
-  "updatedAt": "2026-12-25T09:32:23.409Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T09:32:23.261Z",
-    "expiresAt": "2026-12-25T10:32:23.261Z"
-  }
+  "updatedAt": "2026-12-25T09:36:09.345Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Reusable createVisualActor fixed-step lifecycle, explicit host-owned world, floor, root and source binding, isolated visual layers. Independent enable/reset/disable/dispose; no automatic observers or world stepping, rejects duplicate binding and wrong/missing phase. Own generated cosmetic nodes only, borrow supplied maps. Partial native allocation cleanup corrected. Existing lab orchestration preserved; RAG12 explicit pose/clip commands and RAG46 effects integration next.",
+    "verifiedBy": "47 Deno tests passed. Three dual-actor spawn/reset/disable/re-enable/dispose cycles; 75 host steps, 99 native constraints disposed exactly once, no residual bodies/observers/owned nodes; shared host bodies/floor and source poses unchanged. Injected later native capsule failure returns all bodies/constraints/links; borrowed nodes survive and re-enable succeeds. RAG68 metrics unchanged, 44 runtime files static export. Owner confirmed previous public demo loads at 10:32; no runtime rollback.",
+    "changedFiles": [
+      "src/visual-actor.mjs",
+      "src/active-ragdoll.mjs",
+      "tools/lab-files.mjs",
+      "tests/visual-actor.test.mjs",
+      "docs/ACTOR-CONTRACT.md"
+    ]
+  },
+  "completedAt": "2026-12-25T09:36:09.345Z"
 }

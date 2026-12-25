@@ -185,3 +185,63 @@ materials, control edits, parents/skeleton links, and rejection of
 missing/foreign joint and animation targets without allocation or
 link mutation. Existing interaction previews and prior tests remain
 unchanged. WebGL graphical acceptance is separate, RAG-26.
+
+## RAG-11 — explicit fixed-step lifecycle implemented
+
+`src/visual-actor.mjs` now exports
+`createVisualActor(B, environment, binding)` and
+`ACTOR_FIXED_DT` (1/60 s). The host supplies an already initialized
+Havok V2 scene, source binding and cosmetic collision membership/peer
+mask; no gameplay or self-collision bits are accepted. The shared
+visual floor/world is host-owned (use `LAYERS.VISUAL_WORLD`, membership
+8 with a mask of the chosen cosmetic memberships). The actor **never**
+creates, steps, resets or removes host bodies/floor, and never installs
+scene observers. The caller must pass the binding in its calibrated
+rest pose when the actor authors its own native visual nodes. Alternatively
+provide both complete preauthored `visualNodes` and `physicsNodes` maps;
+these are borrowed and are not disposed by the actor.
+
+```js
+import {createVisualActor, ACTOR_FIXED_DT} from "./src/visual-actor.mjs";
+const actorA = createVisualActor(BABYLON, {
+  scene, visualMembership: 4, peerMask: 16
+}, bindingA);
+const actorB = createVisualActor(BABYLON, {
+  scene, visualMembership: 16, peerMask: 4
+}, bindingB);
+actorA.enable(); actorB.enable();
+// Host supplies source poses and roots before each fixed tick.
+for (const actor of [actorA, actorB]) actor.beforeStep(ACTOR_FIXED_DT);
+// Host performs ONE native world step at ACTOR_FIXED_DT.
+hostStepWorld(ACTOR_FIXED_DT);
+for (const actor of [actorA, actorB]) actor.afterStep();
+// Reset/disable/re-enable independently; disposal is terminal.
+actorA.reset(); actorA.disable(); actorA.enable();
+actorA.dispose(); actorB.dispose();
+// Host still owns and may independently remove the source bindings.
+```
+
+The pair of beforeStep/afterStep calls is explicit and checked (wrong
+delta or duplicate/missing phase rejected). `enable`, `reset` (between
+ticks), `disable` and `dispose` are idempotent. Disabled actors allocate
+no native bodies or constraints; dispose releases only owned cosmetic
+nodes, restores that actor's skin links and releases its binding
+reservation. Other actors and host assets survive. A live duplicate
+binding or overlapping cosmetic-node ownership is rejected. Read-only
+`diagnostics()` reports lifecycle state/counters, not native handles.
+The existing ragdoll enable failure path also releases a body, shape or
+constraint that was allocated before registration. No changes were made
+to existing solver profiles or preview orchestration.
+
+Native tests: three repeated dual-actor spawn/reset/disable/re-enable/
+dispose cycles, 75 host world ticks total, 99 constraints disposed
+exactly once, no residual native bodies/observer registrations or actor
+nodes, both source poses and roots untouched by cosmetic physics.
+A host-owned static visual floor and dynamic gameplay body survive.
+Separate test injects a native capsule constructor failure after earlier
+native allocations; rollback returns to original body/constraint counts,
+skin links and source pose. Re-enable succeeds; borrowed cosmetic nodes
+remain host-owned. Legacy lab modes continue to use their existing
+adapter until RAG-46 consolidation. RAG-12 adds the explicit host
+pose/clip command API and RAG-46 the reusable cosmetic OnHit/clearance
+integration; neither is implied by lifecycle completion.

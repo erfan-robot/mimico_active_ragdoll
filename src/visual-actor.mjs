@@ -1,0 +1,126 @@
+// Reusable actor-only lifecycle. Native world, source rig/root, gameplay
+// bodies, shared floor and fixed tick orchestration belong to the host.
+import {validateActorBinding} from "./actor-binding.mjs";
+import {ActiveVisualRagdoll,authorVisualRig,SEGMENTS,LAYERS} from "./active-ragdoll.mjs";
+export const ACTOR_FIXED_DT=1/60;
+const claimed=new WeakSet(); // prevent cross-linking the same live host asset
+const reserved=LAYERS.GAMEPLAY|LAYERS.GAMEPLAY_WORLD|LAYERS.VISUAL_WORLD;
+const mask=x=>Number.isSafeInteger(x)&&x>=0&&x<=0x7fffffff;
+function verifyLayer(visual,peer){
+  if(!mask(visual)||visual===0||(visual&(visual-1))!==0||(visual&reserved)!==0||
+     !mask(peer)||(peer&(reserved|visual))!==0)throw Error("Invalid cosmetic actor collision layers");
+}
+function getPhysics(scene){
+  const pe=scene?.getPhysicsEngine?.();
+  if(!pe||pe.getPluginVersion()!==2)throw Error("Host must enable Havok Physics V2");
+  return pe;
+}
+const finiteVec=x=>x?.asArray().every(Number.isFinite);
+function verifyNodes(scene,binding,visualNodes,physicsNodes){
+  if(!(visualNodes instanceof Map)||!(physicsNodes instanceof Map)||
+     visualNodes.size!==binding.joints.size||physicsNodes.size!==SEGMENTS.length)
+    throw Error("Expected complete explicit visual and physics node maps");
+  const source=new Set([binding.root,...binding.joints.values(),...binding.controls.values(),...binding.meshes]);
+  const nodes=[...visualNodes.values(),...physicsNodes.values()];
+  if(new Set(nodes).size!==nodes.length)throw Error("Duplicate cosmetic node");
+  for(const n of nodes){
+    if(!n||source.has(n)||n.getScene?.()!==scene||n.isDisposed?.()||n.physicsBody||
+       !finiteVec(n.position)||!finiteVec(n.scaling)||
+       !(n.rotationQuaternion?finiteVec(n.rotationQuaternion):finiteVec(n.rotation)))
+      throw Error("Invalid or already attached cosmetic node");
+  }
+  const keyBySource=new Map([...binding.joints].map(([key,node])=>[node,key]));
+  for(const [key,ref] of binding.joints){
+    const n=visualNodes.get(key),parentKey=keyBySource.get(ref.parent);
+    if(!n||n.parent!==(parentKey?visualNodes.get(parentKey):ref.parent))throw Error("Invalid visual joint hierarchy "+key);
+  }
+  for(const def of SEGMENTS){
+    const n=physicsNodes.get(def.key),meta=n?.metadata?.visualPhysics;
+    if(!n||n.parent||meta?.joint!==def.key||!meta.shape||
+       !Number.isFinite(meta.mass)||meta.mass<=0)throw Error("Invalid explicit physics proxy "+def.key);
+    if(!Number.isFinite(meta.shape.radius)||meta.shape.radius<=0)throw Error("Invalid proxy radius "+def.key);
+    const vector=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite);
+    if(meta.shape.kind==="sphere"? !vector(meta.shape.center):
+       meta.shape.kind!=="capsule"||!vector(meta.shape.a)||!vector(meta.shape.b))throw Error("Invalid proxy shape "+def.key);
+    if(def.parent&&meta.link?.parent!==def.parent)throw Error("Invalid proxy parent "+def.key);
+  }
+  return nodes;
+}
+export function createVisualActor(B,environment,binding){
+  const {scene,visualMembership,peerMask=0,visualWorldMask=LAYERS.VISUAL_WORLD,visualNodes,physicsNodes}=environment??{};
+  verifyLayer(visualMembership,peerMask);
+  if(visualWorldMask!==LAYERS.VISUAL_WORLD)throw Error("Current actor profile requires VISUAL_WORLD layer");
+  getPhysics(scene);validateActorBinding(scene,binding);
+  if(binding.rig?.scene!==scene||binding.rig.nodes!==binding.joints)throw Error("Expected an explicit actor binding with its rig");
+  const source=[binding.root,...binding.joints.values(),...binding.controls.values(),...binding.meshes,...binding.skeletons,...binding.boneKeys.keys()];
+  if(source.some(x=>claimed.has(x)))throw Error("Actor source binding already in use");
+  const ownsNodes=visualNodes===undefined&&physicsNodes===undefined;
+  if(!ownsNodes&&(!(visualNodes instanceof Map)||!(physicsNodes instanceof Map)))throw Error("Provide both cosmetic node maps or neither");
+  let maps,rag,nodes=[],reservedNodes=[];
+  const releaseOwned=()=>{
+    if(ownsNodes&&maps){
+      // Never recursively dispose host-owned parents, skins or attachments.
+      for(const node of [...maps.physicsNodes.values(),...maps.visualNodes.values()].reverse())node.dispose(true);
+    }
+  };
+  try{
+    maps=ownsNodes?authorVisualRig(B,scene,binding.rig,{prefix:binding.id+"_",createFloor:false}):{visualNodes,physicsNodes};
+    nodes=verifyNodes(scene,binding,maps.visualNodes,maps.physicsNodes);
+    if(nodes.some(x=>claimed.has(x)))throw Error("Actor cosmetic nodes already in use");
+    reservedNodes=[...source,...nodes];
+    for(const n of reservedNodes)claimed.add(n);
+    rag=new ActiveVisualRagdoll(B,scene,binding.rig,{
+      visualNodes:maps.visualNodes,physicsNodes:maps.physicsNodes,
+      ownFloor:false,skeletons:binding.skeletons,boneKeys:binding.boneKeys,
+      visualLayer:visualMembership,peerLayer:peerMask
+    });
+  }catch(error){releaseOwned();for(const n of reservedNodes)claimed.delete(n);throw error;}
+  let disposed=false,pending=false,completedSteps=0;
+  const alive=()=>{if(disposed)throw Error("Actor disposed");};
+  const enabled=()=>{alive();if(!rag.enabled)throw Error("Actor not enabled");};
+  const api=Object.freeze({
+    id:binding.id,
+    enable(){
+      alive();if(!rag.enabled){
+        getPhysics(scene);
+        // A host may have attached a body to a previously disabled borrowed
+        // proxy. Reject before allocating or overwriting that body.
+        verifyNodes(scene,binding,maps.visualNodes,maps.physicsNodes);
+        rag.enable({observers:false});
+      }
+      return api;
+    },
+    reset(){
+      alive();if(pending)throw Error("Cannot reset during an unfinished fixed step");
+      if(rag.enabled)rag.reset();return api;
+    },
+    beforeStep(dt=ACTOR_FIXED_DT){
+      enabled();
+      if(!Number.isFinite(dt)||Math.abs(dt-ACTOR_FIXED_DT)>1e-9)throw Error("Actor requires fixed 1/60 s step");
+      if(pending)throw Error("Actor beforeStep called twice without afterStep");
+      rag.beforeStep(dt);pending=true;
+    },
+    afterStep(){
+      enabled();if(!pending)throw Error("Actor afterStep requires beforeStep");
+      try{rag.afterStep();completedSteps++;}finally{pending=false;}
+    },
+    disable(){
+      if(disposed)return api;
+      if(rag.enabled)rag.disable();
+      pending=false;return api;
+    },
+    dispose(){
+      if(disposed)return;
+      try{api.disable();}finally{
+        disposed=true;releaseOwned();for(const n of reservedNodes)claimed.delete(n);
+      }
+    },
+    diagnostics(){
+      return Object.freeze({id:binding.id,enabled:rag.enabled,disposed,pendingStep:pending,
+        completedSteps,bodies:rag.stats.bodies,constraints:rag.stats.constraints,
+        visualNodes:disposed&&ownsNodes?0:maps.visualNodes.size,proxyNodes:disposed&&ownsNodes?0:maps.physicsNodes.size,
+        ownsVisualNodes:ownsNodes,stepMs:rag.stats.stepMs,error:rag.stats.error});
+    }
+  });
+  return api;
+}
