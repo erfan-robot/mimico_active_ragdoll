@@ -5,7 +5,7 @@
   "title": "Route host-triggered hitbox contact to an explicit visual OnHit cue",
   "kind": "task",
   "description": "Use explicit scripted host activation windows at fixed ticks, not automatic combat/AI. During the window query an explicitly supplied attack shape against independent segmented target hitboxes; outside it no hits, reject self and duplicate activation/target pairs. Host event identifies target actor, stable cue ID, hitbox segment ID, mapped region, contact point, normalized direction and bounded cosmetic intensity; validate then forward once to reusable actor OnHit/impulse (extend optional contact metadata backward-compatibly). Cosmetic Ragdoll reacts only on visual proxy; no damage, score, health, input lockout or authoritative force.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "src/visual-actor.mjs"
   ],
   "createdAt": "2026-12-25T09:55:38.821Z",
-  "updatedAt": "2026-12-25T09:55:38.821Z"
+  "updatedAt": "2026-12-25T10:51:40.264Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T10:51:40.167Z",
+    "expiresAt": "2026-12-25T11:51:40.167Z"
+  }
 }
