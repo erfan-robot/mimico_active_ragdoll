@@ -12,21 +12,22 @@ export interface ReactionCue {
   readonly proxy: VisualHitProxy;
   readonly intensity: number;
 }
-type JointWeights = Readonly<Partial<Record<ActorJointName, number>>>;
+type JointWeights = readonly (readonly [ActorJointName, number])[];
 
 export const HIT_REACTION_DURATION = .72;
 const MAX_OFFSET_RADIANS = 40 * Math.PI / 180;
 const ACCENT_RADIANS = .16;
 
-const regions: Readonly<Record<VisualHitRegion, JointWeights>> = Object.freeze({
-  torso: Object.freeze({ Spine2: 1, LeftArm: .35, RightArm: .35 }),
-  leftArm: Object.freeze({ LeftArm: 1, LeftForeArm: .82, LeftHand: .45, Spine2: .16 }),
-  rightArm: Object.freeze({ RightArm: 1, RightForeArm: .82, RightHand: .45, Spine2: .16 }),
-  leftLeg: Object.freeze({ LeftUpLeg: 1, LeftLeg: .82, Spine2: .16 }),
-  rightLeg: Object.freeze({ RightUpLeg: 1, RightLeg: .82, Spine2: .16 }),
+// Affected joints and their weight per region, in application order.
+const regions: Readonly<Record<VisualHitRegion, JointWeights>> = {
+  torso: [["Spine2", 1], ["LeftArm", .35], ["RightArm", .35]],
+  leftArm: [["LeftArm", 1], ["LeftForeArm", .82], ["LeftHand", .45], ["Spine2", .16]],
+  rightArm: [["RightArm", 1], ["RightForeArm", .82], ["RightHand", .45], ["Spine2", .16]],
+  leftLeg: [["LeftUpLeg", 1], ["LeftLeg", .82], ["Spine2", .16]],
+  rightLeg: [["RightUpLeg", 1], ["RightLeg", .82], ["Spine2", .16]],
   // Pinned head is intentionally not a driven region: cosmetic torso fallback.
-  head: Object.freeze({ Spine2: .9, LeftArm: .2, RightArm: .2 }),
-});
+  head: [["Spine2", .9], ["LeftArm", .2], ["RightArm", .2]],
+};
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 // q and -q are the same rotation; keep w >= 0 so angles take the short way.
 const shortestForm = (q: Quaternion): Quaternion => q.w < 0 ? q.scaleInPlace(-1) : q;
@@ -46,11 +47,10 @@ export function sampleRegionReaction(
   seconds: number,
   duration = HIT_REACTION_DURATION,
 ): Map<ActorJointName, Quaternion> {
-  const mask = Object.hasOwn(regions, cue?.region) ? regions[cue.region] : null;
-  if (!mask || !Number.isFinite(cue.intensity) || cue.intensity < 0 || cue.intensity > 1) {
+  const weights = Object.hasOwn(regions, cue?.region) ? regions[cue.region] : null;
+  if (!weights || !Number.isFinite(cue.intensity) || cue.intensity < 0 || cue.intensity > 1) {
     throw Error("Invalid visual reaction cue");
   }
-  const weights = Object.entries(mask) as [ActorJointName, number][];
   const envelope = reactionEnvelope(seconds, duration) * cue.intensity;
   if (envelope === 0) return new Map(weights.map(([joint]) => [joint, B.Quaternion.Identity()]));
 
