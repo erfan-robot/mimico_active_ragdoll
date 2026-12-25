@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAB_FILES } from "./lab-files.mjs";
+import { emitActorBrowserModules, isEmittedModule } from "./browser-modules.mjs";
 
 // Copy the runtime allowlist, stamping only the two HTML entrypoints. No .git, source archives,
 // editor project, planning records, credentials, or development-only files.
@@ -62,7 +63,12 @@ export async function buildWeb(dest: URL, root = ROOT, options: BuildOptions = {
   const stage = pathToFileURL(stagePath + "/");
   let bytes = 0;
   try {
+    await emitActorBrowserModules(root,stage);
     for (const pathname of LAB_FILES) {
+      if (isEmittedModule(pathname)) {
+        bytes += (await Deno.stat(new URL(pathname.slice(1),stage))).size;
+        continue;
+      }
       const file = pathname.slice(1);
       const source = new URL(file, root);
       const target = new URL(file, stage);

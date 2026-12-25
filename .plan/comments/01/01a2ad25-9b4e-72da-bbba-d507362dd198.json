@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad25-9b4e-72da-bbba-d507362dd198",
+  "ticketId": "01a2ad20-eb6e-7b2f-937b-9516ccea87ab",
+  "body": "First strict typed reusable Actor module src/actor/visual-hit-cue.ts is canonical. Readonly public input/validated cue/contact/router/status types, validated unknown runtime input. Existing src/visual-hit-cue.mjs is a forwarding export; Deno import alias maps browser-native .mjs specifier to TS. Native Deno transpile emits only allowlisted JS into ignored dist for both local server and static Pages; no maintained duplicate logic, no source TS public export. actor:check includes compile-time API tests. Future RAG83–86 migrate remaining modules in bounded leaves; current actor folder not yet complete.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T12:20:52.686Z"
+}

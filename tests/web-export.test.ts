@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildWeb, buildMetadata, parseBuildRevision } from "../tools/build-web.ts";
 import { localBuildTime, localizeBuildStamp } from "../src/build-stamp.mjs";
-import { LAB_FILES } from "../tools/lab-files.mjs";
+import { LAB_FILES, ACTOR_BROWSER_MODULES } from "../tools/lab-files.mjs";
 
 Deno.test("static web export copies only runtime allowlist, with scene intact and subpath-safe entry references",async()=>{
   const testsDir=new URL("./",import.meta.url);
@@ -27,6 +27,20 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     }
     await walk(dest);
     assert.deepEqual(entries.sort(),[...LAB_FILES.map(x=>x.slice(1)),".nojekyll",".mimico-static-web-export"].sort());
+    // Import the actual emitted browser path, outside the source import-map
+    // aliases. This exercises the JavaScript artifact rather than Deno's TS.
+    const browserCue=await import(new URL("src/visual-hit-cue.mjs",dest).href);
+    const typedCue=await import("../src/actor/visual-hit-cue.ts");
+    const event={id:1,region:"head",intensity:.5,directionWorld:[3,0,0]};
+    assert.deepEqual(browserCue.validateVisualHitCue(event),typedCue.validateVisualHitCue(event));
+    assert.deepEqual(browserCue.validateVisualHitCue({...event,directionWorld:[1,NaN,0]}),typedCue.validateVisualHitCue({...event,directionWorld:[1,NaN,0]}));
+    assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
+    assert.ok(!entries.some(p=>p.endsWith(".ts")));
+    const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
+    for(const [browserPath,sourcePath] of Object.entries(ACTOR_BROWSER_MODULES)){
+      assert.equal(denoConfig.imports["."+browserPath],"."+sourcePath,"Deno and browser path maps must agree");
+      assert.ok(LAB_FILES.includes(browserPath));
+    }
     const source=await Deno.readFile(new URL("../assets/character-lab.babylon",import.meta.url)),exported=await Deno.readFile(new URL("assets/character-lab.babylon",dest));
     assert.deepEqual(await crypto.subtle.digest("SHA-256",source),await crypto.subtle.digest("SHA-256",exported));
     for(const html of ["index.html","duet.html"]){

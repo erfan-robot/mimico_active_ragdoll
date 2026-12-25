@@ -1,14 +1,17 @@
 import { ensureScene } from "./restore-scene.ts";
 import { LAB_FILES } from "./lab-files.mjs";
+import { emitActorBrowserModules, isEmittedModule } from "./browser-modules.mjs";
 const root = new URL("../", import.meta.url);
 const port = Number(Deno.env.get("PORT") || 5173);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT must be an integer from 1 to 65535.");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".png": "image/png", ".babylon": "application/json", ".json": "application/json", ".wasm": "application/wasm" };
 const files = new Set(LAB_FILES);
-const fileURL = (pathname) => new URL(pathname.slice(1), root);
+const emitRoot=new URL("../dist/browser-runtime/",import.meta.url);
+const fileURL = (pathname) => new URL(pathname.slice(1),isEmittedModule(pathname)?emitRoot:root);
 
 // Fail before opening a port if a fresh checkout is incomplete.
 await ensureScene();
+await emitActorBrowserModules(root,emitRoot);
 for (const pathname of files) {
   try {
     const stat = await Deno.stat(fileURL(pathname));

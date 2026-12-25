@@ -14,6 +14,10 @@ deno task plan serve
 
 Open http://127.0.0.1:4000/ to view the local plan. The pinned MIT-licensed Plantool CLI is included in `tools/plantool-0.1.3/`; these commands need neither a dependency installation nor registry access. `deno task plan:setup` remains a version-check alias. Optional semantic indexing is not installed. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
 
+[Reusable Actor TypeScript sources](src/actor/) are being migrated as
+priority RAG-81 before replay import. Use Deno 2.9.10 (the CI-pinned
+version) for the TypeScript browser emitter and `deno task actor:check`.
+
 Read [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md) for the incremental planning and collaboration rules. RAG-3 captures the project scope and remaining requirements; the uploaded 0.2.6 Character Lab is now the preserved source baseline.
 
 ---

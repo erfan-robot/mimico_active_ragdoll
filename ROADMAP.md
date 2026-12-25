@@ -69,3 +69,15 @@ host-triggered active-window queries to the actor's visual OnHit,
 RAG-79 exposes all three overlays independently in collapsed Debug.
 The actual fighting game remains outside this repository.
 See [COLLIDER-LAYERS.md](docs/COLLIDER-LAYERS.md).
+
+## Owner priority update — TypeScript Actor (25.12.2026 13:14)
+
+The owner asked to make the reusable Actor TypeScript-first and to prioritize
+that work before local replay import. RAG-81 (urgent) incrementally separates
+its canonical sources under [src/actor/](src/actor/); keep the mock host and
+Lab UI separate. RAG-82 establishes Deno-only JavaScript emission and a typed
+OnHit contract, then RAG-83/84 binding, rig math, clips and pose sources,
+RAG-85 native visual physics/reactions, and RAG-86 the typed public entrypoint.
+Preserve existing behavior and browser paths throughout, with no checked-in
+duplicate generated implementation. RAG-63/64/65 follow the migration;
+RAG-28 still provides the final standalone integration example.

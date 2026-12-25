@@ -15,6 +15,8 @@ Deno.test("validate explicit host cue, normalize direction, map robot regions, k
   }
   assert.equal(validateVisualHitCue(event(1,"head")).cue.proxy,"Spine2");
   assert.equal(validateVisualHitCue(event(0,"torso",0)).ok,true);
+  // Reject sparse contact vectors, not just malformed directions.
+  assert.equal(validateVisualHitCue({...event(0),contact:{sourceActorId:"A",targetActorId:"B",segmentId:"leftUpperArm",windowId:"sample",tick:1,pointWorld:[1,,0]}}).ok,false);
   for(const raw of [null,event(-1),event(.5),event("1"),event(1,"unknown"),event(1,"__proto__"),event(1,"torso",NaN),event(1,"torso",2),event(1,"torso",-.2),event(1,"torso",.5,[0,0,0]),event(1,"torso",.5,[1,2]),event(1,"torso",.5,[Infinity,0,0])])
     assert.equal(validateVisualHitCue(raw).ok,false);
 });

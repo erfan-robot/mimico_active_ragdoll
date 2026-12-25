@@ -19,6 +19,7 @@ on:
       - 'package-lock.json'
       - 'tools/build-web.ts'
       - 'tools/lab-files.mjs'
+      - 'tools/browser-modules.mjs'
       - 'tools/ensure-dependencies.ts'
       - 'tools/ensure-scene.ts'
       - 'tools/restore-scene.ts'
