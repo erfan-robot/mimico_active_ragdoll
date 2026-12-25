@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad9-2331-77ce-8820-6838d05f5af5",
+  "number": 59,
+  "title": "Automatically deploy Pages after runtime changes on main",
+  "kind": "task",
+  "description": "Owner requested automatic publication on pushes. Extend existing Pages workflow to trigger on main commits touching lab runtime/build files, skip plan/docs-only changes, keep explicit manual publish option; preserve minimal permissions, source and main guards and only dist/web artifact. Verify this push triggers actual build/deploy and new head-clearance controls on public URL.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner wants testing the latest version in web without manually dispatching Pages for every code change.",
+  "acceptance": [
+    {
+      "text": "Main runtime changes and workflow changes trigger Pages, plan/docs-only pushes do not",
+      "met": false
+    },
+    {
+      "text": "manual explicit publish remains available, no wider permissions or files deployed",
+      "met": false
+    },
+    {
+      "text": "Actual push workflow build/deploy and public newer head clearance UI are verified",
+      "met": false
+    }
+  ],
+  "files": [
+    ".github/workflows/pages.yml",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:38:06.768Z",
+  "updatedAt": "2026-12-25T01:38:07.078Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:38:07.003Z",
+    "expiresAt": "2026-12-25T02:38:07.003Z"
+  }
+}
