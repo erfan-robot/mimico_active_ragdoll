@@ -5,7 +5,7 @@
   "title": "Reorganize the duet lab UI and make current animation modes discoverable",
   "kind": "task",
   "description": "Improve the public duet lab: clear test mode navigation, compact timeline/play/pause/speed controls, collapsible focused inspector groups (actors/animation, OnHit, head clearance, colliders, diagnostics), visible labels explaining two supplied clips currently available versus procedural examples, responsive mobile layout. Keep existing known IDs or intentionally migrate with tests. No changes to physics or source assets in this cleanup.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -38,5 +38,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:13.900Z",
-  "updatedAt": "2026-12-25T01:48:13.900Z"
+  "updatedAt": "2026-12-25T01:50:07.845Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:50:07.743Z",
+    "expiresAt": "2026-12-25T02:50:07.743Z"
+  }
 }
