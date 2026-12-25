@@ -32,3 +32,45 @@ export function applyCombatRotations(rig,rotations){
   // The host chooses the source pose. Local positions/scales stay as supplied.
   rig.names.forEach((name,i)=>rig.nodes.get(name).rotationQuaternion.copyFrom(rotations[i]).normalize());
 }
+
+// Load a versioned catalog without changing the two-clip lab entry point.
+// Keep alias provenance separate so duplicate FBX files do not duplicate poses.
+export const COMBAT_CATALOG_URL=new URL("../assets/animations/combat-catalog.json",import.meta.url).href;
+const readCombatJSON=async url=>{
+  const response=await fetch(url);if(!response.ok)throw Error("Combat catalog HTTP "+response.status);
+  return response.json();
+};
+const hashPattern=/^[0-9a-f]{64}$/;
+const clipIdPattern=/^[a-z][a-z0-9-]*$/;
+export async function loadCombatCatalog(names,readJSON=readCombatJSON){
+  const manifest=await readJSON(COMBAT_CATALOG_URL);
+  if(manifest?.format!=="mimico.combat-catalog/v1"||!hashPattern.test(manifest.sourceArchiveSHA256)||
+    !Array.isArray(manifest.files)||!manifest.files.length||manifest.files.length>64||
+    new Set(manifest.files).size!==manifest.files.length||!manifest.aliases||
+    typeof manifest.aliases!=="object"||Array.isArray(manifest.aliases))throw Error("Invalid combat catalog");
+  const clips=Object.create(null);
+  for(const file of manifest.files){
+    if(typeof file!=="string"||!/^combat-[a-z0-9-]+\.json$/.test(file)||file==="combat-catalog.json")throw Error("Invalid combat catalog filename");
+    const shard=await readJSON(new URL(file,COMBAT_CATALOG_URL).href);
+    if(shard?.format!=="mimico.combat-rotation-clip/v1"||
+      shard.sourceArchiveSHA256!==manifest.sourceArchiveSHA256||
+      !Array.isArray(shard.joints)||shard.joints.join("|")!==names.join("|")||
+      !shard.clips||typeof shard.clips!=="object"||Array.isArray(shard.clips))throw Error("Invalid combat catalog shard "+file);
+    for(const [id,clip] of Object.entries(shard.clips)){
+      if(!clipIdPattern.test(id)||Object.hasOwn(clips,id)||typeof clip?.source!=="string"||
+        !hashPattern.test(clip.sourceSHA256))throw Error("Invalid or duplicate combat clip "+id);
+      clips[id]=clip;
+    }
+  }
+  validateCombatClips({format:"mimico.combat-rotation-clip/v1",joints:names,clips},names);
+  const aliases=Object.create(null);
+  for(const [id,alias] of Object.entries(manifest.aliases)){
+    if(!clipIdPattern.test(id)||Object.hasOwn(clips,id)||!Object.hasOwn(clips,alias?.clip)||
+       typeof alias.source!=="string"||!hashPattern.test(alias.sourceSHA256))throw Error("Invalid combat alias "+id);
+    aliases[id]={...alias};
+  }
+  return {clips,aliases,sourceArchiveSHA256:manifest.sourceArchiveSHA256};
+}
+export function resolveCombatClip(catalog,id){
+  return catalog.clips[id]??catalog.clips[catalog.aliases[id]?.clip]??null;
+}

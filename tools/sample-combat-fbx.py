@@ -1,5 +1,5 @@
 """Optional offline animation authoring helper. Run with Blender, not at runtime.
-blender -b --disable-autoexec --python tools/sample-combat-fbx.py -- <fbx-folder> <output-json>
+blender -b --disable-autoexec --python tools/sample-combat-fbx.py -- <fbx-folder> <output-json> [clipId=filename ...]
 Only samples supplied FBX files; no mesh assets are exported.
 """
 import bpy
@@ -37,5 +37,9 @@ def sample(file):
             frame[key(b.name)]={"q":rotation(arm.matrix_world@p.matrix),"p":list(arm.matrix_world@p.head)}
         frames.append(frame)
     return {"source":file.name,"sha256":hashlib.sha256(file.read_bytes()).hexdigest(),"fps":bpy.context.scene.render.fps/bpy.context.scene.render.fps_base,"rest":rest,"frames":frames}
-out.write_text(json.dumps({"clips":{"punch":sample(folder/"Punching.fbx"),"receive":sample(folder/"Receive Uppercut To The Face.fbx")}}))
-print("Sampled both supplied clips into",out)
+entries=dict(arg.split("=",1) for arg in args[2:]) if len(args)>2 else {"punch":"Punching.fbx","receive":"Receive Uppercut To The Face.fbx"}
+for clip_id, filename in entries.items():
+    if not re.fullmatch(r"[a-z][a-z0-9-]*",clip_id) or pathlib.Path(filename).name!=filename or not filename.endswith(".fbx"):
+        raise ValueError("Invalid source selection")
+out.write_text(json.dumps({"clips":{clip_id:sample(folder/filename) for clip_id,filename in entries.items()}}))
+print("Sampled",len(entries),"supplied clips into",out)

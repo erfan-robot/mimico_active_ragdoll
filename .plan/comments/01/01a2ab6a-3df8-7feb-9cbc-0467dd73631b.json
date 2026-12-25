@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ab6a-3df8-7feb-9cbc-0467dd73631b",
+  "ticketId": "01a2aa28-836a-744d-a0e8-6cc961c2c5fb",
+  "body": "Five additional source motions converted to versioned rotation-only catalog shards; Punching (2) is an exact sampled/retargeted duplicate alias of Punching (1) with distinct source SHA. Original pair unchanged. Runtime catalog loader independently validates each shard and supports both actor rigs; new assets exported. Existing scene uses original pair until RAG-68; RAG-50 adds the four remaining motions.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T04:16:36.344Z"
+}

@@ -1,5 +1,5 @@
 // Deno-only baking stage from optional offline Blender samples.
-// deno run --no-lock --allow-read --allow-write=assets/animations tools/retarget-combat-preview.mjs <samples.json>
+// deno run --no-lock --allow-read --allow-write=assets/animations tools/retarget-combat-preview.mjs <samples.json> [output.json]
 import B from "babylonjs";
 import {CharacterRig} from "../src/rig.mjs";
 const source=JSON.parse(await Deno.readTextFile(Deno.args[0]));
@@ -62,5 +62,5 @@ for(const [id,clip] of Object.entries(source.clips)){
   output.clips[id]={source:clip.source,sourceSHA256:clip.sha256,fps:clip.fps,duration:(frames.length-1)/clip.fps,frames};
   console.log(id,JSON.stringify({frames:frames.length,duration:output.clips[id].duration,maxWorldRebaseDeg:worldError,meanBoneDirectionDifferenceDeg:directionSum/Math.max(1,directionCount),maxBoneDirectionDifferenceDeg:maxDirection}));
 }
-await Deno.writeTextFile("assets/animations/combat-preview.json",JSON.stringify(output)+"\n");
+await Deno.writeTextFile(Deno.args[1]??"assets/animations/combat-preview.json",JSON.stringify(output)+"\n");
 scene.dispose();engine.dispose();

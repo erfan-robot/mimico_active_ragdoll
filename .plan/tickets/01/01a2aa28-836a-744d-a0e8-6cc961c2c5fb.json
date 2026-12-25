@@ -5,7 +5,7 @@
   "title": "Prepare the supplied punch animation clips for reusable pose playback",
   "kind": "task",
   "description": "Reuse the validated offline retarget/conversion method for the supplied Hook Punch, Mutant Punch, Punching variants and Punching Bag, avoiding duplicate sampled Punching (1)/(2) motion unless a meaningful difference is discovered. Produce a small versioned Deno-consumable animation catalog with provenance and no automatic root-motion mutation. Actor source animation samples clips, not combat rules.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [
     "animation-assets"
@@ -16,15 +16,15 @@
   "acceptance": [
     {
       "text": "Usable converted punch clips are mapped and named in the catalog with duplicate handling",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno target samples keep rig lengths and host root isolation",
-      "met": false
+      "met": true
     },
     {
       "text": "Document independent per-actor playback and actual tests",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -34,10 +34,26 @@
     "src/rig.mjs"
   ],
   "createdAt": "2026-12-24T22:25:11.529Z",
-  "updatedAt": "2026-12-25T04:14:24.126Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T04:14:24.030Z",
-    "expiresAt": "2026-12-25T05:14:24.030Z"
-  }
+  "updatedAt": "2026-12-25T04:16:36.303Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Five additional source motions converted to versioned rotation-only catalog shards; Punching (2) is an exact sampled/retargeted duplicate alias of Punching (1) with distinct source SHA. Original pair unchanged. Runtime catalog loader independently validates each shard and supports both actor rigs; new assets exported. Existing scene uses original pair until RAG-68; RAG-50 adds the four remaining motions.",
+    "verifiedBy": "Original combat.zip SHA and six source file SHA256 matched; Blender source sampling 30 Hz, max reconstructed target world orientation error <0.001 degrees; exact duplicate pose equality. Both rigs sampled every clip at 60 Hz with no local translation/scale, root or other-rig writes. 41 Deno tests passed, static export 37 runtime files. Browser artistic acceptance remains RAG-26.",
+    "changedFiles": [
+      "assets/animations/combat-catalog.json",
+      "assets/animations/combat-hook-punch.json",
+      "assets/animations/combat-mutant-punch.json",
+      "assets/animations/combat-punching-1.json",
+      "assets/animations/combat-punching-3.json",
+      "assets/animations/combat-punching-bag.json",
+      "src/combat-clips.mjs",
+      "tests/combat-clips.test.mjs",
+      "tools/lab-files.mjs",
+      "tools/sample-combat-fbx.py",
+      "tools/retarget-combat-preview.mjs",
+      "tools/add-combat-catalog.mjs",
+      "docs/COMBAT-ANIMATION-INVENTORY.md"
+    ]
+  },
+  "completedAt": "2026-12-25T04:16:36.303Z"
 }

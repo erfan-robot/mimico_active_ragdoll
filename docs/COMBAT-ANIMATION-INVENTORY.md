@@ -60,3 +60,43 @@ Deno tests/combat-clips.test.mjs validated interpolation, rotation
 normalization, independent target rigs, unchanged source local translations,
 scale and host root transforms, nontrivial animated motion, and finite world
 positions. Actual artist-facing browser quality is still to be reviewed.
+
+## RAG-49 — punch clip catalog
+
+The existing Punching/Receive pair remains byte-for-byte unchanged.
+`assets/animations/combat-catalog.json` (v1) references that pair and five
+new rotation-only shards, each carrying the original source filename and
+SHA-256, target joint order and archive SHA-256. The catalog now contains
+seven distinct motions from eight supplied files:
+
+| Clip ID | Source | Frames at 30 Hz | Duration |
+| --- | --- | ---: | ---: |
+| hook-punch | Hook Punch.fbx | 66 | 2.167 s |
+| mutant-punch | Mutant Punch.fbx | 34 | 1.100 s |
+| punching-1 | Punching (1).fbx | 32 | 1.033 s |
+| punching-3 | Punching (3).fbx | 39 | 1.267 s |
+| punching-bag | Punching Bag.fbx | 98 | 3.233 s |
+
+`punching-2` is an alias of `punching-1`: both complete offline sampled
+source position/quaternion arrays were exactly identical, as were the
+rounded target frames. Distinct FBX hashes are retained. The conversion
+reconstruction discrepancy was <0.001° (max 0.000175° across new clips);
+the mean aligned bone-direction difference was ~3.19° and max ~19.86°.
+These are quantitative reconstruction checks, not artistic acceptance.
+Every source file hash was matched to the original authorized archive.
+
+Reproduce offline using the existing Blender/Deno pipeline with explicit
+selection (`clipId=filename` parameters); bake to a temporary output rather
+than overwriting the original pair. Then run
+`deno run --allow-read --allow-write=assets/animations tools/add-combat-catalog.mjs <baked.json> punching-2=punching-1`
+on a checkout without the added clips. The assembler refuses duplicate
+IDs and verifies exact alias pose equality; use a clean tree to rebake.
+No raw FBX or source samples are included in the static export.
+
+`loadCombatCatalog(rig.names)` validates the merged catalog and exposes
+independent motion IDs and alias provenance; `resolveCombatClip(catalog,id)`
+resolves aliases. Hosts may select and sample each actor independently with
+`sampleCombatClip` and `applyCombatRotations`. The default interaction
+preview still uses its original pair; RAG-50 adds remaining block/kick
+clips and RAG-68 will use the extended catalog in choreography. RAG-61/66
+cover individual clip selection in the lab. No game rules or host motion.
