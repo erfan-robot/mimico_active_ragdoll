@@ -5,7 +5,7 @@
   "title": "Expose independent supplied clip library and preview in the duet UI",
   "kind": "task",
   "description": "Show actual available named authored motion clips and duration for A and B, choose each independently, play/pause/scrub/replay on the host's fixed timeline. Reuse catalog sampler and actor contract; identify duplicate aliases, source/visual distinction and root-motion exclusion. Preserve original sparring/OnHit entries. Only rotation-only derived runtime animation catalog is published; original FBX archives remain out of repo.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -35,5 +35,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:14.194Z",
-  "updatedAt": "2026-12-25T01:48:14.194Z"
+  "updatedAt": "2026-12-25T12:03:22.824Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T12:03:22.721Z",
+    "expiresAt": "2026-12-25T13:03:22.721Z"
+  }
 }
