@@ -5,7 +5,7 @@
   "title": "Specify the minimal actor/host contract",
   "kind": "task",
   "description": "After the interaction-first preview RAG-35/36 and accepted host-driven OnHit preview RAG-37, inspect CharacterRig, ActiveVisualRagdoll and createDuet. Document a small versioned API: instantiate from scene/rig binding, set target pose or clip sample and external PlayerBody root, before/after fixed physics step, visual pose/diagnostics, set profile, onHit cue, reset/dispose. Define coordinate spaces, units, ownership, failure modes and host responsibility. Design only; incorporate accepted prototypes and avoid rewriting validated effects.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "urgent",
   "labels": [
     "design-only",
@@ -36,5 +36,10 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.005Z",
-  "updatedAt": "2026-12-24T22:17:03.740Z"
+  "updatedAt": "2026-12-25T01:53:10.159Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:53:10.046Z",
+    "expiresAt": "2026-12-25T02:53:10.046Z"
+  }
 }
