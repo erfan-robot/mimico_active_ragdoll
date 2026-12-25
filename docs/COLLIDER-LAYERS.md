@@ -25,6 +25,26 @@ nonpenetration. RAG-76 verifies an explicitly host-owned movement policy
 in the mock host. No feedback from the visual actor is allowed. The actual
 game chooses its movement controller.
 
+### RAG-76: grounded movement witness
+
+Implemented a separate Fight Lab scene **PlayerBody · Bewegungscollider**.
+Both 30 cm radius host capsules are commanded to cross, stop at their
+60 cm center distance and retreat. An analytic horizontal relative sweep
+of the grounded upright capsules prevents tunneling even when the
+requested endpoints are disjoint on the opposite sides. The lab stops
+both commands at first contact; it does not simulate sliding, jumping,
+sweeping environment geometry or a general movement controller. Native
+animated shape membership and world-only collision mask remain unchanged.
+The scene uses the flat ground plane, keeps y=0, and a deterministic fixed
+start for each playback sample so scrubbing is repeatable. Green capsule
+visibility defaults on only in the two PlayerBody test scenes. Cosmetic
+contact/visibility and cosmetic nudges cannot change the movement trace.
+Other authored/replay scenes use their existing explicit host transforms.
+
+The native proof steps the shared Havok world at 60 Hz with peer contact
+and debug overlays on/off; query hitboxes are still pending in RAG-77
+and their separate visibility verification belongs to RAG-79.
+
 ## Host event flow (proposed)
 
 1. The host sets each authoritative PlayerBody root and animation pose.

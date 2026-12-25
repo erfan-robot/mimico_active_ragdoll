@@ -6,6 +6,32 @@ export const LAB_PLAYER_CAPSULE=Object.freeze({
   a:Object.freeze([0,.30,0]),b:Object.freeze([0,1.35,0]),radius:.30
 });
 
+// Two upright grounded mock-host capsules. Sweep relative horizontal motion
+// so even a command that swaps sides in one tick cannot tunnel through.
+// Stop both at first contact; deliberately no sliding, arbitrary terrain,
+// dynamic response or visual feedback. Callers must supply separated starts.
+export function resolvePlayerBodyMovementPair(start,requested){
+  const valid=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(
+    p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&p[1]===0);
+  if(!valid(start)||!valid(requested))throw Error("Expected two finite grounded capsule positions");
+  const relative=pair=>[pair[1][0]-pair[0][0],pair[1][2]-pair[0][2]];
+  const r=relative(start),end=relative(requested);
+  const d=end.map((x,i)=>x-r[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const diameter=2*LAB_PLAYER_CAPSULE.radius;
+  const c=dot(r,r)-diameter*diameter,a=dot(d,d),b=dot(r,d);
+  if(c < -1e-10)throw Error("PlayerBody movement starts interpenetrating");
+  let fraction=1;
+  if(a>0&&b<0){
+    const discriminant=b*b-a*Math.max(0,c);
+    if(discriminant>0){
+      // Stable smaller root of a*t²+2*b*t+c=0.
+      fraction=Math.min(1,Math.max(0,c)/(-b+Math.sqrt(discriminant)));
+    }
+  }
+  return {fraction,positions:start.map((p,i)=>fraction===1?[...requested[i]]:
+    p.map((v,j)=>v+(requested[i][j]-v)*fraction))};
+}
+
 export class LabPlayerBody {
   constructor(B,scene,id,position,rotation){
     this.B=B;

@@ -18,6 +18,7 @@ const PRESETS={
   interaction:["Interaktions-Replay · Rollenwechsel","Vorbereitete Choreografie mit unabhängigen Host-Roots, Originalanimationen und rein kosmetischen OnHit-Cues."],
   authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."],
   playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."],
+  movement:["PlayerBody · Bewegungscollider","Die grünen Host-Kapseln laufen aufeinander zu, stoppen am Kontakt und bewegen sich wieder auseinander. Visuelle Physik entscheidet keine Bewegung."],
   onhit:["OnHit · Actor-Test","Host-gesteuerte Bewegung und manuelle kosmetische Reaktion, mit unabhängigem Gameplay-Collider."]
 };
 const palette={ref:new B.Color3(1,.79,.22),raw:new B.Color3(.46,.79,1),skin:new B.Color3(.25,1,.77),contact:new B.Color3(1,.22,.11)};
@@ -108,19 +109,20 @@ function updateOverlay(){
 }
 function play(on){playing=on&&!frozen;$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";}
 const interactionMarkers=()=>demo.interactionStatus().markers.map(t=>(t/60).toFixed(2)+" s").join(" / ");
-const timelineDuration=()=>demo.state.preset==="interaction"?demo.interactionStatus().durationTicks/60:demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:(demo.state.preset==="playerbody"||demo.state.preset==="onhit")?4:0;
+const timelineDuration=()=>demo.state.preset==="interaction"?demo.interactionStatus().durationTicks/60:demo.state.preset==="authored"?AUTHORED_DURATION:demo.state.preset==="sparring"?SPARRING_DURATION:(["playerbody","onhit","movement"].includes(demo.state.preset))?4:0;
 function inputs(){
   const state=demo.state;
   demo.pose(+($("approach").value),+($("height").value),+($("offset").value));
   const sparring=state.preset==="sparring",authored=state.preset==="authored",interaction=state.preset==="interaction",duration=timelineDuration();
   $("approachLabel").textContent=duration?"Ablauf":"Annäherung";
   $("approachValue").textContent=duration?(state.approach*duration).toFixed(2)+" s":Math.round(state.approach*100)+" %";
-  $("height").disabled=authored||interaction||state.preset==="playerbody"||state.preset==="onhit";
+  $("height").disabled=authored||interaction||state.preset==="playerbody"||state.preset==="onhit"||state.preset==="movement";
   $("hostDiagnostics").hidden=demo.playerBodies.length===0;
-  $("hitPanel").hidden=demo.playerBodies.length===0;
+  $("hitPanel").hidden=demo.playerBodies.length===0||state.preset==="movement";
   updateColliderLayers();
   $("sequenceInfo").hidden=!duration||state.preset==="playerbody"||state.preset==="onhit";
   $("interactionCueInfo").hidden=!interaction;
+  if(state.preset==="movement")$("sequenceInfo").textContent=state.movement.fraction<1?"Bewegung gestoppt · Host-Kapseln am Kontakt":"Host-Bewegung frei";
   if(interaction){
     const status=demo.interactionStatus();$("sequenceInfo").textContent=status.frame.phase+" · A: "+demo.sourceProfile("A")+" / B: "+demo.sourceProfile("B");
     $("interactionCueInfo").textContent="Vorbereitete OnHit-Cues · "+status.cuesEmitted+"/"+status.cueCount+" · "+interactionMarkers();
@@ -232,7 +234,7 @@ async function init(){
     // opts into this preview so the owner can compare immediately.
     $("headClearance").checked=["authored","interaction"].includes($("preset").value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
-    $("showPlayerBodyCollider").checked=$("preset").value==="playerbody";
+    $("showPlayerBodyCollider").checked=["playerbody","movement"].includes($("preset").value);
     $("showContactPoints").checked=["press","sweep","torso"].includes($("preset").value);
     updateColliderLayers();
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];if($("preset").value==="interaction")$("demoTitle").textContent=demo.interactionStatus().title;inputs();

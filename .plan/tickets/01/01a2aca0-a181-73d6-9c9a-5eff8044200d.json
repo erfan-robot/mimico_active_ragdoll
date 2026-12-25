@@ -5,7 +5,7 @@
   "title": "Verify host-owned PlayerBody movement collider prevents interpenetration",
   "kind": "task",
   "description": "Retain the authoritative capsule/shape as the only movement collider, isolated from hitbox and ragdoll layers. In the scripted lab host, demonstrate body-body and scene/world movement separation with two mock PlayerBodies; if animated shapes do not resolve overlap natively, host owns any bounded movement-constraint or query policy. Never derive authoritative movement from the visual ragdoll or implement a game controller.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Two host movement bodies cannot pass through each other in the chosen lab host movement test",
-      "met": false
+      "met": true
     },
     {
       "text": "Prove visual peer contacts or query hitbox visibility cannot change host movement result",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing fixed-step and PlayerBody transform invariants preserved",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,20 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-25T09:55:37.984Z",
-  "updatedAt": "2026-12-25T10:24:14.302Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T10:24:14.203Z",
-    "expiresAt": "2026-12-25T11:24:14.203Z"
-  }
+  "updatedAt": "2026-12-25T10:27:05.907Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Grounded pair sweep clamps first contact without tunneling, separate deterministic movement lab preset. Native movement bodies and world-only masks unchanged. No general movement controller or changes to authored/replay trajectories. Query visibility remains RAG-79 after RAG-77.",
+    "verifiedBy": "51 Deno tests; static web export 46 runtime files; 482 native fixed steps, min center gap 0.6000000238m, root error 0, host error 1.23e-7m; 439 visual peer contacts on vs 0 off, identical host traces with debug overlays on/off; existing gameplay-world probe and fixture tests pass.",
+    "changedFiles": [
+      "src/lab-player-body.mjs",
+      "src/duet-rig.mjs",
+      "src/duet.mjs",
+      "duet.html",
+      "tests/player-body-movement.test.mjs",
+      "tests/duet-ui.test.ts",
+      "docs/COLLIDER-LAYERS.md"
+    ]
+  },
+  "completedAt": "2026-12-25T10:27:05.907Z"
 }
