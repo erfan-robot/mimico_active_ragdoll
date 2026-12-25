@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scriptfighter | 2-Figuren-Lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/duet.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scriptfighter | 2-Figuren-Lab</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./duet.css"></head>
 <body class="duet">
-<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>2-Figuren-Lab</span></div></div><div id="status" role="status" class="head-status">Lade Szene und Havok…</div><a class="button-link" href="/">Zum Character Lab</a></header>
+<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>2-Figuren-Lab</span></div></div><div id="status" role="status" class="head-status">Lade Szene und Havok…</div><a class="button-link" href="./">Zum Character Lab</a></header>
 <main>
 <section class="center">
 <div class="viewbar"><div class="view-tabs" role="group" aria-label="Ansicht"><button data-view="target" aria-pressed="false" title="Originale IK-Zielpose ohne Ragdoll">Zielpose</button><button data-view="ragdoll" aria-pressed="true" class="active" title="Sichtbare Figur nach physikalischer Reaktion und IK">Ragdoll</button><button data-view="compare" aria-pressed="false" title="Zielpose, echte Collider und sichtbares Skelett übereinander">Vergleich</button><button data-view="colliders" aria-pressed="false" title="Rohe Havok-Körper ohne Skin und ohne visuelle IK">Havok-Collider</button></div><div class="view-actions"><button id="front">Front</button><button id="orbit">3D</button><button id="focusHands">Hände</button></div></div>
@@ -71,5 +71,5 @@
 <div class="subhead">Kollisionsgruppen</div><div class="layers"><span><i class="a-dot"></i> Figur A · 4</span><span><i class="b-dot"></i> Figur B · 16</span><span>Visueller Boden · 8</span><span>PlayerBody · 1</span><span>Gameplay-Welt · 2</span></div><small>Eigene Hand-Capsules und dynamische Handgelenke. Keine Selbstkollision, keine Spielphysik-Wechselwirkung.</small></div>
 </aside>
 </main><footer><span>Babylon.js · Havok · Original-Mimico × 2</span><span>Nur kosmetische Physik · Referenzposen unabhängig</span></footer>
-<script src="/node_modules/babylonjs/babylon.js"></script><script type="module" src="/src/duet.mjs"></script>
+<script src="./node_modules/babylonjs/babylon.js"></script><script type="module" src="./src/duet.mjs"></script>
 </body></html>

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa9-bfe6-79d1-a7fe-bc37c05508bb",
+  "ticketId": "01a2aaa8-080b-790d-9203-1e761c2a35a3",
+  "body": "Static Deno web export prepared locally and build source committed to private repo. Deployment and visual acceptance are separate.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:46:21.158Z"
+}

@@ -332,3 +332,20 @@ found the new module missing from the explicit server allowlist; added
 only `/src/actor-status.mjs`, then confirmed 200 for HUD HTML (all 16
 control/diagnostic IDs), stylesheet, four modules, combat clip and exact
 SHA-256 scene. No broader server file access was enabled.
+
+## RAG-55 — Static web export (2026-12-25)
+
+Deno `task build:web` exported 29 allowlisted runtime files (32,030,538
+bytes including unchanged scene, textures, Babylon and Havok-WASM) into
+ignored `dist/web/`. Shared manifest with the original Deno server.
+HTML navigation/scripts and module-relative asset/WASM paths now resolve
+under both origin root and arbitrary repository subpaths. The regression
+test verifies exact file inventory, source/export scene digest, URL
+resolution, repeat build, and refusal to overwrite an unrelated directory.
+A plain static HTTP server served all 29 runtime files at root and nested
+`/web/` path with HTTP 200; WASM content type and scene SHA-256 confirmed.
+No external site, GitHub Pages configuration, or repository visibility
+was changed. Browser rendering on real devices, Pages-specific hosting
+headers and availability of private/public Pages remain unverified.
+
+Full Deno suite: **33 passed, 0 failed**; original `deno task start` HTTP entrypoint still responds.

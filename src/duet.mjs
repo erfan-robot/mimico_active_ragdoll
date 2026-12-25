@@ -178,10 +178,10 @@ function updateStats(){
 }
 async function init(){
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
-  await B.SceneLoader.AppendAsync("/assets/","character-lab.babylon",scene);
+  await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
-  const {default:Havok}=await import("/node_modules/@babylonjs/havok/lib/esm/HavokPhysics_es.js");
-  const hk=await Havok({locateFile:()=>"/node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm"});
+  const {default:Havok}=await import("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics_es.js");
+  const hk=await Havok({locateFile:()=>new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url).href});
   if(!scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk)))throw Error("Havok konnte nicht aktiviert werden.");
   scene.getPhysicsEngine().setTimeStep(1/60);scene.getPhysicsEngine().setSubTimeStep(1000/60);
   demo=createDuet(B,scene);

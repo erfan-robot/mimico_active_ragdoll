@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaa9-bd97-74b2-a999-445914632bd9",
+  "ticketId": "01a2aaa8-080b-790d-9203-1e761c2a35a3",
+  "body": "deno task build:web creates ignored dist/web; shared runtime allowlist, actual asset/WASM files and subpath-safe module-relative URLs. 29 HTTP 200 at root and nested static path, exact scene SHA and WASM MIME verified. 33/33 tests; local start HTTP intact. No publication or visibility change; owner permission pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T00:46:20.568Z"
+}

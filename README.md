@@ -705,3 +705,25 @@ Außerhalb der Host-Modi steht ausdrücklich „kein PlayerBody“.
 Den Entwicklungsstand der Roadmap/Tickets kannst du unabhängig davon
 nach `git pull` mit `deno task plan serve` im Plantool auf
 `http://127.0.0.1:4000` sehen.
+
+### RAG-55 — Statischer Webexport (ohne Backend)
+
+```bash
+deno task build:web
+```
+
+Der lokale, ignorierte Ordner `dist/web/` enthält ausschließlich die
+benötigten Dateien beider Lab-Ansichten, inklusive Babylon.js, Havok-WASM,
+der exakt wiederhergestellten Szene, Texturen und der vorhandenen
+Animationsvorschau. Es gibt keine Node.js-Runtime und keine Server-API;
+der Browser führt die Simulation aus. Die relativen Pfade funktionieren
+auch unter einem Repository-Unterpfad wie `/mimico_active_ragdoll/`.
+`index.html` und `duet.html` sind die beiden Einstiegspunkte. Wiederholen
+des Builds ersetzt nur einen zuvor von diesem Tool erzeugten Ordner.
+
+Der Export allein veröffentlicht nichts. Ein statischer Host muss den
+Ordner ausliefern, insbesondere WASM mit `application/wasm`; GitHub Pages
+kann einen solchen Ordner per Actions-Artefakt ausliefern, wenn das Repo
+und der Tarif dies unterstützen. Eine öffentliche Seite macht die
+enthaltenen Modelle/Animationen sowie Browser-Code abrufbar, auch wenn
+das Quellrepository privat bleibt. Erst nach Freigabe veröffentlichen.

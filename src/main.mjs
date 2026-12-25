@@ -251,8 +251,8 @@ function updateView(){
 function alignTargets(){rig.resetOffsets();rig.evaluate(clip,tick/TICK_RATE);rig.snapControls();dirty=true;renderInspector();updateTargetStates();}
 async function ensureHavok(){
   if(!physicsReady)physicsReady=(async()=>{
-    const {default:HavokPhysics}=await import("/node_modules/@babylonjs/havok/lib/esm/HavokPhysics_es.js");
-    const hk=await HavokPhysics({locateFile:()=>"/node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm"});
+    const {default:HavokPhysics}=await import("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics_es.js");
+    const hk=await HavokPhysics({locateFile:()=>new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url).href});
     if(!scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk)))throw new Error("Havok konnte nicht aktiviert werden.");
     const pe=scene.getPhysicsEngine();pe.setTimeStep(1/60);pe.setSubTimeStep(1000/60);
   })().catch(e=>{physicsReady=null;throw e;});
@@ -316,7 +316,7 @@ async function setSimulation(enabled,nextView){
 async function init(){
   // Load the authored, pre-serialized scene, not a programmatically built stage.
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
-  await B.SceneLoader.AppendAsync("/assets/","character-lab.babylon",scene);
+  await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
   rig=new CharacterRig(B,scene);
   for(const s of scene.skeletons)for(const b of s.bones)if(!b.getTransformNode()){const n=scene.getTransformNodeByName(b.name);if(n)b.linkTransformNode(n);}
@@ -353,7 +353,7 @@ async function init(){
   for(const [v,label] of options){const o=document.createElement("option");o.value=v;o.textContent=label;$("clip").append(o);}
   $("clip").value=clip;makeList();select("target","LeftHand");updateTimeline();
   const mat=scene.getMeshByName("face").material;faceTexture=mat.albedoTexture;
-  $("face").onchange=()=>{if(faceTexture)faceTexture.dispose();faceTexture=new B.Texture("/assets/"+$("face").value+".png",scene,true,false);faceTexture.hasAlpha=true;mat.albedoTexture=faceTexture;mat.useAlphaFromAlbedoTexture=true;mat.transparencyMode=B.Material.MATERIAL_ALPHABLEND;};
+  $("face").onchange=()=>{if(faceTexture)faceTexture.dispose();faceTexture=new B.Texture(new URL("../assets/",import.meta.url).href+$("face").value+".png",scene,true,false);faceTexture.hasAlpha=true;mat.albedoTexture=faceTexture;mat.useAlphaFromAlbedoTexture=true;mat.transparencyMode=B.Material.MATERIAL_ALPHABLEND;};
   $("color").oninput=()=>scene.getMeshByName("body").material.albedoColor=B.Color3.FromHexString($("color").value);
   $("filter").oninput=renderBones;
   $("clip").onchange=()=>{play(false);clip=$("clip").value;tick=0;alignTargets();seek(0);tell("Clip gewechselt; IK-Offsets zurückgesetzt.");};

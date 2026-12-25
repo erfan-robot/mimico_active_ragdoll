@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Scriptfighter | Character Lab</title><link rel="stylesheet" href="/style.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Scriptfighter | Character Lab</title><link rel="stylesheet" href="./style.css"></head>
 <body>
-<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>Character Lab</span></div></div><div class="head-status"><span class="dot"></span><span id="status" role="status">Szene wird geladen…</span></div><div class="header-actions"><a class="button-link" href="/duet.html">2-Figuren-Lab</a><button id="reset">Pose zurücksetzen</button><button id="saveReplay" class="primary">Replay exportieren</button></div></header>
+<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>Character Lab</span></div></div><div class="head-status"><span class="dot"></span><span id="status" role="status">Szene wird geladen…</span></div><div class="header-actions"><a class="button-link" href="./duet.html">2-Figuren-Lab</a><button id="reset">Pose zurücksetzen</button><button id="saveReplay" class="primary">Replay exportieren</button></div></header>
 <main>
 <aside class="left">
 <div class="panel-title">Steuerpunkte <span>IK</span></div>
@@ -45,5 +45,5 @@
 <div class="section"><div class="subhead">Replay <span id="keyCount">0 Keys</span></div><button id="loadReplay" class="full">Replay importieren</button><input id="replayFile" type="file" accept=".json,application/json" hidden><button id="clearReplay" class="full">Replay leeren</button><small>Pose-Snapshots mit 60 Ticks/s, lokal als JSON. Kein Netzwerk oder Game-Simulation nötig.</small></div>
 </aside>
 </main><footer><span>Babylon.js · Mixamo Rig</span><span id="info">Punkt ziehen, um IK zu aktivieren</span></footer>
-<script src="/node_modules/babylonjs/babylon.js"></script><script type="module" src="/src/main.mjs"></script>
+<script src="./node_modules/babylonjs/babylon.js"></script><script type="module" src="./src/main.mjs"></script>
 </body></html>

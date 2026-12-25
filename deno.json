@@ -17,7 +17,8 @@
     "benchmark:endpoints": "deno task setup && deno run --no-check --no-lock --allow-read --allow-env --allow-sys tools/benchmark-endpoints.mjs",
     "editor:setup": "deno task setup && deno task --cwd editor setup",
     "editor:check": "deno task --cwd editor check",
-    "editor:smoke": "deno task --cwd editor smoke"
+    "editor:smoke": "deno task --cwd editor smoke",
+    "build:web": "deno task setup && deno run --no-lock --allow-read --allow-write=dist tools/build-web.ts"
   },
   "nodeModulesDir": "manual"
 }

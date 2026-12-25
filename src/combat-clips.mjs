@@ -1,6 +1,6 @@
 // Rotation-only authored animation library. Host samples source animation;
 // cosmetic Havok follows it. Never applies source root translation or scale.
-export const COMBAT_CLIP_URL="/assets/animations/combat-preview.json";
+export const COMBAT_CLIP_URL=new URL("../assets/animations/combat-preview.json",import.meta.url).href;
 export function validateCombatClips(data,names){
   if(data?.format!=="mimico.combat-rotation-clip/v1"||
      !Array.isArray(data.joints)||data.joints.join("|")!==names.join("|")||
