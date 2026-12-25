@@ -5,7 +5,7 @@
   "title": "Integrate interaction rehearsal mode into duet lab with visible replay timeline",
   "kind": "task",
   "description": "Use RAG-69's fixed-tick choreography as explicit mock-host staging in a new lab mode. Feed both target rigs actor-specific authored clip samples and host transforms with smooth transitions, issue pre-authored visual cues once per loop, keep head clearance optional, support pause/slow/step/reset and show phase/markers. Existing other modes preserved, host and masks authoritative. Verify real native two-actor loop, HTTP and automatic Pages deployment.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -22,7 +22,7 @@
     },
     {
       "text": "Static UI and Pages publish verified with final visual owner review outstanding",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -34,10 +34,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:14:06.981Z",
-  "updatedAt": "2026-12-25T02:18:09.310Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T02:15:21.690Z",
-    "expiresAt": "2026-12-25T03:15:21.690Z"
-  }
+  "updatedAt": "2026-12-25T02:20:33.372Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "New interaction rehearsal mode deployed, fixed-tick choreography and explicit visual cues with prior modes preserved.",
+    "verifiedBy": "39/39 Deno tests; actual native two replay loops; public CI 51708251086 succeeded, HTML and module verified after deployment."
+  },
+  "completedAt": "2026-12-25T02:20:33.372Z"
 }

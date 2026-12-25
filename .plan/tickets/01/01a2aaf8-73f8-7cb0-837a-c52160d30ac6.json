@@ -5,7 +5,7 @@
   "title": "Build a lively repeatable two-actor interaction preview environment",
   "kind": "task",
   "description": "Owner feedback: isolated current examples look too rigid and do not convey the visual feel of a fictional sparring scene. First build a distinct actor-only interaction environment using the existing authored Punching/Receive and OnHit preview. A small versioned, fixed-tick choreography fixture specifies smooth mock-host root movement and turns, alternates actor roles with varied timing, blends current motion targets across beats and issues explicit pre-authored cosmetic OnHit cues with recovery and optional head clearance. No game rules or automatic hit recognition, no AI/autonomous opponents, no networking, no camera or PlayerBody writeback from effects. Use existing runtime and test on a single shared clock; preserve existing test modes; expose a clear new interaction scenario with restart, pause/slow/step and visible timeline. If too large split into two leaves: data/sampling and lab preview integration.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "New repeatable 2-actor scenario with changing host root movement, authored clip roles and explicit OnHit cue/recovery, not static isolated contact",
-      "met": false
+      "met": true
     },
     {
       "text": "Head clearance and visual effects remain cosmetic, host authoritative root/masks/source pose preserved",
-      "met": false
+      "met": true
     },
     {
       "text": "Fixed-step test verifies reset, scene replay cue uniqueness and finite states",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno/HTTP web mode verified and owner can visually inspect pacing",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -38,5 +38,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:12:19.064Z",
-  "updatedAt": "2026-12-25T02:12:19.064Z"
+  "updatedAt": "2026-12-25T02:20:42.760Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "First distinct 12-second repeatable interaction environment deployed, all child deliverables complete. No gameplay or final visual acceptance inferred.",
+    "verifiedBy": "Pure fixture tests + actual two native interaction loops and prior regression (39 tests); automatic Pages deployment and public UI/module verified."
+  },
+  "completedAt": "2026-12-25T02:20:42.760Z"
 }

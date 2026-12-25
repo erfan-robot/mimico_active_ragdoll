@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ab00-2054-78b3-9b8d-e6f8b30999de",
+  "ticketId": "01a2aaf8-73f8-7cb0-837a-c52160d30ac6",
+  "body": "Both children done (RAG-69 fixed-tick choreography and RAG-70 native lab integration), 39 tests; automatic Pages deployment verified run 51708251086/interaction-preview.mjs HTTP 200. First scene is a staged actor-only test with two existing supplied clips, not final visual quality or full motion catalog; owner visual review remains RAG-26. Next RAG-49/50 remaining source clips then RAG-68 expanded scenarios.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T02:20:41.940Z"
+}

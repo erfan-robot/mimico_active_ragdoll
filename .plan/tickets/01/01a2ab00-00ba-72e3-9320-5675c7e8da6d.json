@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ab00-00ba-72e3-9320-5675c7e8da6d",
+  "number": 71,
+  "title": "Display build date/time and deployed Git revision in the lab",
+  "kind": "task",
+  "description": "Owner wants to see when the currently loaded Pages version was built/deployed. Generate static build metadata during deno task build:web using build timestamp UTC and short source commit SHA (CI GITHUB_SHA or explicit version argument), expose in both lab headers or footer with readable local timezone/date and short revision. Distinguish build time from deployment time unless exact deploy timestamp supplied. Local development shows truthful local/unavailable metadata. No secret/environment dump; preserve static hosting and build allowlist.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Avoid confusion about browser caching and whether a deployment reflects the latest code.",
+  "acceptance": [
+    {
+      "text": "Static export includes only explicit build metadata and both lab views show readable build date/time plus short commit",
+      "met": false
+    },
+    {
+      "text": "Missing local/CI values handled truthfully, automated tests and static HTTP verify",
+      "met": false
+    },
+    {
+      "text": "Pages deployment date is not falsely called exact if only build timestamp available",
+      "met": false
+    }
+  ],
+  "files": [
+    "tools/build-web.ts",
+    "tools/lab-files.mjs",
+    "index.html",
+    "duet.html",
+    "src/main.mjs",
+    "src/duet.mjs",
+    "README.md"
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:20:33.850Z",
+  "updatedAt": "2026-12-25T02:20:33.850Z"
+}
