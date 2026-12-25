@@ -1,13 +1,13 @@
 # Three distinct collider channels — owner clarification 25.12.2026
-Status: planned, not implemented as a complete system. Plantool RAG-75
-and children RAG-76–79 are the source of implementation status.
+Status: RAG-76–78 implemented; independent third debug overlay (RAG-79)
+remains. Plantool RAG-75 and its children track completion.
 
 The owner wants to inspect and test three independently controlled layers
 in the actor interaction lab. RAG-52 already verified separation of the
 authoritative PlayerBody capsule from decorative Havok proxy colliders;
 RAG-39/41 already validate host-supplied regional visual cues and bounded
-impulses. The missing pieces are body-body movement separation evidence,
-an independent segmented **authoritative hit-query rig** and the explicit
+impulses. RAG-76–78 add body-body movement separation evidence, an
+independent segmented **authoritative hit-query rig**, and the explicit
 host query-to-visual-cue bridge. The reusable visual actor is still
 game-agnostic: the lab supplies only a small scripted mock host adapter.
 No health, scoring, real game attack rules, AI or networking.
@@ -42,8 +42,8 @@ contact/visibility and cosmetic nudges cannot change the movement trace.
 Other authored/replay scenes use their existing explicit host transforms.
 
 The native proof steps the shared Havok world at 60 Hz with peer contact
-and debug overlays on/off; query hitboxes are still pending in RAG-77
-and their separate visibility verification belongs to RAG-79.
+and debug overlays on/off; the RAG-77 query rig is separate, and its
+visibility verification belongs to RAG-79.
 
 ### RAG-77: source-only segmented hit-query rig
 
@@ -72,11 +72,43 @@ It rejects unknown and self actors, defaults inactive, deactivates on
 reset/preset change and disposes with the PlayerBody lifecycle. The
 fixed-step test validates all source endpoints, native position/velocity
 before and after each query, zero added native bodies/meshes and identical
-host trajectories with activation on/off. RAG-78 will connect explicit
-activation windows and accepted cues; RAG-79 will add the third debug
-overlay. The current Fight Lab behavior is intentionally unchanged.
+host trajectories with activation on/off. RAG-78 connects explicit
+activation windows and accepted cues in a separate preset; RAG-79 adds
+the third debug overlay. Default Fight Lab behavior is unchanged.
 
-## Host event flow (proposed; steps 1–2 implemented)
+### RAG-78: fixed host windows and visual OnHit bridge
+
+Implemented `src/host-hit-windows.mjs` and the separate Fight Lab scene
+**Hitbox · Trefferfenster**. The actor source samples the existing
+authored Punching clip; the partner stays in guard independently of
+whether an overlap is accepted. At fixed 60 Hz ticks 20–28 and 152–160
+the mock host activates only the intended target's query rig. The
+attack query sphere is the midpoint/radius of the attacking source
+right-hand capsule (not its cosmetic hand). Each window can accept one
+overlap for its specified target; no hit outside the window, on a miss,
+self/foreign query or duplicate sample. The host can reset/scrub the
+timeline; the original replay and manual OnHit paths remain unchanged.
+
+On confirmed overlap the bridge validates and queues the existing actor
+cue with region, monotonic recipient cue ID, normalized host direction
+and bounded intensity. Optional immutable `contact` supplies source
+actor, target actor, stable segment/window IDs, actual overlap point and
+tick. The router rejects mismatched recipients. The visual impulse
+selects the same mapped cosmetic proxy as before; contact can shift
+its application point by at most 8 cm from the current proxy center
+(pinned-head fallback stays the torso center). This keeps the visual
+torque bounded even when the decorative rig lags far from the source.
+It never uses source hit metadata to move a PlayerBody. Contact-metadata-free
+manual/replay behavior retains its existing center application point.
+
+The new scene shows query phase and confirmed hit count; select it and
+play or pause. The normal interaction replay stays the default. Tests
+verify two real source-hand/upper-arm overlaps at ticks 21/153, one bounded
+impulse per target/window, recovery, immutable source/host state and
+identical contact-on/off host trajectories. RAG-79 adds the independent
+third debug overlay and contact visualization.
+
+## Host event flow (implemented in the mock lab host)
 
 1. The host sets each authoritative PlayerBody root and animation pose.
 2. The host updates the separate segmented hit-query rig from that source

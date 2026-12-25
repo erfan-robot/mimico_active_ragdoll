@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2acd8-5801-7782-bf45-a44dd7eb32d4",
+  "ticketId": "01a2aca0-a4c6-7860-b09e-fb244c4a44eb",
+  "body": "Separate Hitbox · Trefferfenster preset: fixed tick windows 20–28/152–160, source right-hand sphere vs target source capsules, one confirmed cue per window/target. Immutable optional contact metadata (source/target/segment/window/tick/point), validated recipient. Existing region-based bounded visual impulse with max 8cm offset from visual proxy center and pinned-head fallback; no host writes, scoring or game logic. Manual/replay unchanged. RAG79 adds third independent debug overlay.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T10:56:29.185Z"
+}

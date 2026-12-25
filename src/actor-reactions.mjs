@@ -71,6 +71,7 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     const active=this.hitReaction!==null,progress=active?Math.min(1,r.elapsed/r.duration):r?1:0;
     return Object.freeze({visualReactionActive:active,reactionPhase:active?(progress<.5?"reaction":"recovery"):"idle",
       progress,cueId:r?.cue.id??null,region:r?.cue.region??null,
+      contact:r?.cue.contact??null,
       envelope:active?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0,
       animationSource:r?.options.animation&&r.receiveClip?"Receive":null,impulseApplied:r?.impulseApplied??false,coalescedCount:r?.coalescedCount??0,options:r?Object.freeze({...r.options}):null});
   }

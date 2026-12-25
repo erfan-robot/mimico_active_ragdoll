@@ -5,7 +5,7 @@
   "title": "Route host-triggered hitbox contact to an explicit visual OnHit cue",
   "kind": "task",
   "description": "Use explicit scripted host activation windows at fixed ticks, not automatic combat/AI. During the window query an explicitly supplied attack shape against independent segmented target hitboxes; outside it no hits, reject self and duplicate activation/target pairs. Host event identifies target actor, stable cue ID, hitbox segment ID, mapped region, contact point, normalized direction and bounded cosmetic intensity; validate then forward once to reusable actor OnHit/impulse (extend optional contact metadata backward-compatibly). Cosmetic Ragdoll reacts only on visual proxy; no damage, score, health, input lockout or authoritative force.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Fixed-tick host test confirms one correct region contact per active query, none inactive or duplicate",
-      "met": false
+      "met": true
     },
     {
       "text": "Accepted cue routes only to target visual actor, bounded impulse/recovery while real body and reference pose remain untouched",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing manual/explicit replay cues continue to work",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,23 @@
     "src/visual-actor.mjs"
   ],
   "createdAt": "2026-12-25T09:55:38.821Z",
-  "updatedAt": "2026-12-25T10:51:40.264Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T10:51:40.167Z",
-    "expiresAt": "2026-12-25T11:51:40.167Z"
-  }
+  "updatedAt": "2026-12-25T10:56:29.133Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Separate Hitbox · Trefferfenster preset: fixed tick windows 20–28/152–160, source right-hand sphere vs target source capsules, one confirmed cue per window/target. Immutable optional contact metadata (source/target/segment/window/tick/point), validated recipient. Existing region-based bounded visual impulse with max 8cm offset from visual proxy center and pinned-head fallback; no host writes, scoring or game logic. Manual/replay unchanged. RAG79 adds third independent debug overlay.",
+    "verifiedBy": "54 Deno tests; static web export 48 runtime files. 648 native 60Hz steps, deterministic leftUpperArm overlaps B at tick 21/A at tick 153 in both contact on/off loops; four target-only impulses and four recovered reactions, exact native before/after other-body state, max lever .08m, root error 0, host error 1.23e-7m, identical host traces. Inactive/miss/self/foreign/duplicate rejection, optional cue metadata and old cue support; Plantool validate/check.",
+    "changedFiles": [
+      "src/host-hit-windows.mjs",
+      "src/duet-rig.mjs",
+      "src/duet.mjs",
+      "duet.html",
+      "src/visual-hit-cue.mjs",
+      "src/actor-reactions.mjs",
+      "src/visual-hit-impulse.mjs",
+      "tools/lab-files.mjs",
+      "tests/host-hit-windows.test.mjs",
+      "docs/COLLIDER-LAYERS.md"
+    ]
+  },
+  "completedAt": "2026-12-25T10:56:29.133Z"
 }

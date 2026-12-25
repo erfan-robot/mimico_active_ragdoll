@@ -22,8 +22,21 @@ export function validateVisualHitCue(raw){
   const length=Math.hypot(...raw.directionWorld);
   if(!Number.isFinite(length)||length<1e-8)return reject("invalid-direction");
   const descriptor=VISUAL_HIT_REGIONS[raw.region];
+  // Optional host query evidence. Old manual/replay cues retain their exact
+  // shape. The host owns segment-to-region mapping; this contract validates
+  // the metadata and the router verifies the intended recipient.
+  let contact;
+  if(raw.contact!==undefined){
+    const c=raw.contact,validId=x=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=128;
+    if(!c||!validId(c.sourceActorId)||!validId(c.targetActorId)||c.sourceActorId===c.targetActorId||
+       !validId(c.segmentId)||!validId(c.windowId)||!Number.isSafeInteger(c.tick)||c.tick<0||
+       !Array.isArray(c.pointWorld)||c.pointWorld.length!==3||!c.pointWorld.every(x=>Number.isFinite(x)&&Math.abs(x)<=10000))
+      return reject("invalid-contact");
+    contact=Object.freeze({sourceActorId:c.sourceActorId,targetActorId:c.targetActorId,segmentId:c.segmentId,windowId:c.windowId,
+      tick:c.tick,pointWorld:Object.freeze([...c.pointWorld])});
+  }
   const cue=Object.freeze({id:raw.id,region:raw.region,proxy:descriptor.proxy,pinnedHead:descriptor.pinnedHead,
-    directionWorld:Object.freeze(raw.directionWorld.map(x=>x/length)),intensity:raw.intensity});
+    directionWorld:Object.freeze(raw.directionWorld.map(x=>x/length)),intensity:raw.intensity,...(contact?{contact}:{})});
   return Object.freeze({ok:true,cue});
 }
 
@@ -36,6 +49,7 @@ export function createVisualHitRouter(actorIds){
     const result=validateVisualHitCue(raw);
     if(!result.ok)return result;
     const cue=result.cue;
+    if(cue.contact&&cue.contact.targetActorId!==actorId)return reject("contact-target-mismatch");
     if(state.lastId!==null&&cue.id<=state.lastId)return reject("duplicate-or-old-id");
     // A single pending cue per recipient: a newer cue replaces a pending one,
     // never builds a backlog or accumulates visual energy. Consumption is

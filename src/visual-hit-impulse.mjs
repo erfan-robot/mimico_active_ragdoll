@@ -26,6 +26,14 @@ export function createVisualImpulseGate(){
     }
     const direction=B.Vector3.FromArray(cue.directionWorld),point=item.node.position.clone();
     if(!point.asArray().every(Number.isFinite))return reject("invalid-visual-proxy-pose");
+    // A source hit point is NOT the current cosmetic proxy position. Limit
+    // the lever arm to a small visual-only offset; pinned-head hits retain
+    // the torso-center fallback. Existing cues still use the proxy center.
+    if(cue.contact&&!cue.pinnedHead){
+      const offset=B.Vector3.FromArray(cue.contact.pointWorld).subtract(point);
+      const distance=offset.length();
+      if(Number.isFinite(distance)&&distance>1e-8)point.addInPlace(offset.scale(Math.min(1,.08/distance)));
+    }
     item.body.applyImpulse(direction.scale(magnitude),point);
     lastId=cue.id;
     return Object.freeze({ok:true,applied:true,proxy:cue.proxy,magnitude});
