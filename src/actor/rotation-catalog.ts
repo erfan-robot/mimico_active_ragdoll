@@ -114,14 +114,24 @@ export function copyRotationCatalog(catalog: unknown, names: readonly string[]):
     aliases: Object.freeze(aliases),
   });
 }
-export function sampleCombatClip(B: RotationEngine, clip: RotationClip, seconds: number): Quaternion[] {
+// Neighbouring frames and blend weight for a clamped clip time.
+function frameAt(clip: RotationClip, seconds: number) {
   const t = Math.max(0, Math.min(clip.duration, Number.isFinite(seconds) ? seconds : 0)) * clip.fps;
-  const i = Math.min(clip.frames.length - 1, Math.floor(t)), j = Math.min(i + 1, clip.frames.length - 1), w = t - i;
-  const a = clip.frames[i], b = clip.frames[j], rotations: Quaternion[] = [];
-  for (let n = 0; n < a.length; n += 4) {
-    rotations.push(B.Quaternion.Slerp(B.Quaternion.FromArray(a, n), B.Quaternion.FromArray(b, n), w).normalize());
-  }
+  const i = Math.min(clip.frames.length - 1, Math.floor(t)), j = Math.min(i + 1, clip.frames.length - 1);
+  return { a: clip.frames[i], b: clip.frames[j], w: t - i };
+}
+type Frame = ReturnType<typeof frameAt>;
+function blendJoint(B: RotationEngine, { a, b, w }: Frame, offset: number): Quaternion {
+  return B.Quaternion.Slerp(B.Quaternion.FromArray(a, offset), B.Quaternion.FromArray(b, offset), w).normalize();
+}
+export function sampleCombatClip(B: RotationEngine, clip: RotationClip, seconds: number): Quaternion[] {
+  const frame = frameAt(clip, seconds), rotations: Quaternion[] = [];
+  for (let n = 0; n < frame.a.length; n += 4) rotations.push(blendJoint(B, frame, n));
   return rotations;
+}
+// Same result as sampleCombatClip(...)[joint], without sampling every other joint.
+export function sampleJointRotation(B: RotationEngine, clip: RotationClip, joint: number, seconds: number): Quaternion {
+  return blendJoint(B, frameAt(clip, seconds), joint * 4);
 }
 export function applyCombatRotations(rig: Pick<CharacterRig, "names" | "nodes">, rotations: readonly Quaternion[]): void {
   if (rotations.length !== rig.names.length) throw Error("Combat pose size mismatch");

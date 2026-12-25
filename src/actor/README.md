@@ -20,7 +20,11 @@ The current modules are incremental steps, not the finished migration.
   segment definitions, collision layers and typed proxy geometry/link metadata.
 - [visual-geometry.ts](visual-geometry.ts): reusable calibrated vector and
   parent-relative quaternion helpers with injected Babylon (RAG-87).
-- RAG-88–92: authored visual rig, native lifecycle, tracking and reaction modules
+- [visual-hit-animation.ts](visual-hit-animation.ts),
+  [visual-hit-impulse.ts](visual-hit-impulse.ts),
+  [head-clearance-profile.ts](head-clearance-profile.ts): typed regional
+  reaction, bounded visual impulse and clearance constants (RAG-91).
+- RAG-88–90, 92: authored visual rig, native lifecycle, tracking and reaction modules
   (RAG-85 migration).
 - RAG-86: typed public Actor API and complete dependency verification.
 - RAG-28: later independent integration example and release documentation.

@@ -113,3 +113,19 @@ function physicsProfileContract(engine: GeometryEngine) {
   void [visual,proxy,gameplay,invalidProxy];
 }
 void physicsProfileContract;
+
+import { composeVisualReactionGoals, type ReactionCue } from "../src/actor/visual-hit-animation.mjs";
+import { createVisualImpulseGate, type ImpulseTarget } from "../src/actor/visual-hit-impulse.mjs";
+function visualResponseContract(ragdoll: ImpulseTarget) {
+  const applied = createVisualImpulseGate().apply(ragdoll, {});
+  if (!applied.ok) {
+    // @ts-expect-error a rejection carries no magnitude
+    applied.magnitude;
+  }
+  // @ts-expect-error unknown reaction region
+  const bad: ReactionCue = { region: "tail", proxy: "Spine2", intensity: 1 };
+  // @ts-expect-error every goal needs a rotation
+  composeVisualReactionGoals(new Map([["Spine2", {}]]), new Map());
+  void bad;
+}
+void visualResponseContract;
