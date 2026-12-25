@@ -5,7 +5,7 @@
   "title": "Extract typed visual physics profile and reusable geometry math",
   "kind": "task",
   "description": "Canonical layers, segment shapes and typed visual profile constants; pure calibrated vector/quaternion helpers. Preserve existing legacy exports and exact segment/mask/profile values.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,19 +14,25 @@
   "acceptance": [
     {
       "text": "Segment/profile/mask values identical",
-      "met": false
+      "met": true
     },
     {
       "text": "native geometry and contact tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno and browser emission checked",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:12.122Z",
-  "updatedAt": "2026-12-25T13:39:12.122Z"
+  "updatedAt": "2026-12-25T13:50:45.650Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical visual-physics-profile.ts typed visual proxy keys, collision/membership masks, exact 13 segment definitions, neutral/endpoint profile and shape/link metadata; visual-geometry.ts typed calibrated vector/quaternion/parent-relative helpers. Legacy active-ragdoll exports retain identities; no behavior, geometry, masks or solver changes.",
+    "verifiedBy": "Strict actor:check including negative type assertions; 63 full Deno tests and 59 runtime static files; 8 focused profile/geometry/native contact/browser tests; gameplay probe exactly identical with visual enabled/disabled (5 native contacts each, maxDifference 0); local real server both HTML and three changed/emitted mjs paths HTTP200, TS URL 404."
+  },
+  "completedAt": "2026-12-25T13:50:45.650Z"
 }
