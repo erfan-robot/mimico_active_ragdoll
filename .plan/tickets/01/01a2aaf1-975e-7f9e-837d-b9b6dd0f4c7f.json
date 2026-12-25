@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aaf1-975e-7f9e-837d-b9b6dd0f4c7f",
+  "number": 66,
+  "title": "Expose the supplied animation catalog in the solo Character Lab",
+  "kind": "task",
+  "description": "Owner noticed the solo Character Lab still lists only the original scene animation groups. After the reusable supplied catalog and duet preview are complete, integrate the same validated clip source into the solo lab clip selector, with labeled durations and independent pose sampling, and allow existing timeline/play/pause/bake/replay controls to work with those clips. Preserve original scene clips, existing IK/FK/replay behavior and host-root ownership. No duplicate conversion or raw FBX publication. Defer behind the core actor and duet work.",
+  "status": "todo",
+  "priority": "low",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Provide consistent authored clip access in both lab views; owner explicitly marked this low priority.",
+  "acceptance": [
+    {
+      "text": "Solo clip selector lists existing original clips and all available supplied unique catalog clips with accurate labels",
+      "met": false
+    },
+    {
+      "text": "Sample, scrub, play and existing pose bake/replay work with the catalog while root/rig invariants hold",
+      "met": false
+    },
+    {
+      "text": "Deno regression and solo static HTTP entrypoint verified, no duplicated assets",
+      "met": false
+    }
+  ],
+  "files": [
+    "index.html",
+    "src/main.mjs",
+    "src/combat-clips.mjs",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:04:49.373Z",
+  "updatedAt": "2026-12-25T02:04:49.373Z"
+}
