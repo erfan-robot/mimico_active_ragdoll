@@ -5,7 +5,7 @@
   "title": "Encapsulate fixed-step actor lifecycle",
   "kind": "task",
   "description": "Provide small actor wrapper around the existing ActiveVisualRagdoll. Host supplies scene, root and fixed-step orchestration. Make enable, reset, disable/dispose idempotent and avoid duplicate observers. Do not own host gameplay bodies.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -32,5 +32,10 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.242Z",
-  "updatedAt": "2026-12-24T21:34:13.242Z"
+  "updatedAt": "2026-12-25T09:29:55.952Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T09:29:55.842Z",
+    "expiresAt": "2026-12-25T10:29:55.842Z"
+  }
 }
