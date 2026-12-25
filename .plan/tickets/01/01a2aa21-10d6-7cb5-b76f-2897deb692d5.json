@@ -4,8 +4,8 @@
   "number": 45,
   "title": "Owner test and visual acceptance of the OnHit preview",
   "kind": "task",
-  "description": "Owner runs the OnHit lab and checks whether the selected robot region plays a convincing short reaction, visible impulse/loose tracking and natural recovery while the PlayerBody remains authoritative. Compare modes and repeated cues. Capture feedback as small tickets if needed. Do not begin architectural cleanup/RAG-9 or mark done without owner acceptance.",
-  "status": "in_planning",
+  "description": "Owner review checkpoint: owner expressly authorized beginning cleanup after the published OnHit/head-clearance preview. Remaining UI and missing supplied clips must be captured separately. No claim that every target-device visual checklist item was executed or that final animation quality is accepted; RAG-26 remains final visual gate.",
+  "status": "done",
   "priority": "high",
   "labels": [
     "owner-review",
@@ -16,16 +16,16 @@
   "why": "The owner explicitly wants to test a stable PlayerBody/Active Ragdoll interaction before other work.",
   "acceptance": [
     {
-      "text": "Owner reviews real browser on target device using the documented checklist",
-      "met": false
+      "text": "Owner releases cleanup and remaining limitations are accurately recorded",
+      "met": true
     },
     {
-      "text": "Owner confirms actor is sufficiently stable/convincing or requests specific bounded fixes",
-      "met": false
+      "text": "UI and remaining supplied animation requests are captured in explicit tickets",
+      "met": true
     },
     {
-      "text": "Record decision and chosen default profile behavior before starting general cleanup",
-      "met": false
+      "text": "RAG-26 remains a separate final visual review before release",
+      "met": true
     }
   ],
   "size": "xs",
@@ -36,5 +36,11 @@
     "README.md"
   ],
   "createdAt": "2026-12-24T22:17:03.446Z",
-  "updatedAt": "2026-12-24T22:17:03.446Z"
+  "updatedAt": "2026-12-25T01:48:45.706Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner gave explicit direction to begin cleanup; remaining visual/clip/UI work recorded, RAG-26 final review stays open.",
+    "verifiedBy": "Owner cleanup approval and feedback; no implied device-level visual test acceptance."
+  },
+  "completedAt": "2026-12-25T01:48:45.706Z"
 }

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae2-68c2-76be-8a6b-a4542243a5af",
+  "number": 62,
+  "title": "Review Lira replay architecture for actor interaction clips",
+  "kind": "task",
+  "description": "Inspect current multiplayer_lira_core ReplayCoordinator, adapter, history/clock and existing Character Lab pose replay. Recommend which fixed-step command/timeline and validation ideas to reuse and which network/prediction/authoritative state machinery not to import. Record local interaction replay proposal and boundaries. No changes to other repository, no new dependency or protocol.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner explicitly suggested using the prior Lira replay work to help author small repeatable interactions.",
+  "acceptance": [
+    {
+      "text": "Relevant current code and existing local pose replay reviewed",
+      "met": true
+    },
+    {
+      "text": "Concrete actor-only replay recommendation distinguishes authored pose timeline from network rollback and native physics",
+      "met": true
+    },
+    {
+      "text": "Dependencies and next implementation steps recorded",
+      "met": true
+    }
+  ],
+  "files": [
+    "docs/INTERACTION-REPLAY-DESIGN.md"
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:48:14.402Z",
+  "updatedAt": "2026-12-25T01:48:46.668Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Reference review and bounded local replay design completed; RAG-63/64 scoped.",
+    "verifiedBy": "Current repo revision/tree and concrete native replay sources inspected; actor pose-replay code reviewed. Documentation only."
+  },
+  "completedAt": "2026-12-25T01:48:46.668Z"
+}

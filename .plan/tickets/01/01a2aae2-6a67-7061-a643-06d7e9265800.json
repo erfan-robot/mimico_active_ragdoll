@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae2-6a67-7061-a643-06d7e9265800",
+  "number": 64,
+  "title": "Play and scrub interaction timeline fixtures in the visual lab",
+  "kind": "task",
+  "description": "Consume validated interaction fixtures through extracted actor/host API and fixed clock. Replay from a clean lab reset to selected tick in bounded steps; expose list of saved examples, cue markers and Play/Pause/Step/Restart. Never simulate shared live world repeatedly per actor or promise arbitrary physics snapshots deterministic. Compare two runs of a fixed local scenario and track observable visual tolerances.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner can easily repeat and inspect small two-actor visual interactions.",
+  "acceptance": [
+    {
+      "text": "Both fixture examples play independently and seek/restart uses one shared fixed physics clock",
+      "met": false
+    },
+    {
+      "text": "No host/gameplay writes except explicit mock-host transforms, bounded repeat and reset tests",
+      "met": false
+    },
+    {
+      "text": "Web lab controls verified with user visual quality review separate",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/duet.mjs",
+    "src/duet-rig.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:48:14.823Z",
+  "updatedAt": "2026-12-25T01:48:14.823Z"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae2-67f3-7bed-bde1-b4066b29364d",
+  "number": 61,
+  "title": "Expose independent supplied clip library and preview in the duet UI",
+  "kind": "task",
+  "description": "Show actual available named authored motion clips and duration for A and B, choose each independently, play/pause/scrub/replay on the host's fixed timeline. Reuse catalog sampler and actor contract; identify duplicate aliases, source/visual distinction and root-motion exclusion. Preserve original sparring/OnHit entries. Only rotation-only derived runtime animation catalog is published; original FBX archives remain out of repo.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner wants all supplied clips visible and usable in the UI.",
+  "acceptance": [
+    {
+      "text": "All converted unique clips selectable per actor with exact source labels/duration and playback preview",
+      "met": false
+    },
+    {
+      "text": "No actor selection writes PlayerBody or other actor pose, duplicate aliases accurately shown",
+      "met": false
+    },
+    {
+      "text": "Actual Deno clip and UI entrypoint verification passes",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/combat-clips.mjs",
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:48:14.194Z",
+  "updatedAt": "2026-12-25T01:48:14.194Z"
+}

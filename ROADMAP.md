@@ -16,6 +16,30 @@ Owner clarification (24.12.2026): **the product is the reusable visual actor, no
 
 Each child is a small independently testable deliverable with acceptance criteria and explicit dependencies. Work in order via `deno task plan next`; keep parents open until all children and milestone criteria are met. Owner priority update: RAG-35 and RAG-36 are complete. RAG-37 now has highest priority, starting with RAG-48 and RAG-51 then RAG-38; the owner's RAG-45 visual review (after RAG-44 stress verification and RAG-54 live status HUD) is required before RAG-9. Read [ON-HIT-PREVIEW.md](ON-HIT-PREVIEW.md) for scope and acceptance. The supplied 12 FBX clips are audited in RAG-47; RAG-48 retargets the two supplied punch/reaction clips first, RAG-51 previews them together immediately, then RAG-38 continues the PlayerBody/OnHit system; RAG-52 explicitly verifies the separate authoritative collider and visual layer/debug views before RAG-39, and RAG-49/50 prepare the remaining actor source clips. RAG-53 is a later bounded head-clearance investigation, not a change to the default pinned head or authoritative collider. Later M1 cleanup RAG-46 and M3 reuse the verified preview rather than generalizing before it works. The preview is still actor-only, not a game. The subjective animation style is not complete until RAG-26, an explicit owner-review gate. Do not treat plan entries as authorization for auto-running an agent or creating another repository.
 
+## Owner priority update — cleanup, full supplied clips and replay (25.12.2026)
+
+Owner released cleanup after the publicly deployed actor preview, while
+requesting clearer UI and missing authored animations. RAG-45 is the
+cleanup release checkpoint only; no claim that final visuals are accepted.
+RAG-26 remains the final visual review.
+
+1. RAG-60 first: simplify the existing lab interface and clarify the
+   current authored versus procedural modes. RAG-9 defines the actor/host
+   API; RAG-10/11/12 extract asset binding, lifecycle and playback in small
+   steps. Preserve tested OnHit/head clearance/PlayerBody behavior.
+2. RAG-49/50: finish the supplied motion catalog (12 FBX files, one sampled
+   duplicate, currently two converted). RAG-61 exposes individual clip
+   selection/playback on A/B. Original FBX archives stay out of public Git;
+   only the needed animation-only runtime samples, no inherited root motion.
+3. RAG-46: consolidate the existing localized preview into the reusable
+   actor after playback/catalog prerequisites. Continue M2/M3 in order.
+4. RAG-62 reviews the Lira replay architecture, RAG-63 specifies small
+   validated actor-only local timeline fixtures, RAG-64 previews them with
+   one fixed scene clock. No network rollback, game code or new dependency.
+
+The public Pages demo auto-deploys runtime/build changes after Deno tests;
+documentation and Plantool-only pushes do not trigger another deployment.
+
 ## Verification
 
 Run the existing Deno tests and small focused additions. Use real browser observation for appearance; distinguish headless metrics from visual review. Compare identical host input traces with contact enabled/disabled and presets. Test no target-pose mutation, no gameplay-layer interactions, no bone-length/root drift, bounded recovery and cleanup. Performance is measured, not promised. Godot can later share behavioral contracts and fixtures, but may need different engine-specific implementation and constraints.

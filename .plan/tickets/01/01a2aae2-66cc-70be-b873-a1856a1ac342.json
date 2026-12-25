@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae2-66cc-70be-b873-a1856a1ac342",
+  "number": 60,
+  "title": "Reorganize the duet lab UI and make current animation modes discoverable",
+  "kind": "task",
+  "description": "Improve the public duet lab: clear test mode navigation, compact timeline/play/pause/speed controls, collapsible focused inspector groups (actors/animation, OnHit, head clearance, colliders, diagnostics), visible labels explaining two supplied clips currently available versus procedural examples, responsive mobile layout. Keep existing known IDs or intentionally migrate with tests. No changes to physics or source assets in this cleanup.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested a clearer UI and could not see the supplied animations.",
+  "acceptance": [
+    {
+      "text": "Core controls and current authored versus procedural examples are obvious, advanced diagnostics collapse rather than hide functionality",
+      "met": false
+    },
+    {
+      "text": "Responsive layout and keyboard-accessible controls, all existing interactions preserved",
+      "met": false
+    },
+    {
+      "text": "Deno/HTTP checks pass",
+      "met": false
+    },
+    {
+      "text": "visual target-device review remains with owner",
+      "met": false
+    }
+  ],
+  "files": [
+    "duet.html",
+    "duet.css",
+    "src/duet.mjs",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:48:13.900Z",
+  "updatedAt": "2026-12-25T01:48:13.900Z"
+}

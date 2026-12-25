@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae2-e439-7fe7-8ee8-e373fbe8f299",
+  "ticketId": "01a2aae2-68c2-76be-8a6b-a4542243a5af",
+  "body": "Reviewed multiplayer_lira_core current tree, ReplayCoordinator/ReplaySession/input ports and architecture, plus existing actor single-pose replay. Documented local interaction fixture and fixed-step reset/seek recommendation, no network rollback imports or external repo changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:48:46.010Z"
+}
