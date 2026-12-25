@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad77-e5d9-74fd-aea8-3a31df938ae3",
+  "ticketId": "01a2ad6d-507b-7c0c-b6fc-2955a98bc407",
+  "body": "Canonical visual-physics-profile.ts typed visual proxy keys, collision/membership masks, exact 13 segment definitions, neutral/endpoint profile and shape/link metadata; visual-geometry.ts typed calibrated vector/quaternion/parent-relative helpers. Legacy active-ragdoll exports retain identities; no behavior, geometry, masks or solver changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T13:50:45.721Z"
+}

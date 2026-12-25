@@ -16,7 +16,12 @@ The current modules are incremental steps, not the finished migration.
   fetching and clip picker remain in `src/combat-clips.mjs`.
 - [host-pose.ts](host-pose.ts): explicit typed local/rotation pose input,
   independent native/combat sampling and immutable diagnostics (RAG-84).
-- RAG-85: native visual physics and reaction modules.
+- [visual-physics-profile.ts](visual-physics-profile.ts): immutable calibrated
+  segment definitions, collision layers and typed proxy geometry/link metadata.
+- [visual-geometry.ts](visual-geometry.ts): reusable calibrated vector and
+  parent-relative quaternion helpers with injected Babylon (RAG-87).
+- RAG-88–92: authored visual rig, native lifecycle, tracking and reaction modules
+  (RAG-85 migration).
 - RAG-86: typed public Actor API and complete dependency verification.
 - RAG-28: later independent integration example and release documentation.
 

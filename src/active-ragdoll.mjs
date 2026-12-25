@@ -1,86 +1,11 @@
-import {CHAINS,solveTwoBone,worldPosition} from "./rig.mjs";
+import {CHAINS} from "./actor/rig-profile.mjs";
+import {solveTwoBone,worldPosition,clamp} from "./actor/rig-math.mjs";
+import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE} from "./actor/visual-physics-profile.mjs";
+import {rad,limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological,arc,perpendicular,alignFrame} from "./actor/visual-geometry.mjs";
+export {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE} from "./actor/visual-physics-profile.mjs";
+export {outsideSlack,setWorldRotation} from "./actor/visual-geometry.mjs";
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
 // state are read-only to this controller. All writes go to VIS_ / PHY_ nodes.
-export const LAYERS = Object.freeze({GAMEPLAY:1, GAMEPLAY_WORLD:2, VISUAL:4, VISUAL_WORLD:8, VISUAL_PARTNER:16});
-export const VIS_PREFIX="VIS_";
-export const PHY_PREFIX="PHY_";
-export const SEGMENTS=Object.freeze([
-  {key:"Hips",parent:null,from:"Hips",to:"Spine",radius:.125,mass:4,limit:0},
-  {key:"Spine2",parent:"Hips",from:"Spine1",to:"Neck",radius:.135,mass:3,limit:.65},
-  {key:"Head",parent:null,from:"Head",to:"HeadTop_End",radius:.40,mass:2.6,limit:0,sphere:true,follower:true},
-  ...["Left","Right"].flatMap(side=>[
-    {key:side+"Arm",parent:"Spine2",from:side+"Arm",to:side+"ForeArm",radius:.065,mass:.65,limit:2.2},
-    {key:side+"ForeArm",parent:side+"Arm",from:side+"ForeArm",to:side+"Hand",radius:.055,mass:.48,limit:2.2},
-    // Mimico has a long mitten-shaped hand; fit a capsule from wrist through Index4.
-    {key:side+"Hand",parent:side+"ForeArm",from:side+"Hand",to:side+"HandIndex4",radius:.065,mass:.18,limit:.85},
-    {key:side+"UpLeg",parent:"Hips",from:side+"UpLeg",to:side+"Leg",radius:.095,mass:1.25,limit:1.75},
-    {key:side+"Leg",parent:side+"UpLeg",from:side+"Leg",to:side+"Foot",radius:.075,mass:.9,limit:2.2}
-  ])
-]);
-// Skylab neutral body posture (NASA SP-3000): interior angles 122° elbow,
-// 128° hip and 133° knee. These become flexion angles, NOT range limits.
-// The shoulders are adapted for Mimico; the neck and head remain original.
-export const NEUTRAL_PROFILE=Object.freeze({
-  elbowFlex:58,hipFlex:52,kneeFlex:47,shoulderForward:36,
-  shoulderAbduction:15,hipAbduction:8,headPitch:0,defaultBlend:.15
-});
-export const ENDPOINT_PROFILE=Object.freeze({hands:.9,feet:.97,handSlack:.025,footSlack:.015});
-const rad=d=>d*Math.PI/180;
-function limitLength(v,max){const l=v.length();if(l>max&&l>1e-8)v.scaleInPlace(max/l);return v;}
-// Remove only the part of the displacement inside the tolerance sphere.
-export function outsideSlack(v,slack){const d=v.length();return d>slack&&d>1e-8?v.scale((d-slack)/d):v.scale(0);}
-function endpointInBody(B,shape){
-  const a=B.Vector3.FromArray(shape.a),b=B.Vector3.FromArray(shape.b),d=b.subtract(a);
-  // Undo the inset used in the authored capsule geometry to recover the
-  // actual wrist/ankle joint centre, rather than the rounded capsule tip.
-  const inset=Math.min(shape.radius*.65,d.length()*.24/.52);
-  return b.add(d.normalize().scale(inset));
-}
-const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function rotate(B,v,q){const out=B.Vector3.Zero();v.rotateByQuaternionToRef(q,out);return out;}
-function pose(B,n){
-  const scale=B.Vector3.One(),q=B.Quaternion.Identity(),p=B.Vector3.Zero();
-  n.computeWorldMatrix(true).decompose(scale,q,p);
-  return {p,q:q.normalize(),scale};
-}
-function pos(n){return n.computeWorldMatrix(true).getTranslation();}
-function localVector(B,v,q){return rotate(B,v,q.conjugate());}
-function copyLocal(B,source,copy){
-  copy.position.copyFrom(source.position);
-  copy.scaling.copyFrom(source.scaling);
-  if(!copy.rotationQuaternion)copy.rotationQuaternion=B.Quaternion.Identity();
-  copy.rotationQuaternion.copyFrom(source.rotationQuaternion||B.Quaternion.FromEulerVector(source.rotation));
-}
-function finite(v){return v.asArray().every(Number.isFinite);}
-export function setWorldRotation(B,target,sourcePose,goal){
-  const world=B.Matrix.Compose(sourcePose.scale,goal,sourcePose.p);
-  const inverse=target.parent.computeWorldMatrix(true).clone().invert();
-  const local=world.multiply(inverse),q=B.Quaternion.Identity();
-  local.decompose(undefined,q,undefined);
-  if(finite(q))target.rotationQuaternion.copyFrom(q.normalize());
-}
-function topological(rig){
-  const entries=[...rig.nodes];const depth=n=>{let i=0;while(n.parent){n=n.parent;i++;}return i;};
-  return entries.sort((a,b)=>depth(a[1])-depth(b[1]));
-}
-
-// Calibrate in the actual bind-pose world frame instead of assuming Mixamo
-// local axes. Both native LH and browser RH scenes use this same routine.
-function arc(B,a,b){
-  const u=a.normalizeToNew(),v=b.normalizeToNew(),d=clamp(B.Vector3.Dot(u,v),-1,1);
-  if(d>.999999)return B.Quaternion.Identity();
-  if(d<-.999999)return B.Quaternion.RotationAxis(B.Vector3.Cross(u,Math.abs(u.x)<.8?B.Axis.X:B.Axis.Y).normalize(),Math.PI);
-  const c=B.Vector3.Cross(u,v);return new B.Quaternion(c.x,c.y,c.z,1+d).normalize();
-}
-const perpendicular=(B,v,axis)=>{
-  let p=v.subtract(axis.scale(B.Vector3.Dot(v,axis)));
-  if(p.lengthSquared()<1e-8)p=B.Vector3.Cross(axis,Math.abs(axis.x)<.8?B.Axis.X:B.Axis.Y);
-  return p.normalize();
-};
-function alignFrame(B,from,fromBend,to,toBend){
-  const swing=arc(B,from,to);
-  return arc(B,rotate(B,fromBend,swing),toBend).multiply(swing).normalize();
-}
 function authorNeutralProfile(B,rig,proxyPose,proxies){
   const joint=k=>pos(rig.nodes.get(k));
   const up=joint("Neck").subtract(joint("Hips")).normalize();

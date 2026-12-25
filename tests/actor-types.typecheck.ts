@@ -91,3 +91,25 @@ function hostPoseContract(engine: BindingEngine, bound: ActorBinding, catalog: R
   catalog.clips.punch.frames[0][0]=42;
 }
 void hostPoseContract;
+
+import type { CapsuleShape, VisualProxyShape, VisualProxyKey, VisualMembershipLayer, VisualSegmentDefinition } from "../src/actor/visual-physics-profile.mjs";
+import { LAYERS, SEGMENTS } from "../src/actor/visual-physics-profile.mjs";
+import { endpointInBody, type GeometryEngine } from "../src/actor/visual-geometry.mjs";
+function physicsProfileContract(engine: GeometryEngine) {
+  const visual:VisualMembershipLayer=LAYERS.VISUAL;
+  const proxy:VisualProxyKey="LeftForeArm";
+  const segment:VisualSegmentDefinition=SEGMENTS[0];
+  const capsule:CapsuleShape={kind:"capsule",a:[0,0,0],b:[0,0,1],radius:.1};
+  const shape:VisualProxyShape={kind:"sphere",center:[0,0,0],radius:.4};
+  endpointInBody(engine,capsule);
+  // @ts-expect-error a sphere does not supply a capsule axis
+  endpointInBody(engine,shape);
+  // @ts-expect-error gameplay membership isn't cosmetic membership
+  const gameplay:VisualMembershipLayer=LAYERS.GAMEPLAY;
+  // @ts-expect-error the ankle is an endpoint, not a native visual proxy
+  const invalidProxy:VisualProxyKey="LeftFoot";
+  // @ts-expect-error calibrated segment values are readonly
+  segment.mass=9;
+  void [visual,proxy,gameplay,invalidProxy];
+}
+void physicsProfileContract;

@@ -56,6 +56,14 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     const clipData={format:"mimico.combat-rotation-clip/v1",joints:["Hips"],clips:{punch:smallClip,receive:smallClip}};
     assert.equal(browserClips.validateCombatClips(clipData,["Hips"]).punch,smallClip);
     assert.throws(()=>browserClips.validateCombatClips({...clipData,joints:["wrong"]},["Hips"]));
+    const browserPhysics=await import(new URL("src/active-ragdoll.mjs",dest).href);
+    const browserProfilePhysics=await import(new URL("src/actor/visual-physics-profile.mjs",dest).href);
+    const browserGeometry=await import(new URL("src/actor/visual-geometry.mjs",dest).href);
+    assert.equal(browserPhysics.LAYERS,browserProfilePhysics.LAYERS);
+    assert.equal(browserPhysics.SEGMENTS,browserProfilePhysics.SEGMENTS);
+    assert.equal(browserPhysics.SEGMENTS.length,13);
+    assert.equal(browserPhysics.setWorldRotation,browserGeometry.setWorldRotation);
+
 
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
