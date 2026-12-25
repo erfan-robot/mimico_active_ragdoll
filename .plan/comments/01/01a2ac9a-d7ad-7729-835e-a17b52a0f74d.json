@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac9a-d7ad-7729-835e-a17b52a0f74d",
+  "ticketId": "01a2a9f9-d9a5-7e93-8f43-dfe1403562f1",
+  "body": "Reusable per-actor host pose and clip commands. Independently sample mapped native rotation channels or complete supplied catalog (copied immutable rotation samples and aliases), explicit validated local/rotation pose input and read-only source diagnostics. Root remains host-owned; sampled clips preserve calibrated rest translation/scale, no automatic root motion. Full pose keys validated before writes with bounded calibrated local offsets; no replay importer or game logic yet. Reset follows current source, not a prior pose. Existing lab preview unchanged; RAG61 UI and RAG46 effects integration next.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T09:49:18.637Z"
+}

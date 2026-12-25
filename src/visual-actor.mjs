@@ -1,6 +1,7 @@
 // Reusable actor-only lifecycle. Native world, source rig/root, gameplay
 // bodies, shared floor and fixed tick orchestration belong to the host.
 import {validateActorBinding} from "./actor-binding.mjs";
+import {createHostPoseSource} from "./actor-pose.mjs";
 import {ActiveVisualRagdoll,authorVisualRig,SEGMENTS,LAYERS} from "./active-ragdoll.mjs";
 export const ACTOR_FIXED_DT=1/60;
 const claimed=new WeakSet(); // prevent cross-linking the same live host asset
@@ -47,11 +48,12 @@ function verifyNodes(scene,binding,visualNodes,physicsNodes){
   return nodes;
 }
 export function createVisualActor(B,environment,binding){
-  const {scene,visualMembership,peerMask=0,visualWorldMask=LAYERS.VISUAL_WORLD,visualNodes,physicsNodes}=environment??{};
+  const {scene,visualMembership,peerMask=0,visualWorldMask=LAYERS.VISUAL_WORLD,visualNodes,physicsNodes,combatCatalog=null}=environment??{};
   verifyLayer(visualMembership,peerMask);
   if(visualWorldMask!==LAYERS.VISUAL_WORLD)throw Error("Current actor profile requires VISUAL_WORLD layer");
   getPhysics(scene);validateActorBinding(scene,binding);
   if(binding.rig?.scene!==scene||binding.rig.nodes!==binding.joints)throw Error("Expected an explicit actor binding with its rig");
+  const target=createHostPoseSource(B,binding,combatCatalog);
   const source=[binding.root,...binding.joints.values(),...binding.controls.values(),...binding.meshes,...binding.skeletons,...binding.boneKeys.keys()];
   if(source.some(x=>claimed.has(x)))throw Error("Actor source binding already in use");
   const ownsNodes=visualNodes===undefined&&physicsNodes===undefined;
@@ -78,6 +80,7 @@ export function createVisualActor(B,environment,binding){
   let disposed=false,pending=false,completedSteps=0;
   const alive=()=>{if(disposed)throw Error("Actor disposed");};
   const enabled=()=>{alive();if(!rag.enabled)throw Error("Actor not enabled");};
+  const betweenTicks=()=>{alive();if(pending)throw Error("Cannot change host pose during an unfinished fixed step");};
   const api=Object.freeze({
     id:binding.id,
     enable(){
@@ -94,6 +97,10 @@ export function createVisualActor(B,environment,binding){
       alive();if(pending)throw Error("Cannot reset during an unfinished fixed step");
       if(rag.enabled)rag.reset();return api;
     },
+    setHostCatalog(catalog){betweenTicks();target.setCatalog(catalog);return api;},
+    applyHostPose(pose){betweenTicks();target.applyPose(pose);return api;},
+    sampleHostClip(id,seconds,options){betweenTicks();target.sampleClip(id,seconds,options);return api;},
+    hostClipIds(){alive();return target.clipIds();},
     beforeStep(dt=ACTOR_FIXED_DT){
       enabled();
       if(!Number.isFinite(dt)||Math.abs(dt-ACTOR_FIXED_DT)>1e-9)throw Error("Actor requires fixed 1/60 s step");
@@ -119,7 +126,7 @@ export function createVisualActor(B,environment,binding){
       return Object.freeze({id:binding.id,enabled:rag.enabled,disposed,pendingStep:pending,
         completedSteps,bodies:rag.stats.bodies,constraints:rag.stats.constraints,
         visualNodes:disposed&&ownsNodes?0:maps.visualNodes.size,proxyNodes:disposed&&ownsNodes?0:maps.physicsNodes.size,
-        ownsVisualNodes:ownsNodes,stepMs:rag.stats.stepMs,error:rag.stats.error});
+        ownsVisualNodes:ownsNodes,stepMs:rag.stats.stepMs,error:rag.stats.error,source:target.diagnostics()});
     }
   });
   return api;

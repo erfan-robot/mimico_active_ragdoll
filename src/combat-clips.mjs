@@ -69,7 +69,7 @@ export async function loadCombatCatalog(names,readJSON=readCombatJSON){
        typeof alias.source!=="string"||!hashPattern.test(alias.sourceSHA256))throw Error("Invalid combat alias "+id);
     aliases[id]={...alias};
   }
-  return {clips,aliases,sourceArchiveSHA256:manifest.sourceArchiveSHA256};
+  return {format:manifest.format,joints:[...names],clips,aliases,sourceArchiveSHA256:manifest.sourceArchiveSHA256};
 }
 export function resolveCombatClip(catalog,id){
   return catalog.clips[id]??catalog.clips[catalog.aliases[id]?.clip]??null;

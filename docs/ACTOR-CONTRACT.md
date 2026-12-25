@@ -245,3 +245,72 @@ remain host-owned. Legacy lab modes continue to use their existing
 adapter until RAG-46 consolidation. RAG-12 adds the explicit host
 pose/clip command API and RAG-46 the reusable cosmetic OnHit/clearance
 integration; neither is implied by lifecycle completion.
+
+## RAG-12 — explicit per-actor pose and clip commands implemented
+
+The independent lifecycle component now exposes
+`sampleHostClip(id, seconds, {source})`, `applyHostPose(frame)`,
+`setHostCatalog(catalog)`, and `hostClipIds()` in addition to its
+lifecycle methods. The host can load the existing validated rotation-only
+catalog once and give it to each actor (via `combatCatalog` environment
+option or `setHostCatalog`). The component validates canonical joint order,
+clip provenance, duration/quaternions and aliases, then copies and freezes
+its own rotation samples. Neither sampling nor catalog mutation on one
+actor changes another actor's source. No automatic animation clock exists.
+Native clip channels from the actor binding are sampled by explicit
+target identity; the shipped FBX catalog uses the validated quaternion
+sampler. All samples retain the target rest positions and scale.
+Native position/scale animation channels are deliberately not imported
+by this API. Host root movement stays an independent host command.
+
+```js
+import {loadCombatCatalog} from "./src/combat-clips.mjs";
+const catalog = await loadCombatCatalog(bindingA.rig.names);
+actorA.setHostCatalog(catalog);
+actorB.setHostCatalog(catalog);
+actorA.sampleHostClip("Walk", 0.4, {source:"native"});
+actorB.sampleHostClip("hook-punch", 0.7, {source:"combat"});
+// Both namespaces may have "punch": source explicitly disambiguates.
+// Auto selection uses combat if available, otherwise the native map.
+// Times are finite seconds clamped to the particular clip duration.
+// The host moves its own root/PlayerBody explicitly, not via a clip.
+bindingA.root.position.x = -0.75;
+actorA.applyHostPose({
+  format: "mimico.actor-rotation-pose/v1",
+  joints: bindingA.rig.names,
+  rotations: chosenLocalQuaternions // one [x,y,z,w] tuple per joint
+});
+```
+
+For host-owned full local key frames the companion
+`mimico.actor-local-pose/v1` accepts `{format,joints,pose}` with one
+10-number [local xyz, quaternion xyzw, local scale xyz] tuple per
+canonical ordered joint. It validates every value and unit rotation
+before writing anything: no NaN/Infinity, malformed or sparse tuples,
+wrong ordering or material change in calibrated local bone offsets/scale.
+The local Hips offset may explicitly vary by at most one calibrated leg
+length (in asset-local units); non-hip local translations are limited to
+1% of their rest length (minimum .001 local units) and scales to .1%
+(minimum .0001), allowing numeric jitter without silently changing the
+calibrated native asset. Larger translation belongs to the host root,
+and a different rig scale needs its own calibration. The rotation-only
+format always reconstructs the fixed rest lengths/scale. The existing
+full replay importer is separate work in RAG-65; it can validate frames
+against this contract or explicitly select rotation-only playback, but
+this ticket does not silently reinterpret arbitrary replay data.
+
+Invalid inputs leave previous source pose and source selection intact.
+Host commands are allowed while disabled to prepare a target, but not
+between beforeStep/afterStep or after disposal. Reset clears visual
+state against the **current** source and does not revert clip, pose,
+root or another actor. Diagnostics report the latest explicit target
+source, clip/time and canonical alias ID; the host retains the timeline.
+
+Native test: two independent actual bindings, different native and
+supplied clips, explicit local/rotation frames, immutable source/alias
+data, invalid-frame and pending-step rejection, independent root movement,
+and identical 120-tick host source traces across two restarts with a
+mid-run reset. Havok source pose/root writeback is checked at every tick;
+this demonstrates deterministic host inputs, not deterministic native
+physics. RAG-61 will expose independent clip selection in the lab;
+the existing public default interaction preview is unchanged.

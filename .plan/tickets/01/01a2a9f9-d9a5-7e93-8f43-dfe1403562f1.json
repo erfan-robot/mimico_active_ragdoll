@@ -5,7 +5,7 @@
   "title": "Support independent target clip and pose playback",
   "kind": "task",
   "description": "Allow each actor to receive an external target pose or sample a clip independently; replace the cloned actor's empty clips map with explicit instance binding. Keep animation source separate from visual Havok state. Accept external root motion without owning movement logic.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Actors can sample different existing clips and target poses at different times",
-      "met": false
+      "met": true
     },
     {
       "text": "Root supplied by the host is respected and reference pose/replay is unchanged by visual physics",
-      "met": false
+      "met": true
     },
     {
       "text": "Clip changes and reset are verified by a deterministic host-input trace",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -32,10 +32,19 @@
     "src/duet-rig.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.413Z",
-  "updatedAt": "2026-12-25T09:45:16.426Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T09:45:16.275Z",
-    "expiresAt": "2026-12-25T10:45:16.275Z"
-  }
+  "updatedAt": "2026-12-25T09:49:18.419Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Reusable per-actor host pose and clip commands. Independently sample mapped native rotation channels or complete supplied catalog (copied immutable rotation samples and aliases), explicit validated local/rotation pose input and read-only source diagnostics. Root remains host-owned; sampled clips preserve calibrated rest translation/scale, no automatic root motion. Full pose keys validated before writes with bounded calibrated local offsets; no replay importer or game logic yet. Reset follows current source, not a prior pose. Existing lab preview unchanged; RAG61 UI and RAG46 effects integration next.",
+    "verifiedBy": "48 Deno tests passed. Actual dual actor native physics trace 120 ticks repeated twice, independent mixed native/combat clips at different times, explicit local/rotation keys, reset and clip switch, exact source/root and other actor preservation, immutable input catalog/frames, rejection of malformed/sparse inputs, wrong joint order and pending-step commands before any mutation. Existing RAG68 metrics unchanged; static export 45 runtime files.",
+    "changedFiles": [
+      "src/actor-pose.mjs",
+      "src/visual-actor.mjs",
+      "src/combat-clips.mjs",
+      "tools/lab-files.mjs",
+      "tests/actor-pose.test.mjs",
+      "docs/ACTOR-CONTRACT.md"
+    ]
+  },
+  "completedAt": "2026-12-25T09:49:18.419Z"
 }
