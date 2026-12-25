@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac8b-58ed-7dc2-8f03-54c4a0e6af76",
+  "ticketId": "01a2ac8a-6b5e-7e0e-a279-c9ea9099903f",
+  "body": "Owner confirmed successful loading at 10:32 CET and requested continuation. No reproducible regression; do not make an unnecessary rollback or claim a root cause. Prior RAG-10 deployment already had 45 passing tests and exact public HTTP assets.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T09:32:23.150Z"
+}

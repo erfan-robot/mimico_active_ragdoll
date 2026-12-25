@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac8a-6b5e-7e0e-a279-c9ea9099903f",
+  "number": 74,
+  "title": "Restore public lab scene load after actor-binding integration",
+  "kind": "bug",
+  "description": "Investigate public browser regression, including mixed cached ES module revisions and adapter initialization diagnostics. Preserve the reusable binding work and prior working public preview. Do not claim graphical fix without owner or actual supported-WebGL browser confirmation.",
+  "status": "cancelled",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner reports scene no longer loads after the RAG-10 deploy; restore working visible demo before further refactoring.",
+  "acceptance": [
+    {
+      "text": "Technical regression traced or safe previous lab runtime restored",
+      "met": false
+    },
+    {
+      "text": "Deno regression and deployed HTTP asset integrity pass",
+      "met": false
+    },
+    {
+      "text": "Owner can retry and actual visual confirmation tracked",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/duet.mjs",
+    "src/duet-rig.mjs",
+    "src/main.mjs",
+    "src/lab-actor-binding.mjs",
+    "src/actor-binding.mjs"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "repro": {
+    "actual": "Owner confirmed the same scene now loads; transient deployment/cache issue suspected, exact cause unverified. No new runtime change needed."
+  },
+  "createdAt": "2026-12-25T09:31:22.334Z",
+  "updatedAt": "2026-12-25T09:32:22.942Z",
+  "assignee": null
+}
