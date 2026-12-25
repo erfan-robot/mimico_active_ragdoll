@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad7-0d70-7ede-b5ab-9097289300be",
+  "ticketId": "01a2aa21-10d6-7cb5-b76f-2897deb692d5",
+  "body": "RAG-53 investigation and RAG-58 optional head-clearance preview completed after Pages launch. User should review authored sparring with head clearance on/off and OnHit behavior on public demo after the next manual workflow deployment. No owner visual acceptance inferred.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:35:50.129Z"
+}

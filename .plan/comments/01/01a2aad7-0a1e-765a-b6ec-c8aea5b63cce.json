@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad7-0a1e-765a-b6ec-c8aea5b63cce",
+  "ticketId": "01a2aad3-bf3e-7d05-9766-2cab77384904",
+  "body": "Native integrated authored comparison: mean existing head sphere overlap 0.461397→0.001442 m (~99.7% reduction); virtual fit clearance deficit 1.034974→0.278046 m (~73%). 45° cosmetic head cap, 35° added torso cap; actual hand-contact ticks remain 30 vs 40. Animated head, source pose, local translations, native masks/bodies and authoritative host intact. Root-axis direction safe for crossed/coincident roots, separated recovery and reset/toggle tests. 35/35 Deno suite; static nested export 30 files and controls/module HTTP verified. Public site manual redeploy and owner visual review remain.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:35:49.278Z"
+}

@@ -149,6 +149,10 @@ function updateHud(){
 }
 function updateStats(){
   const s=demo.state;
+  const clearance=demo.headClearanceStatus();
+  $("headClearanceAmount").textContent=clearance.enabled?Math.round(clearance.amount*100)+" % · "+clearance.maxAddedHeadDegrees.toFixed(1)+"°":"Aus";
+  $("headClearanceDeficit").textContent=cm(clearance.estimatedDeficit);
+  $("headNativeOverlap").textContent=cm(clearance.nativeOverlap);
   $("contactCount").textContent=String(s.pairEvents);
   $("contactTick").textContent=String(s.stepContacts);
   $("impulse").textContent=s.lastImpulse.toFixed(3)+" / "+s.peakImpulse.toFixed(3);
@@ -200,11 +204,17 @@ async function init(){
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   $("preset").onchange=()=>{
     play(false);elapsed=0;simTicks=0;demo.setPreset($("preset").value);$("approach").value=0;
+    // The existing actor API remains pinned by default. The authored lab
+    // opts into this preview so the owner can compare immediately.
+    $("headClearance").checked=$("preset").value==="authored";
+    demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
     if(demo.playerBodies.length)$("showPlayerBodyCollider").checked=true;
     updateColliderLayers();
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
   };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
+  const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
+  $("headClearance").onchange=$("headClearanceStrength").oninput=setHeadClearance;
   $("showPlayerBodyCollider").onchange=$("showRagdollColliders").onchange=$("hitOnlyColliders").onchange=updateColliderLayers;
   $("hitStrength").oninput=()=>$("hitStrengthValue").textContent=Math.round(+$("hitStrength").value*100)+" %";
   $("triggerHit").onclick=()=>{
@@ -241,7 +251,7 @@ async function init(){
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","approach","height","offset","contact","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
+  for(const id of ["preset","approach","height","offset","contact","headClearance","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
   engine.runRenderLoop(()=>{

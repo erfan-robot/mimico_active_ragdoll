@@ -52,7 +52,7 @@ function copyLocal(B,source,copy){
   copy.rotationQuaternion.copyFrom(source.rotationQuaternion||B.Quaternion.FromEulerVector(source.rotation));
 }
 function finite(v){return v.asArray().every(Number.isFinite);}
-function setWorldRotation(B,target,sourcePose,goal){
+export function setWorldRotation(B,target,sourcePose,goal){
   const world=B.Matrix.Compose(sourcePose.scale,goal,sourcePose.p);
   const inverse=target.parent.computeWorldMatrix(true).clone().invert();
   const local=world.multiply(inverse),q=B.Quaternion.Identity();

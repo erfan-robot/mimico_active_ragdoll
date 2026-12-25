@@ -76,3 +76,29 @@ native host transforms/masks/body counts, kinematic head, capped visual
 rotation, no accumulated drift and recovery after separation, toggle
 comparison. Stress very-close roots and preserve existing OnHit behaviors;
 actual owner evaluates visual quality. This is not a gameplay collision fix.
+
+## RAG-58 integrated opt-in lab profile
+
+The production preview uses the same bounded 35° torso / 45° cosmetic
+head target caps plus a 45° cap on the combined secondary torso goal.
+The source-based signal uses projected separation along the host-root
+axis, attenuated for lateral/vertical separation. It smooths on fixed
+steps (0.12 s attack, 0.23 s release), never swaps away directions when
+the visible centers cross, and applies no gameplay or native head impulse.
+The animated head proxy tracks the corrected visual head orientation
+and connected position without changing its shape, mask or motion type.
+The control is on by default for the authored sparring **lab UI only**;
+API/default pinned behavior is unchanged. Disable/contact-off/reset clear
+the clearance signal. Strength is adjustable.
+
+Actual integrated native regression over the authored sequence
+(ticks 30–323): mean existing-sphere overlap **0.461397 → 0.001442 m**;
+mean virtual clearance deficit **1.034974 → 0.278046 m**; minimum signed
+separation **-0.133321 → 0.743838 m**. Head orientation correction at most
+45.000004° measured (floating precision), current default pinned deviation
+~0.000016°. Hand-contact ticks 40 → 30; real visual contact remains.
+Source pose, local translations, host body/root positions, physics
+masks, animated head motion and body counts verified. Coincident-root,
+vertical separation, crossed head centers, release after wide separation,
+toggle/reset/dispose tests pass. No claim of true triangle separation,
+actual browser appearance or universally possible clearance.

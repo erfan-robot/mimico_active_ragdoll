@@ -381,3 +381,23 @@ Public unauthenticated GETs on Mac:
 - assets/character-lab.babylon: 200, application/octet-stream (19,402,551 bytes).
 Verified URL delivered to owner. This is HTTP/deployment verification,
 not real-device interactive rendering or subjective RAG-45 acceptance.
+
+## RAG-58 — Bounded head clearance preview (2026-12-25)
+
+Integrated an optional, smoothly damped cosmetic torso/head orientation
+profile in the two-actor lab. RAG-53 calibrated the clearance signal
+against CPU-skinned head geometry; the existing smaller native collider
+stays unchanged. Default pinned actor behavior preserved, authored
+sparring UI enables the optional preview. See HEAD-CLEARANCE.md for
+measured native-sphere overlap and conservative virtual deficit.
+
+Focused tests: two new head-clearance tests plus prior torso-response
+and OnHit recovery tests pass. The original source, host/root transforms,
+local bone lengths, native animated head, masks and body counts preserved;
+crossed and coincident roots remain finite, and separated/reset/toggle
+recover. The full static web export now contains 30 runtime files,
+including head-clearance.mjs; nested static HTTP 200 verified for module,
+HTML controls, clip, scene and WASM. Actual browser visuals still require
+owner review. Existing public Pages site is not automatically redeployed.
+
+Full Deno suite after RAG-58: **35 passed, 0 failed**.

@@ -5,7 +5,7 @@
   "title": "Add optional bounded cosmetic head clearance profile in duet lab",
   "kind": "task",
   "description": "Implement the optional lab profile from HEAD-CLEARANCE.md with virtual head clearance signal, stable root-based away direction, smoothed bounded torso goal and cosmetic head orientation relative to source. Keep kinematic connected head, source pose/camera and authoritative host intact, default pinned behavior unless profile enabled. Add comparison control and diagnostics to existing lab, document limitations for impossibly close roots. No reusable actor cleanup or game changes.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Optional visual profile demonstrably reduces directional and native sphere overlap without altering source root/pose, bone translations or gameplay masks",
-      "met": false
+      "met": true
     },
     {
       "text": "Head stays animated and connected with bounded orientation correction, recovery/reset/toggle safe and no inverted correction for crossed heads",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno regression and lab HTTP controls verified, user visual acceptance remains",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -36,10 +36,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:32:13.502Z",
-  "updatedAt": "2026-12-25T01:32:58.997Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T01:32:58.923Z",
-    "expiresAt": "2026-12-25T02:32:58.923Z"
-  }
+  "updatedAt": "2026-12-25T01:35:49.917Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Optional lab head clearance profile, authored preset UI automatically enables; legacy pinned default and toggle remain. Cosmetic kinematic head and host authority invariant.",
+    "verifiedBy": "35 Deno tests; actual Havok overlap comparison and preserved source/host/masks/native head plus repeated/close/separate/recovery/disposal, 30-file static build and nested HTTP UI checked. No real-device visual acceptance."
+  },
+  "completedAt": "2026-12-25T01:35:49.917Z"
 }

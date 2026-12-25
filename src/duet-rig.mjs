@@ -1,10 +1,11 @@
 import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
-import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
+import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE,setWorldRotation} from "./active-ragdoll.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody} from "./lab-player-body.mjs";
 import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
 import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
+import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -16,9 +17,31 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     this.torsoResponse=.85;
     this.torsoContact=0;
     this.torsoAway=this.B.Vector3.Zero();
+    this.clearanceAmount=0;
+    this.clearanceAway=this.B.Vector3.Zero();
     this.visualImpulseGate=createVisualImpulseGate();
     this.hitReaction=null;this.lastReaction=null;
   }
+  clearHeadClearance(){this.clearanceAmount=0;this.clearanceAway.setAll(0);}
+  setHeadClearance(amount,away){this.clearanceAmount=amount;this.clearanceAway.copyFrom(away);}
+  clearanceRotation(degrees){
+    if(this.clearanceAmount<=0||this.clearanceAway.lengthSquared()<1e-8)return this.B.Quaternion.Identity();
+    const axis=this.B.Vector3.Cross(this.B.Axis.Y,this.clearanceAway).normalize();
+    return this.B.Quaternion.RotationAxis(axis,degrees*Math.PI/180*this.clearanceAmount);
+  }
+  applyVisualHeadClearance(){
+    if(!this.enabled||this.clearanceAmount<=0)return;
+    const B=this.B,ref=this.rig.nodes.get("Head"),target=this.visual.get("Head");
+    const p=B.Vector3.Zero(),q=B.Quaternion.Identity(),scale=B.Vector3.One();
+    ref.computeWorldMatrix(true).decompose(scale,q,p);
+    const goal=this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxHeadDegrees).multiply(q.normalize()).normalize();
+    setWorldRotation(B,target,{p,q,scale},goal);target.computeWorldMatrix(true);
+    // Only the visual head rotates; the neck stays connected/pinned and all
+    // joint translations/scales remain the original authored data.
+    for(const [key] of this.headEntries)this.visual.get(key).computeWorldMatrix(true);
+  }
+  afterStep(){super.afterStep();this.applyVisualHeadClearance();}
+  syncHead(){super.syncHead();this.applyVisualHeadClearance();}
   clearTorsoContact(){
     this.torsoContact=0;
     this.torsoAway.setAll(0);
@@ -83,7 +106,7 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     super.beforeStep(dt);
   }
   goalPoses(){
-    const goals=super.goalPoses(),torso=goals.get("Spine2"),amount=this.torsoAmount();
+    const goals=super.goalPoses(),torso=goals.get("Spine2"),baseTorso=torso?.q.clone(),amount=this.torsoAmount();
     if(torso&&amount>0){
       const axis=this.B.Vector3.Cross(this.B.Axis.Y,this.torsoAway);
       if(axis.lengthSquared()>1e-8){
@@ -108,6 +131,18 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
         output.set(r.cue.proxy,{...selected,q:this.B.Quaternion.Slerp(selected.q,item.node.rotationQuaternion,slack*.42).normalize()});
       }
     }
+    if(this.clearanceAmount>0){
+      const t=output.get("Spine2"),h=output.get("Head");
+      if(t&&baseTorso){
+        let q=this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxTorsoDegrees).multiply(t.q).normalize();
+        // Keep the combined authored/contact/OnHit clearance target bounded
+        // relative to the original servo target, even while effects overlap.
+        const angle=2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(baseTorso,q)),0,1))*180/Math.PI;
+        if(angle>45)q=this.B.Quaternion.Slerp(baseTorso,q,45/angle).normalize();
+        output.set("Spine2",{...t,q});
+      }
+      if(h)output.set("Head",{...h,q:this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxHeadDegrees).multiply(h.q).normalize()});
+    }
     return output;
   }
   torsoAngle(){
@@ -116,9 +151,9 @@ class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
     return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
   }
   applyVisualHitImpulse(cue){return this.visualImpulseGate.apply(this,cue);}
-  reset(){this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
+  reset(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
   setPeerContact(on){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
-  disable(){this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
+  disable(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
 }
 
 // A repeatable actor-animation showcase. The host supplies a normalized
@@ -319,6 +354,37 @@ export function createDuet(B,scene,{combatData=null}={}){
   function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody","onhit"].includes(preset)||preset==="authored"&&!combatClips)throw Error("Unknown contact preset");if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=preset==="authored"?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
+  let clearanceEnabled=false,clearanceStrength=1,clearanceAmount=0,clearanceAxis=B.Axis.X.clone();
+  function clearClearance(){
+    clearanceAmount=0;clearanceAxis.copyFrom(B.Axis.X);
+    for(const a of actors){a.ragdoll.clearHeadClearance();a.ragdoll.syncHead();}
+  }
+  function setHeadClearance(on,strength=clearanceStrength){
+    clearanceEnabled=Boolean(on);
+    if(Number.isFinite(strength))clearanceStrength=clamp(strength,0,1);
+    if(!clearanceEnabled)clearClearance();
+  }
+  function measureHeads(visual){
+    const [a,b]=actors,ha=headSphere(B,a,visual),hb=headSphere(B,b,visual);
+    return {...clearanceMeasure(B,a.root.position,b.root.position,ha.center,hb.center,clearanceAxis),
+      nativeOverlap:Math.max(0,ha.radius+hb.radius-B.Vector3.Distance(ha.center,hb.center))};
+  }
+  function updateClearance(){
+    if(!clearanceEnabled||!state.contact||!enabled){if(clearanceAmount>0)clearClearance();return;}
+    const source=measureHeads(false);
+    clearanceAxis.copyFrom(source.axis);
+    clearanceAmount=approachClearance(clearanceAmount,source.demand*clearanceStrength);
+    actors.forEach((a,i)=>a.ragdoll.setHeadClearance(clearanceAmount,clearanceAxis.scale(i?1:-1)));
+    // Keep skin and the animated proxy target in phase with the new envelope
+    // before native stepping, including during paused/stepped lab transport.
+    for(const a of actors)a.ragdoll.syncHead();
+  }
+  function headClearanceStatus(){
+    const visual=measureHeads(true),source=measureHeads(false);
+    return Object.freeze({enabled:clearanceEnabled,strength:clearanceStrength,amount:clearanceAmount,
+      signedSeparation:visual.projection,estimatedDeficit:visual.deficit,nativeOverlap:visual.nativeOverlap,sourceDeficit:source.deficit,
+      maxAddedHeadDegrees:clearanceAmount*HEAD_CLEARANCE_PROFILE.maxHeadDegrees});
+  }
   const visualHitOptions={animation:true,impulse:true,slack:true};
   function setVisualHitOptions(options={}){
     for(const k of Object.keys(visualHitOptions))if(typeof options[k]==="boolean")visualHitOptions[k]=options[k];
@@ -391,6 +457,7 @@ export function createDuet(B,scene,{combatData=null}={}){
         if(cue)actor.ragdoll.beginVisualHit(cue,combatClips?.receive||null,visualHitOptions);
       }
     }
+    updateClearance();
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
     state.recentContacts=state.recentContacts.filter(c=>--c.ttl>0);
     for(const a of actors)a.ragdoll.beforeStep();
@@ -398,11 +465,11 @@ export function createDuet(B,scene,{combatData=null}={}){
   function afterStep(){if(hostMode(state.preset))followPlayerBodies();for(const a of actors)a.ragdoll.afterStep();}
   function clearContactStats(){state.stepContacts=0;state.pairEvents=0;state.lastPairs=[];state.lastImpulse=0;state.peakImpulse=0;state.recentContacts=[];state.lastPair="";}
   function setContact(on){
-    state.contact=Boolean(on);clearContactStats();
+    state.contact=Boolean(on);clearContactStats();if(!state.contact)clearClearance();
     for(const a of actors)a.ragdoll.setPeerContact(on);
   }
   function reset(){
-    visualHitRouter.reset();
+    clearClearance();visualHitRouter.reset();
     pose(0,state.height,state.offset);clearContactStats();
     for(const a of actors)a.ragdoll.reset();
   }
@@ -419,11 +486,11 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
   }
   function dispose(){
-    visualHitRouter.reset();
+    clearClearance();visualHitRouter.reset();
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

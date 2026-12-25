@@ -765,3 +765,24 @@ weiterhin nur `dist/web`. Der erste
 war erfolgreich. Die Demo-HTML-Datei, Hauptmodule, Animationsvorschau,
 Havok-WASM und Originalszene antworteten mit HTTP 200. Die echte visuelle
 Freigabe auf einem Zielgerät bleibt RAG-45. Keine eigene Domain nötig.
+
+### RAG-58 — Kosmetischer Kopfabstand
+
+Im **Sparring · Gelieferte FBX-Animationen** ist jetzt die optionale
+Kopf-Abstandsreaktion im Lab standardmäßig eingeschaltet. Unter
+**Kosmetischer Kopfabstand** kann man sie ein-/ausschalten oder mit
+dem Stärke-Regler verringern. In anderen Bewegungsbeispielen kann man
+sie bewusst aktivieren. Der Actor besitzt weiterhin standardmäßig
+die unveränderte gepinnte Kopfhaltung, wenn der Modus aus ist.
+
+Die Figuren weichen rein visuell mit Oberkörper und begrenzter
+Kopfneigung aus. Der Kopf bleibt fest mit dem Hals verbunden und
+kinematisch; keine zusätzlichen Körper/Gelenke und kein Impuls auf
+den Kopf. Der PlayerBody samt Gameplay-Collider bleibt autoritativ.
+Der Live-Wert zeigt geschätzte Überlappung (virtuelle Kopfhülle) und
+Überlappung der tatsächlich vorhandenen nativen Kopfkugeln.
+Bei sehr engen PlayerBody-Positionen kann eine Restüberlappung bleiben;
+die Anzeige ist keine exakte Mesh-Kollision.
+
+Die öffentliche [Demo](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+wird durch den bestehenden manuellen Pages-Workflow aktualisiert.
