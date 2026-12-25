@@ -1,19 +1,50 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAB_FILES } from "./lab-files.mjs";
 
-// Copy exactly what the local runtime serves. No .git, source archives,
+// Copy the runtime allowlist, stamping only the two HTML entrypoints. No .git, source archives,
 // editor project, planning records, credentials, or development-only files.
 // Export is local-only; hosting and publication require a separate decision.
 const ROOT = new URL("../", import.meta.url);
 const MARKER = ".mimico-static-web-export";
 const markerText = "mimico-static-web-export/v1\n";
+const buildPlaceholder = '<span id="buildStamp" class="build-stamp">Lokale Entwicklung · kein statischer Build</span>';
+type BuildOptions = { builtAt?: Date; revision?: string | null };
+
+export function parseBuildRevision(args: string[], githubSha?: string): string | null {
+  if (args.length === 0) return githubSha || null;
+  if (args.length === 2 && args[0] === "--revision" && args[1]) return args[1];
+  if (args.length === 1 && args[0].startsWith("--revision=") && args[0].length > 11) return args[0].slice(11);
+  throw new Error("Usage: deno task build:web [--revision <git SHA>]");
+}
+
+export function buildMetadata({builtAt = new Date(), revision = null}: BuildOptions = {}) {
+  if (!(builtAt instanceof Date) || !Number.isFinite(builtAt.getTime())) throw new Error("Invalid build timestamp");
+  // Only an explicitly provided hex Git object name is allowed into public
+  // HTML. No environment dump, branch names, paths, or credentials.
+  if (revision !== null && !/^[a-f0-9]{7,64}$/i.test(revision)) throw new Error("Invalid build revision (expected hex Git SHA)");
+  return Object.freeze({builtAt: builtAt.toISOString(), revision: revision?.toLowerCase() ?? null});
+}
+
+export function stampBuildHtml(html: string, metadata: ReturnType<typeof buildMetadata>): string {
+  if (html.split(buildPlaceholder).length !== 2) throw new Error("Expected exactly one build stamp placeholder");
+  const iso = metadata.builtAt;
+  // The HTML remains useful when the graphics engine or browser scripts fail.
+  // UTC is the truthful static fallback; build-stamp.mjs localizes the time.
+  const utc = iso.slice(8,10)+"."+iso.slice(5,7)+"."+iso.slice(0,4)+", "+iso.slice(11,19)+" UTC";
+  const revision = metadata.revision;
+  const git = revision ? `Git <code title="${revision}" data-revision="${revision}">${revision.slice(0,7)}</code>` : "Git unbekannt";
+  const stamp = `<span id="buildStamp" class="build-stamp">Build <time id="buildTime" datetime="${iso}" title="${utc}">${utc}</time> · ${git}</span>`;
+  return html.replace(buildPlaceholder, stamp);
+}
+
 
 async function exists(url: URL): Promise<boolean> {
   try { await Deno.lstat(url); return true; }
   catch (error) { if (error instanceof Deno.errors.NotFound) return false; throw error; }
 }
 
-export async function buildWeb(dest: URL, root = ROOT): Promise<{ files: number; bytes: number }> {
+export async function buildWeb(dest: URL, root = ROOT, options: BuildOptions = {}): Promise<{ files: number; bytes: number }> {
+  const metadata = buildMetadata(options);
   if (!dest.pathname.endsWith("/")) throw new Error("Export destination must be a directory URL.");
   if (await exists(dest)) {
     const stat = await Deno.lstat(new URL(dest.href.slice(0, -1)));
@@ -38,8 +69,15 @@ export async function buildWeb(dest: URL, root = ROOT): Promise<{ files: number;
       const stat = await Deno.stat(source);
       if (!stat.isFile || stat.size === 0) throw new Error("Missing required runtime file: " + pathname);
       await Deno.mkdir(new URL("./", target), { recursive: true });
-      await Deno.copyFile(source, target);
-      bytes += stat.size;
+      if (file === "index.html" || file === "duet.html") {
+        const stamped = stampBuildHtml(await Deno.readTextFile(source), metadata);
+        const data = new TextEncoder().encode(stamped);
+        await Deno.writeFile(target, data);
+        bytes += data.length;
+      } else {
+        await Deno.copyFile(source, target);
+        bytes += stat.size;
+      }
     }
     await Deno.writeTextFile(new URL(".nojekyll", stage), "");
     await Deno.writeTextFile(new URL(MARKER, stage), markerText);
@@ -55,6 +93,7 @@ export async function buildWeb(dest: URL, root = ROOT): Promise<{ files: number;
 
 if (import.meta.main) {
   const dest = new URL("../dist/web/", import.meta.url);
-  const result = await buildWeb(dest);
+  const revision = parseBuildRevision(Deno.args, Deno.env.get("GITHUB_SHA"));
+  const result = await buildWeb(dest, ROOT, {revision});
   console.log("Static lab export: dist/web ("+result.files+" runtime files, "+result.bytes+" bytes). Nothing uploaded.");
 }

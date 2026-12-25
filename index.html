@@ -43,6 +43,7 @@
 <div class="section"><div class="subhead">Darstellung</div><div class="row"><label for="color">Körperfarbe</label><input type="color" id="color" value="#73bdf3"></div><label for="face">Gesicht</label><select id="face"><option>01</option><option>04</option><option>10</option><option>12</option><option>15</option></select></div>
 <div class="section"><div class="subhead">Replay <span id="keyCount">0 Keys</span></div><button id="loadReplay" class="full">Replay importieren</button><input id="replayFile" type="file" accept=".json,application/json" hidden><button id="clearReplay" class="full">Replay leeren</button><small>Pose-Snapshots mit 60 Ticks/s, lokal als JSON. Kein Netzwerk oder Game-Simulation nötig.</small></div>
 </aside></div></details>
-</main><footer><span>Babylon.js · Mixamo Rig</span><span id="info">Punkt ziehen, um IK zu aktivieren</span></footer>
+</main><footer><span>Babylon.js · Mixamo Rig</span><span id="info">Punkt ziehen, um IK zu aktivieren</span><span id="buildStamp" class="build-stamp">Lokale Entwicklung · kein statischer Build</span></footer>
+<script type="module" src="./src/build-stamp.mjs"></script>
 <script src="./node_modules/babylonjs/babylon.js"></script><script type="module" src="./src/main.mjs"></script>
 </body></html>

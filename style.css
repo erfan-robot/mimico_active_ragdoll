@@ -103,3 +103,8 @@ main{grid-template-columns:205px minmax(0,1fr) 284px}
  .solo-preview .solo-editor-content .left{border-right:0}
  .solo-preview .editor-toolbar .tabs,.solo-preview .editor-toolbar .view-actions{flex-wrap:wrap}
 }
+
+/* Build identity is always independent of WebGL/physics initialization. */
+footer .build-stamp{color:#c3d6e8;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer .build-stamp code{color:var(--mint);font-size:inherit}
+@media(max-width:720px){footer{height:auto;min-height:27px;gap:7px;padding:6px 12px;flex-wrap:wrap}footer .build-stamp{white-space:normal}}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad03-91ad-7577-a1a2-a78afcaf58a7",
+  "ticketId": "01a2ab00-00ba-72e3-9320-5675c7e8da6d",
+  "body": "Static build exporter stamps both HTML footers with a shared UTC build timestamp and validated explicit Git SHA (CI GITHUB_SHA or CLI --revision). Lightweight independent module shows local date/time; static UTC remains visible even if WebGL or scripts fail. Source development and missing revision are labeled truthfully. No claim of exact deployment time, no new dependency or exported environment data.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T11:43:41.997Z"
+}

@@ -721,6 +721,18 @@ auch unter einem Repository-Unterpfad wie `/mimico_active_ragdoll/`.
 `index.html` und `duet.html` sind die beiden Einstiegspunkte. Wiederholen
 des Builds ersetzt nur einen zuvor von diesem Tool erzeugten Ordner.
 
+**Build-Stand (RAG-71):** Beide exportierten Lab-Seiten zeigen im Footer
+das tatsächliche Build-Datum und die kurze Git-Revision. CI übernimmt
+ausschließlich `GITHUB_SHA`; lokal kann man den passenden Commit explizit
+angeben: `deno task build:web --revision <git-sha>`. Ohne Revision steht
+„Git unbekannt“ und der normale Deno-Entwicklungsserver zeigt „Lokale
+Entwicklung · kein statischer Build“. Der UTC-Zeitstempel ist direkt in
+der exportierten HTML-Datei enthalten und wird, wenn JavaScript verfügbar
+ist, in die lokale Browser-Zeitzone umgerechnet. Das ist die **Buildzeit**,
+nicht die genaue Uhrzeit der Pages-Veröffentlichung. Ein URL-Parameter
+allein identifiziert keinen Build; maßgeblich ist der sichtbare Footer.
+
+
 Der Export allein veröffentlicht nichts. Ein statischer Host muss den
 Ordner ausliefern, insbesondere WASM mit `application/wasm`; GitHub Pages
 kann einen solchen Ordner per Actions-Artefakt ausliefern, wenn das Repo

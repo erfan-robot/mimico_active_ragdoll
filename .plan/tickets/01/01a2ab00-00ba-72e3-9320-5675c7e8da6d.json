@@ -5,7 +5,7 @@
   "title": "Display build date/time and deployed Git revision in the lab",
   "kind": "task",
   "description": "Owner wants to see when the currently loaded Pages version was built/deployed. Generate static build metadata during deno task build:web using build timestamp UTC and short source commit SHA (CI GITHUB_SHA or explicit version argument), expose in both lab headers or footer with readable local timezone/date and short revision. Distinguish build time from deployment time unless exact deploy timestamp supplied. Local development shows truthful local/unavailable metadata. No secret/environment dump; preserve static hosting and build allowlist.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Static export includes only explicit build metadata and both lab views show readable build date/time plus short commit",
-      "met": false
+      "met": true
     },
     {
       "text": "Missing local/CI values handled truthfully, automated tests and static HTTP verify",
-      "met": false
+      "met": true
     },
     {
       "text": "Pages deployment date is not falsely called exact if only build timestamp available",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -37,10 +37,22 @@
   "size": "xs",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:20:33.850Z",
-  "updatedAt": "2026-12-25T11:40:22.530Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T11:40:22.413Z",
-    "expiresAt": "2026-12-25T12:40:22.413Z"
-  }
+  "updatedAt": "2026-12-25T11:43:41.961Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Static build exporter stamps both HTML footers with a shared UTC build timestamp and validated explicit Git SHA (CI GITHUB_SHA or CLI --revision). Lightweight independent module shows local date/time; static UTC remains visible even if WebGL or scripts fail. Source development and missing revision are labeled truthfully. No claim of exact deployment time, no new dependency or exported environment data.",
+    "verifiedBy": "56 Deno tests; static web export 49 runtime files, CI-shaped env test with sample SHA and exact same timestamp both pages, explicit revision parsing, invalid revision/timestamp rejection and source placeholder preservation, missing SHA fallback, German/Berlin local time and UTC checks. Local static HTTP both stamped pages and localization script returned 200 byte-exact.",
+    "changedFiles": [
+      "tools/build-web.ts",
+      "tools/lab-files.mjs",
+      "deno.json",
+      "index.html",
+      "duet.html",
+      "style.css",
+      "src/build-stamp.mjs",
+      "tests/web-export.test.ts",
+      "README.md"
+    ]
+  },
+  "completedAt": "2026-12-25T11:43:41.961Z"
 }

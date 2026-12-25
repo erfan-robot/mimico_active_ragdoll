@@ -5,7 +5,7 @@
   "title": "Priority preview — host-driven OnHit and PlayerBody/visual actor interaction",
   "kind": "feature",
   "description": "Owner requests a working, stable visual actor test before general cleanup: the host PlayerBody owns actual world position and target animation, and provides an explicit visual onHit cue identifying a robot/model region. The actor plays a short region-specific cosmetic reaction, applies a bounded impulse to visual Havok bodies, temporarily allows local slack and blends back to the CURRENT host target. Test even while the host body moves, without damage, hit detection, gameplay collision, match logic or input authority. A mock host can demonstrate a brief optional control hold, but the actor must not enforce game lockout. Keep initial implementation small and lab-local; defer cleanup until preview is accepted.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [
     "priority-first",
@@ -19,19 +19,19 @@
   "acceptance": [
     {
       "text": "Mock host PlayerBody demonstrably owns position and never receives cosmetic impulses",
-      "met": false
+      "met": true
     },
     {
       "text": "Explicit validated onHit cue selects correct actor and body region",
-      "met": false
+      "met": true
     },
     {
       "text": "Short regional visual reaction and bounded cosine/Havok secondary response recover to current host pose with unchanged source/root",
-      "met": false
+      "met": true
     },
     {
       "text": "Interactive controls and repeatable stress tests distinguish animation, impulse and slack, with owner review before further architecture",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
@@ -42,5 +42,11 @@
     "ROADMAP.md"
   ],
   "createdAt": "2026-12-24T22:17:02.118Z",
-  "updatedAt": "2026-12-24T22:17:02.118Z"
+  "updatedAt": "2026-12-25T11:43:43.000Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Parent closure only: all thirteen children had already been completed. RAG38/52 confirm independent PlayerBody authority; RAG39–44 validate region cue, animation, impulse, slack, recovery and stress; RAG45 explicit owner cleanup release; RAG54 HUD, RAG46 consolidated component and RAG75 completed collider architecture. No implied subjective final visual acceptance. RAG26 remains separate.",
+    "verifiedBy": "Child outcomes already verified and current regression suite 56 passing Deno tests, current verified Pages UI and owner cleanup release; final device-level review still required."
+  },
+  "completedAt": "2026-12-25T11:43:43.000Z"
 }
