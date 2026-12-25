@@ -59,7 +59,18 @@ for(const [id,clip] of Object.entries(source.clips)){
     return locals.flat();
   });
   if(worldError>.2)throw Error(id+" target world orientation rebase failed: "+worldError);
-  output.clips[id]={source:clip.source,sourceSHA256:clip.sha256,fps:clip.fps,duration:(frames.length-1)/clip.fps,frames};
+  // Informational source displacement only: Blender uses Z-up world
+  // metres. Never bake a translation track into the target or host.
+  const firstHips=clip.frames[0].hips.p;
+  let horizontalMetres=0,verticalMetres=0,totalMetres=0;
+  for(const frame of clip.frames){
+    const [x,y,z]=frame.hips.p.map((n,i)=>n-firstHips[i]);
+    horizontalMetres=Math.max(horizontalMetres,Math.hypot(x,y));
+    verticalMetres=Math.max(verticalMetres,Math.abs(z));
+    totalMetres=Math.max(totalMetres,Math.hypot(x,y,z));
+  }
+  const sourcePelvisExcursion={space:"blender-world-z-up",relativeTo:"first-sample",horizontalMetres:rounded(horizontalMetres),verticalMetres:rounded(verticalMetres),totalMetres:rounded(totalMetres),applied:false};
+  output.clips[id]={source:clip.source,sourceSHA256:clip.sha256,fps:clip.fps,duration:(frames.length-1)/clip.fps,sourcePelvisExcursion,frames};
   console.log(id,JSON.stringify({frames:frames.length,duration:output.clips[id].duration,maxWorldRebaseDeg:worldError,meanBoneDirectionDifferenceDeg:directionSum/Math.max(1,directionCount),maxBoneDirectionDifferenceDeg:maxDirection}));
 }
 await Deno.writeTextFile(Deno.args[1]??"assets/animations/combat-preview.json",JSON.stringify(output)+"\n");

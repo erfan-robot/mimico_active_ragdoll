@@ -5,7 +5,7 @@
   "title": "Prepare remaining block and movement clips for actor playback",
   "kind": "task",
   "description": "Convert Body Block, Inward Block, Outward Block and Roundhouse Kick using the same tested animation-only pipeline. Explicitly inspect stronger local pelvis movement and root-motion metadata, and preserve host ownership. Do not build game blocking, hit logic, damage or any gameplay state.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [
     "animation-assets"
@@ -16,15 +16,15 @@
   "acceptance": [
     {
       "text": "Real supplied clips prepared with duration and provenance, mapped to target skeleton",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno sampling and isolation checks pass",
-      "met": false
+      "met": true
     },
     {
       "text": "Document any retarget limitations or intentionally excluded channels",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -34,10 +34,22 @@
     "src/rig.mjs"
   ],
   "createdAt": "2026-12-24T22:25:11.698Z",
-  "updatedAt": "2026-12-25T06:18:50.592Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T06:18:50.482Z",
-    "expiresAt": "2026-12-25T07:18:50.482Z"
-  }
+  "updatedAt": "2026-12-25T06:20:40.571Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "All four remaining source clips are baked into rotation-only shards, completing 11 distinct motions from 12 FBX files including one alias. Source pelvis excursion metadata explicitly informational and not applied; Roundhouse Kick source horizontal excursion 51.14 cm omitted as host-owned root translation. Existing seven motions unchanged. RAG-68 next integrates full catalog into choreography.",
+    "verifiedBy": "Archive SHA plus four source hashes verified; 30 Hz Blender sampling, max reconstructed target world orientation error below 0.001 degrees. All eleven clips sampled on each actual rig at 60 Hz; finite rotations, unchanged length/scale/other actor and both roots. 41 Deno tests passed, static export 41 runtime files; documented source pelvis limits. Owner visual review remains RAG-26.",
+    "changedFiles": [
+      "assets/animations/combat-catalog.json",
+      "assets/animations/combat-body-block.json",
+      "assets/animations/combat-inward-block.json",
+      "assets/animations/combat-outward-block.json",
+      "assets/animations/combat-roundhouse-kick.json",
+      "tools/lab-files.mjs",
+      "tools/retarget-combat-preview.mjs",
+      "tests/combat-clips.test.mjs",
+      "docs/COMBAT-ANIMATION-INVENTORY.md"
+    ]
+  },
+  "completedAt": "2026-12-25T06:20:40.571Z"
 }

@@ -100,3 +100,43 @@ resolves aliases. Hosts may select and sample each actor independently with
 preview still uses its original pair; RAG-50 adds remaining block/kick
 clips and RAG-68 will use the extended catalog in choreography. RAG-61/66
 cover individual clip selection in the lab. No game rules or host motion.
+
+## RAG-50 — complete supplied rotation catalog
+
+All 12 source files are now represented by 11 distinct authored motion
+clips and the explicit Punching (2) alias. Existing six shards containing seven motions
+from RAG-48/49 remain byte-identical. Four remaining shards:
+
+| Clip ID | Source | Samples at 30 Hz | Duration | Source pelvis horizontal / vertical excursion |
+| --- | --- | ---: | ---: | ---: |
+| body-block | Body Block.fbx | 104 | 3.433 s | 11.01 / 6.20 cm |
+| inward-block | Inward Block.fbx | 45 | 1.467 s | 6.23 / 1.74 cm |
+| outward-block | Outward Block.fbx | 77 | 2.533 s | 7.63 / 3.75 cm |
+| roundhouse-kick | Roundhouse Kick.fbx | 76 | 2.500 s | 51.14 / 11.08 cm |
+
+Each source SHA-256 matches the original archive. New clips use the
+same 33-joint rotation-only bake with max reconstructed world orientation
+error below 0.001°. Source/target mean major bone direction difference
+~3.19° and maximum ~19.86° reflect unequal rest geometry.
+
+For these four clips the bake also records `sourcePelvisExcursion`,
+the maximum horizontal, absolute vertical and 3D displacement of the
+sampled hips bone relative to its first Blender world-space sample
+(Z-up, metres). This metadata is informational, **not** a motion track,
+and explicitly marked `applied:false`. Roundhouse Kick has notably more
+locomotion in the source; with target local translations fixed, its
+visual stance and travel can differ from the original. This is an
+intentional host-ownership constraint, not a root-motion bug: no source
+hips translation, scaling or host root transform is imported. A future
+host can supply separate movement intentionally; no game blocking,
+hit calculation or damage is implemented here.
+
+Reproduce via `tools/sample-combat-fbx.py` with the four explicit
+clip IDs and source names above, `tools/retarget-combat-preview.mjs` with
+a temporary output file, then `tools/add-combat-catalog.mjs` on a checkout
+containing the seven initial motions. Runtime test samples all eleven
+clips on both actual target rigs at 60 Hz and checks finite poses, fixed
+local lengths/scales, untouched other actor and both root transforms.
+Static export contains only the allowlisted runtime rotation shards and
+catalog, no raw FBX data. RAG-68 will use the complete library in the
+interaction scene; RAG-26 remains the owner's visual acceptance gate.

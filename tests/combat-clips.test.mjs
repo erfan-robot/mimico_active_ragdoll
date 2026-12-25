@@ -40,7 +40,7 @@ Deno.test("supplied rotation clips retarget to independent actual Mimico rigs wi
 import {loadCombatCatalog,resolveCombatClip} from "../src/combat-clips.mjs";
 import {LAB_FILES} from "../tools/lab-files.mjs";
 
-Deno.test("catalog keeps original pair, all punch motions and one verified alias in runtime exports",async()=>{
+Deno.test("full supplied catalog has 11 distinct rotations, one verified alias and runtime exports",async()=>{
   const engine=new B.NullEngine(),scene=new B.Scene(engine);scene.useRightHandedSystem=true;
   await B.SceneLoader.AppendAsync("","data:"+await Deno.readTextFile("assets/character-lab.babylon"),scene,null,".babylon");
   const [a,b]=createDuet(B,scene).actors;
@@ -50,11 +50,23 @@ Deno.test("catalog keeps original pair, all punch motions and one verified alias
     const base=JSON.parse(await Deno.readTextFile("assets/animations/combat-preview.json"));
     assert.deepEqual(catalog.clips.punch,base.clips.punch);
     assert.deepEqual(catalog.clips.receive,base.clips.receive);
-    const expected={"hook-punch":["Hook Punch.fbx",66],"mutant-punch":["Mutant Punch.fbx",34],"punching-1":["Punching (1).fbx",32],"punching-3":["Punching (3).fbx",39],"punching-bag":["Punching Bag.fbx",98]};
+    const expected={"hook-punch":["Hook Punch.fbx",66],"mutant-punch":["Mutant Punch.fbx",34],"punching-1":["Punching (1).fbx",32],"punching-3":["Punching (3).fbx",39],"punching-bag":["Punching Bag.fbx",98],"body-block":["Body Block.fbx",104],"inward-block":["Inward Block.fbx",45],"outward-block":["Outward Block.fbx",77],"roundhouse-kick":["Roundhouse Kick.fbx",76]};
     for(const [id,[source,count]] of Object.entries(expected)){
       assert.equal(catalog.clips[id].source,source);
       assert.equal(catalog.clips[id].frames.length,count);
       assert.equal(catalog.clips[id].fps,30);
+    }
+    assert.equal(Object.keys(catalog.clips).length,11);
+    assert.equal(Object.keys(catalog.aliases).length,1);
+    for(const [id,horizontal,vertical] of [["body-block",.1100693,.0619962],["inward-block",.0623142,.0173511],["outward-block",.0762525,.0375201],["roundhouse-kick",.5114447,.110845]]){
+      const clip=catalog.clips[id],m=clip.sourcePelvisExcursion;
+      assert.equal(m.space,"blender-world-z-up");
+      assert.equal(m.relativeTo,"first-sample");
+      assert.equal(m.applied,false);
+      assert.ok(Math.abs(m.horizontalMetres-horizontal)<.00001,id);
+      assert.ok(Math.abs(m.verticalMetres-vertical)<.00001,id);
+      assert.ok(m.totalMetres>=Math.max(m.horizontalMetres,m.verticalMetres));
+      assert.ok(clip.frames.every(frame=>frame.length===a.rig.names.length*4));
     }
     assert.equal(catalog.aliases["punching-2"].source,"Punching (2).fbx");
     assert.notEqual(catalog.aliases["punching-2"].sourceSHA256,catalog.clips["punching-1"].sourceSHA256);
