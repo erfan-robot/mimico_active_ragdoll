@@ -30,3 +30,33 @@ Deno.test("malformed fixture is rejected before use",()=>{
   ]){const f=structuredClone(F);mutate(f);assert.throws(()=>validateInteractionPreview(f));}
   assert.equal(validateInteractionPreview(F),F);
 });
+
+import {EXPANDED_INTERACTION_PREVIEW as E,selectInteractionPreview} from "../src/interaction-preview.mjs";
+import {loadCombatCatalog} from "../src/combat-clips.mjs";
+Deno.test("extended fixture uses every unique catalog clip with smooth loop and exact source durations",async()=>{
+  const data=JSON.parse(await Deno.readTextFile("assets/animations/combat-preview.json"));
+  const catalog=await loadCombatCatalog(data.joints,async url=>JSON.parse(await Deno.readTextFile(new URL(url))));
+  assert.equal(selectInteractionPreview(catalog.clips),E);
+  assert.equal(selectInteractionPreview(data.clips),F);
+  const mismatched={...catalog.clips,"roundhouse-kick":{...catalog.clips["roundhouse-kick"],duration:1}};
+  assert.equal(selectInteractionPreview(mismatched),F);
+  assert.throws(()=>validateInteractionPreview(E,mismatched));
+  let previous=null;const ids=new Set(),roles=new Set(),markers=[];
+  for(let t=0;t<=E.durationTicks;t++){
+    const frame=sampleInteractionPreview(t,E);
+    assert.deepEqual(frame,sampleInteractionPreview(t,E));
+    for(const [i,a] of frame.actors.entries()){
+      assert.ok([...a.position,a.yaw,a.seconds,a.blend].every(Number.isFinite));
+      assert.ok(a.seconds<=catalog.clips[a.clip].duration+1e-6);
+      assert.ok(a.blend>=0&&a.blend<=1);
+      if(a.blend>.9){ids.add(a.clip);roles.add(a.id);}
+      if(previous)assert.ok(Math.hypot(...a.position.map((v,k)=>v-previous.actors[i].position[k]))<.035);
+    }
+    markers.push(...interactionCuesAtTick(t,E));
+    previous=frame;
+  }
+  assert.deepEqual([...ids].sort(),Object.keys(catalog.clips).sort());
+  assert.equal(roles.size,2);
+  assert.deepEqual(markers.map(c=>c.id),E.cues.map(c=>c.id));
+  assert.deepEqual(sampleInteractionPreview(0,E).actors,sampleInteractionPreview(E.durationTicks,E).actors);
+});

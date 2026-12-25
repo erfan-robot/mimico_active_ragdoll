@@ -6,7 +6,7 @@ import {createVisualHitRouter} from "./visual-hit-cue.mjs";
 import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
 import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
 import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
-import {INTERACTION_PREVIEW,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
+import {INTERACTION_PREVIEW,selectInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
 
 // Lab-only preview: real visual-layer contacts drive a bounded secondary
 // torso target on the cosmetic Havok servo. No reference pose, root transform,
@@ -251,8 +251,11 @@ export function createDuet(B,scene,{combatData=null}={}){
     playerBodies[index].setTransform(position,rotation);
     playerBodies[index].follow(actors[index].root);
   }
-  let combatClips=null;
-  function setCombatClips(data){combatClips=validateCombatClips(data,rig.names);}
+  let combatClips=null,interactionFixture=INTERACTION_PREVIEW;
+  function setCombatClips(data){
+    const clips=validateCombatClips(data,rig.names),fixture=selectInteractionPreview(clips);
+    combatClips=clips;interactionFixture=fixture;
+  }
   if(combatData)setCombatClips(combatData);
   const state={preset:"press",approach:0,height:1.13,offset:0,contact:true,stepContacts:0,pairEvents:0,lastImpulse:0,peakImpulse:0,lastPairs:[],recentContacts:[],lastPair:"",sparring:null,authored:null,interaction:null};
   const emittedInteractionCues=new Set();
@@ -261,7 +264,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(state.preset==="interaction"){
       if(!combatClips)throw Error("Combat preview clips not loaded");
       state.sparring=state.authored=null;
-      const frame=state.interaction=sampleInteractionPreview(state.approach*INTERACTION_PREVIEW.durationTicks);
+      const frame=state.interaction=sampleInteractionPreview(state.approach*interactionFixture.durationTicks,interactionFixture);
       const guard=sampleCombatClip(B,combatClips.punch,0);
       for(const [index,a] of actors.entries()){
         const sample=frame.actors[index],position=B.Vector3.FromArray(sample.position);
@@ -423,7 +426,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(index<0)return null;
     if(state.preset==="onhit"||state.preset==="playerbody")return combatClips?"Punching · Guard":"Bind pose";
     if(state.preset==="interaction"){
-      const sample=state.interaction?.actors[index];return sample?.blend>0?(sample.clip==="punch"?"Punching":"Receive"):"Punching · Guard";
+      const sample=state.interaction?.actors[index];return sample?.blend>0?(combatClips[sample.clip].source.replace(/\.fbx$/i,"")):"Punching · Guard";
     }
     if(state.preset==="authored"){
       const f=state.authored;
@@ -436,7 +439,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   function emitInteractionCue(tick){
     if(!enabled||state.preset!=="interaction")return [];
     const output=[];
-    for(const cue of interactionCuesAtTick(tick)){
+    for(const cue of interactionCuesAtTick(tick,interactionFixture)){
       if(emittedInteractionCues.has(cue.id))continue;
       const id=(visualHitRouter.status(cue.actor).lastAcceptedId??-1)+1;
       const accepted=onHit(cue.actor,{id,region:cue.region,intensity:cue.intensity,directionWorld:cue.directionWorld});
@@ -444,7 +447,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
     return output;
   }
-  function interactionStatus(){return {frame:state.interaction,cuesEmitted:emittedInteractionCues.size,cueCount:INTERACTION_PREVIEW.cues.length};}
+  function interactionStatus(){return {frame:state.interaction,cuesEmitted:emittedInteractionCues.size,cueCount:interactionFixture.cues.length,durationTicks:interactionFixture.durationTicks,title:interactionFixture.title,markers:interactionFixture.cues.map(c=>c.tick),expanded:interactionFixture!==INTERACTION_PREVIEW};}
   function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
   function visualHitStatus(actorId){
     const routed=visualHitRouter.status(actorId),actor=actors.find(a=>a.name===actorId);

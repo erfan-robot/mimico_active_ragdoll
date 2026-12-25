@@ -67,13 +67,71 @@ export const INTERACTION_PREVIEW=deepFreeze({
     {tick:690,label:"Zurück zur Ausgangspose"}
   ]
 });
+// Extended local rehearsal. Both actors have independent source tracks;
+// markers stage visual effects only, never infer gameplay from animation.
+const clip=(start,end,clip,fadeIn=14,fadeOut=18)=>({start,end,clip,fadeIn,fadeOut});
+export const EXPANDED_INTERACTION_PREVIEW=deepFreeze({
+  format:"mimico.interaction-preview/v1",tickRate:60,durationTicks:1560,
+  title:"Interaktions-Replay · Vollständiger Katalog",
+  actors:["A","B"],
+  roots:[
+    [0,-1.06,-.18,1.06,.18],[40,-.83,-.08,.88,.14],
+    [86,-.56,.02,.61,.09],[122,-.60,.04,.79,.24],[175,-.92,.20,.99,-.10],
+    [230,-.72,.24,.65,-.03],[270,-.58,.16,.54,-.05],[310,-.80,-.08,.66,-.13],
+    [355,-.58,-.18,.58,.02],[411,-.96,-.29,.95,.18],
+    [445,-.72,-.24,.80,.15],[484,-.55,-.12,.56,.09],[527,-.72,-.02,.90,.32],
+    [560,-.82,.08,.86,.22],[610,-.60,.12,.61,.18],[654,-.55,.16,.56,.08],
+    [708,-.61,.18,.68,-.02],[754,-.99,.10,1.0,-.18],
+    [795,-.88,-.16,.78,-.18],[850,-.62,-.11,.59,-.07],
+    [880,-.82,.15,.64,.13],[945,-1.0,.25,.94,-.12],
+    [1000,-.69,.18,.81,.03],[1045,-.53,.04,.57,.02],[1100,-.86,-.20,.84,.22],
+    [1216,-.99,-.24,.95,.20],[1265,-.58,-.06,.61,.09],[1325,-.81,.13,.69,.05],
+    [1380,-.75,.09,.78,-.15],[1420,-.54,.05,.55,-.05],[1484,-.92,-.11,.96,.16],
+    [1530,-1.06,-.18,1.06,.18],[1560,-1.06,-.18,1.06,.18]
+  ],
+  tracks:{
+    A:[
+      clip(40,170,"hook-punch"),clip(205,411,"body-block"),
+      clip(445,507,"punching-1",12,16),clip(560,754,"punching-bag"),
+      clip(855,929,"receive",10,18),clip(1000,1060,"punch",12,16),
+      clip(1200,1352,"outward-block"),clip(1370,1474,"mutant-punch",32,30)
+    ],
+    B:[
+      clip(83,171,"inward-block"),clip(218,308,"mutant-punch",28,26),
+      clip(318,394,"punching-3",12,18),clip(475,549,"receive",10,18),
+      clip(580,732,"outward-block"),clip(795,945,"roundhouse-kick",20,22),
+      clip(1010,1216,"body-block"),clip(1228,1358,"hook-punch"),
+      clip(1410,1484,"receive",10,18)
+    ]
+  },
+  cues:[
+    {tick:110,id:1,actor:"B",region:"torso",intensity:.65},
+    {tick:270,id:2,actor:"A",region:"leftArm",intensity:.65},
+    {tick:356,id:3,actor:"A",region:"torso",intensity:.78},
+    {tick:484,id:4,actor:"B",region:"torso",intensity:.84},
+    {tick:654,id:5,actor:"B",region:"rightArm",intensity:.68},
+    {tick:860,id:6,actor:"A",region:"torso",intensity:.82},
+    {tick:1045,id:7,actor:"B",region:"leftArm",intensity:.66},
+    {tick:1280,id:8,actor:"A",region:"rightArm",intensity:.67},
+    {tick:1420,id:9,actor:"B",region:"head",intensity:.8}
+  ],
+  phases:[
+    {tick:0,label:"Annäherung"},{tick:40,label:"Bewegungspaar 1"},
+    {tick:175,label:"Abstand und Rollenwechsel"},{tick:205,label:"Bewegungspaar 2"},
+    {tick:411,label:"Neue Position"},{tick:445,label:"Bewegungspaar 3"},
+    {tick:560,label:"Längere Animationssequenz"},{tick:754,label:"Abstand"},
+    {tick:795,label:"Bewegungsvariation"},{tick:945,label:"Kurze Pause"},
+    {tick:1000,label:"Bewegungspaar 4"},{tick:1200,label:"Rollenwechsel"},
+    {tick:1380,label:"Letzte Sequenz"},{tick:1484,label:"Zurück zur Ausgangspose"}
+  ]
+});
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
 const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
 const ACTORS=["A","B"];
-const CLIP_DURATION=Object.freeze({punch:1,receive:37/30});
+const CLIP_DURATION=Object.freeze({punch:1,receive:37/30,"hook-punch":65/30,"mutant-punch":33/30,"punching-1":31/30,"punching-3":38/30,"punching-bag":97/30,"body-block":103/30,"inward-block":44/30,"outward-block":76/30,"roundhouse-kick":75/30});
 const validTick=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
 
-export function validateInteractionPreview(f){
+export function validateInteractionPreview(f,clips=null){
   if(f?.format!=="mimico.interaction-preview/v1"||f.tickRate!==60||!validTick(f.durationTicks,1800)||f.durationTicks<60||
      !Array.isArray(f.actors)||f.actors.join("|")!=="A|B")
     throw Error("Invalid interaction preview format");
@@ -91,7 +149,7 @@ export function validateInteractionPreview(f){
     const track=f.tracks?.[name];if(!Array.isArray(track)||track.length>100)throw Error("Invalid actor track");
     let end=-1;
     for(const c of track){
-      if(!Object.hasOwn(CLIP_DURATION,c.clip)||!validTick(c.start,max)||!validTick(c.end,max)||c.start<end||c.end<=c.start||
+      if(!Object.hasOwn(CLIP_DURATION,c.clip)||(clips&&(!Object.hasOwn(clips,c.clip)||Math.abs(clips[c.clip].duration-CLIP_DURATION[c.clip])>1e-6))||!validTick(c.start,max)||!validTick(c.end,max)||c.start<end||c.end<=c.start||
          !validTick(c.fadeIn,c.end-c.start)||!validTick(c.fadeOut,c.end-c.start)||c.fadeIn+c.fadeOut>c.end-c.start)
         throw Error("Invalid clip track");
       end=c.end;
@@ -114,6 +172,13 @@ export function validateInteractionPreview(f){
   return f;
 }
 validateInteractionPreview(INTERACTION_PREVIEW);
+validateInteractionPreview(EXPANDED_INTERACTION_PREVIEW);
+// Never start a fixture whose referenced clip or timing is absent.
+// The exact original pair remains an independent fallback.
+export function selectInteractionPreview(clips){
+  try{return validateInteractionPreview(EXPANDED_INTERACTION_PREVIEW,clips);}
+  catch{return validateInteractionPreview(INTERACTION_PREVIEW,clips);}
+}
 
 function sampleRoot(f,t){
   const next=f.roots.findIndex(k=>k[0]>=t);

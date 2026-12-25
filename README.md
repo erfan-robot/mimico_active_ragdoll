@@ -844,3 +844,35 @@ Die vorherigen Original-FBX-, prozeduralen, OnHit- und PlayerBody-Modi
 bleiben separat auswählbar. RAG-49/50 ergänzen die restlichen gelieferten
 Clips und RAG-68 erweitert die Choreografie. Die visuelle Qualität soll
 der Owner am Web-Lab beurteilen.
+
+### RAG-68 — vollständiger Katalog in der Interaktionsszene
+
+Öffne [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+oder lokal `deno task start` und wähle **Interaktions-Replay · 26 s**.
+Der Standardlauf verwendet alle elf unterschiedlichen Originalbewegungen
+aus zwölf gelieferten Dateien. A/B haben unabhängige Zielanimationen,
+weiche Übergänge, sich ändernde Host-Roots und neun explizit vorbereitete
+kosmetische Cue-Marker. Die Timeline nennt die gerade gewählte
+Originalanimation pro Figur; weitere Details sind eingeklappt.
+Play/Pause, Zeitlupe und Zurücksetzen bleiben direkt zugänglich; im
+Debug-Bereich sind Physikpause und Einzel-Tick verfügbar. Bei fehlendem
+oder ungültigem erweiterten Katalog bleibt das 12-Sekunden-Originalpaar
+als Fallback verfügbar. Die separaten bisherigen Testmodi bleiben erhalten.
+
+Die Szene ist eine wiederholbare visuelle Animation, kein automatisches
+Spiel. Der Host besitzt Position/Rotation; alle Cues sind lokal
+vorbereitet. Es wird weder FBX-Root-Motion importiert noch ein Treffer aus
+einer Kollision berechnet. Das native Havok-Modell, die Layer und
+Kopf-Abstandsoption bleiben unverändert.
+
+Zwei automatisierte native 26-s-Durchläufe: jeweils 72 kosmetische
+Kontaktmeldungen und exakt neun Cue-Marker; maximaler Host-Root-Fehler
+unter 0,000001 m, keine Quellpose-, lokalen Längen-, Masken- oder
+Body-Count-Schreibeffekte. Beide Akteure kehren in den Trackingzustand
+zurück. Gemessene maximale sichtbare Abweichung anderer Gelenke ~0,557 m;
+das lange terminale HeadTop_End erreicht ~0,892 m in einer
+Bewegungsphase, final max. ~0,143 m über alle Knoten. Dies ist ein
+transparenter Grenzwert für diesen vielseitigeren Testlauf, keine
+ästhetische Freigabe. Bitte im Browser prüfen, ob Bewegungsübergänge,
+Kopf und Fußkontakt überzeugend aussehen; RAG-26 bleibt die abschließende
+Owner-Review. Die UI bleibt bewusst einfach.

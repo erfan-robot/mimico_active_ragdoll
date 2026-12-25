@@ -11,7 +11,7 @@ Deno.test("fight preview exposes only scene and transport while all debug contro
   assert.equal((html.match(/<details\b/g)??[]).length,(html.match(/<\/details>/g)??[]).length);
   assert.ok(/<details class="inspector-group" id="hitPanel" hidden>/.test(html));
   assert.ok(script.includes('if(!interactionOption.disabled)'));assert.ok(script.includes('prefers-reduced-motion'));
-  assert.ok(script.includes('clips.length+" von 12 Quelldateien eingebunden."'));
+  assert.ok(script.includes('(clips.length+aliasCount)+" von 12 Quelldateien eingebunden."'));
   assert.ok(script.includes('$("showPlayerBodyCollider").checked=$("preset").value==="playerbody"'));
   for(const id of ["showContactPoints","showPlayerBodyCollider","showRagdollColliders"])assert.ok(!new RegExp('id="'+id+'"[^>]*\\bchecked\\b').test(html),id);
 });

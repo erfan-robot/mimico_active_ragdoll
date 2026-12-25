@@ -14,11 +14,11 @@
   "acceptance": [
     {
       "text": "Complete catalog feeds a dynamic local scripted interaction fixture with multiple distinct source clips and actor roles",
-      "met": false
+      "met": true
     },
     {
       "text": "Stable host isolation and bounded recovery verified over repeated loops, all clip IDs validated",
-      "met": false
+      "met": true
     },
     {
       "text": "Public demo entrypoint and owner visual review instructions available",
@@ -35,7 +35,7 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:12:19.261Z",
-  "updatedAt": "2026-12-25T08:12:37.809Z",
+  "updatedAt": "2026-12-25T08:17:23.744Z",
   "assignee": {
     "agent": "Dot",
     "claimedAt": "2026-12-25T08:12:37.680Z",
