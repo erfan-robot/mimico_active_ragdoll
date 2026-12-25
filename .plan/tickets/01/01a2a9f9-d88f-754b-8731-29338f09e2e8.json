@@ -5,7 +5,7 @@
   "title": "Extract explicit actor asset and rig binding",
   "kind": "task",
   "description": "Extract the smallest binding/factory from the current hardcoded source and cloneActor logic. Pass actor ID, root, joints, controls, skin/skeleton and clips explicitly. Preserve existing rig helpers and asset. No global scene-name lookups in the reusable binding.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,5 +33,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.135Z",
-  "updatedAt": "2026-12-24T21:34:13.135Z"
+  "updatedAt": "2026-12-25T09:18:20.615Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T09:18:20.485Z",
+    "expiresAt": "2026-12-25T10:18:20.485Z"
+  }
 }
