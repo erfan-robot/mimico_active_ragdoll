@@ -5,7 +5,7 @@
   "title": "Extract explicit actor asset and rig binding",
   "kind": "task",
   "description": "Extract the smallest binding/factory from the current hardcoded source and cloneActor logic. Pass actor ID, root, joints, controls, skin/skeleton and clips explicitly. Preserve existing rig helpers and asset. No global scene-name lookups in the reusable binding.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Two actors have independent transforms, skeleton links, controls and mutable materials while immutable mesh assets may be shared",
-      "met": false
+      "met": true
     },
     {
       "text": "Both existing lab views still initialize",
-      "met": false
+      "met": true
     },
     {
       "text": "Focused test catches cross-instance writes and missing required joints",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,22 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.135Z",
-  "updatedAt": "2026-12-25T09:18:20.615Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T09:18:20.485Z",
-    "expiresAt": "2026-12-25T10:18:20.485Z"
-  }
+  "updatedAt": "2026-12-25T09:22:15.832Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Extracted explicit source asset binding with canonical normalized rig mapping, root, controls, meshes/skeletons, bone links and local clip channels; lab-only discovery adapter for both views. Clone independent joints/root/controls, skin/skeleton links, body/face materials and remapped cloned clip channels. CharacterRig now samples target identity. Visual ragdoll accepts explicit skin map; independent lifecycle and host pose/clip API next RAG-11/12. Existing native visuals and host physics unchanged.",
+    "verifiedBy": "45 Deno tests passed, including clone with global name lookups disabled and arbitrary node names, cross-write and invalid-joint/foreign-channel rejection before link mutation, solo native enable/disable, both native lab init adapters; expanded interaction metrics exactly unchanged (72 contacts/nine markers per loop). Static export 43 allowlisted files. Browser visual verification remains owner gate; cloud Chromium lacks WebGL.",
+    "changedFiles": [
+      "src/actor-binding.mjs",
+      "src/lab-actor-binding.mjs",
+      "src/rig.mjs",
+      "src/duet-rig.mjs",
+      "src/main.mjs",
+      "src/active-ragdoll.mjs",
+      "tools/lab-files.mjs",
+      "tests/actor-binding.test.mjs",
+      "docs/ACTOR-CONTRACT.md"
+    ]
+  },
+  "completedAt": "2026-12-25T09:22:15.832Z"
 }

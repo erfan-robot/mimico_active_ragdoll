@@ -1,9 +1,10 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
-import {CharacterRig,CHAINS,CONTROL_NAMES,GODOT_STATES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
+import {CHAINS,CONTROL_NAMES,GODOT_STATES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
+import {bindLabActor} from "./lab-actor-binding.mjs";
 import {ActiveVisualRagdoll,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const canvas=$("canvas"),engine=new B.Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});
-let scene,rig,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="Bind pose",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
+let scene,rig,binding,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="Bind pose",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
 const dragBehaviors=new Map();
 const TARGET_NAMES={LeftHand:"Linke Hand",LeftHandPole:"Ellenbogen links",RightHand:"Rechte Hand",RightHandPole:"Ellenbogen rechts",LeftFoot:"Linker Fuß",LeftFootPole:"Knie links",RightFoot:"Rechter Fuß",RightFootPole:"Knie rechts",HeadLook:"Blickrichtung",Hips:"Becken"};
 const VIEW_NAMES={target:"Zielpose",ragdoll:"Ragdoll",compare:"Vergleich",colliders:"Collider"};
@@ -294,7 +295,7 @@ async function setSimulation(enabled,nextView){
   updateView();
   try{
     if(enabled){
-      await ensureHavok();ragdoll??=new ActiveVisualRagdoll(B,scene,rig);
+      await ensureHavok();ragdoll??=new ActiveVisualRagdoll(B,scene,rig,{skeletons:binding.skeletons,boneKeys:binding.boneKeys});
       if(!ragdoll.enabled){
         evaluate();ragdoll.stiffness=Number($("ragStiffness").value);ragdoll.damping=Number($("ragDamping").value);ragdoll.blend=Number($("ragBlend").value);
         ragdoll.neutralBlend=Number($("ragNeutral").value);ragdoll.setGravityScale(Number($("ragGravity").value));
@@ -318,9 +319,7 @@ async function init(){
   scene=new B.Scene(engine);scene.useRightHandedSystem=true;
   await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
-  rig=new CharacterRig(B,scene);
-  for(const s of scene.skeletons)for(const b of s.bones)if(!b.getTransformNode()){const n=scene.getTransformNodeByName(b.name);if(n)b.linkTransformNode(n);}
-  if(scene.skeletons.some(s=>s.bones.some(b=>!b.getTransformNode())))throw new Error("Missing linked bone(s).");
+  binding=bindLabActor(B,scene,"Solo");rig=binding.rig;
   const camera=scene.activeCamera;camera.attachControl(canvas,true);
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   gizmos=new B.GizmoManager(scene);gizmos.positionGizmoEnabled=true;gizmos.usePointerToAttachGizmos=false;gizmos.clearGizmoOnEmptyPointerEvent=false;

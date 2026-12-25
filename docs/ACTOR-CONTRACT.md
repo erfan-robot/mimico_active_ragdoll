@@ -146,3 +146,42 @@ other source/root; original contact, head-lock/optional clearance and
 OnHit regression results remain valid; fixed tick, pause and replay reset
 remain bounded; browser visual experience separately reviewed. The
 existing 36-test Deno suite is the regression baseline (RAG-60).
+
+## RAG-10 — explicit source binding implemented
+
+`src/actor-binding.mjs` now exports `createActorBinding(B, scene, asset)`,
+`validateActorBinding(scene, asset)` and
+`cloneActorBinding(B, scene, source, id)`. An asset supplies:
+`id`, host root, canonical joint and control maps, render meshes,
+skeletons, explicit bone-object-to-canonical-key map, and actor-local
+clip descriptors. The current native rig profile still requires the
+existing 33 canonical joints and parent topology; actual scene object
+names can be arbitrary. Invalid missing/foreign joints, invalid
+parents, duplicate maps, unmapped bones or foreign animation targets
+are rejected before linking bones or allocating native physics.
+The host supplies controls as independent world-goal transforms.
+
+`src/lab-actor-binding.mjs` is the only new legacy asset discovery
+adapter. Both Solo and Duet now use it for the original saved scene;
+the reusable binding never queries global names. It deliberately filters
+legacy animation groups to mapped actor joint targets. The rig samples
+channels by node identity rather than name, so clone names no longer
+prevent native per-instance animation sampling.
+
+Cloning creates independent root/joint/control transforms, skin meshes
+sharing immutable geometry, skeletons and explicit links, material
+objects (including face), and remapped cloned animation channels.
+The blue/orange tint belongs to the Duet presentation, not the generic
+binding. The original source asset is unchanged. The visual ragdoll
+accepts the explicit skeleton list and optional bone-key map; its old
+authoring/legacy constructor remains available. RAG-11/12 still own
+standalone visual-component lifecycle, explicit native context and
+rotation/pose sampling API. No new gameplay, networking or world step.
+
+Focused tests exercise both native source/skin initialization and the
+Solo native physics enable/disable path, clone with global name lookup
+disabled and arbitrary actual node names, independent A/B poses,
+materials, control edits, parents/skeleton links, and rejection of
+missing/foreign joint and animation targets without allocation or
+link mutation. Existing interaction previews and prior tests remain
+unchanged. WebGL graphical acceptance is separate, RAG-26.

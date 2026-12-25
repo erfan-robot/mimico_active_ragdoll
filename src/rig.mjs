@@ -77,7 +77,8 @@ export class CharacterRig {
     this.names=[...this.nodes.keys()].sort();
     this.rest=this.capture();
     this.clips=clips||new Map(scene.animationGroups.map(a=>[a.name,a]));
-    for(const a of this.clips.values())a.stop();
+    for(const a of this.clips.values())a.stop?.();
+    this.jointNodes=new Set(this.nodes.values());
     this.controls=controls||new Map(CONTROL_NAMES.map(k=>[k,scene.getMeshByName("CTRL_"+k)]));
     for(const [k,v] of this.controls)if(!v)throw new Error("Missing control "+k);
     this.weights=Object.fromEntries(Object.keys(CHAINS).map(k=>[k,0]));
@@ -92,7 +93,7 @@ export class CharacterRig {
     const c=this.clips.get(name);
     if(c){
       for(const {animation,target} of c.targetedAnimations){
-        if(!target||!this.nodes.has(target.name.slice(PREFIX.length)))continue;
+        if(!this.jointNodes.has(target))continue;
         const frame=clamp(c.from+time*animation.framePerSecond,c.from,c.to);
         const value=animation.evaluate(frame);
         if(["position","rotationQuaternion","scaling"].includes(animation.targetProperty)&&value)target[animation.targetProperty].copyFrom(value);

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac82-14cc-739f-9029-49d193dfb40b",
+  "ticketId": "01a2a9f9-d88f-754b-8731-29338f09e2e8",
+  "body": "Extracted explicit source asset binding with canonical normalized rig mapping, root, controls, meshes/skeletons, bone links and local clip channels; lab-only discovery adapter for both views. Clone independent joints/root/controls, skin/skeleton links, body/face materials and remapped cloned clip channels. CharacterRig now samples target identity. Visual ragdoll accepts explicit skin map; independent lifecycle and host pose/clip API next RAG-11/12. Existing native visuals and host physics unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T09:22:15.884Z"
+}

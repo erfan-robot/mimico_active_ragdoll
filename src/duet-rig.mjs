@@ -1,4 +1,6 @@
-import {CharacterRig,CONTROL_NAMES,worldPosition,clamp} from "./rig.mjs";
+import {worldPosition,clamp} from "./rig.mjs";
+import {bindLabActor} from "./lab-actor-binding.mjs";
+import {cloneActorBinding} from "./actor-binding.mjs";
 import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE,setWorldRotation} from "./active-ragdoll.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody} from "./lab-player-body.mjs";
@@ -173,35 +175,6 @@ export function sparringFrame(progress){
   return {...SPARRING_GESTURES[beat],extension,gesture:u<.30?"approach":u<.48?"contact example":"recovery"};
 }
 
-// A second independent reference rig and two independently linked skins.
-// Geometry and textures are shared; skeletons, transforms, IK and bodies aren't.
-function cloneActor(B,scene,source,sourceMeshes,root){
-  const copyLocal=(original,node)=>{
-    node.position.copyFrom(original.position);node.scaling.copyFrom(original.scaling);
-    node.rotationQuaternion=original.rotationQuaternion?.clone()||B.Quaternion.FromEulerVector(original.rotation);
-    return node;
-  };
-  const copied=new Map();
-  const cloneNode=n=>{
-    if(copied.has(n))return copied.get(n);
-    const c=copyLocal(n,new B.TransformNode("B_"+n.name,scene));copied.set(n,c);
-    if(n.parent)c.parent=cloneNode(n.parent);
-    return c;
-  };
-  const nodes=new Map([...source.nodes].map(([key,node])=>[key,cloneNode(node)]));
-  const controls=new Map(CONTROL_NAMES.map(k=>[k,new B.TransformNode("B_CTRL_"+k,scene)]));
-  const meshes=sourceMeshes.map(original=>{
-    const mesh=original.clone("B_"+original.name,cloneNode(original.parent),true);
-    mesh.skeleton=original.skeleton.clone("B_"+original.skeleton.name,"B_"+original.skeleton.id);
-    for(const bone of mesh.skeleton.bones)bone.linkTransformNode(nodes.get(bone.name.replace(/^mixamorig/,"")));
-    if(original.name==="body"){mesh.material=original.material.clone("Partner orange");mesh.material.albedoColor=B.Color3.FromHexString("#FFAD68");}
-    mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;
-    return mesh;
-  });
-  const rig=new CharacterRig(B,scene,{nodes,controls,clips:new Map()});
-  return {rig,meshes,root:cloneNode(root)};
-}
-
 export const AUTHORED_DURATION=5.4;
 export function authoredFrame(progress){
   const time=clamp(progress,0,1)*AUTHORED_DURATION,beat=Math.floor(time/2.2);
@@ -214,23 +187,21 @@ export function authoredFrame(progress){
 }
 
 export function createDuet(B,scene,{combatData=null}={}){
-  const rig=new CharacterRig(B,scene);
-  const meshes=["body","face"].map(name=>scene.getMeshByName(name));
-  const root=scene.getMeshByName("__root__");
-  for(const mesh of meshes){
-    mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;
-    for(const bone of mesh.skeleton.bones)bone.linkTransformNode(rig.nodes.get(bone.name.replace(/^mixamorig/,"")));
-  }
+  const first=bindLabActor(B,scene,"A"),{rig}=first;
   rig.resetOffsets();rig.evaluate("Bind pose",0);
-  for(const mesh of rig.controls.values())mesh.setEnabled(false);
-  const actors=[{rig,meshes,root},cloneActor(B,scene,rig,meshes,root)];
+  for(const control of rig.controls.values())control.setEnabled(false);
+  const second=cloneActorBinding(B,scene,first,"B");
+  // Lab-only presentation: preserve the blue/orange pair and non-pickable skins.
+  second.meshes[0].material.albedoColor=B.Color3.FromHexString("#FFAD68");
+  const actors=[first,second];
+  for(const actor of actors)for(const mesh of actor.meshes){mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;}
   // Calibrate clone in original bind frame before moving roots.
   const authored=authorVisualRig(B,scene,actors[1].rig,{prefix:"B_"});
   for(const [index,actor] of actors.entries()){
     actor.name=index?"B":"A";actor.hand=index?"RightHand":"LeftHand";
     actor.ragdoll=new ExpressiveDuetRagdoll(B,scene,actor.rig,{
       ...(index?{...authored,ownFloor:false}:{}),
-      skeletons:actor.meshes.map(m=>m.skeleton),
+      skeletons:actor.skeletons,boneKeys:actor.boneKeys,
       visualLayer:index?LAYERS.VISUAL_PARTNER:LAYERS.VISUAL,
       peerLayer:index?LAYERS.VISUAL:LAYERS.VISUAL_PARTNER
     });

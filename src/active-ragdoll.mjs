@@ -170,7 +170,7 @@ export function authorVisualRig(B,scene,rig,{prefix=""}={}){
 }
 
 export class ActiveVisualRagdoll {
-  constructor(B,scene,rig,{visualNodes,physicsNodes,floorNode,skeletons=scene.skeletons,ownFloor=true,visualLayer=LAYERS.VISUAL,peerLayer=0}={}){
+  constructor(B,scene,rig,{visualNodes,physicsNodes,floorNode,skeletons=scene.skeletons,boneKeys=null,ownFloor=true,visualLayer=LAYERS.VISUAL,peerLayer=0}={}){
     this.B=B;this.scene=scene;this.rig=rig;
     this.visual=new Map();this.proxies=new Map();this.entries=topological(rig);
     const neck=rig.nodes.get("Neck");
@@ -196,7 +196,7 @@ export class ActiveVisualRagdoll {
     }
     this.skinLinks=[];
     for(const s of skeletons)for(const bone of s.bones){
-      const key=bone.name.replace(/^mixamorig/,"");
+      const key=boneKeys?boneKeys.get(bone):bone.name.replace(/^mixamorig/,"");
       if(this.visual.has(key))this.skinLinks.push({bone,key,original:rig.nodes.get(key)});
     }
   }
