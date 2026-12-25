@@ -1,6 +1,28 @@
 name: Publish public Ragdoll demo
 
 on:
+  push:
+    branches:
+      - main
+    # Avoid rebuilding for Plantool claims, comments, README or evidence-only
+    # commits; every push that changes the actual lab/build is published.
+    paths:
+      - 'index.html'
+      - 'duet.html'
+      - 'style.css'
+      - 'duet.css'
+      - 'src/**'
+      - 'assets/**'
+      - 'deno.json'
+      - 'deno.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/build-web.ts'
+      - 'tools/lab-files.mjs'
+      - 'tools/ensure-dependencies.ts'
+      - 'tools/ensure-scene.ts'
+      - 'tools/restore-scene.ts'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
     inputs:
       publish:
@@ -19,14 +41,14 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && inputs.publish
+    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
       pages: read
     steps:
-      - name: Checkout private source
+      - name: Checkout source
         uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -36,6 +58,8 @@ jobs:
           deno-version: v2.9.10
       - name: Configure Pages (must already be enabled)
         uses: actions/configure-pages@v5
+      - name: Verify lab tests
+        run: deno task test
       - name: Build static export
         run: deno task build:web
       - name: Upload only static runtime files
@@ -44,7 +68,7 @@ jobs:
           path: dist/web
   deploy:
     needs: build
-    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && inputs.publish
+    if: github.repository == 'erfan-robot/mimico_active_ragdoll' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:

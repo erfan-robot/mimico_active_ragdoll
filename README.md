@@ -786,3 +786,15 @@ die Anzeige ist keine exakte Mesh-Kollision.
 
 Die öffentliche [Demo](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
 wird durch den bestehenden manuellen Pages-Workflow aktualisiert.
+
+### RAG-59 — Automatische Pages-Updates
+
+Der Owner hat die automatische Veröffentlichung freigegeben.
+Bei jedem Push auf `main`, der Laufzeitdateien der Demo, Assets,
+Deno-Abhängigkeiten oder den Web-Build/Workflow ändert, laufen zunächst
+die Deno-Tests und danach der statische Build samt Pages-Deployment.
+Schlägt ein Test oder Build fehl, bleibt die bisherige veröffentlichte
+Version aktiv. Reine Plantool- und Dokumentations-Commits starten keinen
+neuen CI-Lauf. Der manuelle `publish`-Workflow bleibt verfügbar.
+Die Live-URL ändert sich nicht; es wird weiterhin ausschließlich
+`dist/web` als Pages-Artefakt hochgeladen.

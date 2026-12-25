@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aad9-bd47-7fa4-b2f2-fea6b5a07543",
+  "ticketId": "01a2aad9-2331-77ce-8820-6838d05f5af5",
+  "body": "Owner explicitly chose auto deployment after demo changes. Added main push trigger for runtime/assets/build/workflow; plan/doc-only excluded, preserved manual publish flag, source guard, least privileges and dist/web only. Deno full tests gate deployment. YAML path cases/guards verified; actual push-run verification pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:38:46.215Z"
+}
