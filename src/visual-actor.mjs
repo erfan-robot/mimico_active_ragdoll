@@ -2,7 +2,8 @@
 // bodies, shared floor and fixed tick orchestration belong to the host.
 import {validateActorBinding} from "./actor-binding.mjs";
 import {createHostPoseSource} from "./actor-pose.mjs";
-import {ActiveVisualRagdoll,authorVisualRig,SEGMENTS,LAYERS} from "./active-ragdoll.mjs";
+import {authorVisualRig,SEGMENTS,LAYERS} from "./active-ragdoll.mjs";
+import {ExpressiveVisualRagdoll,createActorHitController} from "./actor-reactions.mjs";
 export const ACTOR_FIXED_DT=1/60;
 const claimed=new WeakSet(); // prevent cross-linking the same live host asset
 const reserved=LAYERS.GAMEPLAY|LAYERS.GAMEPLAY_WORLD|LAYERS.VISUAL_WORLD;
@@ -71,12 +72,13 @@ export function createVisualActor(B,environment,binding){
     if(nodes.some(x=>claimed.has(x)))throw Error("Actor cosmetic nodes already in use");
     reservedNodes=[...source,...nodes];
     for(const n of reservedNodes)claimed.add(n);
-    rag=new ActiveVisualRagdoll(B,scene,binding.rig,{
+    rag=new ExpressiveVisualRagdoll(B,scene,binding.rig,{
       visualNodes:maps.visualNodes,physicsNodes:maps.physicsNodes,
       ownFloor:false,skeletons:binding.skeletons,boneKeys:binding.boneKeys,
       visualLayer:visualMembership,peerLayer:peerMask
     });
   }catch(error){releaseOwned();for(const n of reservedNodes)claimed.delete(n);throw error;}
+  const hit=createActorHitController(binding.id,rag,target.receiveClip);
   let disposed=false,pending=false,completedSteps=0;
   const alive=()=>{if(disposed)throw Error("Actor disposed");};
   const enabled=()=>{alive();if(!rag.enabled)throw Error("Actor not enabled");};
@@ -95,17 +97,36 @@ export function createVisualActor(B,environment,binding){
     },
     reset(){
       alive();if(pending)throw Error("Cannot reset during an unfinished fixed step");
-      if(rag.enabled)rag.reset();return api;
+      hit.reset();if(rag.enabled)rag.reset();return api;
     },
     setHostCatalog(catalog){betweenTicks();target.setCatalog(catalog);return api;},
     applyHostPose(pose){betweenTicks();target.applyPose(pose);return api;},
     sampleHostClip(id,seconds,options){betweenTicks();target.sampleClip(id,seconds,options);return api;},
     hostClipIds(){alive();return target.clipIds();},
+    onHit(cue){
+      alive();if(pending)return Object.freeze({ok:false,reason:"step-in-progress"});
+      return hit.submit(cue);
+    },
+    setVisualHitOptions(options){betweenTicks();return hit.setOptions(options);},
+    getVisualHitOptions(){alive();return hit.getOptions();},
+    visualHitStatus(){return hit.status();},
+    // Host may supply a bounded cosmetic pair-clearance command; it never
+    // moves a host root or decides gameplay collision/hit results.
+    setHeadClearance(amount,directionWorld){
+      betweenTicks();
+      if(!Number.isFinite(amount)||amount<0||amount>1||
+        !Array.isArray(directionWorld)||directionWorld.length!==3||!Array.from(directionWorld).every(Number.isFinite))
+        throw Error("Invalid cosmetic head clearance");
+      const away=B.Vector3.FromArray(directionWorld);away.y=0;
+      if(amount>0&&away.lengthSquared()<1e-8)throw Error("Invalid cosmetic clearance direction");
+      if(amount===0)rag.clearHeadClearance();else rag.setHeadClearance(amount,away.normalize());
+      rag.syncHead();return api;
+    },
     beforeStep(dt=ACTOR_FIXED_DT){
       enabled();
       if(!Number.isFinite(dt)||Math.abs(dt-ACTOR_FIXED_DT)>1e-9)throw Error("Actor requires fixed 1/60 s step");
       if(pending)throw Error("Actor beforeStep called twice without afterStep");
-      rag.beforeStep(dt);pending=true;
+      hit.consume();rag.beforeStep(dt);pending=true;
     },
     afterStep(){
       enabled();if(!pending)throw Error("Actor afterStep requires beforeStep");
@@ -114,7 +135,7 @@ export function createVisualActor(B,environment,binding){
     disable(){
       if(disposed)return api;
       if(rag.enabled)rag.disable();
-      pending=false;return api;
+      hit.reset();pending=false;return api;
     },
     dispose(){
       if(disposed)return;
@@ -126,7 +147,7 @@ export function createVisualActor(B,environment,binding){
       return Object.freeze({id:binding.id,enabled:rag.enabled,disposed,pendingStep:pending,
         completedSteps,bodies:rag.stats.bodies,constraints:rag.stats.constraints,
         visualNodes:disposed&&ownsNodes?0:maps.visualNodes.size,proxyNodes:disposed&&ownsNodes?0:maps.physicsNodes.size,
-        ownsVisualNodes:ownsNodes,stepMs:rag.stats.stepMs,error:rag.stats.error,source:target.diagnostics()});
+        ownsVisualNodes:ownsNodes,stepMs:rag.stats.stepMs,error:rag.stats.error,source:target.diagnostics(),reaction:hit.status()});
     }
   });
   return api;

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2acb6-9eb8-7664-999d-7c38f13cb300",
+  "ticketId": "01a2a9f9-d79c-7d38-a8d1-1c4fdd9b2693",
+  "body": "M1 reusable actor foundation complete; all seven child tickets RAG9/10/11/12/46/49/50 done. Explicit binding, host fixed-step lifecycle, independent target input, shared visual OnHit and full supplied animation catalog now available without Lab UI. The wider three-channel host hitbox design RAG75–79 and final visual RAG26 remain open.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T10:19:39.064Z"
+}

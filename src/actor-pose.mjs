@@ -104,6 +104,7 @@ export function createHostPoseSource(B,binding,initialCatalog=null){
     setCatalog(catalog){const next=copyCatalog(catalog,names);library=next;},
     applyPose,sampleClip,
     diagnostics:()=>last,
+    receiveClip:()=>library?.clips.receive??null,
     clipIds(){return Object.freeze({native:Object.freeze(["Bind pose",...binding.clips.keys()]),combat:Object.freeze(library?Object.keys(library.clips):[]),aliases:Object.freeze(library?Object.keys(library.aliases):[])});}
   });
 }

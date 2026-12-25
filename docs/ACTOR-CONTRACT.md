@@ -314,3 +314,55 @@ mid-run reset. Havok source pose/root writeback is checked at every tick;
 this demonstrates deterministic host inputs, not deterministic native
 physics. RAG-61 will expose independent clip selection in the lab;
 the existing public default interaction preview is unchanged.
+
+## RAG-46 — shared reusable cosmetic OnHit response
+
+The lab's previously localized native visual effects are now in
+`src/actor-reactions.mjs`: `ExpressiveVisualRagdoll` is the same
+native component used by both the legacy Duet consuming host and the
+standalone `createVisualActor` lifecycle. The shared per-actor
+`createActorHitController` owns the existing validated single-pending
+cue/router, fixed-step consumption after reset, coalescing, options and
+read-only status. The native response uses the unchanged authored
+Receive clip, regional additive animation, bounded proxy impulse,
+temporary slack/recovery and bounded torso/head visual behavior.
+The lab continues to own pair contact diagnostics, the optional
+two-actor clearance measurement and its preview transport; these do
+not become a gameplay response or host-root writes.
+
+The standalone host can now call:
+
+```js
+actor.setHostCatalog(catalog); // optional Receive target animation
+actor.setVisualHitOptions({animation:true, impulse:true, slack:true});
+const accepted = actor.onHit({
+  id: 1, region: "torso", directionWorld: [1, 0, 0], intensity: 0.8
+});
+// Independent host step as before. Cue is consumed only once the
+// native reset step has finished, before the next visual physics step.
+const state = actor.visualHitStatus(); // immutable queued/reaction/recovery state
+```
+
+Cue ID uniqueness is per actor per enable/reset session, including
+coalescing of newer cues during an active response; no native impulse
+backlog. A disabled actor rejects cues. An unfinished before/after step
+rejects submission, and operations after dispose are rejected.
+Reset/disable/dispose clear pending/admitted IDs, visual reactions and
+clearance. Options remain actor-specific. With no supplied catalog the
+actor can still use the bounded impulse/slack response; the optional
+Receive visual animation requires a validated catalog. A host may
+supply an explicit bounded cosmetic clearance envelope through
+`setHeadClearance(amount, directionWorld)` (0..1, horizontal direction);
+the host owns any two-actor clearance measurement. This does not move
+the source, root, PlayerBody or target pose.
+
+The standalone native test verifies both actors' independent options,
+duplicate/invalid/pending-step rejection, coalesced cues, recovery and
+reset/re-enable/disposal while the host moves roots and samples different
+source clips. Legacy OnHit, sparring, contact, head-clearance and
+interaction tests use the shared modules without changing their expected
+metrics. The three-channel collider design in
+[COLLIDER-LAYERS.md](COLLIDER-LAYERS.md) now has its reusable OnHit
+destination; RAG-76–79 add the separate scripted host movement/hit-query
+bridge and independent debug visibility, never game hit decisions in the
+visual actor.

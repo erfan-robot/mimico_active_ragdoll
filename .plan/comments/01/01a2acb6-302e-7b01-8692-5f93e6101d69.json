@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2acb6-302e-7b01-8692-5f93e6101d69",
+  "ticketId": "01a2aa21-1163-75c2-83c9-f14d5f49a2c7",
+  "body": "Extracted ExpressiveVisualRagdoll and per-actor hit controller into actor-reactions.mjs. Legacy Duet and reusable createVisualActor now share identical cue validation, pending/coalescing, Receive regional animation, bounded proxy impulse, slack/recovery and optional cosmetic clearance. Local host owns pair contact diagnostics/timing and retains existing orchestration. Standalone exposes explicit onHit, options/status, bounded clearance; no authoritative hit detection or root/gameplay mutation. Next three-layer host query work RAG76–79.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T10:19:10.766Z"
+}

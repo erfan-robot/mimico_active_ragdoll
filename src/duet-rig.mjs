@@ -1,163 +1,12 @@
 import {worldPosition,clamp} from "./rig.mjs";
 import {bindLabActor} from "./lab-actor-binding.mjs";
 import {cloneActorBinding} from "./actor-binding.mjs";
-import {ActiveVisualRagdoll,authorVisualRig,LAYERS,NEUTRAL_PROFILE,setWorldRotation} from "./active-ragdoll.mjs";
+import {authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
+import {ExpressiveVisualRagdoll,createActorHitController} from "./actor-reactions.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody} from "./lab-player-body.mjs";
-import {createVisualHitRouter} from "./visual-hit-cue.mjs";
-import {createVisualImpulseGate} from "./visual-hit-impulse.mjs";
-import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
 import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
 import {INTERACTION_PREVIEW,selectInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
-
-// Lab-only preview: real visual-layer contacts drive a bounded secondary
-// torso target on the cosmetic Havok servo. No reference pose, root transform,
-// collision mask or gameplay state is changed. The reusable actor can adopt
-// this behavior after the preview has been reviewed.
-class ExpressiveDuetRagdoll extends ActiveVisualRagdoll {
-  constructor(...args){
-    super(...args);
-    this.torsoResponse=.85;
-    this.torsoContact=0;
-    this.torsoAway=this.B.Vector3.Zero();
-    this.clearanceAmount=0;
-    this.clearanceAway=this.B.Vector3.Zero();
-    this.visualImpulseGate=createVisualImpulseGate();
-    this.hitReaction=null;this.lastReaction=null;
-  }
-  clearHeadClearance(){this.clearanceAmount=0;this.clearanceAway.setAll(0);}
-  setHeadClearance(amount,away){this.clearanceAmount=amount;this.clearanceAway.copyFrom(away);}
-  clearanceRotation(degrees){
-    if(this.clearanceAmount<=0||this.clearanceAway.lengthSquared()<1e-8)return this.B.Quaternion.Identity();
-    const axis=this.B.Vector3.Cross(this.B.Axis.Y,this.clearanceAway).normalize();
-    return this.B.Quaternion.RotationAxis(axis,degrees*Math.PI/180*this.clearanceAmount);
-  }
-  applyVisualHeadClearance(){
-    if(!this.enabled||this.clearanceAmount<=0)return;
-    const B=this.B,ref=this.rig.nodes.get("Head"),target=this.visual.get("Head");
-    const p=B.Vector3.Zero(),q=B.Quaternion.Identity(),scale=B.Vector3.One();
-    ref.computeWorldMatrix(true).decompose(scale,q,p);
-    const goal=this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxHeadDegrees).multiply(q.normalize()).normalize();
-    setWorldRotation(B,target,{p,q,scale},goal);target.computeWorldMatrix(true);
-    // Only the visual head rotates; the neck stays connected/pinned and all
-    // joint translations/scales remain the original authored data.
-    for(const [key] of this.headEntries)this.visual.get(key).computeWorldMatrix(true);
-  }
-  afterStep(){super.afterStep();this.applyVisualHeadClearance();}
-  syncHead(){super.syncHead();this.applyVisualHeadClearance();}
-  clearTorsoContact(){
-    this.torsoContact=0;
-    this.torsoAway.setAll(0);
-  }
-  touchTorso(key,away,impulse){
-    if(!this.peerContact||!this.enabled||!(key==="Spine2"||key==="Hips")||!Number.isFinite(impulse)||impulse<=0)return;
-    const horizontal=new this.B.Vector3(away.x,0,away.z);
-    if(!horizontal.asArray().every(Number.isFinite)||horizontal.lengthSquared()<1e-8)return;
-    // Stylized animation envelope, not game damage or a real-world force model.
-    // Max rather than sum: repeated callbacks cannot accumulate an unbounded effect.
-    this.torsoContact=Math.max(this.torsoContact,clamp(.24+impulse*4,0,1));
-    this.torsoAway.copyFrom(horizontal.normalize());
-  }
-  torsoAmount(){return this.torsoContact*clamp(this.torsoResponse,0,1);}
-  beginVisualHit(cue,receiveClip,options){
-    // One short active visual window. Additional accepted cues while it is
-    // running are consumed/coalesced, not stacked as impulses or timers.
-    if(this.hitReaction){
-      this.hitReaction.coalescedCount++;
-      this.hitReaction.lastCoalescedId=cue.id;
-      return;
-    }
-    if(!this.enabled||cue.intensity<=0)return;
-    const r={cue,receiveClip,options:{...options},elapsed:0,duration:HIT_REACTION_DURATION,coalescedCount:0,lastCoalescedId:null,impulseApplied:false};
-    if(r.options.impulse)r.impulseApplied=this.applyVisualHitImpulse(cue).applied;
-    this.hitReaction=r;this.lastReaction=null;
-  }
-  clearVisualReaction(){this.hitReaction=null;this.lastReaction=null;}
-  reactionStatus(){
-    const r=this.hitReaction||this.lastReaction;
-    const active=this.hitReaction!==null,progress=active?Math.min(1,r.elapsed/r.duration):r?1:0;
-    return Object.freeze({visualReactionActive:active,reactionPhase:active?(progress<.5?"reaction":"recovery"):"idle",
-      progress,cueId:r?.cue.id??null,region:r?.cue.region??null,
-      envelope:active?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0,
-      animationSource:r?.options.animation&&r.receiveClip?"Receive":null,impulseApplied:r?.impulseApplied??false,coalescedCount:r?.coalescedCount??0,options:r?Object.freeze({...r.options}):null});
-  }
-  reactionSlack(){
-    const r=this.hitReaction;
-    return r?.options.slack?reactionEnvelope(r.elapsed,r.duration)*r.cue.intensity:0;
-  }
-  reactionAffectsEndpoint(key){
-    const region=this.hitReaction?.cue.region;
-    return region==="torso"||region==="head"?key.endsWith("Hand"):
-      region==="leftArm"?key==="LeftHand":region==="rightArm"?key==="RightHand":
-      region==="leftLeg"?key==="LeftFoot":region==="rightLeg"?key==="RightFoot":false;
-  }
-  endpointWeight(key){
-    const baseline=super.endpointWeight(key);
-    return this.reactionAffectsEndpoint(key)?baseline*(1-.65*this.reactionSlack()):baseline;
-  }
-  endpointSlack(key){
-    const baseline=super.endpointSlack(key);
-    return this.reactionAffectsEndpoint(key)?Math.min(.10,baseline+.045*this.reactionSlack()):baseline;
-  }
-  beforeStep(dt=1/60){
-    if(this.hitReaction){
-      const r=this.hitReaction;r.elapsed+=dt;
-      if(r.elapsed>=r.duration){r.elapsed=r.duration;this.lastReaction=r;this.hitReaction=null;}
-    }
-    this.torsoContact*=Math.exp(-dt/.34);
-    if(this.torsoContact<1e-4)this.clearTorsoContact();
-    super.beforeStep(dt);
-  }
-  goalPoses(){
-    const goals=super.goalPoses(),torso=goals.get("Spine2"),baseTorso=torso?.q.clone(),amount=this.torsoAmount();
-    if(torso&&amount>0){
-      const axis=this.B.Vector3.Cross(this.B.Axis.Y,this.torsoAway);
-      if(axis.lengthSquared()>1e-8){
-        // A maximum 25 degree offset to the existing cosmetic servo target.
-        // Havok constraints and the normal damping/recovery still govern motion.
-        const lean=this.B.Quaternion.RotationAxis(axis.normalize(),amount*25*Math.PI/180);
-        goals.set("Spine2",{...torso,q:lean.multiply(torso.q).normalize()});
-      }
-    }
-    const r=this.hitReaction;
-    let output=goals;
-    if(r?.options.animation&&r.receiveClip){
-      const deltas=sampleRegionReaction(this.B,r.receiveClip,this.rig.names,r.cue,r.elapsed,r.duration);
-      output=composeVisualReactionGoals(output,deltas);
-    }
-    // Relax the selected existing native proxy's target only for the envelope.
-    // The persistent servo/profile and source pose are not changed.
-    const slack=this.reactionSlack();
-    if(r&&slack>0){
-      const selected=output.get(r.cue.proxy),item=this.items.find(x=>x.key===r.cue.proxy);
-      if(selected&&item?.link){
-        output.set(r.cue.proxy,{...selected,q:this.B.Quaternion.Slerp(selected.q,item.node.rotationQuaternion,slack*.42).normalize()});
-      }
-    }
-    if(this.clearanceAmount>0){
-      const t=output.get("Spine2"),h=output.get("Head");
-      if(t&&baseTorso){
-        let q=this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxTorsoDegrees).multiply(t.q).normalize();
-        // Keep the combined authored/contact/OnHit clearance target bounded
-        // relative to the original servo target, even while effects overlap.
-        const angle=2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(baseTorso,q)),0,1))*180/Math.PI;
-        if(angle>45)q=this.B.Quaternion.Slerp(baseTorso,q,45/angle).normalize();
-        output.set("Spine2",{...t,q});
-      }
-      if(h)output.set("Head",{...h,q:this.clearanceRotation(HEAD_CLEARANCE_PROFILE.maxHeadDegrees).multiply(h.q).normalize()});
-    }
-    return output;
-  }
-  torsoAngle(){
-    const q=n=>{const r=this.B.Quaternion.Identity();n.computeWorldMatrix(true).decompose(undefined,r,undefined);return r.normalize();};
-    const ref=q(this.rig.nodes.get("Spine2")),visual=q(this.visual.get("Spine2"));
-    return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
-  }
-  applyVisualHitImpulse(cue){return this.visualImpulseGate.apply(this,cue);}
-  reset(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
-  setPeerContact(on){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
-  disable(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
-}
 
 // A repeatable actor-animation showcase. The host supplies a normalized
 // timeline; these are stylized IK target gestures, not game actions or rules.
@@ -194,20 +43,22 @@ export function createDuet(B,scene,{combatData=null}={}){
   // Lab-only presentation: preserve the blue/orange pair and non-pickable skins.
   second.meshes[0].material.albedoColor=B.Color3.FromHexString("#FFAD68");
   const actors=[first,second];
+  let combatClips=null,interactionFixture=INTERACTION_PREVIEW;
   for(const actor of actors)for(const mesh of actor.meshes){mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;}
   // Calibrate clone in original bind frame before moving roots.
   const authored=authorVisualRig(B,scene,actors[1].rig,{prefix:"B_"});
   for(const [index,actor] of actors.entries()){
     actor.name=index?"B":"A";actor.hand=index?"RightHand":"LeftHand";
-    actor.ragdoll=new ExpressiveDuetRagdoll(B,scene,actor.rig,{
+    actor.ragdoll=new ExpressiveVisualRagdoll(B,scene,actor.rig,{
       ...(index?{...authored,ownFloor:false}:{}),
       skeletons:actor.skeletons,boneKeys:actor.boneKeys,
       visualLayer:index?LAYERS.VISUAL_PARTNER:LAYERS.VISUAL,
       peerLayer:index?LAYERS.VISUAL:LAYERS.VISUAL_PARTNER
     });
     actor.ragdoll.contactCompliance=.85;
+    actor.hit=createActorHitController(actor.name,actor.ragdoll,()=>combatClips?.receive||null);
   }
-  const visualHitRouter=createVisualHitRouter(actors.map(a=>a.name));
+  const actorById=id=>actors.find(a=>a.name===id);
   let playerBodies=[];
   const hostMode=preset=>preset==="playerbody"||preset==="authored"||preset==="onhit"||preset==="interaction";
   function ensurePlayerBodies(){
@@ -222,7 +73,6 @@ export function createDuet(B,scene,{combatData=null}={}){
     playerBodies[index].setTransform(position,rotation);
     playerBodies[index].follow(actors[index].root);
   }
-  let combatClips=null,interactionFixture=INTERACTION_PREVIEW;
   function setCombatClips(data){
     const clips=validateCombatClips(data,rig.names),fixture=selectInteractionPreview(clips);
     combatClips=clips;interactionFixture=fixture;
@@ -378,19 +228,14 @@ export function createDuet(B,scene,{combatData=null}={}){
       signedSeparation:visual.projection,estimatedDeficit:visual.deficit,nativeOverlap:visual.nativeOverlap,sourceDeficit:source.deficit,
       maxAddedHeadDegrees:clearanceAmount*HEAD_CLEARANCE_PROFILE.maxHeadDegrees});
   }
-  const visualHitOptions={animation:true,impulse:true,slack:true};
   function setVisualHitOptions(options={}){
-    for(const k of Object.keys(visualHitOptions))if(typeof options[k]==="boolean")visualHitOptions[k]=options[k];
-    return {...visualHitOptions};
+    for(const a of actors)a.hit.setOptions(options);
+    return getVisualHitOptions();
   }
-  function getVisualHitOptions(){return {...visualHitOptions};}
-
-  // Host-provided visual cues are separate from physical peer callbacks.
-  // This ticket routes only; animation/impulse/recovery will consume the cue
-  // at a later fixed-step stage, never inside a Havok collision callback.
+  function getVisualHitOptions(){return actors[0].hit.getOptions();}
   function onHit(actorId,cue){
     if(!enabled||!hostMode(state.preset))return Object.freeze({ok:false,reason:"host-mode-inactive"});
-    return visualHitRouter.submit(actorId,cue);
+    return actorById(actorId)?.hit.submit(cue)??Object.freeze({ok:false,reason:"unknown-actor"});
   }
   function sourceProfile(actorId){
     const index=actors.findIndex(a=>a.name===actorId);
@@ -412,18 +257,15 @@ export function createDuet(B,scene,{combatData=null}={}){
     const output=[];
     for(const cue of interactionCuesAtTick(tick,interactionFixture)){
       if(emittedInteractionCues.has(cue.id))continue;
-      const id=(visualHitRouter.status(cue.actor).lastAcceptedId??-1)+1;
+      const id=(actorById(cue.actor).hit.status().lastAcceptedId??-1)+1;
       const accepted=onHit(cue.actor,{id,region:cue.region,intensity:cue.intensity,directionWorld:cue.directionWorld});
       if(accepted.ok){emittedInteractionCues.add(cue.id);output.push({markerId:cue.id,actorId:cue.actor,cueId:id});}
     }
     return output;
   }
   function interactionStatus(){return {frame:state.interaction,cuesEmitted:emittedInteractionCues.size,cueCount:interactionFixture.cues.length,durationTicks:interactionFixture.durationTicks,title:interactionFixture.title,markers:interactionFixture.cues.map(c=>c.tick),expanded:interactionFixture!==INTERACTION_PREVIEW};}
-  function takeVisualHit(actorId){return visualHitRouter.take(actorId);}
-  function visualHitStatus(actorId){
-    const routed=visualHitRouter.status(actorId),actor=actors.find(a=>a.name===actorId);
-    return routed&&actor?Object.freeze({...routed,...actor.ragdoll.reactionStatus()}):null;
-  }
+  function takeVisualHit(actorId){return actorById(actorId)?.hit.take()??null;}
+  function visualHitStatus(actorId){return actorById(actorId)?.hit.status()??null;}
 
   function enable({observers:automatic=true}={}){
     if(enabled)return;
@@ -457,13 +299,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(hostMode(state.preset)){
       for(const body of playerBodies)body.holdTarget();
       followPlayerBodies();
-      for(const actor of actors){
-        // Wait until the native reset/teleport step has completed. Accepted
-        // cues remain pending instead of injecting into bodies mid-reset.
-        if(actor.ragdoll.needsReset)continue;
-        const cue=visualHitRouter.take(actor.name);
-        if(cue)actor.ragdoll.beginVisualHit(cue,combatClips?.receive||null,visualHitOptions);
-      }
+      for(const actor of actors)actor.hit.consume();
     }
     updateClearance();
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
@@ -477,7 +313,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     for(const a of actors)a.ragdoll.setPeerContact(on);
   }
   function reset(){
-    clearClearance();visualHitRouter.reset();emittedInteractionCues.clear();
+    clearClearance();for(const a of actors)a.hit.reset();emittedInteractionCues.clear();
     pose(0,state.height,state.offset);clearContactStats();
     for(const a of actors)a.ragdoll.reset();
   }
@@ -494,7 +330,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     }
   }
   function dispose(){
-    clearClearance();visualHitRouter.reset();emittedInteractionCues.clear();
+    clearClearance();for(const a of actors)a.hit.reset();emittedInteractionCues.clear();
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }

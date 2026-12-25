@@ -5,7 +5,7 @@
   "title": "Cleanup and consolidate accepted OnHit preview into reusable actor",
   "kind": "task",
   "description": "After the owner accepts the OnHit preview and M1 actor/host lifecycle/pose extraction is complete, consolidate lab-local cue handling, regional animation profiles, impulse and recovery into the reusable visual actor contract. Keep the demo a consuming host, preserve the verified response and tests. Defer broad cleanup until this point.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [
     "cleanup-later"
@@ -16,19 +16,19 @@
   "acceptance": [
     {
       "text": "Remove prototype-only duplication and retain documented host/actor ownership",
-      "met": false
+      "met": true
     },
     {
       "text": "Reuse same cue validation/animation/impulse/recovery in the lab through the extracted actor",
-      "met": false
+      "met": true
     },
     {
       "text": "Original OnHit, sparring and contact tests pass unchanged",
-      "met": false
+      "met": true
     },
     {
       "text": "no game code introduced",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -39,10 +39,21 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T22:17:03.587Z",
-  "updatedAt": "2026-12-25T10:15:11.308Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T10:15:11.159Z",
-    "expiresAt": "2026-12-25T11:15:11.159Z"
-  }
+  "updatedAt": "2026-12-25T10:19:10.718Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Extracted ExpressiveVisualRagdoll and per-actor hit controller into actor-reactions.mjs. Legacy Duet and reusable createVisualActor now share identical cue validation, pending/coalescing, Receive regional animation, bounded proxy impulse, slack/recovery and optional cosmetic clearance. Local host owns pair contact diagnostics/timing and retains existing orchestration. Standalone exposes explicit onHit, options/status, bounded clearance; no authoritative hit detection or root/gameplay mutation. Next three-layer host query work RAG76–79.",
+    "verifiedBy": "49 Deno tests pass including standalone two-actor explicit cues, independent options, duplicate/malformed/mid-step rejection, coalescing, recovery and reset/disable/re-enable/disposal with host roots/source poses unchanged. Legacy OnHit/stress, sparring/contact/clearance, RAG68 metrics exactly preserved (72 cosmetic contacts and nine cues per 26s loop). 46 allowlisted static files. No native solver profile change.",
+    "changedFiles": [
+      "src/actor-reactions.mjs",
+      "src/duet-rig.mjs",
+      "src/visual-actor.mjs",
+      "src/actor-pose.mjs",
+      "tools/lab-files.mjs",
+      "tests/reusable-onhit.test.mjs",
+      "docs/ACTOR-CONTRACT.md",
+      "ON-HIT-PREVIEW.md"
+    ]
+  },
+  "completedAt": "2026-12-25T10:19:10.718Z"
 }

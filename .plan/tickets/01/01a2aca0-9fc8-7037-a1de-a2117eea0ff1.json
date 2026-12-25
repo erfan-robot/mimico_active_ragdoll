@@ -5,7 +5,7 @@
   "title": "Three-channel collider architecture and host hitbox-to-ragdoll bridge",
   "kind": "feature",
   "description": "Owner clarification 25.12.2026 10:54: distinct PlayerBody movement collider (prevents bodies intersecting), segmented PlayerBody hitbox collider set (host-authoritative query-only, active for explicit animation/attack windows), and cosmetic Ragdoll hit/physics colliders. Host detects region/contact point and submits explicit bounded visual OnHit cue/impulse to actor. Each collider set has an independent debug visibility toggle, not simulation activation. Keep reusable actor game-agnostic: only a minimal scripted host adapter/test harness, no fighting-game rules, damage, scoring, AI or networking.",
-  "status": "in_planning",
+  "status": "todo",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -33,5 +33,5 @@
     "docs/ACTOR-CONTRACT.md"
   ],
   "createdAt": "2026-12-25T09:55:37.543Z",
-  "updatedAt": "2026-12-25T09:55:37.543Z"
+  "updatedAt": "2026-12-25T10:19:23.648Z"
 }

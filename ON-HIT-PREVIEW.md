@@ -61,3 +61,13 @@ windows and contact-to-visual cue bridge, plus independent show/hide
 controls for all three layers. The mock host demonstrates authoritative
 queries; the reusable visual actor still never decides game hits or
 writes gameplay movement. See [COLLIDER-LAYERS.md](docs/COLLIDER-LAYERS.md).
+
+## Reusable visual actor completion (RAG-46)
+
+The same proven cue router and visual effect class are now shared by the
+Duet host and standalone visual actor. The reusable `actor.onHit(cue)`
+accepts the existing region/direction/intensity schema; actor-specific
+options and immutable status, fixed-step consumption, reset and
+coalescing remain the same. See [ACTOR-CONTRACT.md](docs/ACTOR-CONTRACT.md).
+No automatic gameplay hit detection has been introduced; the explicit
+host query adapter is separate work in RAG-75–79.

@@ -5,7 +5,7 @@
   "title": "M1 — Reusable actor foundation",
   "kind": "feature",
   "description": "Separate actor lifecycle and pose input from the Character Lab UI and fixed duet setup. Keep existing rig and native Havok.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [
     "milestone",
@@ -17,18 +17,24 @@
   "acceptance": [
     {
       "text": "Actor contract documented and validated",
-      "met": false
+      "met": true
     },
     {
       "text": "Two independent instances with explicit binding, no model-specific globals",
-      "met": false
+      "met": true
     },
     {
       "text": "Host-driven target pose/root and explicit fixed-step lifecycle work without UI",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T21:34:12.892Z",
-  "updatedAt": "2026-12-24T21:34:12.892Z"
+  "updatedAt": "2026-12-25T10:19:39.003Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "M1 reusable actor foundation complete; all seven child tickets RAG9/10/11/12/46/49/50 done. Explicit binding, host fixed-step lifecycle, independent target input, shared visual OnHit and full supplied animation catalog now available without Lab UI. The wider three-channel host hitbox design RAG75–79 and final visual RAG26 remain open.",
+    "verifiedBy": "Contract docs and native tests: two independent renamed rigs with scene lookup disabled, no shared source/material writes; 3 repeated pair lifecycle cycles with 99 constraints disposed; two explicit 120-tick host pose traces, standalone OnHit; all 49 Deno tests green. Existing visual behavior preserved."
+  },
+  "completedAt": "2026-12-25T10:19:39.003Z"
 }
