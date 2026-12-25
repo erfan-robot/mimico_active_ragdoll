@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ab0f-97f4-72c1-b0e5-6b2b13a2ad2c",
+  "ticketId": "01a2ab0e-282d-72bf-bca5-b45c137e43cf",
+  "body": "Fight Lab simplified to scene selector, large clean canvas, timeline, playback/speed/reset; debug controls and measurements closed by default, expandable beside viewport on desktop and below on mobile. Solo Lab focuses on clip selection, playback and target/ragdoll view, with editor and measurements behind closed disclosure. All previous control IDs retained. No physics or gameplay changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T02:37:35.604Z"
+}

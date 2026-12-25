@@ -366,6 +366,8 @@ async function init(){
   $("clearReplay").onclick=()=>{frames=[];setMode("clip");updateTimeline();tell("Replay geleert.");};
   $("loadReplay").onclick=()=>$("replayFile").click();$("replayFile").onchange=async()=>{try{const file=$("replayFile").files[0];if(!file)return;if(file.size>300*1024*1024)throw new Error("Datei zu groß.");frames=validateReplay(JSON.parse(await file.text()),rig.names);setMode("replay");seek(frames[0].tick);tell("Replay importiert.");}catch(e){tell("Import abgelehnt: "+e.message);}finally{$("replayFile").value="";}};
   $("showTargets").onchange=()=>{for(const m of rig.controls.values())m.setEnabled($("showTargets").checked);refreshDragAvailability();};
+  $("showTargets").onchange();
+  $("soloEditor").addEventListener("toggle",()=>{if($("soloEditor").open&&mode==="clip"){ $("showTargets").checked=true;$("showTargets").onchange(); }});
   $("showBones").onchange=()=>{dirty=true;};
   $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=Math.PI/2;};$("side").onclick=()=>{camera.alpha=0;camera.beta=Math.PI/2;};$("orbit").onclick=()=>{camera.alpha=Math.PI*.39;camera.beta=1.32;};
   $("ragEnabled").onchange=()=>setSimulation($("ragEnabled").checked);

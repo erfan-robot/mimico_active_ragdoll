@@ -2,19 +2,28 @@
 <html lang="de">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scriptfighter | 2-Figuren-Lab</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./duet.css"></head>
 <body class="duet">
-<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>2-Figuren-Lab</span></div></div><div id="status" role="status" class="head-status">Lade Szene und Havok…</div><a class="button-link" href="./">Zum Character Lab</a></header>
+<header><div class="brand"><div class="mark">SF</div><div><strong>Scriptfighter</strong><span>Fight Lab</span></div></div><div id="status" role="status" class="head-status">Lade Szene und Havok…</div><a class="button-link" href="./">Solo Lab</a></header>
 <main>
 <section class="center">
-<div class="lab-mode-bar"><div class="lab-mode-top"><div><span class="lab-kicker">ACTOR TEST LAB</span><strong>Interaktion & Animation</strong></div><div class="lab-select"><label for="preset">Bewegungsbeispiel</label><select id="preset" disabled><optgroup label="Prozedurale Kontaktbeispiele"><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option></optgroup><optgroup label="Gelieferte Animationen"><option value="interaction" disabled>Interaktions-Replay · Rollenwechsel</option><option value="authored" disabled>Sparring · Gelieferte FBX-Animationen</option></optgroup><optgroup label="Host- und OnHit-Tests"><option value="playerbody">PlayerBody · Trennungstest</option><option value="onhit">OnHit · Actor-Test</option></optgroup></select></div></div>
-<div class="lab-quick-modes" role="group" aria-label="Testmodus">
-<button data-lab-mode="interaction" aria-pressed="false" disabled>Interaktions-Replay</button>
-<button data-lab-mode="authored" aria-pressed="false" disabled>Original-FBX · Sparring</button>
-<button data-lab-mode="onhit" aria-pressed="false" disabled>OnHit</button>
-<button data-lab-mode="playerbody" aria-pressed="false" disabled>PlayerBody</button>
-<button data-lab-mode="press" aria-pressed="false" disabled>Kontakt-Test</button>
-</div><small id="clipCatalogText" class="lab-clip-note">Original-FBX-Clips werden geladen…</small></div>
-<div class="viewbar"><div class="view-tabs" role="group" aria-label="Ansicht"><button data-view="target" aria-pressed="false" title="Originale IK-Zielpose ohne Ragdoll">Zielpose</button><button data-view="ragdoll" aria-pressed="true" class="active" title="Sichtbare Figur nach physikalischer Reaktion und IK">Ragdoll</button><button data-view="compare" aria-pressed="false" title="Zielpose, echte Collider und sichtbares Skelett übereinander">Vergleich</button><button data-view="colliders" aria-pressed="false" title="Rohe Havok-Körper ohne Skin und ohne visuelle IK">Havok-Collider</button></div><div class="view-actions"><button id="front">Front</button><button id="orbit">3D</button><button id="focusHands">Hände</button></div></div>
-<details class="actor-hud" id="actorHud">
+<div class="preview-toolbar"><div><h1>Fight Lab</h1><p>Active Ragdoll · Zwei Figuren</p></div><div class="lab-select"><label for="preset">Szene</label><select id="preset" disabled><optgroup label="Prozedurale Kontaktbeispiele"><option value="press">Hand an Hand</option><option value="sweep">Seitlicher Handkontakt</option><option value="torso">Hand an Oberkörper</option><option value="sparring">Sparring · Wechselnde Animation</option></optgroup><optgroup label="Gelieferte Animationen"><option value="interaction" disabled>Interaktions-Replay</option><option value="authored" disabled>Originalanimationen · Sparring</option></optgroup><optgroup label="Host- und OnHit-Tests"><option value="playerbody">PlayerBody · Trennungstest</option><option value="onhit">OnHit · Actor-Test</option></optgroup></select></div></div>
+<div class="viewport">
+  <canvas id="canvas" tabindex="0" aria-label="Zwei 3D-Figuren im Kontakttest"></canvas>
+  <div class="overlay top-left duet-tags"><span class="actor-a">A · Blau</span><span class="actor-b">B · Orange</span></div>
+
+  <div id="loading" class="loading">Lade gespeicherte Babylon-Szene…</div>
+  <div class="overlay duet-legend" id="legend" hidden><span><i class="ref-dot"></i> Gelb · Zielpose</span><span><i class="raw-dot"></i> Hellblau · Havok-Handgelenke</span><span><i class="skin-dot"></i> Mint · sichtbare IK-Pose</span></div>
+
+
+</div>
+<div class="timeline-strip"><label for="approach" class="row"><strong id="approachLabel">Annäherung</strong><output id="approachValue">0 %</output></label><input id="approach" type="range" min="0" max="1" step="any" value="0" disabled>
+<small id="sequenceInfo" hidden>Ruhephase</small>
+
+</div>
+<div class="duet-transport"><div class="playback-buttons"><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Animations- und Physikgeschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="reset" disabled>Zurücksetzen</button></div></div>
+</section>
+<details class="technical-panel" id="technicalPanel"><summary>Erweiterte Einstellungen &amp; Debug</summary><aside class="right">
+<div class="debug-intro"><div><strong id="demoTitle">Hand an Hand</strong><span id="demoDescription">Zwei Hände nähern sich — Referenz und echte Kollision vergleichen.</span></div><small id="clipCatalogText" class="lab-clip-note">Original-FBX-Clips werden geladen…</small><small id="interactionCueInfo" hidden>Vorbereitete visuelle Cues: –</small><div class="debug-contact"><strong id="contactState">Warte auf Havok</strong><span id="viewportContact">–</span></div><div class="debug-note" id="viewHelp">Rote Punkte + Linien: echte Havok-Kontakte / Kontaktnormalen</div><div class="debug-note" id="fps">– FPS</div><small>Ansicht und Kamera</small><div class="viewbar"><div class="view-tabs" role="group" aria-label="Ansicht"><button data-view="target" aria-pressed="false" title="Originale IK-Zielpose ohne Ragdoll">Zielpose</button><button data-view="ragdoll" aria-pressed="true" class="active" title="Sichtbare Figur nach physikalischer Reaktion und IK">Ragdoll</button><button data-view="compare" aria-pressed="false" title="Zielpose, echte Collider und sichtbares Skelett übereinander">Vergleich</button><button data-view="colliders" aria-pressed="false" title="Rohe Havok-Körper ohne Skin und ohne visuelle IK">Havok-Collider</button></div><div class="view-actions"><button id="front">Front</button><button id="orbit">3D</button><button id="focusHands">Hände</button></div></div>
+<div class="debug-controls"><button id="freeze" disabled>Physik anhalten</button><button id="step" disabled>+1 Tick</button></div></div><details class="actor-hud" id="actorHud">
   <summary>Live Actor-Status <span id="hudSummary">–</span> <span id="hudTransport">Warte auf Havok…</span></summary>
   <div class="hud-grid">
     <article><header><strong class="actor-a">A · Blau</strong><strong id="hudPhaseA" class="hud-phase">–</strong></header>
@@ -28,28 +37,12 @@
   </div>
   <div class="hud-muted" id="hudColliders">Collider-Overlays: –</div>
 </details>
-<div class="viewport">
-  <canvas id="canvas" tabindex="0" aria-label="Zwei 3D-Figuren im Kontakttest"></canvas>
-  <div class="overlay top-left duet-tags"><span class="actor-a">A · Blau</span><span class="actor-b">B · Orange</span></div>
-  <div class="overlay top-right contact-summary"><strong id="contactState">Warte auf Havok</strong><span id="viewportContact">–</span></div>
-  <div id="loading" class="loading">Lade gespeicherte Babylon-Szene…</div>
-  <div class="overlay duet-legend" id="legend" hidden><span><i class="ref-dot"></i> Gelb · Zielpose</span><span><i class="raw-dot"></i> Hellblau · Havok-Handgelenke</span><span><i class="skin-dot"></i> Mint · sichtbare IK-Pose</span></div>
-  <div class="overlay bottom-left" id="viewHelp">Rote Punkte + Linien: echte Havok-Kontakte / Kontaktnormalen</div>
-  <div class="overlay bottom-right" id="fps">– FPS</div>
-</div>
-<div class="timeline-strip"><label for="approach" class="row"><strong id="approachLabel">Annäherung</strong><output id="approachValue">0 %</output></label><input id="approach" type="range" min="0" max="1" step="any" value="0" disabled>
-<small id="sequenceInfo" hidden>Ruhephase</small>
-<small id="interactionCueInfo" hidden>Vorbereitete visuelle Cues: –</small>
-</div>
-<div class="duet-transport"><div><strong id="demoTitle">Hand an Hand</strong><span id="demoDescription">Zwei Hände nähern sich — Referenz und echte Kollision vergleichen.</span></div><button id="play" class="primary" disabled>▶ Abspielen</button><select id="speed" aria-label="Animations- und Physikgeschwindigkeit" disabled><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select><button id="freeze" disabled>Physik anhalten</button><button id="step" disabled>+1 Tick</button><button id="reset" disabled>Reset</button></div>
-</section>
-<aside class="right">
-<div class="panel-title">Actor-Inspector <small>Optionen und Live-Diagnosen</small></div>
+
 <details class="inspector-group"><summary>Bewegung & Kontakt-Parameter</summary><div class="section">
 <label for="height" class="row">Handhöhe <output id="heightValue">113 cm</output></label><input id="height" type="range" min=".9" max="1.35" step=".01" value="1.13" disabled>
 <label for="offset" class="row">Seitlicher Versatz B <output id="offsetValue">0 cm</output></label><input id="offset" type="range" min="-.25" max=".25" step=".01" value="0" disabled>
 <label class="switch-row"><input id="contact" type="checkbox" checked disabled> Gegenseitige Havok-Kollision</label>
-<label class="switch-row"><input id="showContactPoints" type="checkbox" checked disabled> Kontaktpunkte anzeigen</label>
+<label class="switch-row"><input id="showContactPoints" type="checkbox" disabled> Kontaktpunkte anzeigen</label>
 <label for="compliance" class="row"><strong>Kontakt-Nachgiebigkeit</strong><output id="complianceValue">85 %</output></label><input id="compliance" type="range" min="0" max="1" step=".05" value=".85" disabled>
 <small>Höher = IK lässt die physikalische Handposition bei echten Kontakten stärker wirken. Ohne Kontakt gilt die normale Pose-Treue.</small>
 <label for="torsoResponse" class="row"><strong>Oberkörper-Reaktion</strong><output id="torsoResponseValue">85 %</output></label><input id="torsoResponse" type="range" min="0" max="1" step=".05" value=".85" disabled>
@@ -84,7 +77,7 @@
 <label class="switch-row"><input id="hitOnlyColliders" type="checkbox" disabled> Ragdoll-Collider nur bei OnHit anzeigen</label>
 <small>Beide Anzeigen sind unabhängig. Der grüne Collider ist im PlayerBody-Test, OnHit-Test und Originalanimations-Sparring verfügbar. Sichtbarkeit verändert keine Physik, Collider oder Kollisionsmasken.</small>
 <div class="subhead">Kollisionsgruppen</div><div class="layers"><span><i class="a-dot"></i> Figur A · 4</span><span><i class="b-dot"></i> Figur B · 16</span><span>Visueller Boden · 8</span><span>PlayerBody · 1</span><span>Gameplay-Welt · 2</span></div><small>Eigene Hand-Capsules und dynamische Handgelenke. Keine Selbstkollision, keine Spielphysik-Wechselwirkung.</small></div></details>
-</aside>
+</aside></details>
 </main><footer><span>Babylon.js · Havok · Original-Mimico × 2</span><span>Nur kosmetische Physik · Referenzposen unabhängig</span></footer>
 <script src="./node_modules/babylonjs/babylon.js"></script><script type="module" src="./src/duet.mjs"></script>
 </body></html>

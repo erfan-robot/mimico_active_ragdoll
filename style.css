@@ -54,3 +54,52 @@ main{grid-template-columns:205px minmax(0,1fr) 284px}
 #ragReset{margin-top:5px}
 
 .button-link{display:inline-flex;align-items:center;text-decoration:none;background:#263241;color:var(--text);border:1px solid #3b4a5e;border-radius:6px;padding:7px 10px;white-space:nowrap}.button-link:hover,.button-link:focus-visible{border-color:var(--mint);background:#314354}
+
+/* RAG-72: focused Solo Lab preview, editor remains available on demand. */
+.solo-preview{height:100dvh;overflow:hidden}
+.solo-preview main{display:flex;flex-direction:column;overflow:auto;min-height:0}
+.solo-preview .center{flex:1 0 auto;min-height:calc(100dvh - 146px);height:auto}
+.solo-preview .viewport{flex:1 0 300px;min-height:300px}
+.solo-preview .solo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#141e29;border-bottom:1px solid var(--line)}
+.solo-preview .solo-toolbar h1{font-size:18px;margin:0 0 5px}
+.solo-preview .solo-toolbar .view-tabs{width:auto}
+.solo-preview .solo-clip{min-width:0;width:min(52%,340px)}
+.solo-preview .solo-clip label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.solo-preview .solo-clip select{min-height:36px}
+.solo-preview .solo-editor{flex:0 0 auto;background:#141e29;border-top:1px solid var(--line)}
+.solo-preview .solo-editor>summary{cursor:pointer;padding:12px 20px;color:#b1c3d2;font-weight:650;min-height:42px}
+.solo-preview .solo-editor[open]>summary{color:var(--mint);border-bottom:1px solid var(--line)}
+.solo-preview .solo-editor-content{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);align-items:start}
+.solo-preview .editor-toolbar{grid-column:1/-1;display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line)}
+.solo-preview .editor-toggles{display:flex;gap:8px;align-items:center}
+.solo-preview .solo-editor-content .left,.solo-preview .solo-editor-content .right{display:flex;flex-direction:column;overflow:visible;max-height:none;min-width:0}
+.solo-preview .ragdoll-panel summary{cursor:pointer;color:var(--muted);font-weight:650}
+.solo-preview .ragdoll-panel:not([open])>:not(summary){display:none}
+.solo-preview .timeline{padding:9px 16px}
+.solo-preview .ruler{margin-top:5px}
+.solo-preview .key-track{margin-bottom:3px}
+.solo-preview summary:focus-visible,.solo-preview button:focus-visible,.solo-preview select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(max-width:720px){
+ .solo-preview{height:auto;min-height:100dvh;overflow:auto}
+ .solo-preview main{overflow:visible}
+ .solo-preview .center{min-height:0}
+ .solo-preview .viewport{height:54dvh;min-height:260px;flex:none}
+ .solo-preview .solo-toolbar{padding:9px 12px}
+ .solo-preview .solo-toolbar h1{font-size:16px}
+ .solo-preview .solo-editor-content{grid-template-columns:1fr}
+ .solo-preview .solo-editor>summary{padding:12px}
+ .solo-preview header{padding:0 12px;height:53px;gap:6px}
+ .solo-preview .brand{min-width:0}
+ .solo-preview .header-actions button{white-space:normal}
+ .solo-preview .transport{flex-wrap:wrap;justify-content:flex-end}
+ .solo-preview .timeline{padding:8px 12px}
+}
+
+@media(min-width:721px){
+ .solo-preview main:has(>.solo-editor[open]){display:grid;grid-template-columns:minmax(0,1fr) min(43%,475px);overflow:hidden}
+ .solo-preview main:has(>.solo-editor[open]) .center{min-height:0;overflow:auto}
+ .solo-preview main:has(>.solo-editor[open]) .solo-editor{overflow:auto;border-left:1px solid var(--line);border-top:0}
+ .solo-preview .solo-editor-content{grid-template-columns:minmax(0,1fr)}
+ .solo-preview .solo-editor-content .left{border-right:0}
+ .solo-preview .editor-toolbar .tabs,.solo-preview .editor-toolbar .view-actions{flex-wrap:wrap}
+}

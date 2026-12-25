@@ -59,6 +59,7 @@ function setView(next){
   // View presets choose a convenient default; either overlay can then
   // be toggled independently without altering physics or the skin view.
   $("showRagdollColliders").checked=next==="colliders"||next==="compare";
+  if(next==="colliders"||next==="compare")$("showContactPoints").checked=true;
   updateColliderLayers();
   $("legend").hidden=next!=="compare";
   $("viewHelp").textContent=next==="target"?"Originale Zielpose · keine physikalische Nachkorrektur":next==="colliders"?"Echte Havok-Körper · rot: tatsächliche Kontaktpunkte / Kontaktnormalen":next==="compare"?"Gelb → Hellblau / Mint: Abweichung zur Zielpose · rot: Kontakt":"Rote Punkte + Linien: echte Havok-Kontakte / Kontaktnormalen";
@@ -216,30 +217,22 @@ async function init(){
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);
     if(id==="approach"&&demo.state.preset==="interaction"){demo.reset();$("hitMessage").textContent="Zeitpunkt-Vorschau · bei Neustart werden die Cues erneut abgespielt.";}
     inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
-  function syncModeButtons(){
-    for(const button of document.querySelectorAll("[data-lab-mode]")){
-      button.disabled=(button.dataset.labMode==="authored"&&authoredOption.disabled)||(button.dataset.labMode==="interaction"&&interactionOption.disabled);
-      button.setAttribute("aria-pressed",String(button.dataset.labMode===$("preset").value));
-    }
-  }
   $("preset").onchange=()=>{
     play(false);elapsed=0;simTicks=0;demo.setPreset($("preset").value);$("approach").value=0;
     // The existing actor API remains pinned by default. The authored lab
     // opts into this preview so the owner can compare immediately.
     $("headClearance").checked=["authored","interaction"].includes($("preset").value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
-    if(demo.playerBodies.length)$("showPlayerBodyCollider").checked=true;
+    $("showPlayerBodyCollider").checked=$("preset").value==="playerbody";
+    $("showContactPoints").checked=["press","sweep","torso"].includes($("preset").value);
     updateColliderLayers();
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
-    syncModeButtons();
     $("hitPanel").open=$("preset").value==="onhit";
-    $("headPanel").open=["authored","interaction"].includes($("preset").value);
+    $("headPanel").open=false;
+    if($("preset").value==="onhit")$("technicalPanel").open=true;
     updateStats();
+    if(["interaction","authored"].includes($("preset").value)&&!frozen&&!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)play(true);
   };
-  document.querySelectorAll("[data-lab-mode]").forEach(button=>button.onclick=()=>{
-    $("preset").value=button.dataset.labMode;$("preset").onchange();
-    if(["authored","interaction"].includes(button.dataset.labMode)&&!frozen)play(true);
-  });
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
   $("headClearance").onchange=$("headClearanceStrength").oninput=setHeadClearance;
@@ -304,8 +297,7 @@ async function init(){
   // procedural hand-contact fixture. Keep motion opt-out accessible.
   if(!interactionOption.disabled){
     $("preset").value="interaction";$("preset").onchange();
-    if(!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)play(true);
-  }else syncModeButtons();
+  }
   engine.runRenderLoop(()=>{
     const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(!frozen){

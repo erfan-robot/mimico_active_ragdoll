@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ab0e-282d-72bf-bca5-b45c137e43cf",
+  "number": 72,
+  "title": "Make fight preview the primary lab UI; collapse technical controls",
+  "kind": "task",
+  "description": "Owner wants fewer switches, numbers and a larger unobstructed view. Duet: one scenario selector, playback, speed, reset and time; debug views, HUD, contact overlays and advanced settings behind a closed technical disclosure. Solo: collapse editor and technical settings while retaining clip selection and playback. Do not remove capabilities or change physics.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Duet shows a clean viewport and compact playback controls with debug geometry off by default",
+      "met": true
+    },
+    {
+      "text": "All controls remain accessible in keyboard-operable closed disclosures",
+      "met": true
+    },
+    {
+      "text": "Solo retains animation selection and playback while technical editor is collapsible",
+      "met": true
+    },
+    {
+      "text": "Deno regression tests and static export pass",
+      "met": true
+    }
+  ],
+  "files": [
+    "duet.html",
+    "duet.css",
+    "src/duet.mjs",
+    "index.html",
+    "style.css",
+    "src/main.mjs",
+    "tests/duet-ui.test.ts"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:36:01.453Z",
+  "updatedAt": "2026-12-25T02:37:35.531Z",
+  "assignee": null,
+  "why": "Let the owner judge character movement without debug numbers or overlays.",
+  "outcome": {
+    "summary": "Fight Lab simplified to scene selector, large clean canvas, timeline, playback/speed/reset; debug controls and measurements closed by default, expandable beside viewport on desktop and below on mobile. Solo Lab focuses on clip selection, playback and target/ragdoll view, with editor and measurements behind closed disclosure. All previous control IDs retained. No physics or gameplay changes.",
+    "verifiedBy": "40 Deno tests passed, including both UI contract checks; static export 31 allowlisted runtime files; HTML parsed with unique IDs. Local Chromium executable unavailable; visual device acceptance remains RAG-26. Pages deployment will be verified separately.",
+    "changedFiles": [
+      "duet.html",
+      "duet.css",
+      "src/duet.mjs",
+      "index.html",
+      "style.css",
+      "src/main.mjs",
+      "tests/duet-ui.test.ts"
+    ]
+  },
+  "completedAt": "2026-12-25T02:37:35.531Z"
+}

@@ -49,3 +49,60 @@
  .duet .right{overflow:visible;border-left:0;border-top:1px solid var(--line)}
  .duet .inspector-group>summary{min-height:44px}
 }
+
+
+/* RAG-72: the normal surface is the scene, not its diagnostics. */
+.duet{height:100dvh;overflow:hidden}
+.duet main{display:flex;flex-direction:column;overflow:auto;min-height:0}
+.duet .center{flex:1 0 auto;min-height:calc(100dvh - 146px);overflow:visible}
+.duet .viewport{min-height:300px;flex:1 0 300px}
+.duet .preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;background:#141e29;border-bottom:1px solid var(--line)}
+.duet .preview-toolbar h1{font-size:20px;letter-spacing:-.03em;margin:0}
+.duet .preview-toolbar p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.duet .lab-select{width:min(52%,340px);min-width:0}
+.duet .lab-select select{min-height:36px}
+.duet .timeline-strip{padding:9px 20px 4px;grid-template-columns:1fr auto;align-items:center}
+.duet .timeline-strip label,.duet .timeline-strip input{grid-column:1/-1}
+.duet .timeline-strip small{grid-column:1/-1}
+.duet .duet-transport{padding:6px 20px 12px;justify-content:center}
+.duet .duet-transport .playback-buttons{display:flex;flex:0 1 auto;min-width:0;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.duet .duet-transport button{min-height:40px;padding:8px 18px}
+.duet .technical-panel{flex-shrink:0;background:#141e29;border-top:1px solid var(--line)}
+.duet .technical-panel>summary{cursor:pointer;padding:12px 20px;color:#b1c3d2;font-weight:650;min-height:42px}
+.duet .technical-panel[open]>summary{color:var(--mint);border-bottom:1px solid var(--line)}
+.duet .technical-panel .right{border:0;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:6px;padding:10px}
+.duet .debug-intro,.duet .actor-hud{grid-column:1/-1}
+.duet .debug-intro{display:grid;gap:8px;padding:8px 10px;color:var(--muted)}
+.duet .debug-intro strong,.duet .debug-intro span{display:block}
+.duet .debug-intro .viewbar{padding:6px 0;justify-content:flex-start}
+.duet .debug-controls{display:flex;gap:6px}
+.duet .debug-note,.duet .debug-contact{font-size:11px}
+.duet .debug-contact{display:flex;gap:8px;flex-wrap:wrap}
+.duet .actor-hud{border:1px solid var(--line);border-radius:8px}
+.duet .head-status{font-size:11px}
+@media(max-width:720px){
+ .duet{height:auto;min-height:100dvh;overflow:auto}
+ .duet main{overflow:visible}
+ .duet .center{height:auto;min-height:0}
+ .duet .preview-toolbar{padding:9px 12px;gap:8px}
+ .duet .preview-toolbar h1{font-size:16px}
+ .duet .preview-toolbar p{font-size:10px}
+ .duet .lab-select{width:58%}
+ .duet .viewport{height:54dvh;min-height:260px;flex:none}
+ .duet .timeline-strip{padding:8px 12px 3px}
+ .duet .duet-transport{padding:6px 12px 10px}
+ .duet .technical-panel>summary{padding:12px}
+ .duet .technical-panel .right{grid-template-columns:1fr;padding:6px}
+ .duet .debug-intro .view-actions{display:flex}
+ .duet header{padding:0 12px;height:53px;gap:6px}
+ .duet header .button-link{padding:7px 9px}
+}
+
+@media(min-width:721px){
+ .duet main:has(>.technical-panel[open]){display:grid;grid-template-columns:minmax(0,1fr) min(37%,390px);overflow:hidden}
+ .duet main:has(>.technical-panel[open]) .center{min-height:0;overflow:auto}
+ .duet main:has(>.technical-panel[open]) .technical-panel{overflow:auto;border-top:0;border-left:1px solid var(--line)}
+ .duet .technical-panel .right{grid-template-columns:minmax(0,1fr);padding:6px}
+ .duet .technical-panel .view-tabs{flex-wrap:wrap}
+ .duet .technical-panel .view-actions{display:flex;flex-wrap:wrap}
+}
