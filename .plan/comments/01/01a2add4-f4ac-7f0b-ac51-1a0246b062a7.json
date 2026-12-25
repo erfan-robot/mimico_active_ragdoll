@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2add4-f4ac-7f0b-ac51-1a0246b062a7",
+  "ticketId": "01a2ad6d-53f3-7cdd-8d30-c182c65db57e",
+  "body": "RAG91 typed visual response helpers, priority reordered with owner's request to fix and merge independently. RAG91 depends on already completed typed profiles RAG87; RAG92 retains both RAG90 and RAG91 prerequisites. Original agent improvements retained; follow-up fixed invalid joint index and incomplete nonlinked/follower proxy rejection, added regression tests.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T15:32:24.364Z"
+}

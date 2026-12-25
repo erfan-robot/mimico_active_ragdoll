@@ -38,3 +38,20 @@ Deno.test("impulse gate limits the contact lever arm",()=>{
   assert.ok(Math.abs(calls[0].point.length()-.08)<1e-6);
   assert.ok(Math.abs(calls[0].impulse.x-.35)<1e-6);
 });
+
+Deno.test("partial or disconnected JS proxies reject safely before native shape/body access",()=>{
+  const rejected={ok:false,applied:false,reason:"not-a-visual-dynamic-proxy"};
+  for(const item of [
+    {key:"LeftArm",link:null,follower:true},
+    {key:"LeftArm",link:null},
+    {key:"LeftArm",link:{},follower:true},
+    {key:"LeftArm",link:{},mass:.5},
+    {key:"LeftArm",link:{},shape:{filterMembershipMask:LAYERS.VISUAL,filterCollideMask:0},mass:.5},
+  ]){
+    const target={B,enabled:true,visualLayer:LAYERS.VISUAL,items:[item]};
+    assert.deepEqual(createVisualImpulseGate().apply(target,cue),rejected);
+  }
+  const {target,calls}=fixture({item:{node:undefined}});
+  assert.equal(createVisualImpulseGate().apply(target,cue).reason,"invalid-visual-proxy-pose");
+  assert.equal(calls.length,0);
+});

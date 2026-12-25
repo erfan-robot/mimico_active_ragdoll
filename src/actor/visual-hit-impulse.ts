@@ -48,9 +48,13 @@ const reject = (reason: ImpulseRejectionReason): ImpulseResult =>
   Object.freeze({ ok: false, applied: false, reason });
 
 function isVisualDynamicProxy(ragdoll: ImpulseTarget, item: ImpulseItem): boolean {
+  // Reject non-driven/follower entries before touching native physics data.
+  // Legacy JS consumers may supply a partial item even though the TS type
+  // requires shape/body for a live dynamic proxy.
+  if (!item.link || item.follower || !item.shape || !item.body ||
+      typeof item.body.getMotionType !== "function" || typeof item.body.applyImpulse !== "function") return false;
   const { filterMembershipMask: member, filterCollideMask: collide } = item.shape;
-  return Boolean(item.link) && !item.follower &&
-    item.body.getMotionType() === ragdoll.B.PhysicsMotionType.DYNAMIC &&
+  return item.body.getMotionType() === ragdoll.B.PhysicsMotionType.DYNAMIC &&
     member === ragdoll.visualLayer && (ragdoll.visualLayer & VISUAL) !== 0 &&
     ((member | collide) & GAMEPLAY) === 0 &&
     Number.isFinite(item.mass) && item.mass > 0;
@@ -74,6 +78,7 @@ export function createVisualImpulseGate(): VisualImpulseGate {
       return Object.freeze({ ok: true, applied: false, proxy: cue.proxy, magnitude });
     }
     const B = ragdoll.B;
+    if (!item.node?.position || typeof item.node.position.clone !== "function") return reject("invalid-visual-proxy-pose");
     const direction = new B.Vector3(...cue.directionWorld), point = item.node.position.clone();
     if (!point.asArray().every(Number.isFinite)) return reject("invalid-visual-proxy-pose");
     // A source hit point is NOT the current cosmetic proxy position. Limit

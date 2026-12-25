@@ -131,7 +131,14 @@ export function sampleCombatClip(B: RotationEngine, clip: RotationClip, seconds:
 }
 // Same result as sampleCombatClip(...)[joint], without sampling every other joint.
 export function sampleJointRotation(B: RotationEngine, clip: RotationClip, joint: number, seconds: number): Quaternion {
-  return blendJoint(B, frameAt(clip, seconds), joint * 4);
+  if (!Number.isSafeInteger(joint) || joint < 0) throw new RangeError("Invalid rotation joint index " + joint);
+  const frame = frameAt(clip, seconds), offset = joint * 4;
+  // Babylon's FromArray can supply default components for missing offsets.
+  // Never silently substitute a rotation from malformed joint/clip data.
+  if (!frame.a || !frame.b || offset + 4 > frame.a.length || offset + 4 > frame.b.length) {
+    throw new RangeError("Rotation joint index out of range: " + joint);
+  }
+  return blendJoint(B, frame, offset);
 }
 export function applyCombatRotations(rig: Pick<CharacterRig, "names" | "nodes">, rotations: readonly Quaternion[]): void {
   if (rotations.length !== rig.names.length) throw Error("Combat pose size mismatch");
