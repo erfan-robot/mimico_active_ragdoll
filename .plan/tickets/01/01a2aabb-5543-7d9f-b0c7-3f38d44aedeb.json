@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aabb-5543-7d9f-b0c7-3f38d44aedeb",
+  "number": 57,
+  "title": "Enable and verify public GitHub Pages demo",
+  "kind": "task",
+  "description": "Enable GitHub Pages using Actions if the private organization repository plan supports it. Publish only the already approved static web demo assets; keep private source repository private. No paid plan upgrade or whole-repository visibility change. If Pages unavailable, ask owner about separate public demo-only repository. Verify actual deployment and accessible browser/HTTP URL, then request visual acceptance RAG-45.",
+  "status": "in_planning",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner explicitly chose public GitHub Pages demo.",
+  "acceptance": [
+    {
+      "text": "Pages source and public demo artifact deployment verified without source repository visibility change",
+      "met": false
+    },
+    {
+      "text": "Public URL responds for duet and required runtime assets",
+      "met": false
+    },
+    {
+      "text": "Owner receives exact verified URL",
+      "met": false
+    }
+  ],
+  "files": [
+    ".github/workflows/pages.yml",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:05:33.506Z",
+  "updatedAt": "2026-12-25T01:05:33.506Z"
+}

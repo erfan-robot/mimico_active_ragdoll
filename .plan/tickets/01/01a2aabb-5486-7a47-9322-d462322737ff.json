@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aabb-5486-7a47-9322-d462322737ff",
+  "number": 56,
+  "title": "Prepare manual GitHub Pages deployment workflow",
+  "kind": "task",
+  "description": "Add an explicitly manually dispatched Pages workflow for the reviewed static export from main. Do not trigger on push. Build with pinned Deno, upload only dist/web, minimal permissions and bounded runtime. Source repository remains private. Owner has approved making lab runtime files including current models and animations public.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested public web demo while keeping private source and avoiding unnecessary CI usage.",
+  "acceptance": [
+    {
+      "text": "Workflow builds the existing static Deno artifact with minimal Pages-only permissions and no automatic trigger",
+      "met": false
+    },
+    {
+      "text": "Local build and workflow structure validated, no deployment claimed until site is actually live",
+      "met": false
+    }
+  ],
+  "files": [
+    ".github/workflows/pages.yml",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T01:05:33.318Z",
+  "updatedAt": "2026-12-25T01:05:33.683Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T01:05:33.620Z",
+    "expiresAt": "2026-12-25T02:05:33.620Z"
+  }
+}
