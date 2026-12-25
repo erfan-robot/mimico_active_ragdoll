@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aafa-18c3-7428-91c7-9d86fbc0770c",
+  "number": 69,
+  "title": "Define and test a fixed-tick authored interaction choreography fixture",
+  "kind": "task",
+  "description": "Define a small local data/sampler for a varied 12-second two-actor visual scene using current authored Punching/Receive and explicit visual cue markers. Smooth mock-host root tracks, independent clip roles/times and transitions, count/tick validation and bounded sampler. No gameplay or automatic hit decisions. Fixture suitable for repeatable staging, tested pure at fixed ticks before wiring to native lab.",
+  "status": "in_progress",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aaf8-73f8-7cb0-837a-c52160d30ac6",
+  "why": "Makes replay-like interaction pacing testable without editing physics or game state.",
+  "acceptance": [
+    {
+      "text": "Finite smooth root tracks and independent authored clip roles",
+      "met": false
+    },
+    {
+      "text": "Deterministic fixed-tick cue markers and bounded sampling validated",
+      "met": false
+    },
+    {
+      "text": "No host/physics/game-state mutation by sampler",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/interaction-preview.mjs",
+    "tests/interaction-preview.test.mjs"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:14:06.787Z",
+  "updatedAt": "2026-12-25T02:14:07.225Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-25T02:14:07.129Z",
+    "expiresAt": "2026-12-25T03:14:07.129Z"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aafa-1985-7a72-b830-82ab4ef3c777",
+  "number": 70,
+  "title": "Integrate interaction rehearsal mode into duet lab with visible replay timeline",
+  "kind": "task",
+  "description": "Use RAG-69's fixed-tick choreography as explicit mock-host staging in a new lab mode. Feed both target rigs actor-specific authored clip samples and host transforms with smooth transitions, issue pre-authored visual cues once per loop, keep head clearance optional, support pause/slow/step/reset and show phase/markers. Existing other modes preserved, host and masks authoritative. Verify real native two-actor loop, HTTP and automatic Pages deployment.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2aaf8-73f8-7cb0-837a-c52160d30ac6",
+  "why": "Owner wants a more lifelike fictional sparring visual test rather than isolated rigid gestures.",
+  "acceptance": [
+    {
+      "text": "New replay-like interaction mode plays motion and cue/recovery, pause/slow/step/reset",
+      "met": false
+    },
+    {
+      "text": "Native fixed-step two-actor tests verify cue uniqueness, finite poses/velocities, source and PlayerBody/mask isolation",
+      "met": false
+    },
+    {
+      "text": "Static UI and Pages publish verified with final visual owner review outstanding",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T02:14:06.981Z",
+  "updatedAt": "2026-12-25T02:14:06.981Z"
+}
