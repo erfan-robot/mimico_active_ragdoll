@@ -5,7 +5,7 @@
   "title": "Expand the interaction preview with the complete supplied motion catalog",
   "kind": "task",
   "description": "After the first lively local choreography and all remaining supplied FBX rotations are ready, add varied authored motion pairings and transitions to a small interaction replay fixture. Mix available original punch, block, response and movement clips as visual authored animation targets. Use explicit host timing and cue events only; no automatic game decisions. Keep existing modes and independent root authority, publish as a playable test scenario with transparent source clip names, pause/slow/step/reset.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -22,7 +22,7 @@
     },
     {
       "text": "Public demo entrypoint and owner visual review instructions available",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -35,10 +35,21 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:12:19.261Z",
-  "updatedAt": "2026-12-25T08:17:23.744Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T08:12:37.680Z",
-    "expiresAt": "2026-12-25T09:12:37.680Z"
-  }
+  "updatedAt": "2026-12-25T08:20:19.767Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Complete supplied rotation catalog now drives 26-second default scripted rehearsal, all eleven distinct clips, independent A/B staging, nine cosmetic cue markers, actual source names and original 12s pair fallback. Original modes/compact UI and existing Havok physics unchanged. Public Pages run 51753952734 succeeded.",
+    "verifiedBy": "43 Deno tests pass locally and CI; strengthened root rotation assertion passes. Two 26s native loops each 72 cosmetic contacts and nine markers, no source/mask/body count/local length changes, host position error <0.000001 m, terminal HeadTop_End peak 0.892 m vs other nodes 0.557 m, final deviation 0.143 m, both cues recovered. Public HTML/modules/catalog HTTP 200 byte-exact. Cloud browser reached HTML but reports WebGL not supported; graphical review still RAG-26 on owner device.",
+    "changedFiles": [
+      "src/interaction-preview.mjs",
+      "src/duet-rig.mjs",
+      "src/duet.mjs",
+      "duet.html",
+      "README.md",
+      "tests/interaction-preview.test.mjs",
+      "tests/interaction-lab.test.mjs",
+      "tests/duet-ui.test.ts"
+    ]
+  },
+  "completedAt": "2026-12-25T08:20:19.767Z"
 }

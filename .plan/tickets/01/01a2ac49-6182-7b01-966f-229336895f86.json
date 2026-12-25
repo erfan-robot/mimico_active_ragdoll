@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ac49-6182-7b01-966f-229336895f86",
+  "number": 73,
+  "title": "Report unsupported WebGL instead of indefinite loading in the labs",
+  "kind": "bug",
+  "description": "Handle engine initialization failure in both labs, preserve a clear visible WebGL compatibility message and disabled controls. No fundamental UI redesign, no alternate render backend. Verify the ordinary supported-browser initialization path and failure path.",
+  "status": "todo",
+  "priority": "low",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Browser preview can show indefinite loading if Babylon engine creation throws before init error handler. Cloud browser observed 'WebGL not supported' with document HTTP 200.",
+  "acceptance": [
+    {
+      "text": "Unsupported WebGL displays actionable compatibility message instead of endless loading",
+      "met": false
+    },
+    {
+      "text": "Supported initialization unchanged",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/main.mjs",
+    "src/duet.mjs",
+    "index.html",
+    "duet.html"
+  ],
+  "size": "xs",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-25T08:20:19.970Z",
+  "updatedAt": "2026-12-25T08:20:27.241Z",
+  "repro": {
+    "steps": [
+      "Open public Fight Lab in a browser lacking WebGL",
+      "Wait for initial page and Babylon engine startup",
+      "Inspect loading overlay and console"
+    ],
+    "expected": "German explanatory message for unsupported WebGL, controls disabled; supported browsers run normally",
+    "actual": "Page HTTP 200, disabled controls and persistent Lade gespeicherte Babylon-Szene; console Uncaught Error: WebGL not supported",
+    "environment": "Cloud Chromium without WebGL support; actual owner browser still visual review gate"
+  }
+}
