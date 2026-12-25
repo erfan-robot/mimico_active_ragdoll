@@ -5,7 +5,7 @@
   "title": "Three-channel collider architecture and host hitbox-to-ragdoll bridge",
   "kind": "feature",
   "description": "Owner clarification 25.12.2026 10:54: distinct PlayerBody movement collider (prevents bodies intersecting), segmented PlayerBody hitbox collider set (host-authoritative query-only, active for explicit animation/attack windows), and cosmetic Ragdoll hit/physics colliders. Host detects region/contact point and submits explicit bounded visual OnHit cue/impulse to actor. Each collider set has an independent debug visibility toggle, not simulation activation. Keep reusable actor game-agnostic: only a minimal scripted host adapter/test harness, no fighting-game rules, damage, scoring, AI or networking.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "All three layers have independently verified ownership/masks and no unintended physical interactions",
-      "met": false
+      "met": true
     },
     {
       "text": "Host-triggered query produces one validated region/point/direction OnHit cue to the correct visual actor",
-      "met": false
+      "met": true
     },
     {
       "text": "Three debug overlays toggle independently without changing query or physics state",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
@@ -33,5 +33,11 @@
     "docs/ACTOR-CONTRACT.md"
   ],
   "createdAt": "2026-12-25T09:55:37.543Z",
-  "updatedAt": "2026-12-25T10:19:23.648Z"
+  "updatedAt": "2026-12-25T11:25:00.029Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "RAG76–80 all done, three authoritative/visual channels verified, fixed-window query-to-cue pipeline and independently selectable overlays in consolidated lab UI. Final user visual acceptance remains RAG26; do not treat technical evidence as subjective approval.",
+    "verifiedBy": "55 Deno tests; RAG76 movement pair sweep, RAG77 segmented query, RAG78 actual source contact and bounded visual impulse, RAG79 all eight combinations, RAG80 main UI groups. Plantool validation and design check."
+  },
+  "completedAt": "2026-12-25T11:25:00.029Z"
 }

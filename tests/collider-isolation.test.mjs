@@ -37,7 +37,7 @@ Deno.test("native PlayerBody collider pushes a gameplay-world probe identically 
       const savedMasks=masks();
       for(const [h,v] of [[false,false],[true,false],[false,true],[true,true],[false,false]]){
         overlays.setVisibility({playerBody:h,ragdoll:v});
-        assert.deepEqual(overlays.counts(),{playerBody:2,ragdoll:26,shownPlayerBody:h?2:0,shownRagdoll:v?26:0});
+        assert.deepEqual(overlays.counts(),{playerBody:2,hitbox:0,ragdoll:26,shownPlayerBody:h?2:0,shownHitbox:0,shownRagdoll:v?26:0,shownHitContacts:0});
         assert.equal(pe.getBodies().length,before);assert.deepEqual(masks(),savedMasks);
         assert.deepEqual(demo.actors.map(x=>x.rig.capture()),source);
       }

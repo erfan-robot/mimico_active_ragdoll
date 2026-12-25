@@ -19,6 +19,6 @@ export function readActorStatus(demo,{ticks=0,frozen=false,speed=1,overlays={}}=
       rootOffset:sample?sample.body.subtract(sample.root).length():null});
   });
   return Object.freeze({actors:Object.freeze(actors),transport:Object.freeze({ticks,seconds:ticks/60,frozen,speed}),
-    overlays:Object.freeze({playerBody:overlays.playerBody??0,ragdoll:overlays.ragdoll??0,
-      shownPlayerBody:overlays.shownPlayerBody??0,shownRagdoll:overlays.shownRagdoll??0})});
+    overlays:Object.freeze({playerBody:overlays.playerBody??0,hitbox:overlays.hitbox??0,ragdoll:overlays.ragdoll??0,
+      shownPlayerBody:overlays.shownPlayerBody??0,shownHitbox:overlays.shownHitbox??0,shownRagdoll:overlays.shownRagdoll??0})});
 }

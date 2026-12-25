@@ -1,19 +1,32 @@
 import assert from "node:assert/strict";
-Deno.test("fight preview exposes only scene and transport while all debug controls remain accessible",async()=>{
+Deno.test("fight lab has four primary tests, one collider switch per channel and contextual controls",async()=>{
   const html=await Deno.readTextFile(new URL("../duet.html",import.meta.url));
   const script=await Deno.readTextFile(new URL("../src/duet.mjs",import.meta.url));
+  const css=await Deno.readTextFile(new URL("../duet.css",import.meta.url));
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
+  for(const [,id] of script.matchAll(/\$\("([^"]+)"\)/g))assert.ok(ids.includes(id),id+" must exist");
   const cut=html.indexOf('<details class="technical-panel" id="technicalPanel">');
   assert.ok(cut>html.indexOf('id="canvas"'),"technical disclosure starts closed below scene");
-  for(const id of ["preset","approach","play","speed","reset"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
-  for(const id of ["freeze","step","hitPanel","triggerHit","headClearance","headClearanceStrength","hostDiagnostics","showPlayerBodyCollider","showRagdollColliders","hitOnlyColliders","actorHud","hudPhaseA","hudPhaseB","clipCatalogText","viewportContact","fps"])assert.ok(html.indexOf('id="'+id+'"')>cut,id);
+  for(const id of ["preset","approach","play","speed","reset","layersPanel","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders","manualReaction","triggerHit"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
+  for(const id of ["legacyPreset","freeze","step","hitPanel","headClearance","headClearanceStrength","hostDiagnostics","hitOnlyColliders","actorHud","hudPhaseA","hudPhaseB","clipCatalogText","fps"])assert.ok(html.indexOf('id="'+id+'"')>cut,id);
+  const primary=html.match(/<select id="preset"[^>]*>([\s\S]*?)<\/select>/)![1];
+  const secondary=html.match(/<select id="legacyPreset"[^>]*>([\s\S]*?)<\/select>/)![1];
+  const values=(s:string)=>[...s.matchAll(/<option value="([^"]*)"/g)].map(m=>m[1]);
+  assert.deepEqual(values(primary),["interaction","movement","hitquery","onhit","diagnostic"]);
+  assert.ok(primary.includes('value="diagnostic" hidden disabled'));
+  assert.deepEqual(values(secondary),["","press","sweep","torso","sparring","authored","playerbody"]);
+  assert.ok(!html.includes('id="hitStatusA"')&&!html.includes('id="bodyPosA"')&&!html.includes('id="demoTitle"'));
   assert.equal((html.match(/<details\b/g)??[]).length,(html.match(/<\/details>/g)??[]).length);
-  assert.ok(/<details class="inspector-group" id="hitPanel" hidden>/.test(html));
-  assert.ok(script.includes('if(!interactionOption.disabled)'));assert.ok(script.includes('prefers-reduced-motion'));
+  assert.ok(/<section id="manualReaction"[^>]*hidden/.test(html));
+  assert.ok(script.includes('$("manualReaction").hidden=$("hitPanel").hidden=state.preset!=="onhit"'));
+  const view=script.slice(script.indexOf("function setView("),script.indexOf("function updateColliderLayers("));
+  assert.ok(!view.includes(".checked"),"skin view never silently switches layer checkboxes");
+  assert.ok(script.includes('if(!interactionOption.disabled)choosePreset("interaction")'));
+  assert.ok(script.includes('prefers-reduced-motion'));
   assert.ok(script.includes('(clips.length+aliasCount)+" von 12 Quelldateien eingebunden."'));
-  assert.ok(script.includes('$("showPlayerBodyCollider").checked=["playerbody","movement"].includes($("preset").value)'));
-  for(const id of ["showContactPoints","showPlayerBodyCollider","showRagdollColliders"])assert.ok(!new RegExp('id="'+id+'"[^>]*\\bchecked\\b').test(html),id);
+  for(const id of ["showContactPoints","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders"])assert.ok(!new RegExp('id="'+id+'"[^>]*\\bchecked\\b').test(html),id);
+  assert.ok(css.includes("@media(max-width:720px)")&&css.includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
 });
 Deno.test("solo keeps clip selection and playback visible, editor and ragdoll diagnostics closed",async()=>{
  const html=await Deno.readTextFile(new URL("../index.html",import.meta.url));

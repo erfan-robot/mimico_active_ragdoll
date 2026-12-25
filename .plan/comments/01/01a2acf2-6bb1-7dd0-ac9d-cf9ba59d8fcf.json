@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2acf2-6bb1-7dd0-ac9d-cf9ba59d8fcf",
+  "ticketId": "01a2aca0-a663-79a7-9940-cd0f863a4dca",
+  "body": "Three independent movement (green), source query hitbox (purple with active color and actual transient confirmed point/direction), Ragdoll (blue/orange) render-only toggles. One collapsible group adjacent to viewport per owner UI clarification. Skin view no longer silently overrides switches. No native shapes/masks, activation windows or hits changed.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T11:24:58.161Z"
+}

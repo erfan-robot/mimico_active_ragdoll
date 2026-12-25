@@ -27,7 +27,7 @@ Deno.test("OnHit lab test mode triggers either robot and filters cosmetic debug 
     const active=demo.actors.filter(a=>demo.visualHitStatus(a.name).visualReactionActive).map(a=>a.name);
     assert.deepEqual(active,[actor]);
     debug.setVisibility({playerBody:true,ragdoll:true,activeActors:active});
-    assert.deepEqual(debug.counts(),{playerBody:2,ragdoll:26,shownPlayerBody:2,shownRagdoll:13});
+    assert.deepEqual(debug.counts(),{playerBody:2,hitbox:0,ragdoll:26,shownPlayerBody:2,shownHitbox:0,shownRagdoll:13,shownHitContacts:0});
     assert.equal(demo.visualHitStatus(actor).region,region);
     assert.equal(demo.visualHitStatus(actor).impulseApplied,true);
     for(let i=0;i<80;i++)step();

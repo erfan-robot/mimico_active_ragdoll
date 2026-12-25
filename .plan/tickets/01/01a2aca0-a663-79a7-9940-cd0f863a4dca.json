@@ -5,7 +5,7 @@
   "title": "Add three independent collider debug toggles and native isolation tests",
   "kind": "task",
   "description": "Keep Fight Lab focused; inside collapsed Advanced/Debug add independent PlayerBody movement collider, segmented PlayerBody hitbox and visual Ragdoll collider toggles. Color/label the three layers, optionally show active query windows only and transient contact point/impulse direction. Visibility never changes actual collider enable state, query windows, masks, body transforms or hits. Include checklist for both/all/none overlays and native/source isolation.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Each layer can be independently shown/hidden, including all/none",
-      "met": false
+      "met": true
     },
     {
       "text": "Showing/hiding never changes native counts, mask/query/activation results or visual response",
-      "met": false
+      "met": true
     },
     {
       "text": "Repeatable host test and public lab instructions, no clutter in normal view",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,22 @@
     "src/collider-debug.mjs"
   ],
   "createdAt": "2026-12-25T09:55:39.235Z",
-  "updatedAt": "2026-12-25T11:18:17.444Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T11:18:17.350Z",
-    "expiresAt": "2026-12-25T12:18:17.350Z"
-  }
+  "updatedAt": "2026-12-25T11:24:58.103Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Three independent movement (green), source query hitbox (purple with active color and actual transient confirmed point/direction), Ragdoll (blue/orange) render-only toggles. One collapsible group adjacent to viewport per owner UI clarification. Skin view no longer silently overrides switches. No native shapes/masks, activation windows or hits changed.",
+    "verifiedBy": "55 Deno tests; static web export 48 runtime files. 648 fixed steps, 32 same-step checks covering all eight visibility combinations at both actual hit ticks in two runs, exact source and native positions/velocities/masks, 34 source hitbox meshes and 2 movement/26 native visual overlays, identical query results, host and visual reaction traces. Contact markers and disposal verified.",
+    "changedFiles": [
+      "src/collider-debug.mjs",
+      "src/actor-status.mjs",
+      "src/duet.mjs",
+      "duet.html",
+      "duet.css",
+      "tests/three-collider-overlays.test.mjs",
+      "tests/collider-isolation.test.mjs",
+      "tests/onhit-lab.test.mjs",
+      "docs/COLLIDER-LAYERS.md"
+    ]
+  },
+  "completedAt": "2026-12-25T11:24:58.103Z"
 }

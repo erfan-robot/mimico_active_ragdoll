@@ -5,7 +5,7 @@
   "title": "Consolidate Fight Lab into four clear test modes and grouped settings",
   "kind": "task",
   "description": "Owner reports duplicated and unclear UI. Keep fight replay, movement, actual hit detection, manual visual reaction as four primary choices; move older contact and raw source demonstrations into a separate technical-test selector. Single source of truth for view/collider controls; place three independent labeled layer toggles together, contextual manual OnHit controls, camera and tuning/measurement disclosures. Preserve all tested runtime demos and Deno workflow. Mobile layout, no duplicate readouts or implicit visibility coupling.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Four main test modes and separate legacy technical cases",
-      "met": false
+      "met": true
     },
     {
       "text": "Each collider layer has one independent toggle and clear purpose",
-      "met": false
+      "met": true
     },
     {
       "text": "Manual OnHit and technical measurements are contextual and all existing runtime modes remain accessible",
-      "met": false
+      "met": true
     },
     {
       "text": "Responsive layout and UI contract regressions tested",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -38,10 +38,20 @@
     "docs/COLLIDER-LAYERS.md"
   ],
   "createdAt": "2026-12-25T11:18:17.613Z",
-  "updatedAt": "2026-12-25T11:18:17.823Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T11:18:17.721Z",
-    "expiresAt": "2026-12-25T12:18:17.721Z"
-  }
+  "updatedAt": "2026-12-25T11:24:59.115Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Four purposeful main modes (Fight, movement, actual hit detection, manual OnHit), legacy six tests selectable solely within Technical settings. One visible scene description, transport, contextual manual actor/region/strength/trigger, three layer controls in one disclosure, independent skin view, grouped camera/tuning/measurements; redundant actor/host/contact status removed. Responsive CSS simplified, no new dependencies. Full catalog or original pair fallback preserved; movement/manual remain without clip data. Owner still reviews real target-device graphics via RAG26.",
+    "verifiedBy": "55 Deno tests, 48 runtime files, static UI regression checks all unique DOM IDs, primary/legacy mode partitions, contextual controls, existing selectors, no implicit view/overlay coupling, mobile/desktop CSS breakpoint. Native tests exercise all modes and query isolation; local server started but separate cloud browser could not reach localhost. Actual graphical review remains owner gate.",
+    "changedFiles": [
+      "duet.html",
+      "duet.css",
+      "src/duet.mjs",
+      "src/actor-status.mjs",
+      "src/collider-debug.mjs",
+      "tests/duet-ui.test.ts",
+      "docs/COLLIDER-LAYERS.md"
+    ]
+  },
+  "completedAt": "2026-12-25T11:24:59.115Z"
 }

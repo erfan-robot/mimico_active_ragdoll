@@ -1,6 +1,6 @@
 # Three distinct collider channels — owner clarification 25.12.2026
-Status: RAG-76–78 implemented; independent third debug overlay (RAG-79)
-remains. Plantool RAG-75 and its children track completion.
+Status: RAG-76–80 implemented; owner visual acceptance remains RAG-26.
+Plantool RAG-75 and its children track completion.
 
 The owner wants to inspect and test three independently controlled layers
 in the actor interaction lab. RAG-52 already verified separation of the
@@ -139,27 +139,55 @@ individual actors. The three roles must remain disjoint even when the
 shapes overlap. Collision/filter policy and hit query timing are
 authoritative host data, not inferred from debug meshes or visual physics.
 
-## Independent debug visibility (owner clarification 10:54)
+## Lab UI structure (RAG-79 / RAG-80, owner clarification 12:17)
 
-In the existing collapsed Advanced/Debug panel expose three separate
-show/hide controls, with distinct colors and legend:
-- PlayerBody movement capsule (green, existing).
-- PlayerBody segmented query hitboxes (distinct color; optional active
-  window only, show segment/contact labels).
-- Visual Ragdoll colliders (blue/orange, existing).
+The normal UI contains one test selector, a brief explanation, the
+viewport, a timeline, and transport. Four main tests answer distinct
+questions:
 
-Any combination, including all or none, is valid. Debug visibility does
-**not** enable or disable a collider, change masks, trigger a hit,
-change query timing, change authoritative transforms or switch native
-physics. A separate explicit host activation control may be used for
-the mock query window. Keep the primary scene and play/speed/reset UI
-uncluttered. Verify with actual native body counts, masks, repeated query
-traces and source/host isolation before marking tickets complete.
+| Main test | What it shows | Default overlay |
+| --- | --- | --- |
+| 01 Fight-Replay | Full authored interaction choreography | None |
+| 02 Bewegung (PlayerBody) | Two authoritative movement capsules stop at contact | Green movement |
+| 03 Treffererkennung (Hitbox) | Source hand query, explicit attack window, confirmed cue | Purple hitboxes |
+| 04 Trefferreaktion (OnHit) | Manually trigger one visual reaction (actor, region, strength) | None |
+
+Older procedural contact, authored-pair and raw authority test scenes
+remain accessible inside **Technik & Einstellungen → Weitere technische
+Tests**, not competing with the four main modes. The manual trigger
+is only displayed in the fourth mode; direction and effect options
+stay under technical settings. Camera/skin representation, Ragdoll
+tuning, actor status and numeric measurements are grouped once.
+The separate Solo Lab and existing authored/replay runtime are unchanged.
+
+**Collider anzeigen** is one collapsible group immediately below the
+viewport transport (opened by default in movement and hit-query tests):
+- Green **Bewegung**: actual PlayerBody movement shape.
+- Purple **Treffer**: source-pose query capsules. Bright purple means
+  the target query window is active; a point and short direction line
+  mark the confirmed host hit during the visual reaction.
+- Blue/orange **Ragdoll**: native visual collider shapes per actor.
+
+Each switch controls only render meshes, any of the eight combinations
+is valid. Skin representation (Ragdoll, source, compare, hidden skin)
+never silently switches these layer checkboxes. Visibility never changes
+native counts/masks, activation windows, query results, source transforms
+or feedback/impulses. Optional Ragdoll-only-during-OnHit filtering and
+decorative Havok contact markers remain technical view settings. The
+three-layer test exercises all eight combinations at actual confirmed
+hit ticks and compares identical host/query/visual reaction traces over
+two complete 324-tick rehearsals; it verifies native poses, velocities
+and masks immediately around every toggle, and disposes render meshes.
+
+The responsive layout stacks the scene, compact layers and technical
+disclosure on phones and opens an independent scrolling inspector next
+to the scene on larger screens; no extra layout or build dependency.
 
 ## Work order
 
 RAG-46 consolidates the reusable visual OnHit first; RAG-76 movement
 isolation and RAG-77 segmented query rig follow, then RAG-78 bridge,
-RAG-79 three debug controls and independent verification. Existing
+RAG-79 three debug controls and independent verification; RAG-80
+owner-requested UI consolidation. Existing
 RAG-52 and RAG-39/41 evidence remains valid and is reused. Final visual
 acceptance remains with the owner (RAG-26).
