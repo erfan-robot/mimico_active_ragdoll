@@ -5,7 +5,7 @@
   "title": "Migrate explicit actor binding and shared rig math to TypeScript",
   "kind": "task",
   "description": "Extract typed reusable Babylon source-binding and needed IK/math from legacy rig into actor folder, preserve compatibility and existing lab-specific discovery/replay utilities. Split large files into smaller leaves if needed; no behavior changes.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -13,25 +13,43 @@
   "acceptance": [
     {
       "text": "Explicit asset/joint/instance contract typed and in actor folder",
-      "met": false
+      "met": true
     },
     {
       "text": "Binding/clone and source isolation tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing lab imports and runtime build work",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T12:15:45.751Z",
-  "updatedAt": "2026-12-25T12:16:00.656Z",
+  "updatedAt": "2026-12-25T12:42:13.728Z",
   "why": "Make actor asset ownership and math reusable and statically readable",
   "refs": [
     "src/actor-binding.mjs",
     "src/rig.mjs",
     "tests/actor-binding.test.mjs"
-  ]
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical ActorAsset/ActorBinding, 33-joint profile, native IK maths and explicit CharacterRig are TypeScript in src/actor. Host scene discovery and legacy replay stay outside; Deno and browser-compatible paths keep existing lab behavior.",
+    "verifiedBy": "Strict deno task actor:check including negative type assertions; 60 full native tests, 11 focused tests, emitted JS module graph and 55-file static build; actual deno task start both labs and all six rig/binding JS paths 200, canonical TS 404.",
+    "changedFiles": [
+      "src/actor/actor-binding.ts",
+      "src/actor/character-rig.ts",
+      "src/actor/rig-math.ts",
+      "src/actor/rig-profile.ts",
+      "src/rig.mjs",
+      "src/actor-binding.mjs",
+      "deno.json",
+      "tools/lab-files.mjs",
+      "tests/actor-types.typecheck.ts",
+      "tests/web-export.test.ts"
+    ]
+  },
+  "completedAt": "2026-12-25T12:42:13.728Z"
 }

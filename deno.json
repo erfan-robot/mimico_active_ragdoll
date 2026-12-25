@@ -19,10 +19,14 @@
     "editor:check": "deno task --cwd editor check",
     "editor:smoke": "deno task --cwd editor smoke",
     "build:web": "deno task setup && deno run --no-lock --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-run=deno tools/build-web.ts",
-    "actor:check": "deno check --no-lock --no-remote --no-npm src/actor/visual-hit-cue.ts tests/actor-types.typecheck.ts"
+    "actor:check": "deno check --no-lock --no-remote --node-modules-dir=manual src/actor/*.ts tests/actor-types.typecheck.ts"
   },
   "nodeModulesDir": "manual",
   "imports": {
-    "./src/actor/visual-hit-cue.mjs": "./src/actor/visual-hit-cue.ts"
+    "./src/actor/visual-hit-cue.mjs": "./src/actor/visual-hit-cue.ts",
+    "./src/actor/rig-profile.mjs": "./src/actor/rig-profile.ts",
+    "./src/actor/rig-math.mjs": "./src/actor/rig-math.ts",
+    "./src/actor/character-rig.mjs": "./src/actor/character-rig.ts",
+    "./src/actor/actor-binding.mjs": "./src/actor/actor-binding.ts"
   }
 }

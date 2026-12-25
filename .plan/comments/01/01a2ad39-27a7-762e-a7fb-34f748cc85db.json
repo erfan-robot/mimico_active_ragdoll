@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2ad39-27a7-762e-a7fb-34f748cc85db",
+  "ticketId": "01a2ad20-ec58-70f8-97ac-95694ea84997",
+  "body": "Canonical ActorAsset/ActorBinding, 33-joint profile, native IK maths and explicit CharacterRig are TypeScript in src/actor. Host scene discovery and legacy replay stay outside; Deno and browser-compatible paths keep existing lab behavior.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T12:42:13.799Z"
+}

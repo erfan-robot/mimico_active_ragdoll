@@ -34,6 +34,19 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     const event={id:1,region:"head",intensity:.5,directionWorld:[3,0,0]};
     assert.deepEqual(browserCue.validateVisualHitCue(event),typedCue.validateVisualHitCue(event));
     assert.deepEqual(browserCue.validateVisualHitCue({...event,directionWorld:[1,NaN,0]}),typedCue.validateVisualHitCue({...event,directionWorld:[1,NaN,0]}));
+    // Actual browser artifacts must resolve their own relative native
+    // modules without a Deno import map or a package import at runtime.
+    const browserBinding=await import(new URL("src/actor-binding.mjs",dest).href);
+    const browserRig=await import(new URL("src/rig.mjs",dest).href);
+    const browserMath=await import(new URL("src/actor/rig-math.mjs",dest).href);
+    const browserProfile=await import(new URL("src/actor/rig-profile.mjs",dest).href);
+    assert.equal(browserMath.clamp(2,0,1),1);
+    assert.equal(browserRig.shortestArc,browserMath.shortestArc);
+    assert.equal(browserBinding.ACTOR_JOINT_NAMES,browserProfile.ACTOR_JOINT_NAMES);
+    assert.equal(browserBinding.ACTOR_JOINT_NAMES.length,33);
+    assert.equal(browserRig.CONTROL_NAMES.length,10);
+    assert.equal(typeof browserBinding.createActorBinding,"function");
+    assert.equal(typeof browserBinding.cloneActorBinding,"function");
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));

@@ -1,11 +1,16 @@
 # Reusable Visual Actor — TypeScript source
 
 RAG-81: owner-prioritized migration of the reusable actor into this folder.
-The current module is the first incremental step, not the finished migration.
+The current modules are incremental steps, not the finished migration.
 
 - [visual-hit-cue.ts](visual-hit-cue.ts): canonical typed host-to-visual
   OnHit contract and router (RAG-82). No Babylon/UI/host dependency.
-- RAG-83: source binding and reusable rig math.
+- [rig-profile.ts](rig-profile.ts): typed 33-joint hierarchy, limb chains and control keys.
+- [rig-math.ts](rig-math.ts): shortest-arc rotation and two-bone IK.
+- [character-rig.ts](character-rig.ts): explicit source rig, typed local pose and clip channels.
+- [actor-binding.ts](actor-binding.ts): explicit asset/instance contracts and isolated cloning (RAG-83).
+  Babylon types come from the pinned dependency; the runtime engine is injected.
+  The legacy scene-discovery and replay adapter remains in `src/rig.mjs`.
 - RAG-84: clip catalog and host pose sampling.
 - RAG-85: native visual physics and reaction modules.
 - RAG-86: typed public Actor API and complete dependency verification.
@@ -15,8 +20,8 @@ The host/UI remain outside this folder. Source modules use browser-compatible
 relative `.mjs` specifiers; Deno resolves migrated modules through the
 explicit `imports` entries in `deno.json`. Deno transpiles these allowlisted
 TypeScript files to matching `.mjs` paths when starting the local lab or
-exporting for Pages. Existing `src/visual-hit-cue.mjs` is a one-line
-forwarding entry, not another implementation. Generated files live under
+exporting for Pages. Existing `src/visual-hit-cue.mjs` and `src/actor-binding.mjs` are
+forwarding entries, not other implementations. Generated files live under
 ignored `dist/`; they are not checked into Git. Restart the local Deno server after
 a TypeScript edit to emit a fresh browser module. No Node/npm CLI needed.
 
