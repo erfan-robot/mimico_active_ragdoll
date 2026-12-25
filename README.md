@@ -798,3 +798,25 @@ Version aktiv. Reine Plantool- und Dokumentations-Commits starten keinen
 neuen CI-Lauf. Der manuelle `publish`-Workflow bleibt verfügbar.
 Die Live-URL ändert sich nicht; es wird weiterhin ausschließlich
 `dist/web` als Pages-Artefakt hochgeladen.
+
+### RAG-60 — Aufgeräumter Duet-Lab-Inspector
+
+Die 3D-Ansicht und die Testmodus-Auswahl stehen im Mittelpunkt.
+Original-FBX-Sparring ist als direkte Schaltfläche sichtbar und startet
+bei verfügbarer Bibliothek als Standard-Beispiel (bei bevorzugter
+reduzierter Bewegung erst manuell abspielen). Aktuell sind die zwei
+tatsächlich geladenen Originalclips **Punching** und **Receive Uppercut**
+mit Dauer aufgeführt; die übrigen gelieferten Dateien sind RAG-49/50/61.
+Der Selector enthält weiterhin alle bisherigen Kontakt- und Host-Tests.
+
+Timeline und Transport liegen direkt an der Vorschau. OnHit,
+Kopfabstand, Kontaktparameter, Collider und Messwerte sind als
+einklappbare Inspector-Gruppen organisiert; der kompakte Actor-Status
+ist weiterhin mit aufklappbaren Details vorhanden. Auf schmalen Geräten
+werden Navigation, Vorschau und Inspector gestapelt. Keine Änderung an
+Host-Autorität, Collider-Layern oder physikalischen Reaktionsalgorithmen.
+
+Fertige lokale Replay-Dateien: RAG-63/64/65 planen ein versioniertes,
+validiertes Zwei-Actor-Szenarioformat mit Import und Wiedergabe. Die
+Netzwerk-Reconciliation des Multiplayer-Lira-Projekts ist hierfür nicht
+erforderlich; siehe docs/INTERACTION-REPLAY-DESIGN.md.

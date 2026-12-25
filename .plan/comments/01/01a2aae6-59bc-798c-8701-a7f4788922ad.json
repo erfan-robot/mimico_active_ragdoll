@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2aae6-59bc-798c-8701-a7f4788922ad",
+  "ticketId": "01a2aae2-66cc-70be-b873-a1856a1ac342",
+  "body": "Mode navigation now visibly distinguishes actual Original-FBX sparring, OnHit, PlayerBody and procedural tests; authored clip labels/durations and count (2/12); initial authored mode with reduced-motion opt-out. Timeline at viewport and compact collapsible inspector/status. All 92 previous IDs retained; 36/36 Deno tests and nested static HTTP controls/modules verified. No physics change; actual browser review remains.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T01:52:32.700Z"
+}

@@ -135,6 +135,7 @@ function updateHud(){
   const snapshot=readActorStatus(demo,{ticks:simTicks,frozen,speed:+$("speed").value,overlays:colliderDebug.counts()});
   const t=snapshot.transport,o=snapshot.overlays;
   $("hudTransport").textContent=(t.frozen?"Pausiert":t.speed===1?"Läuft":"Zeitlupe "+t.speed.toLocaleString("de-DE")+"×")+" · "+t.seconds.toFixed(2)+" s · Tick "+t.ticks;
+  $("hudSummary").textContent=snapshot.actors.map(a=>a.id+" · "+PHASE_NAMES[a.phase]).join(" / ");
   $("hudColliders").textContent="Collider sichtbar: PlayerBody "+o.shownPlayerBody+"/"+o.playerBody+" · Ragdoll "+o.shownRagdoll+"/"+o.ragdoll;
   for(const a of snapshot.actors){
     const id=a.id,c=a.current,q=a.queued;
@@ -192,8 +193,11 @@ async function init(){
   const authoredOption=$("preset").querySelector('option[value="authored"]');
   try{
     const response=await fetch(COMBAT_CLIP_URL);if(!response.ok)throw Error("Clip HTTP "+response.status);
-    demo.setCombatClips(await response.json());authoredOption.disabled=false;
-  }catch(error){console.warn("Gelieferte Animationen konnten nicht geladen werden",error);authoredOption.textContent="Gelieferte Animationen · nicht verfügbar";}
+    const data=await response.json();demo.setCombatClips(data);authoredOption.disabled=false;
+    const clips=Object.values(data.clips);
+    $("clipCatalogText").textContent="Echte FBX-Clips: "+clips.map(c=>c.source.replace(/\.fbx$/i,"")+" ("+c.duration.toFixed(2)+" s)").join(" · ")+" · "+clips.length+" von 12 Quelldateien eingebunden.";
+    $("clipCatalogText").dataset.loaded="true";
+  }catch(error){console.warn("Gelieferte Animationen konnten nicht geladen werden",error);authoredOption.textContent="Gelieferte Animationen · nicht verfügbar";$("clipCatalogText").textContent="Original-FBX-Clips konnten nicht geladen werden. Prozedurale Tests sind verfügbar.";}
   // The lab advances native physics explicitly at fixed ticks, so slow motion
   // scales elapsed simulation time rather than changing the solver timestep.
   demo.enable({observers:false});scene.physicsEnabled=false;
@@ -202,6 +206,12 @@ async function init(){
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
+  function syncModeButtons(){
+    for(const button of document.querySelectorAll("[data-lab-mode]")){
+      button.disabled=button.dataset.labMode==="authored"&&authoredOption.disabled;
+      button.setAttribute("aria-pressed",String(button.dataset.labMode===$("preset").value));
+    }
+  }
   $("preset").onchange=()=>{
     play(false);elapsed=0;simTicks=0;demo.setPreset($("preset").value);$("approach").value=0;
     // The existing actor API remains pinned by default. The authored lab
@@ -211,7 +221,15 @@ async function init(){
     if(demo.playerBodies.length)$("showPlayerBodyCollider").checked=true;
     updateColliderLayers();
     [ $("demoTitle").textContent,$("demoDescription").textContent]=PRESETS[$("preset").value];inputs();
+    syncModeButtons();
+    $("hitPanel").open=$("preset").value==="onhit";
+    $("headPanel").open=$("preset").value==="authored";
+    updateStats();
   };
+  document.querySelectorAll("[data-lab-mode]").forEach(button=>button.onclick=()=>{
+    $("preset").value=button.dataset.labMode;$("preset").onchange();
+    if(button.dataset.labMode==="authored"&&!frozen)play(true);
+  });
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
   $("headClearance").onchange=$("headClearanceStrength").oninput=setHeadClearance;
@@ -254,6 +272,12 @@ async function init(){
   for(const id of ["preset","approach","height","offset","contact","headClearance","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
+  // The actual supplied clips are the first visual showcase, not the
+  // procedural hand-contact fixture. Keep motion opt-out accessible.
+  if(!authoredOption.disabled){
+    $("preset").value="authored";$("preset").onchange();
+    if(!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)play(true);
+  }else syncModeButtons();
   engine.runRenderLoop(()=>{
     const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;
     if(!frozen){

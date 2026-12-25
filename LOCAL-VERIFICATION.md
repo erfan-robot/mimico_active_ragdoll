@@ -414,3 +414,17 @@ Public HTTP GET rechecked the new head-clearance control in duet.html
 and head-clearance.mjs (200 JavaScript). Current live version includes
 RAG-58. The manual option remains, while plan/docs-only pushes are excluded.
 No real-device visual acceptance was inferred.
+
+## RAG-60 — UI cleanup and animation discoverability (2026-12-25)
+
+Reorganized mode navigation, timeline-adjacent transport, collapsible
+Inspector and compact live HUD. Authored mode opens by default if the
+verified catalog loads; respects the browser's reduced-motion preference.
+The UI shows the actual loaded source names, durations and count (2 of
+12 supplied FBX files); no claim that remaining clips are integrated.
+All 92 preexisting HTML control IDs retained, 95 total unique IDs and
+balanced details groups. Responsive CSS and semantic buttons/labels/
+details added; no native physics changes. Static nested HTTP smoke passed
+for new controls and modules/assets; the full Deno suite **36 passed,
+0 failed** (includes semantic UI contract test). Real browser layout,
+animation feel and mobile rendering remain owner visual review.
