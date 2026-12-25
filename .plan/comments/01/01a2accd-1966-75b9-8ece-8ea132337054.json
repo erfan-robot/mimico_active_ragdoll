@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2accd-1966-75b9-8ece-8ea132337054",
+  "ticketId": "01a2aca0-a2df-7119-a96c-765f374d9df2",
+  "body": "17 independent host-authored source-pose capsule segments mapped to all six visual regions; logical query-only channel 32, no physics body or render allocation. Explicit target activation, immutable sphere-overlap contact candidates, reset/disposal. RAG78 adds fixed-tick activation and one visual cue; RAG79 adds debug visibility. Existing default Fight Lab behavior unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-25T10:44:12.262Z"
+}

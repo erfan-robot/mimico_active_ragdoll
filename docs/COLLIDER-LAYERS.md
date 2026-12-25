@@ -45,7 +45,38 @@ The native proof steps the shared Havok world at 60 Hz with peer contact
 and debug overlays on/off; query hitboxes are still pending in RAG-77
 and their separate visibility verification belongs to RAG-79.
 
-## Host event flow (proposed)
+### RAG-77: source-only segmented hit-query rig
+
+Implemented `src/player-hitboxes.mjs`: 17 explicit host-authored capsule
+segments (head, four torso sections, upper arm/forearm/hand and thigh/
+shin/foot on each side). Each has a stable ID and maps to the existing
+six visual reaction regions. The profile uses host-chosen radii, not
+Havok visual geometry. It borrows the explicit source joint bindings;
+world-space endpoints are sampled on demand from the live source pose.
+It validates unique joint bindings, actor IDs, ancestry, finite bounds
+and calibrated local segment lengths. No meshes, native collision shapes,
+bodies or observers are allocated.
+
+The dedicated logical bit `PLAYER_HIT_QUERY=32` is never assigned to a
+native physics shape. `querySphere` accepts only this channel, a different
+requesting actor ID, finite bounded center and radius, and an explicitly
+active target. It returns sorted immutable overlap candidates with actor,
+segment, region and a point contained by both the supplied sphere and
+target capsule. No push, no gameplay or visual collision callback, no
+automatic hit or cue. No query geometry is cached between samples.
+
+The mock host in `duet-rig.mjs` exposes
+`playerHitboxSnapshots()`, `setPlayerHitboxActive(actorId, boolean)`
+and `queryPlayerHitboxes(sourceId, targetId, {center, radius, layer})`.
+It rejects unknown and self actors, defaults inactive, deactivates on
+reset/preset change and disposes with the PlayerBody lifecycle. The
+fixed-step test validates all source endpoints, native position/velocity
+before and after each query, zero added native bodies/meshes and identical
+host trajectories with activation on/off. RAG-78 will connect explicit
+activation windows and accepted cues; RAG-79 will add the third debug
+overlay. The current Fight Lab behavior is intentionally unchanged.
+
+## Host event flow (proposed; steps 1–2 implemented)
 
 1. The host sets each authoritative PlayerBody root and animation pose.
 2. The host updates the separate segmented hit-query rig from that source

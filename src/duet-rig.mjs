@@ -5,6 +5,7 @@ import {authorVisualRig,LAYERS,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
 import {ExpressiveVisualRagdoll,createActorHitController} from "./actor-reactions.mjs";
 import {validateCombatClips,sampleCombatClip,applyCombatRotations} from "./combat-clips.mjs";
 import {LabPlayerBody,resolvePlayerBodyMovementPair} from "./lab-player-body.mjs";
+import {createPlayerHitboxRig,PLAYER_HIT_QUERY} from "./player-hitboxes.mjs";
 import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
 import {INTERACTION_PREVIEW,selectInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
 
@@ -59,14 +60,34 @@ export function createDuet(B,scene,{combatData=null}={}){
     actor.hit=createActorHitController(actor.name,actor.ragdoll,()=>combatClips?.receive||null);
   }
   const actorById=id=>actors.find(a=>a.name===id);
-  let playerBodies=[];
+  let playerBodies=[],playerHitboxes=[];
   const hostMode=preset=>preset==="playerbody"||preset==="movement"||preset==="authored"||preset==="onhit"||preset==="interaction";
   function ensurePlayerBodies(){
     if(playerBodies.length)return;
     if(!scene.getPhysicsEngine())throw Error("PlayerBody preview requires native physics");
-    for(const a of actors)playerBodies.push(new LabPlayerBody(B,scene,a.name,a.root.position,a.root.rotationQuaternion));
+    try{
+      for(const a of actors){
+        playerHitboxes.push(createPlayerHitboxRig({actorId:a.name,root:a.root,joints:a.rig.nodes}));
+        playerBodies.push(new LabPlayerBody(B,scene,a.name,a.root.position,a.root.rotationQuaternion));
+      }
+    }catch(error){disposePlayerBodies();throw error;}
   }
-  function disposePlayerBodies(){for(const body of playerBodies)body.dispose();playerBodies=[];}
+  function disposePlayerBodies(){
+    for(const rig of playerHitboxes)rig.dispose();playerHitboxes=[];
+    for(const body of playerBodies)body.dispose();playerBodies=[];
+  }
+  function playerHitboxSnapshots(){return playerHitboxes.map(rig=>rig.snapshot());}
+  function setPlayerHitboxActive(actorId,active){
+    const rig=playerHitboxes.find(r=>r.actorId===actorId);
+    if(!rig)throw Error("Unknown or inactive PlayerBody hitbox actor");
+    rig.setActive(active);
+  }
+  // The host chooses the query sphere and explicit activation; decorative
+  // Havok bodies and visual hits never invoke this query automatically.
+  function queryPlayerHitboxes(actorId,targetId,{center,radius,layer=PLAYER_HIT_QUERY}={}){
+    if(actorId===targetId||!playerHitboxes.some(r=>r.actorId===actorId))return Object.freeze([]);
+    return playerHitboxes.find(r=>r.actorId===targetId)?.querySphere({actorId,layer,center,radius})??Object.freeze([]);
+  }
   function followPlayerBodies(){for(const [i,body] of playerBodies.entries())body.follow(actors[i].root);}
   function setPlayerBodyTransform(index,position,rotation){
     if(!hostMode(state.preset)||!playerBodies[index])throw Error("PlayerBody preview is not active");
@@ -323,6 +344,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   }
   function reset(){
     clearClearance();for(const a of actors)a.hit.reset();emittedInteractionCues.clear();
+    for(const rig of playerHitboxes)rig.setActive(false);
     pose(0,state.height,state.offset);clearContactStats();
     for(const a of actors)a.ragdoll.reset();
   }
@@ -343,7 +365,7 @@ export function createDuet(B,scene,{combatData=null}={}){
     if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
     for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,onHit,emitInteractionCue,interactionStatus,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,setPlayerBodyTransform,playerHitboxSnapshots,setPlayerHitboxActive,queryPlayerHitboxes,onHit,emitInteractionCue,interactionStatus,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

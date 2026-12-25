@@ -5,7 +5,7 @@
   "title": "Build independent segmented PlayerBody hitbox query rig",
   "kind": "task",
   "description": "Create several explicit host-owned query-only hitbox shapes for head, torso and distinct arm/leg segments, following the host's authoritative source pose/root, never the physical ragdoll pose. Map unique segment IDs to existing visual reaction regions; validate actor IDs, transforms, finite bounds and local lengths. Dedicated masks/query layer, no physical pushing, no world/gameplay movement contacts. Explicit host controls for enabling/disabling hit queries during specified activation windows; default inactive. This is a reusable mock-host example, not game logic.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Multiple stable segment hitboxes with region map follow source pose per actor",
-      "met": false
+      "met": true
     },
     {
       "text": "No overlap pushes PlayerBody or Ragdoll, no self or foreign-layer query",
-      "met": false
+      "met": true
     },
     {
       "text": "Inactive windows produce no hit query candidates and lifecycle leaves no residual nodes/bodies",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,10 +33,18 @@
     "src/actor-pose.mjs"
   ],
   "createdAt": "2026-12-25T09:55:38.335Z",
-  "updatedAt": "2026-12-25T10:40:40.092Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-25T10:40:39.975Z",
-    "expiresAt": "2026-12-25T11:40:39.975Z"
-  }
+  "updatedAt": "2026-12-25T10:44:12.220Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "17 independent host-authored source-pose capsule segments mapped to all six visual regions; logical query-only channel 32, no physics body or render allocation. Explicit target activation, immutable sphere-overlap contact candidates, reset/disposal. RAG78 adds fixed-tick activation and one visual cue; RAG79 adds debug visibility. Existing default Fight Lab behavior unchanged.",
+    "verifiedBy": "52 Deno tests; static web export 47 runtime files. 240 native 60Hz steps, 360 overlap candidates while active, none inactive, self, unknown or foreign channel. Source endpoint error 0, 240 before/after native position/velocity/state checks unchanged; exact identical host traces. Edge overlap point and out-of-range query verified. Validated binding, local segment lengths, no new scene objects/native bodies, lifecycle and existing fixture tests pass.",
+    "changedFiles": [
+      "src/player-hitboxes.mjs",
+      "src/duet-rig.mjs",
+      "tools/lab-files.mjs",
+      "tests/player-hitboxes.test.mjs",
+      "docs/COLLIDER-LAYERS.md"
+    ]
+  },
+  "completedAt": "2026-12-25T10:44:12.220Z"
 }
