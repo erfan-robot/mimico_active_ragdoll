@@ -11,5 +11,9 @@
     "cancelled"
   ],
   "properties": {},
-  "createdAt": "2026-12-24T20:29:54.326Z"
+  "createdAt": "2026-12-24T20:29:54.326Z",
+  "checks": {
+    "quick": "deno task test:changed",
+    "full": "deno task test"
+  }
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2b6b7-845c-7489-8ba8-229aa5c8c861",
+  "number": 94,
+  "title": "Declare Deno quick and full verification commands in Plantool",
+  "kind": "task",
+  "description": "Pin the tested PLAN-205 Plantool revision and expose project-specific quick and full Deno checks in agent context. Use Deno native changed-test selection early but always run full regression tests and static export before accepting work.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Native Plantool context exposes reviewed quick and full commands",
+      "met": true
+    },
+    {
+      "text": "Deno changed-test selection runs with existing test environment",
+      "met": true
+    },
+    {
+      "text": "Full regression and static Pages build remain mandatory",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-27T08:56:50.011Z",
+  "updatedAt": "2026-12-27T08:59:42.320Z",
+  "why": "Give every agent the same explicit reviewed verification commands and use dependency-based selection for early feedback without weakening full CI.",
+  "assignee": null,
+  "outcome": {
+    "summary": "Plantool pinned to verified PLAN-205 revision 16d70839. Project checks quick=deno task test:changed and full=deno task test stored in .plan/config.json and documented in README/AGENTS. Native Deno dependency selection is an early-feedback tool only, full regression/build/Pages CI remains required.",
+    "verifiedBy": "CLI and actual local HTTP context both return exact commands; local UI renderer present. Scoped single-test probe selected 1 of 70 tests (22ms test runtime); broad changes correctly selected all 70, both quick and independent full runs green. Static lab export 63 files and public roadmap 94 tickets without command text. Plan validate/check clean."
+  },
+  "completedAt": "2026-12-27T08:59:42.320Z"
+}
