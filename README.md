@@ -17,6 +17,24 @@ deno task plan serve
 
 Open http://127.0.0.1:4000/ to view the local plan. The stable MIT-licensed Deno/TypeScript Plantool fork is pinned as a Git submodule in `tools/plantool/`. Run `deno task plan:setup` once after cloning or updating the pin; it fetches the exact reviewed revision using Git. After setup the CLI works offline without Node/npm or package downloads. Optional semantic indexing is not installed. The existing `.plan/` JSON records remain authoritative. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
 
+### Project verification commands
+
+The shared Plantool project config (`.plan/config.json`) records the two
+reviewed Deno commands. They're shown in `deno task plan context RAG-89`
+and in the local UI's ticket context panel.
+
+- **Quick:** `deno task test:changed` sets up the lab, type-checks the actor and
+  runs Deno's dependency-based changed-test selection against `origin/main`
+  (fetch the latest main first). For broad changes it may select all tests.
+- **Full:** `deno task test` runs the entire suite. Always run this, plus the
+  static lab and roadmap builds, before merging. A quick check is feedback,
+  never a replacement for full CI or evidence of unselected tests.
+
+Review changed commands from Git before execution; Plantool does not execute
+them automatically. Asset and dynamically loaded dependencies can escape the
+quick test selector. On a fresh checkout, run `deno task plan:setup` to update
+the tested Plantool pin, then use the regular planning commands.
+
 [Reusable Actor TypeScript sources](src/actor/) are being migrated as
 priority RAG-81 before replay import. Use Deno 2.9.10 (the CI-pinned
 version) for the TypeScript browser emitter and `deno task actor:check`.
