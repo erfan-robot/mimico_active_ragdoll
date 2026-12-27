@@ -1,14 +1,27 @@
-# Pinned Plantool CLI
+# Stable pinned Plantool (Deno/TypeScript)
 
-`plantool-0.1.3/` contains the unmodified public npm distribution of
-[@mmilad/plantool 0.1.3](https://www.npmjs.com/package/@mmilad/plantool/v/0.1.3),
-including the original MIT license. Registry integrity:
+The MIT-licensed [Plantool fork](https://github.com/erfan-robot/plantool)
+is a Git submodule at `tools/plantool`. The Gitlink pins the exact accepted
+Linux/macOS/Windows revision `e64098198b4aa0916943d7505553129274f33ec8`.
+Thanks to Milad for the original Plantool.
 
-`sha512-pylsyZ69wymmG9/bae0YddMWGkr/z8PxdJnhLxPrXi/6DOGWLa4PGthUstkOPm60rz9sKo8jtVX6DQro6CwGJw==`
+```sh
+deno task plan:setup
+deno task plan validate
+deno task plan next
+deno task plan serve
+deno task plan:roadmap
+```
 
-It is checked into this repository so `deno task plan tree`, `next`, `serve`,
-and ticket operations work on a fresh checkout without a separate npm install.
-The optional transformer-based semantic index is not installed; ordinary keyword
-search and planning do not require it. Update this copy only by explicitly
-reviewing a pinned upstream release and preserving its license. Do not edit the
-vendored upstream implementation for project-specific changes.
+Setup fetches the pinned public Git source; afterward the CLI/exporter runs
+offline with Deno 2.9.10, no npm/Node CLI or registries. The current project's
+`.plan/` stays the single source of truth; no records are reinitialized or copied
+from Plantool's own planning repository. `plan:roadmap` writes only the approved
+public projections to `dist/plantool-pages`. Pages CI combines that snapshot
+with the existing static lab at `dist/web/roadmap/`, on changes to the plan,
+pin or lab. Raw records, comments, descriptions and assignees are not exported.
+The source repository itself is public.
+
+To upgrade, review and test an exact new commit in the submodule, then
+commit the updated Gitlink. To roll back, restore the previous Gitlink
+and run setup again. Do not edit the submodule for project-specific changes.

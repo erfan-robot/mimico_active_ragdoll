@@ -1,7 +1,7 @@
 {
   "tasks": {
-    "plan:setup": "deno task plan --version",
-    "plan": "deno run --no-lock --node-modules-dir=manual --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1:4000 tools/plantool-0.1.3/bin/plantool.js",
+    "plan:setup": "git submodule update --init -- tools/plantool && deno task plan --version",
+    "plan": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1,localhost tools/plantool/bin/plantool.ts",
     "assets:restore": "deno run --allow-read=assets --allow-write=assets tools/restore-scene.ts",
     "lab:setup": "deno task setup",
     "lab:start": "deno task start",
@@ -19,7 +19,8 @@
     "editor:check": "deno task --cwd editor check",
     "editor:smoke": "deno task --cwd editor smoke",
     "build:web": "deno task setup && deno run --no-lock --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-run=deno tools/build-web.ts",
-    "actor:check": "deno check --no-lock --no-remote --node-modules-dir=manual src/actor/*.ts tests/actor-types.typecheck.ts"
+    "actor:check": "deno check --no-lock --no-remote --node-modules-dir=manual src/actor/*.ts tests/actor-types.typecheck.ts",
+    "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts"
   },
   "nodeModulesDir": "manual",
   "imports": {

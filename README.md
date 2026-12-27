@@ -4,15 +4,18 @@
 
 The [Plantool plan](.plan/) is versioned alongside the project. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
 
+Open the [public roadmap and task list](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) or the [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html). The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
+
 From the repository root:
 
 ```powershell
+deno task plan:setup
 deno task plan tree
 deno task plan next
 deno task plan serve
 ```
 
-Open http://127.0.0.1:4000/ to view the local plan. The pinned MIT-licensed Plantool CLI is included in `tools/plantool-0.1.3/`; these commands need neither a dependency installation nor registry access. `deno task plan:setup` remains a version-check alias. Optional semantic indexing is not installed. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
+Open http://127.0.0.1:4000/ to view the local plan. The stable MIT-licensed Deno/TypeScript Plantool fork is pinned as a Git submodule in `tools/plantool/`. Run `deno task plan:setup` once after cloning or updating the pin; it fetches the exact reviewed revision using Git. After setup the CLI works offline without Node/npm or package downloads. Optional semantic indexing is not installed. The existing `.plan/` JSON records remain authoritative. The CLI works independently of the browser UI. Sync with Git and reload the UI when plan commits are published.
 
 [Reusable Actor TypeScript sources](src/actor/) are being migrated as
 priority RAG-81 before replay import. Use Deno 2.9.10 (the CI-pinned
@@ -808,7 +811,7 @@ ein separates öffentliches Demo-only-Repository erwägen.
 Der Owner hat das Repository am 25.12.2026 selbst öffentlich gestellt,
 Pages aktiviert und den manuellen Workflow ausgelöst. Das Quellrepository
 ist damit inzwischen ebenfalls öffentlich; der Workflow veröffentlicht
-weiterhin nur `dist/web`. Der erste
+weiterhin nur `dist/web` (einschließlich der öffentlichen Roadmap unter `roadmap/`). Der erste
 [Deployment-Lauf](https://github.com/erfan-robot/mimico_active_ragdoll/actions/runs/51700851368)
 war erfolgreich. Die Demo-HTML-Datei, Hauptmodule, Animationsvorschau,
 Havok-WASM und Originalszene antworteten mit HTTP 200. Die echte visuelle
@@ -842,8 +845,8 @@ Bei jedem Push auf `main`, der Laufzeitdateien der Demo, Assets,
 Deno-Abhängigkeiten oder den Web-Build/Workflow ändert, laufen zunächst
 die Deno-Tests und danach der statische Build samt Pages-Deployment.
 Schlägt ein Test oder Build fehl, bleibt die bisherige veröffentlichte
-Version aktiv. Reine Plantool- und Dokumentations-Commits starten keinen
-neuen CI-Lauf. Der manuelle `publish`-Workflow bleibt verfügbar.
+Version aktiv. Änderungen an `.plan/` und am Plantool-Pin lösen ebenfalls
+automatisch einen Build mit Roadmap-Export aus. Reine Dokumentations-Commits starten keinen neuen CI-Lauf. Der manuelle `publish`-Workflow bleibt verfügbar.
 Die Live-URL ändert sich nicht; es wird weiterhin ausschließlich
 `dist/web` als Pages-Artefakt hochgeladen.
 
