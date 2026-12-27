@@ -1,0 +1,3 @@
+[submodule "tools/plantool"]
+	path = tools/plantool
+	url = https://github.com/erfan-robot/plantool.git

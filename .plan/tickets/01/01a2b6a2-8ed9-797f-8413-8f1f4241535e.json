@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2b6a2-8ed9-797f-8413-8f1f4241535e",
+  "number": 93,
+  "title": "Adopt stable Deno Plantool and publish the Ragdoll roadmap",
+  "kind": "task",
+  "description": "Pin the accepted TypeScript/Deno Plantool runtime, preserve all existing .plan JSON records, and generate the read-only dashboard in the existing Pages deployment.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Existing records validate without migration",
+      "met": true
+    },
+    {
+      "text": "Pinned Git source supports Deno CLI and static export",
+      "met": true
+    },
+    {
+      "text": "Pages workflow publishes roadmap alongside unchanged lab on plan changes",
+      "met": true
+    },
+    {
+      "text": "Lab tests and static export pass",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-27T08:33:56.441Z",
+  "updatedAt": "2026-12-27T08:35:01.840Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Stable Plantool e64098198 pinned as Git submodule; all 92 previous records preserved, plan-only pushes rebuild public roadmap alongside existing lab. Actual live deployment gated on successful GitHub Actions.",
+    "verifiedBy": "69 lab tests, four upstream Pages tests, valid 92 original tickets, canonical Next RAG-88, local combined static artifact with 93 ticket rows and both labs, no raw planning records."
+  },
+  "completedAt": "2026-12-27T08:35:01.840Z"
+}

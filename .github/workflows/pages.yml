@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
-    # Avoid rebuilding for Plantool claims, comments, README or evidence-only
-    # commits; every push that changes the actual lab/build is published.
+    # Publish both the laboratory and committed plan after relevant pushes.
     paths:
+      - '.plan/**'
+      - '.gitmodules'
+      - 'tools/plantool'
       - 'index.html'
       - 'duet.html'
       - 'style.css'
@@ -55,6 +57,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+          submodules: true
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
@@ -62,11 +65,21 @@ jobs:
       - name: Configure Pages (must already be enabled)
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
+      - name: Verify pinned Plantool and existing plan
+        run: |
+          deno task plan --version
+          deno task plan validate
+          deno task plan check
       - name: Verify lab tests
         run: deno task test
       - name: Build static export
         run: deno task build:web
-      - name: Upload only static runtime files
+      - name: Export read-only roadmap
+        run: |
+          deno task plan:roadmap
+          mkdir -p dist/web/roadmap
+          cp dist/plantool-pages/index.html dist/plantool-pages/.nojekyll dist/web/roadmap/
+      - name: Upload static lab and public roadmap
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
