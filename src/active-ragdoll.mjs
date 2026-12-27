@@ -1,100 +1,12 @@
 import {CHAINS} from "./actor/rig-profile.mjs";
 import {solveTwoBone,worldPosition,clamp} from "./actor/rig-math.mjs";
 import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE} from "./actor/visual-physics-profile.mjs";
-import {rad,limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological,arc,perpendicular,alignFrame} from "./actor/visual-geometry.mjs";
+import {rad,limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological} from "./actor/visual-geometry.mjs";
 export {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE} from "./actor/visual-physics-profile.mjs";
 export {outsideSlack,setWorldRotation} from "./actor/visual-geometry.mjs";
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
 // state are read-only to this controller. All writes go to VIS_ / PHY_ nodes.
-function authorNeutralProfile(B,rig,proxyPose,proxies){
-  const joint=k=>pos(rig.nodes.get(k));
-  const up=joint("Neck").subtract(joint("Hips")).normalize();
-  const side=perpendicular(B,joint("LeftArm").subtract(joint("RightArm")),up);
-  const forward=B.Vector3.Cross(side,up).normalize();
-  if(B.Vector3.Dot(forward,joint("LeftToeBase").subtract(joint("LeftFoot")))<0)forward.scaleInPlace(-1);
-  const down=up.scale(-1),neutral=new Map([...proxyPose].map(([key,t])=>[key,t.q.clone()]));
-  const P=NEUTRAL_PROFILE;
-  const direction=(a,b)=>joint(b).subtract(joint(a)).normalize();
-  function chain(upper,lower,end,flex,spread,bend,toward,sign){
-    const u0=direction(upper,lower),l0=direction(lower,end);
-    const bend0=perpendicular(B,toward,u0);
-    const u=down.scale(Math.cos(rad(flex))*Math.cos(rad(spread)))
-      .add(forward.scale(Math.sin(rad(flex))*Math.cos(rad(spread))))
-      .add(side.scale(sign*Math.sin(rad(spread)))).normalize();
-    const bend1=perpendicular(B,toward,u);
-    const l=u.scale(Math.cos(rad(bend))).add(bend1.scale(Math.sin(rad(bend)))).normalize();
-    const delta=alignFrame(B,u0,bend0,u,bend1);
-    neutral.set(upper,delta.multiply(proxyPose.get(upper).q).normalize());
-    const lowerDelta=arc(B,rotate(B,l0,delta),l);
-    neutral.set(lower,lowerDelta.multiply(delta).multiply(proxyPose.get(lower).q).normalize());
-    const parent=proxyPose.get(upper),child=proxyPose.get(lower);
-    const hingeAxis=B.Vector3.Cross(u0,bend0).normalize();
-    const link=proxies.get(lower).metadata.visualPhysics.link;
-    Object.assign(link,{
-      axisA:localVector(B,hingeAxis,parent.q).asArray(),axisB:localVector(B,hingeAxis,child.q).asArray(),
-      perpAxisA:localVector(B,u0,parent.q).asArray(),perpAxisB:localVector(B,u0,child.q).asArray(),
-      angularLimits:lower.endsWith("ForeArm")?[[-12,150],[-45,45],[-24,24]]:[[-10,145],[-24,24],[-20,20]],
-      jointType:lower.endsWith("ForeArm")?"elbow":"knee"
-    });
-  }
-  for(const [name,sign] of [["Left",1],["Right",-1]]){
-    chain(name+"Arm",name+"ForeArm",name+"Hand",P.shoulderForward,P.shoulderAbduction,P.elbowFlex,forward,sign);
-    chain(name+"UpLeg",name+"Leg",name+"Foot",P.hipFlex,P.hipAbduction,P.kneeFlex,forward.scale(-1),sign);
-  }
-  // Relax wrists with their forearms, not independently towards the world bind orientation.
-  for(const side of ["Left","Right"]){
-    const hand=side+"Hand",fore=side+"ForeArm";
-    neutral.set(hand,neutral.get(fore).multiply(proxyPose.get(fore).q.conjugate().multiply(proxyPose.get(hand).q)).normalize());
-  }
-  for(const def of SEGMENTS){
-    if(!def.parent)continue;
-    const link=proxies.get(def.key).metadata.visualPhysics.link;
-    link.neutralRotation=neutral.get(def.parent).conjugate().multiply(neutral.get(def.key)).normalize().asArray();
-    link.servoScale=def.key==="Spine2"?1.12:def.key.endsWith("Hand")?1.15:def.key.endsWith("ForeArm")?.92:1;
-    if(def.key.endsWith("Hand"))link.jointType="wrist";
-    link.dampingScale=1;
-  }
-}
-// Called only by the scene-authoring build tool, not by normal play.
-export function authorVisualRig(B,scene,rig,{prefix="",createFloor=true}={}){
-  const copies=new Map(),bySource=new Map(),proxies=new Map();
-  for(const [key,n] of topological(rig)){
-    const copy=new B.TransformNode(prefix+VIS_PREFIX+key,scene);
-    copy.parent=bySource.get(n.parent)||n.parent;
-    copyLocal(B,n,copy);copies.set(key,copy);bySource.set(n,copy);
-    copy.metadata={visualJoint:key};
-  }
-  const proxyPose=new Map();
-  for(const def of SEGMENTS){
-    const t=pose(B,rig.nodes.get(def.key)),node=new B.TransformNode(prefix+PHY_PREFIX+def.key,scene);
-    node.position.copyFrom(t.p);node.rotationQuaternion=t.q.clone();
-    const p0=pos(rig.nodes.get(def.from)),p1=pos(rig.nodes.get(def.to));
-    const a=localVector(B,p0.subtract(t.p),t.q),b=localVector(B,p1.subtract(t.p),t.q);
-    const delta=b.subtract(a),len=delta.length();
-    const inset=Math.min(def.radius*.65,len*.24);
-    const dir=delta.normalize();
-    const shape=def.sphere?{kind:"sphere",center:a.add(delta.scale(.46)).asArray(),radius:def.radius}
-      :{kind:"capsule",a:a.add(dir.scale(inset)).asArray(),b:b.subtract(dir.scale(inset)).asArray(),radius:def.radius};
-    const parent=def.parent?proxyPose.get(def.parent):null;
-    const link=parent?{
-      parent:def.parent,
-      pivotA:localVector(B,t.p.subtract(parent.p),parent.q).asArray(),
-      // A and B have coincident axes in the bind pose, in each body's local space.
-      axisA:localVector(B,B.Axis.X,parent.q).asArray(),axisB:localVector(B,B.Axis.X,t.q).asArray(),
-      perpAxisA:localVector(B,B.Axis.Y,parent.q).asArray(),perpAxisB:localVector(B,B.Axis.Y,t.q).asArray(),
-      limit:def.limit
-    }:null;
-    node.metadata={visualPhysics:{joint:def.key,shape,link,mass:def.mass,motion:def.follower?"visualFollower":link?"dynamic":"animated"}};
-    proxyPose.set(def.key,t);proxies.set(def.key,node);
-  }
-  authorNeutralProfile(B,rig,proxyPose,proxies);
-  const floor=createFloor?new B.TransformNode(prefix+PHY_PREFIX+"Floor",scene):null;
-  if(floor){
-    floor.position.set(0,-.075,0);floor.rotationQuaternion=B.Quaternion.Identity();
-    floor.metadata={visualFloor:true};
-  }
-  return {visualNodes:copies,physicsNodes:proxies,floorNode:floor};
-}
+export {authorVisualRig} from "./actor/visual-rig-authoring.mjs";
 
 export class ActiveVisualRagdoll {
   constructor(B,scene,rig,{visualNodes,physicsNodes,floorNode,skeletons=scene.skeletons,boneKeys=null,ownFloor=true,visualLayer=LAYERS.VISUAL,peerLayer=0}={}){
