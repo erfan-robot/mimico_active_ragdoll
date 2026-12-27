@@ -4,7 +4,7 @@ import type * as Babylon from "babylonjs";
 import type { Quaternion } from "babylonjs";
 import { type RotationClip, sampleJointRotation } from "./rotation-catalog.mjs";
 import type { VisualHitProxy, VisualHitRegion } from "./visual-hit-cue.mjs";
-import type { ActorJointName } from "./rig-profile.mjs";
+import type { VisualProxyKey } from "./visual-physics-profile.mjs";
 
 export type ReactionEngine = Pick<typeof Babylon, "Quaternion" | "Axis">;
 export interface ReactionCue {
@@ -12,7 +12,7 @@ export interface ReactionCue {
   readonly proxy: VisualHitProxy;
   readonly intensity: number;
 }
-type JointWeights = readonly (readonly [ActorJointName, number])[];
+type JointWeights = readonly (readonly [VisualProxyKey, number])[];
 
 export const HIT_REACTION_DURATION = .72;
 const MAX_OFFSET_RADIANS = 40 * Math.PI / 180;
@@ -46,7 +46,7 @@ export function sampleRegionReaction(
   cue: ReactionCue,
   seconds: number,
   duration = HIT_REACTION_DURATION,
-): Map<ActorJointName, Quaternion> {
+): Map<VisualProxyKey, Quaternion> {
   const weights = Object.hasOwn(regions, cue?.region) ? regions[cue.region] : null;
   if (!weights || !Number.isFinite(cue.intensity) || cue.intensity < 0 || cue.intensity > 1) {
     throw Error("Invalid visual reaction cue");
@@ -55,7 +55,7 @@ export function sampleRegionReaction(
   if (envelope === 0) return new Map(weights.map(([joint]) => [joint, B.Quaternion.Identity()]));
 
   const progress = clamp01(seconds / duration), time = progress * receiveClip.duration;
-  const deltas = new Map<ActorJointName, Quaternion>();
+  const deltas = new Map<VisualProxyKey, Quaternion>();
   for (const [joint, weight] of weights) {
     const index = joints.indexOf(joint);
     if (index < 0) throw Error("Missing reaction joint " + joint);

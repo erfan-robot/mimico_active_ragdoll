@@ -39,6 +39,7 @@
     "./src/actor/visual-hit-impulse.mjs": "./src/actor/visual-hit-impulse.ts",
     "./src/actor/visual-rig-authoring.mjs": "./src/actor/visual-rig-authoring.ts",
     "./src/actor/visual-native-resources.mjs": "./src/actor/visual-native-resources.ts",
-    "./src/actor/active-visual-ragdoll.mjs": "./src/actor/active-visual-ragdoll.ts"
+    "./src/actor/active-visual-ragdoll.mjs": "./src/actor/active-visual-ragdoll.ts",
+    "./src/actor/expressive-visual-ragdoll.mjs": "./src/actor/expressive-visual-ragdoll.ts"
   }
 }

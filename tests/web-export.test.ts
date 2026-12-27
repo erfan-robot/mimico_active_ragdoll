@@ -68,6 +68,18 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(typeof browserAuthor.authorVisualRig,"function");
     const browserNative=await import(new URL("src/actor/active-visual-ragdoll.mjs",dest).href);
     assert.equal(browserPhysics.ActiveVisualRagdoll,browserNative.ActiveVisualRagdoll);
+    const browserReaction=await import(new URL("src/actor-reactions.mjs",dest).href);
+    const canonicalReaction=await import(new URL("src/actor/expressive-visual-ragdoll.mjs",dest).href);
+    assert.equal(browserReaction.ExpressiveVisualRagdoll,canonicalReaction.ExpressiveVisualRagdoll);
+    assert.equal(browserReaction.createActorHitController,canonicalReaction.createActorHitController);
+    assert.equal(Object.getPrototypeOf(canonicalReaction.ExpressiveVisualRagdoll.prototype),browserNative.ActiveVisualRagdoll.prototype);
+    for(const [browserPath] of Object.entries(ACTOR_BROWSER_MODULES)){
+      const module=await Deno.readTextFile(new URL(browserPath.slice(1),dest));
+      for(const [,dependency] of module.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
+        assert.ok(/^\.\/[a-z-]+\.mjs$/.test(dependency),"Actor module imports outside its own package: "+browserPath+" -> "+dependency);
+        assert.ok(entries.includes("src/actor/"+dependency.slice(2)),dependency);
+      }
+    }
 
 
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
