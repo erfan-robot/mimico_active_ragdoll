@@ -149,3 +149,23 @@ function authoringContract(engine:VisualRigAuthorEngine,scene:Scene,bound:ActorB
   built.floorNode.metadata.visualFloor;
 }
 void authoringContract;
+
+import {ActiveVisualRagdoll, type NativeVisualOptions} from "../src/actor/active-visual-ragdoll.mjs";
+import {nativeConstraintLimits, type NativeVisualEngine, type NativeVisualItem} from "../src/actor/visual-native-resources.mjs";
+import type {VisualPhysicsLink} from "../src/actor/visual-physics-profile.mjs";
+function nativeVisualContract(engine:NativeVisualEngine,scene:Scene,bound:ActorBinding,link:VisualPhysicsLink) {
+  const visual = new ActiveVisualRagdoll(engine,scene,bound.rig,{visualLayer:LAYERS.VISUAL,peerLayer:LAYERS.VISUAL_PARTNER});
+  const item:NativeVisualItem|undefined=visual.items[0];
+  const bodyMass:number|undefined=item?.mass;void bodyMass;
+  nativeConstraintLimits(engine,link);
+  visual.endpointItems.get("LeftFoot");
+  visual.beforeStep(1/60);
+  // @ts-expect-error a gameplay collision layer may never be used for native visual bodies
+  const invalidMask:NativeVisualOptions={visualLayer:LAYERS.GAMEPLAY};
+  // @ts-expect-error an elbow is not an endpoint
+  visual.endpointItems.get("LeftForeArm");
+  // @ts-expect-error timestep must be numeric
+  visual.beforeStep("1/60");
+  void invalidMask;
+}
+void nativeVisualContract;

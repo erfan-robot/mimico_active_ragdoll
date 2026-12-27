@@ -5,7 +5,7 @@
   "title": "Type native visual body allocation, masks, constraints and lifecycle",
   "kind": "task",
   "description": "Extract native body/aggregate/constraint and visual-node lifecycle state from ActiveVisualRagdoll where useful. Keep engine namespace injected and source links exclusively visual; split further if needed.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,11 +14,17 @@
   "acceptance": [
     {
       "text": "Native lifecycle, masks, enable-disable and source ownership tests unchanged",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:12.576Z",
-  "updatedAt": "2026-12-25T13:39:12.576Z"
+  "updatedAt": "2026-12-27T09:13:15.021Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Typed native resource ownership, visual-only membership options, body/shape/constraint and observer state in canonical active-visual-ragdoll.ts and visual-native-resources.ts. Calibrated six-axis constraint function extracted, legacy class forwarding remains; existing cleanup/recovery paths retained.",
+    "verifiedBy": "8 focused tests incl native lifecycle 75 host steps and 99 disposed constraints, overlapping masks/borrowed nodes and partial native failure, typed compile-negative checks, 71 quick and independent full tests green, actual local lab HTTP 200 and 65-file static build."
+  },
+  "completedAt": "2026-12-27T09:13:15.021Z"
 }

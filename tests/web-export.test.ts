@@ -66,6 +66,8 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     const browserAuthor=await import(new URL("src/actor/visual-rig-authoring.mjs",dest).href);
     assert.equal(browserPhysics.authorVisualRig,browserAuthor.authorVisualRig);
     assert.equal(typeof browserAuthor.authorVisualRig,"function");
+    const browserNative=await import(new URL("src/actor/active-visual-ragdoll.mjs",dest).href);
+    assert.equal(browserPhysics.ActiveVisualRagdoll,browserNative.ActiveVisualRagdoll);
 
 
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
