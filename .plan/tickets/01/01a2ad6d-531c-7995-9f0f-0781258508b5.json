@@ -5,7 +5,7 @@
   "title": "Type visual endpoint tracking and fixed-step ActiveVisualRagdoll",
   "kind": "task",
   "description": "Move remaining endpoint, goal tracking, reset, beforeStep/afterStep and class into canonical TypeScript, preserve host/source isolation; split endpoints into another leaf if needed.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,21 @@
   "acceptance": [
     {
       "text": "Tracking, contact and fixed-step regression traces pass",
-      "met": false
+      "met": true
     },
     {
       "text": "native solver unchanged",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:12.796Z",
-  "updatedAt": "2026-12-25T13:39:12.796Z"
+  "updatedAt": "2026-12-27T09:13:15.673Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical strict TypeScript ActiveVisualRagdoll covers typed goal poses, source and endpoint maps, visual correction, fixed-step reset/before/after, hand contacts and diagnostics. Preserved original equations, constants, pinned head, observer semantics and legacy API class identity.",
+    "verifiedBy": "71 Deno full tests green including Havok contacts, endpoints, OnHit, source/host isolation and unchanged tracking metrics (hand 2.75cm, foot 1.45cm; 360 host steps maxRootError=0). 8 focused and 71 quick tests, emitted browser canonical class identity, actual local both labs and modules HTTP200 byte exact, TS source 404, 65-file static export."
+  },
+  "completedAt": "2026-12-27T09:13:15.673Z"
 }

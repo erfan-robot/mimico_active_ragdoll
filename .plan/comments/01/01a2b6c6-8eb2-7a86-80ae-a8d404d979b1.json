@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2b6c6-8eb2-7a86-80ae-a8d404d979b1",
+  "ticketId": "01a2ad6d-531c-7995-9f0f-0781258508b5",
+  "body": "Canonical strict TypeScript ActiveVisualRagdoll covers typed goal poses, source and endpoint maps, visual correction, fixed-step reset/before/after, hand contacts and diagnostics. Preserved original equations, constants, pinned head, observer semantics and legacy API class identity.",
+  "author": "Dot",
+  "createdAt": "2026-12-27T09:13:15.698Z"
+}
