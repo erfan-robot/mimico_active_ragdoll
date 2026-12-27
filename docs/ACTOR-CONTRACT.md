@@ -318,7 +318,7 @@ the existing public default interaction preview is unchanged.
 ## RAG-46 — shared reusable cosmetic OnHit response
 
 The lab's previously localized native visual effects are now in
-`src/actor-reactions.mjs`: `ExpressiveVisualRagdoll` is the same
+`src/actor/expressive-visual-ragdoll.ts` (forwarded by `src/actor-reactions.mjs`): `ExpressiveVisualRagdoll` is the same
 native component used by both the legacy Duet consuming host and the
 standalone `createVisualActor` lifecycle. The shared per-actor
 `createActorHitController` owns the existing validated single-pending

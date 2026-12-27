@@ -5,7 +5,7 @@
   "title": "Type expressive visual response controller and verify physics boundary",
   "kind": "task",
   "description": "Migrate ExpressiveVisualRagdoll on typed ActiveVisualRagdoll and cue/router/response contracts; keep existing API, native contact and recovery behavior. Audit dependencies before closing RAG-85.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,21 @@
   "acceptance": [
     {
       "text": "Native visual reaction, OnHit, recovery and fixed-step fixture tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "no lab/host dependency in reusable physics",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:13.206Z",
-  "updatedAt": "2026-12-25T13:39:13.206Z"
+  "updatedAt": "2026-12-27T10:28:14.277Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical expressive visual-only controller and typed hit router. Same native OnHit, contact, recovery and fixed-step behavior; unchanged cosmetic bounds and host ownership. All 71 quick and full tests green, strict actor check, 66-runtime-file export, emitted module dependency scan proves actor package only.",
+    "verifiedBy": "deno task actor:check, deno task test:changed, deno task test, deno task build:web, deno task plan:roadmap"
+  },
+  "completedAt": "2026-12-27T10:28:14.277Z"
 }

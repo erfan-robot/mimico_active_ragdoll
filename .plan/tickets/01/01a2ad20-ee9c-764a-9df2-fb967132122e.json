@@ -5,7 +5,7 @@
   "title": "Migrate native visual physics and reaction modules to TypeScript",
   "kind": "task",
   "description": "Incrementally move/convert ActiveVisualRagdoll, visual reactions, bounded impulse/animation/head-clearance helpers and their related pure types. Split large native physics/reaction work into small tested child leaves before implementation if needed. No behavior changes or replacement solver.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -13,21 +13,21 @@
   "acceptance": [
     {
       "text": "Typed native visual bodies/constraints and response modules separate from mock host",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing actor/OnHit/contact/lifecycle and fixture tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno check and JS distribution pass",
-      "met": false
+      "met": true
     }
   ],
   "size": "l",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T12:15:46.332Z",
-  "updatedAt": "2026-12-25T12:16:01.028Z",
+  "updatedAt": "2026-12-27T10:28:15.202Z",
   "why": "Type safety around engine-native bodies, collision masks, and response profiles helps prevent future integration regressions",
   "refs": [
     "src/active-ragdoll.mjs",
@@ -35,5 +35,11 @@
     "src/visual-hit-impulse.mjs",
     "src/visual-hit-animation.mjs",
     "src/head-clearance.mjs"
-  ]
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "RAG-87 through RAG-92 and native RAG-89/90 are accepted; reusable visual physics, native lifecycle, regional OnHit, contact and recovery modules are now checked TypeScript with no runtime import outside actor package. Existing lab JS routes remain forwarding entrypoints. Full 71 tests and static export pass; no changes to solver or authoritative host.",
+    "verifiedBy": "all child tickets complete; strict actor check, 71 full tests, emitted browser package audit, build:web and roadmap"
+  },
+  "completedAt": "2026-12-27T10:28:15.202Z"
 }

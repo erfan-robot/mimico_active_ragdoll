@@ -169,3 +169,27 @@ function nativeVisualContract(engine:NativeVisualEngine,scene:Scene,bound:ActorB
   void invalidMask;
 }
 void nativeVisualContract;
+
+import {ExpressiveVisualRagdoll,createActorHitController,type ActorHitStatus,type VisualReactionOptions} from "../src/actor/expressive-visual-ragdoll.mjs";
+function expressiveVisualContract(engine:NativeVisualEngine,scene:Scene,bound:ActorBinding){
+  const visual=new ExpressiveVisualRagdoll(engine,scene,bound.rig);
+  const controller=createActorHitController("actor",visual);
+  const options:VisualReactionOptions=controller.setOptions({slack:false});
+  const status:ActorHitStatus=controller.status();
+  controller.submit({id:1,region:"head",intensity:.5,directionWorld:[1,0,0]});
+  const routedCue=controller.take();
+  if(routedCue)visual.beginVisualHit(routedCue,null,options);
+  visual.endpointWeight("RightHand");
+  if(status.contact){const tick:number=status.contact.tick;void tick;}
+  // @ts-expect-error a gameplay/body collider cannot replace the expressive visual actor
+  createActorHitController("actor",{enabled:true,needsReset:false});
+  // @ts-expect-error a malformed cue is not a validated reaction command
+  visual.beginVisualHit({id:1},null,options);
+  // @ts-expect-error reaction options are booleans
+  controller.setOptions({impulse:1});
+  // @ts-expect-error not an endpoint
+  visual.endpointWeight("RightForeArm");
+  // @ts-expect-error status is a frozen snapshot
+  status.progress=1;
+}
+void expressiveVisualContract;
