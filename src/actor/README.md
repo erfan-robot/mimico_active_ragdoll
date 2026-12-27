@@ -24,7 +24,8 @@ The current modules are incremental steps, not the finished migration.
   [visual-hit-impulse.ts](visual-hit-impulse.ts),
   [head-clearance-profile.ts](head-clearance-profile.ts): typed regional
   reaction, bounded visual impulse and clearance constants (RAG-91).
-- RAG-88–90, 92: authored visual rig, native lifecycle, tracking and reaction modules
+- [visual-rig-authoring.ts](visual-rig-authoring.ts): typed visual joint/proxy and optional floor builder with original bind-pose neutral calibration (RAG-88).
+- RAG-89–90, 92: native lifecycle, tracking and reaction modules
   (RAG-85 migration).
 - RAG-86: typed public Actor API and complete dependency verification.
 - RAG-28: later independent integration example and release documentation.

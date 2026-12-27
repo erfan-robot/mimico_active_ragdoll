@@ -129,3 +129,23 @@ function visualResponseContract(ragdoll: ImpulseTarget) {
   void bad;
 }
 void visualResponseContract;
+
+import {authorVisualRig, type VisualRigAuthorEngine, type AuthoredVisualRig, type AuthoredPhysicsProxy} from "../src/actor/visual-rig-authoring.mjs";
+function authoringContract(engine:VisualRigAuthorEngine,scene:Scene,bound:ActorBinding) {
+  const built:AuthoredVisualRig=authorVisualRig(engine,scene,bound.rig,{prefix:"Actor_",createFloor:false});
+  const proxy:AuthoredPhysicsProxy|undefined=built.physicsNodes.get("LeftForeArm");
+  const metadata=proxy?.metadata.visualPhysics;
+  if(metadata?.shape.kind==="capsule"){
+    const axisEnd:readonly [number,number,number]=metadata.shape.b;
+    void axisEnd;
+    // @ts-expect-error a capsule has no sphere center
+    metadata.shape.center;
+  }
+  // @ts-expect-error unsupported visual proxy (foot is an endpoint)
+  built.physicsNodes.get("LeftFoot");
+  // @ts-expect-error invalid option type
+  authorVisualRig(engine,scene,bound.rig,{createFloor:"false"});
+  // @ts-expect-error cannot access floor metadata without checking for null
+  built.floorNode.metadata.visualFloor;
+}
+void authoringContract;

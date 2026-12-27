@@ -5,7 +5,7 @@
   "title": "Type authored visual rig and neutral calibration",
   "kind": "task",
   "description": "Extract authorVisualRig and neutral profile generation with typed rig/mesh metadata, keeping authored proxy geometry and neutral ranges as-is.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,21 @@
   "acceptance": [
     {
       "text": "Existing authoring/neutral/hand proxy tests pass",
-      "met": false
+      "met": true
     },
     {
       "text": "typed builder outputs preserve calibration",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T13:39:12.340Z",
-  "updatedAt": "2026-12-25T13:39:12.340Z"
+  "updatedAt": "2026-12-27T08:52:06.985Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical visual-rig-authoring.ts extracts authorVisualRig and neutral calibration; legacy JS reexports the same builder, typed metadata and maps, no solver/shape constants or original scene changes.",
+    "verifiedBy": "70 Deno tests green, actor strict typecheck and compile-time negative cases; 26 calibrated proxies across LH/RH compared to pre-migration baseline including shape/pivot/axes/angular limits/neutral/servo; source hierarchy, pose, floor and physics allocation checked; 63-file web export and both local lab entries HTTP200, emitted module exact bytes, TS source HTTP404."
+  },
+  "completedAt": "2026-12-27T08:52:06.985Z"
 }

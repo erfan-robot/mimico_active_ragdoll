@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2b6b3-32dd-7149-8897-088c2c26cad8",
+  "ticketId": "01a2ad6d-5154-7beb-a719-6aba820843b8",
+  "body": "Canonical visual-rig-authoring.ts extracts authorVisualRig and neutral calibration; legacy JS reexports the same builder, typed metadata and maps, no solver/shape constants or original scene changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-27T08:52:07.006Z"
+}

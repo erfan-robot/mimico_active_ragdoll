@@ -35,6 +35,7 @@
     "./src/actor/visual-geometry.mjs": "./src/actor/visual-geometry.ts",
     "./src/actor/head-clearance-profile.mjs": "./src/actor/head-clearance-profile.ts",
     "./src/actor/visual-hit-animation.mjs": "./src/actor/visual-hit-animation.ts",
-    "./src/actor/visual-hit-impulse.mjs": "./src/actor/visual-hit-impulse.ts"
+    "./src/actor/visual-hit-impulse.mjs": "./src/actor/visual-hit-impulse.ts",
+    "./src/actor/visual-rig-authoring.mjs": "./src/actor/visual-rig-authoring.ts"
   }
 }
