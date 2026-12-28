@@ -5,7 +5,7 @@
   "title": "Expose typed reusable Actor entrypoint and verify module isolation",
   "kind": "task",
   "description": "Canonical src/actor entrypoint exports typed Actor/Environment/Binding/Pose/OnHit/options and supported lifecycle, no lab UI or host simulation imports. Existing lab stable compatibility exports; trace dependency boundaries and run both labs/regression suite. RAG28 later supplies final independently packaged integration example and release documentation.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -21,17 +21,23 @@
     },
     {
       "text": "Local and public Pages smoke preserve accepted UI and build identity",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T12:15:46.600Z",
-  "updatedAt": "2026-12-28T12:32:19.740Z",
+  "updatedAt": "2026-12-28T22:25:53.383Z",
   "why": "Give the owner one discoverable TypeScript entrypoint and verify isolation",
   "refs": [
     "src/visual-actor.mjs",
     "tests/visual-actor.test.mjs",
     "docs/ACTOR-CONTRACT.md"
-  ]
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "Reusable Actor typed index, lifecycle and isolated dependencies merged via PR9. Main 629804d Pages green; both lab and roadmap HTML plus architecture JSON exact deployed revision; canonical actor index/lifecycle and legacy bytes identical to tested static build. Local real Chromium Solo/Fight smoke incl confirmed 1/2 hit passed. Direct headless public browser navigation had an environment network ERR_EMPTY_RESPONSE; HTTP live checks and byte identity verified instead.",
+    "verifiedBy": "71 tests, strict typecheck, 20-module dependency audit, 69-file static export, PR CI52397558861/main CI52397913541 green, public live revision and module bytes matched."
+  },
+  "completedAt": "2026-12-28T22:25:53.383Z"
 }

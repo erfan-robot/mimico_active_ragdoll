@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bec2-96fa-7278-aa6a-0c8d937d589c",
+  "ticketId": "01a2ad20-efa9-790b-98f8-3b01a9a63973",
+  "body": "Reusable Actor typed index, lifecycle and isolated dependencies merged via PR9. Main 629804d Pages green; both lab and roadmap HTML plus architecture JSON exact deployed revision; canonical actor index/lifecycle and legacy bytes identical to tested static build. Local real Chromium Solo/Fight smoke incl confirmed 1/2 hit passed. Direct headless public browser navigation had an environment network ERR_EMPTY_RESPONSE; HTTP live checks and byte identity verified instead.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T22:25:53.402Z"
+}
