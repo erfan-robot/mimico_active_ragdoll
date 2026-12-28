@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-100",
+  "method": "second graph-assisted trial; user requested second graph trial before next conventional control",
+  "baseRevision": "2a4bb49153a48eae1e1fcdc09647be19a374a719",
+  "testedSourceRevision": "f2fda4148c5610c6ed9cebd9e1ecb9adda5ca4d6",
+  "testedSourceTree": "8cfb072cf8a8eb2cef9f0975e277acdab79f8ce6",
+  "generatorPin": "3b268d2601c5b1f806533f3f70f958e1258c11a9",
+  "plantoolBatchReady": [
+    [
+      "RAG-86",
+      "Expose typed reusable Actor entrypoint and verify module isolation"
+    ],
+    [
+      "RAG-14",
+      "Create a baseline animation-quality fixture"
+    ],
+    [
+      "RAG-63",
+      "Version and validate small actor-only interaction timeline fixtures"
+    ],
+    [
+      "RAG-99",
+      "Migrate host query and animation-window adapters to strict TypeScript"
+    ],
+    [
+      "RAG-66",
+      "Expose the supplied animation catalog in the solo Character Lab"
+    ]
+  ],
+  "sourceCount": {
+    "before": {
+      "mjs": 20,
+      "ts": 21
+    },
+    "after": {
+      "mjs": 18,
+      "ts": 23
+    }
+  },
+  "originalSourceLines": 195,
+  "priorGraphTrialOriginalSourceLines": 182,
+  "retrieval": {
+    "base": "2a4bb49153a48eae1e1fcdc09647be19a374a719",
+    "budget": 64000,
+    "seeds": [
+      "src/lab-player-body.mjs",
+      "src/collider-debug.mjs",
+      "tests/player-body.test.mjs",
+      "tests/player-body-movement.test.mjs",
+      "tests/three-collider-overlays.test.mjs"
+    ],
+    "required": [
+      "src/lab-player-body.mjs",
+      "src/collider-debug.mjs",
+      "tests/player-body.test.mjs",
+      "tests/player-body-movement.test.mjs",
+      "tests/three-collider-overlays.test.mjs",
+      "src/duet-rig.mjs",
+      "src/duet.mjs"
+    ],
+    "covered": [
+      "src/lab-player-body.mjs",
+      "src/collider-debug.mjs",
+      "tests/player-body.test.mjs",
+      "tests/player-body-movement.test.mjs",
+      "tests/three-collider-overlays.test.mjs",
+      "src/duet-rig.mjs"
+    ],
+    "missing": [
+      "src/duet.mjs"
+    ],
+    "ms": 1492.92,
+    "wireBytes": 63857,
+    "files": 11,
+    "omitted": 28
+  },
+  "manualFallback": {
+    "files": [
+      {
+        "path": "deno.json",
+        "bytes": 5004
+      },
+      {
+        "path": "architecture.config.json",
+        "bytes": 2983
+      },
+      {
+        "path": "tools/lab-files.mjs",
+        "bytes": 3255
+      },
+      {
+        "path": "src/duet.mjs",
+        "bytes": 28823
+      },
+      {
+        "path": "src/actor/visual-rig-authoring.ts",
+        "bytes": 8371
+      },
+      {
+        "path": "src/actor/visual-physics-profile.ts",
+        "bytes": 3908
+      },
+      {
+        "path": "src/actor/visual-native-resources.ts",
+        "bytes": 2070
+      },
+      {
+        "path": "src/actor/visual-hit-cue.ts",
+        "bytes": 7545
+      }
+    ],
+    "readMs": 14.98,
+    "why": "browser allowlist, typecheck map, source scope, omitted caller and existing actor data types"
+  },
+  "baselineKnownPaths": {
+    "operation": "Read seven exact pre-known paths with git show; ignores discovery work; not equivalent coding comparison",
+    "ms": 13.5,
+    "wireBytes": 83501
+  },
+  "budgetSweep": [
+    {
+      "budget": 64000,
+      "wireBytes": 63857,
+      "ms": 1003.0,
+      "covered": 6,
+      "required": 7,
+      "missing": [
+        "src/duet.mjs"
+      ],
+      "omitted": 28
+    },
+    {
+      "budget": 96000,
+      "wireBytes": 95745,
+      "ms": 893.05,
+      "covered": 7,
+      "required": 7,
+      "missing": [],
+      "omitted": 25
+    },
+    {
+      "budget": 128000,
+      "wireBytes": 127748,
+      "ms": 927.91,
+      "covered": 7,
+      "required": 7,
+      "missing": [],
+      "omitted": 18
+    }
+  ],
+  "wallIntervals": {
+    "freshEnvironmentBootstrapMs": 105356,
+    "planningAndContextUntilCodingMs": 40671,
+    "implementationThroughPassingTypecheckMs": 43023,
+    "implementationIncludingTestAdaptationMs": 56654,
+    "focusedTestMs": 5151,
+    "fullTestMs": 42522,
+    "staticAndGraphBuildMs": 1421,
+    "browserSmokeMs": 4774,
+    "note": "Bootstrap is isolated and excluded from implementation. Wall-clock intervals include assistant/tool waits, not inference telemetry. CI wait recorded separately."
+  },
+  "typecheck": {
+    "firstErrors": 0,
+    "passed": true
+  },
+  "verification": {
+    "focusedTests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "fullTests": {
+      "passed": 71,
+      "failed": 0
+    },
+    "staticFiles": 66,
+    "staticBytes": 32845320,
+    "localServer": {
+      "index.html": 200,
+      "duet.html": 200,
+      "src/lab-player-body.mjs": 200,
+      "src/collider-debug.mjs": 200,
+      "src/lab-player-body.ts": 404,
+      "src/collider-debug.ts": 404
+    },
+    "browser": {
+      "browser": "151.0.7922.34",
+      "pages": [
+        {
+          "page": "index.html",
+          "elapsedSeconds": 1.081,
+          "state": {
+            "status": "Szene bereit · 17 Clips",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:13:42 MEZ"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        },
+        {
+          "page": "duet.html",
+          "elapsedSeconds": 1.53,
+          "state": {
+            "status": "Havok bereit · 2 unabhängige Rigs",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:13:42 MEZ",
+            "hitQuery": "Bestätigte Treffer: 1/2 · B: Linker Arm (leftUpperArm)",
+            "preset": "hitquery",
+            "hitboxEnabled": true
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        }
+      ],
+      "externalRequests": [],
+      "staticPrefix": "/mimico_active_ragdoll/"
+    },
+    "postGraph": {
+      "files": 103,
+      "edges": 467,
+      "calls": 2590,
+      "missingScopedReferences": 0,
+      "diagnostics": []
+    }
+  },
+  "interpretation": [
+    "Six of seven predeclared inputs retrieved under 64 KB; the missing large caller is present at 96 KB. Eight fallback files were consulted (configuration, caller/type definitions).",
+    "Reading seven known paths with Git is a lower bound 13.5ms, 83,501 bytes, does not include discovery. Graph query has no I/O latency advantage when paths are known.",
+    "Compared with prior graph-assisted RAG99 (182 lines, 82 seconds implementation and test adaptation, 10 first-check errors), this 195-line batch was 57 seconds, no first-check errors. Different task and fresh environment; neither is a conventional-control run or proof of a causal speedup.",
+    "Environment reset required fresh Git clone, Deno binary and Chromium, exact locked browser dependencies unpacked after SHA512 verification, TypeScript cache verified against semantic.lock before cached-only setup. Counted separately. No gameplay or physics tuning."
+  ]
+}

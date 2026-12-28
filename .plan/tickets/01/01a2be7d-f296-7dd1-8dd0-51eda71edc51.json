@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be7d-f296-7dd1-8dd0-51eda71edc51",
+  "number": 100,
+  "title": "Migrate host body and collider debug adapters to strict TypeScript (second graph-assisted trial)",
+  "kind": "task",
+  "description": "Move lab-player-body and collider-debug to canonical strict TS with existing physical values, visual display semantics and browser .mjs URLs intact; no gameplay or physics tuning. Same tests, measurement categories and architecture context as RAG99 (182 JS lines versus 195). Fresh cloud setup recorded separately. Control without graph follows in next batch.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Preserve PlayerBody/gameplay versus visual actor isolation using typed host and debug contracts. Repeat graph-assisted measurement before control.",
+  "acceptance": [
+    {
+      "text": "Both host/display modules strict TS without duplicate implementations",
+      "met": true
+    },
+    {
+      "text": "Native and browser behavior unchanged",
+      "met": true
+    },
+    {
+      "text": "Static export, graph build and old .mjs URLs verify",
+      "met": true
+    },
+    {
+      "text": "Chronological context and timing measurement with setup excluded and limits documented",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "src/lab-player-body.mjs",
+    "src/collider-debug.mjs",
+    "tests/player-body.test.mjs",
+    "tests/player-body-movement.test.mjs",
+    "tests/three-collider-overlays.test.mjs"
+  ],
+  "createdAt": "2026-12-28T21:10:54.870Z",
+  "updatedAt": "2026-12-28T21:20:42.076Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "User authorized discretionary Ragdoll merges after review and green CI. PR17 merged c4a2b97; queue 7s, job build 89s, test step 74s. Main CI 52387480532 passed. Second graph trial recorded; RAG101 conventional control follows.",
+    "verifiedBy": "PR 52387130556; main 52387480532; 71 native tests and actual browser query."
+  },
+  "completedAt": "2026-12-28T21:20:42.076Z"
+}

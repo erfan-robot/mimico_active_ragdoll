@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Historical development context only; no new tooling experiment scheduled in Ragdoll.",
+  "recordedAtUtc": "2026-12-28T22:08:43.076896+00:00",
+  "sourceRevision": "9a07723986b66000428b6409d53cc7ce12a420b8",
+  "sourceTree": "4cd8558f19be3f057b24573e11234cf940b74a9a",
+  "planTree": "4e42e3ba73c7c0f1ab26fe5ad4f08595c2c9c6cd",
+  "sourceSubtree": "171a9868a19a77ae90b32fea9dd7a199d887ded7",
+  "testsSubtree": "25ac268227bb021eb52449ca4a1569488c093bfd",
+  "denoConfigBlob": "8d49a342c14af9982f3206a626a8f559ef1729d3",
+  "architectureConfigBlob": "e46d651c08b8976050f23f29c644640b34a1670c",
+  "denoVersion": "2.9.10",
+  "plantoolPin": "16d70839b41740a20b281b2444a5cbf8ec395836",
+  "architectureGeneratorPin": "3b268d2601c5b1f806533f3f70f958e1258c11a9",
+  "trackedSourceCounts": {
+    "mjs": 17,
+    "ts": 24
+  },
+  "ticketCount": 100,
+  "ticketStatuses": {
+    "done": 70,
+    "todo": 25,
+    "in_planning": 4,
+    "cancelled": 1
+  },
+  "readyTickets": [
+    {
+      "key": "RAG-86",
+      "title": "Expose typed reusable Actor entrypoint and verify module isolation"
+    },
+    {
+      "key": "RAG-14",
+      "title": "Create a baseline animation-quality fixture"
+    },
+    {
+      "key": "RAG-63",
+      "title": "Version and validate small actor-only interaction timeline fixtures"
+    },
+    {
+      "key": "RAG-66",
+      "title": "Expose the supplied animation catalog in the solo Character Lab"
+    }
+  ],
+  "qualityBaseline": {
+    "lastVerifiedFullTests": 71,
+    "strictTypecheck": "pass",
+    "prCI": 52388149341,
+    "mainCI": 52389237199,
+    "metadataCI": 52389676190,
+    "browserDemo": "Solo/Fight verified at code merge 42fe39a; roadmap at current seed revision",
+    "report": "docs/TOOLING-TRIAL-REPORT.md",
+    "evidence": "docs/evidence/rag101-conventional-control-2026-12-28.json"
+  },
+  "commands": {
+    "plan": "deno task plan next --limit 8 --format json",
+    "context": "deno task plan context RAG-N --format json",
+    "quick": "deno task test:changed",
+    "full": "deno task test",
+    "actorTypecheck": "deno task actor:check",
+    "webBuild": "deno task build:web",
+    "architecture": "deno task architecture:context",
+    "roadmap": "deno task plan:roadmap"
+  },
+  "openDraftPRs": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "constraints": [
+    "Reusable visual actor isolated from host game state and authoritative collision.",
+    "TypeScript priority, preserve authored animation and browser compatibility; do not merge unreviewed code.",
+    "Normal regression tests and review remain required.",
+    "No tooling benchmarks in ongoing Ragdoll worker; future experiments must be separate, same frozen start, same tests and time/model budgets."
+  ]
+}

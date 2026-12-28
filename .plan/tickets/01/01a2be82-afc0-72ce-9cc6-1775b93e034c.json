@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be82-afc0-72ce-9cc6-1775b93e034c",
+  "number": 101,
+  "title": "Migrate interaction preview to strict TypeScript (conventional control without graph)",
+  "kind": "task",
+  "description": "Conventional manual traversal: 214-line interaction-preview module with native replay tests, same strict TypeScript and old .mjs URLs as two previous graph trials (182 and 195 lines). No architecture context/graph used for coding, only git search and direct file reads; architecture generation remains final CI check. Preserve all authored scene/animation sampling and validated data; no gameplay or physics changes. Record time and source payload, no causal claim because modules differ.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Test whether the improved graph actually saves work on comparable migration scope.",
+  "acceptance": [
+    {
+      "text": "One canonical TS source and unchanged browser URLs",
+      "met": true
+    },
+    {
+      "text": "Full regression and static tests pass",
+      "met": true
+    },
+    {
+      "text": "Conventional source reads measured without architecture context",
+      "met": true
+    },
+    {
+      "text": "Final comparison documents timing and different complexity",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T21:16:05.440Z",
+  "updatedAt": "2026-12-28T21:30:02.315Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "PR #18 merged after independent CI green; main build and deployed Solo/Fight/architecture revision 42fe39a verified. Complete comparative report and raw evidence in docs. Graph speedup not established.",
+    "verifiedBy": "71 tests, strict typecheck, 9140 parity comparisons, static/browser smoke, GitHub PR run 52388149341 and main run 52389237199 successful."
+  },
+  "completedAt": "2026-12-28T21:30:02.315Z"
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-98",
+  "generatorPin": "3b268d2601c5b1f806533f3f70f958e1258c11a9",
+  "generatorTree": "3f7803061f1fb55ae5a9f7c978c924b0c6703228",
+  "generatorMainCISuccess": [
+    "52383303571",
+    "52383303761"
+  ],
+  "projectRevision": "22cb677b87cc8a891ad9bd59af357bec1488693b",
+  "files": 101,
+  "edges": 448,
+  "calls": 2544,
+  "unresolved": 6797,
+  "missingScopedReferences": 0,
+  "diagnostics": [],
+  "moduleResolution": {
+    "config": "deno.json",
+    "inlineEntries": 19,
+    "localScopes": 0,
+    "ignoredExternalMap": false,
+    "ignoredScopes": 0
+  },
+  "hudContext": {
+    "budget": 64000,
+    "included": [
+      "src/lab/actor-status.ts",
+      "src/actor/expressive-visual-ragdoll.ts",
+      "src/duet.mjs",
+      "tests/actor-status.test.mjs",
+      "tests/lab-types.typecheck.ts",
+      "src/actor/head-clearance-profile.ts",
+      "src/actor/rig-math.ts",
+      "src/actor/rig-profile.ts",
+      "src/actor/visual-native-resources.ts",
+      "src/actor-binding.mjs"
+    ],
+    "omitted": 27
+  },
+  "nextContextProbe": {
+    "seeds": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs"
+    ],
+    "budget": 64000,
+    "required": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs",
+      "src/visual-hit-cue.mjs",
+      "src/actor/visual-hit-cue.ts",
+      "tests/host-hit-windows.test.mjs",
+      "tests/player-hitboxes.test.mjs"
+    ],
+    "covered": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs",
+      "src/visual-hit-cue.mjs",
+      "src/actor/visual-hit-cue.ts"
+    ],
+    "missing": [
+      "tests/host-hit-windows.test.mjs",
+      "tests/player-hitboxes.test.mjs"
+    ],
+    "selectedFiles": 12,
+    "omitted": 18
+  },
+  "verification": {
+    "typecheck": "PASS",
+    "nativeTests": 71,
+    "staticRuntimeFiles": 66,
+    "roadmapAndArchitectureBuild": "PASS",
+    "totalLocalWallMs": 43051
+  },
+  "limitations": "Scoped JS/TS and local Deno maps only; no HTML references or external resolution. Coverage is retrieval evidence, not proof of faster coding. No changes to actor, physics, movement, or animation source."
+}

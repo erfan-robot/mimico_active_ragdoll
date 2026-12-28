@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildWeb, buildMetadata, parseBuildRevision } from "../tools/build-web.ts";
 import { localBuildTime, localizeBuildStamp } from "../src/build-stamp.mjs";
-import { LAB_FILES, ACTOR_BROWSER_MODULES } from "../tools/lab-files.mjs";
+import { LAB_FILES, BROWSER_MODULES, ACTOR_BROWSER_MODULES, LAB_BROWSER_MODULES } from "../tools/lab-files.mjs";
 
 Deno.test("static web export copies only runtime allowlist, with scene intact and subpath-safe entry references",async()=>{
   const testsDir=new URL("./",import.meta.url);
@@ -29,6 +29,17 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.deepEqual(entries.sort(),[...LAB_FILES.map(x=>x.slice(1)),".nojekyll",".mimico-static-web-export"].sort());
     // Import the actual emitted browser path, outside the source import-map
     // aliases. This exercises the JavaScript artifact rather than Deno's TS.
+    // Lab adapters are emitted under their original browser URLs. Import the
+    // actual exported bytes, not the Deno source alias.
+    const browserStamp=await import(new URL("src/build-stamp.mjs",dest).href);
+    const browserStartup=await import(new URL("src/lab-startup.mjs",dest).href);
+    const browserStatus=await import(new URL("src/actor-status.mjs",dest).href);
+    assert.equal(browserStamp.localBuildTime("2026-12-25T11:41:08.123Z",{timeZone:"UTC"}),localBuildTime("2026-12-25T11:41:08.123Z",{timeZone:"UTC"}));
+    assert.equal(browserStamp.localBuildTime(null),null);
+    assert.equal(browserStartup.describeLabStartupError("WebGL unavailable","engine").status,"WebGL nicht verfügbar");
+    const hud=browserStatus.readActorStatus({actors:[{name:"A"}],playerBodySamples:()=>[],visualHitStatus:()=>null,sourceProfile:()=>"idle"},{ticks:60});
+    assert.deepEqual(hud.actors,[{id:"A",phase:"tracking",source:"idle",current:null,queued:null,authority:"demo",hostPosition:null,rootOffset:null}]);
+    assert.equal(hud.transport.seconds,1);
     const browserCue=await import(new URL("src/visual-hit-cue.mjs",dest).href);
     const typedCue=await import("../src/actor/visual-hit-cue.ts");
     const event={id:1,region:"head",intensity:.5,directionWorld:[3,0,0]};
@@ -88,10 +99,43 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     }
 
 
+    // Lab adapters are allowed to depend on the reusable actor, never the
+    // reverse. Ensure every emitted native import resolves under this export.
+    for(const browserPath of Object.keys(LAB_BROWSER_MODULES)){
+      const moduleUrl=new URL(browserPath.slice(1),dest),code=await Deno.readTextFile(moduleUrl);
+      for(const [,dependency] of code.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
+        assert.ok(dependency.startsWith("./"),"Non-relative lab module import: "+dependency);
+        const resolved=new URL(dependency,moduleUrl);
+        assert.ok(resolved.href.startsWith(dest.href)&&entries.includes(resolved.href.slice(dest.href.length)),dependency);
+      }
+    }
+    const browserPreview=await import(new URL("src/interaction-preview.mjs",dest).href);
+    const typedPreview=await import("../src/interaction-preview.ts");
+    assert.deepEqual(browserPreview.INTERACTION_PREVIEW,typedPreview.INTERACTION_PREVIEW);
+    assert.deepEqual(browserPreview.EXPANDED_INTERACTION_PREVIEW,typedPreview.EXPANDED_INTERACTION_PREVIEW);
+    assert.deepEqual(browserPreview.sampleInteractionPreview(91),typedPreview.sampleInteractionPreview(91));
+    assert.deepEqual(browserPreview.interactionCuesAtTick(91),typedPreview.interactionCuesAtTick(91));
+    const browserPlayerBody=await import(new URL("src/lab-player-body.mjs",dest).href);
+    const browserCollider=await import(new URL("src/collider-debug.mjs",dest).href);
+    const typedPlayerBody=await import("../src/lab-player-body.ts");
+    assert.deepEqual(browserPlayerBody.LAB_PLAYER_CAPSULE,typedPlayerBody.LAB_PLAYER_CAPSULE);
+    const separated=[[-1,0,0],[1,0,0]],requested=[[-.8,0,0],[.8,0,0]];
+    assert.deepEqual(browserPlayerBody.resolvePlayerBodyMovementPair(separated,requested),typedPlayerBody.resolvePlayerBodyMovementPair(separated,requested));
+    assert.equal(typeof browserPlayerBody.LabPlayerBody,"function");
+    assert.equal(typeof browserCollider.createColliderDebug,"function");
+    const browserHitboxes=await import(new URL("src/player-hitboxes.mjs",dest).href);
+    const browserWindows=await import(new URL("src/host-hit-windows.mjs",dest).href);
+    const typedHitboxes=await import("../src/player-hitboxes.ts");
+    const typedWindows=await import("../src/host-hit-windows.ts");
+    assert.deepEqual(browserHitboxes.PLAYER_HITBOX_PROFILE,typedHitboxes.PLAYER_HITBOX_PROFILE);
+    assert.equal(browserHitboxes.PLAYER_HIT_QUERY,typedHitboxes.PLAYER_HIT_QUERY);
+    assert.deepEqual(browserWindows.LAB_HIT_WINDOWS,typedWindows.LAB_HIT_WINDOWS);
+    const emptyWindows=browserWindows.createHostHitWindows({actorIds:["A","B"],windows:[],activate(){},query:()=>[],submit:()=>({ok:false,reason:"none"}),lastAcceptedId:()=>null});
+    assert.equal(emptyWindows.step(0),null);assert.equal(emptyWindows.status().windowCount,0);
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
-    for(const [browserPath,sourcePath] of Object.entries(ACTOR_BROWSER_MODULES)){
+    for(const [browserPath,sourcePath] of Object.entries(BROWSER_MODULES)){
       assert.equal(denoConfig.imports["."+browserPath],"."+sourcePath,"Deno and browser path maps must agree");
       assert.ok(LAB_FILES.includes(browserPath));
     }

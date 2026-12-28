@@ -16,3 +16,6 @@ editor/.cache/
 
 # Restored byte-identical scene (tracked as gzip to fit GitHub import limits)
 /assets/character-lab.babylon
+
+/.architecture-tool/
+/dist/architecture/

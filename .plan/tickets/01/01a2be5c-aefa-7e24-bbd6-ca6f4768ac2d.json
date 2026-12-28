@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be5c-aefa-7e24-bbd6-ca6f4768ac2d",
+  "number": 97,
+  "title": "Migrate lab startup, build stamp and HUD status to strict TypeScript",
+  "kind": "task",
+  "description": "Three display-only adapters become canonical TypeScript in src/lab; retain emitted browser .mjs URLs and existing local/static lab behavior. Existing Actor API, replay and QA drafts are untouched. Verify strict checks, native tests and static export; compare measured batch retrieval and graph context against direct source search. No change to movement, collisions, physics, or animation values.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T20:34:34.874Z",
+  "updatedAt": "2026-12-28T20:53:18.380Z",
+  "why": "Reduce handwritten JavaScript without altering accepted visual behavior or reusable actor boundaries.",
+  "acceptance": [
+    {
+      "text": "Canonical TS adapters and strict check",
+      "met": true
+    },
+    {
+      "text": "Legacy browser module URLs work in local and static outputs",
+      "met": true
+    },
+    {
+      "text": "Full native regression suite and compiler checks pass",
+      "met": true
+    },
+    {
+      "text": "Record objective retrieval measurements and limitations",
+      "met": true
+    }
+  ],
+  "refs": [
+    "src/lab",
+    "tests/lab-startup.test.mjs",
+    "tests/actor-status.test.mjs",
+    "tests/web-export.test.ts"
+  ],
+  "assignee": null,
+  "outcome": {
+    "summary": "User approved PR14, merged as 6777dace. All 71 local/full and changed tests, actual browser smoke, independent PR CI green; evidence in docs/evidence/rag97-migration-tool-trial-2026-12-28.json.",
+    "verifiedBy": "PR #14 Actions 52381423771 success; local strict typecheck; 71 tests; Solo/Fight smoke."
+  },
+  "completedAt": "2026-12-28T20:53:18.380Z"
+}
