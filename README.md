@@ -984,3 +984,20 @@ files and local Deno inline import-map aliases from the committed revision.
 Use `deno task architecture:context --seed src/lab/actor-status.ts --budget 64000`
 for a local bounded context. HTML entrypoints, external modules and dynamic
 runtime references are still outside the static graph.
+
+### Solo: kuratierter Animationskatalog
+
+Das normale Solo-Menü startet mit `idle_02` und zeigt ausschließlich
+Grundhaltungen (Idle), Bewegung (Walk, Run, Running, Dash, Jump und Fall),
+Kampf (Punch, Stunned) sowie alle 11 eindeutigen gelieferten Kampf-Motions
+aus dem validierten, gemeinsamen Rotationskatalog mit ihren Originalnamen
+und Dauern. Die Alias-Datei Punching (2) erzeugt keinen weiteren Eintrag.
+Native Sitting-, Taunt-, Flying- und Tot-Clips bleiben unverändert in
+der Quellszene, werden aber nicht im normalen Menü angezeigt.
+
+Unter „Pose bearbeiten, Replay & Debug“ → „Animation“ kann die technische
+Bind-Pose/FK bei Bedarf im Menü eingeblendet werden. Beim Ausblenden einer
+aktiven Bind-Pose wird die normale Grundhaltung gewählt. Die gelieferten
+Clips verwenden dieselbe IK/FK-, Scrub-, Play- und Bake/Replay-Pipeline
+wie native Clips; ihre lokalen Rotationen verändern nicht den Host-Root.
+Der Fight Lab verwendet weiterhin seinen bestehenden separaten Picker.

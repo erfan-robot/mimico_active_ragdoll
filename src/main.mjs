@@ -1,19 +1,20 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
-import {CHAINS,CONTROL_NAMES,GODOT_STATES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
+import {CHAINS,CONTROL_NAMES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
 import {bindLabActor} from "./lab-actor-binding.mjs";
 import {ActiveVisualRagdoll,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
+import {createSoloClipSource,loadCombatCatalog,soloClipGroups} from "./combat-clips.mjs";
 import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const canvas=$("canvas");
 let engine;
-let scene,rig,binding,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="Bind pose",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
+let scene,rig,binding,clipSource,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="idle_02",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
 const dragBehaviors=new Map();
 const TARGET_NAMES={LeftHand:"Linke Hand",LeftHandPole:"Ellenbogen links",RightHand:"Rechte Hand",RightHandPole:"Ellenbogen rechts",LeftFoot:"Linker Fuß",LeftFootPole:"Knie links",RightFoot:"Rechter Fuß",RightFootPole:"Knie rechts",HeadLook:"Blickrichtung",Hips:"Becken"};
 const VIEW_NAMES={target:"Zielpose",ragdoll:"Ragdoll",compare:"Vergleich",colliders:"Collider"};
 const VIEW_IDS={target:"viewTarget",ragdoll:"viewRagdoll",compare:"viewCompare",colliders:"viewColliders"};
 const num=(n,d=2)=>Number(n).toFixed(d);
 function tell(msg){$("info").textContent=msg;}
-const dur=()=>mode==="replay"?Math.max(1,frames.at(-1)?.tick||0):clip==="Bind pose"?300:Math.max(1,Math.round(rig.duration(clip)*TICK_RATE));
+const dur=()=>mode==="replay"?Math.max(1,frames.at(-1)?.tick||0):clip==="Bind pose"?300:Math.max(1,(clip.startsWith("combat:")?Math.ceil(clipSource.duration(clip)*TICK_RATE-1e-8):Math.round(clipSource.duration(clip)*TICK_RATE)));
 const controls=()=>Object.fromEntries([...rig.controls].map(([k,m])=>[k,m.position.asArray()]));
 // An inactive target follows the animation until deliberately edited. A first
 // move activates IK; existing partial weights are preserved.
@@ -46,7 +47,7 @@ function refreshDragAvailability(){
 }
 function evaluate(){
   if(mode==="replay"){const p=replayPose(B,frames,tick);if(p)rig.apply(p);}
-  else rig.evaluate(clip,tick/TICK_RATE);
+  else clipSource.evaluate(clip,tick/TICK_RATE);
   // Free controls stay on the current sampled pose. Pinned controls survive
   // animation playback and are only repositioned when edited or explicitly snapped.
   const pinned=mode==="clip"?[...rig.controls].filter(([key])=>getWeight(key)>0).map(([key,node])=>[node,node.position.clone()]):[];
@@ -59,7 +60,7 @@ function updateTimeline(){
   const max=dur();$("seek").max=max;$("seek").value=tick;
   $("frameLabel").textContent=num(tick/TICK_RATE)+" s · Tick "+tick;
   $("duration").textContent=num(max/TICK_RATE)+" s · 60 Ticks/s";
-  $("keyCount").textContent=frames.length+" Keys";$("clipLabel").textContent=mode==="replay"?"Replay":clip;
+  $("keyCount").textContent=frames.length+" Keys";$("clipLabel").textContent=mode==="replay"?"Replay":$("clip").selectedOptions[0]?.textContent??clipSource.label(clip);
   $("timelineTitle").textContent=mode==="replay"?"Replay Timeline":"Animation Timeline";
   $("keyTrack").replaceChildren();
   for(const f of frames)if(f.tick<=max){
@@ -76,7 +77,7 @@ function setMode(m){
   if(m==="replay"&&!frames.length){tell("Noch keine Pose-Keys. Setze einen Key oder backe einen Clip.");return false;}
   play(false);mode=m;tick=Math.min(tick,dur());dirty=true;
   $("clipMode").classList.toggle("active",mode==="clip");$("replayMode").classList.toggle("active",mode==="replay");
-  $("bake").disabled=mode==="replay";$("clip").disabled=mode==="replay";$("snap").disabled=mode==="replay";$("zeroIK").disabled=mode==="replay";
+  $("bake").disabled=mode==="replay";$("clip").disabled=mode==="replay";$("technicalClips").disabled=mode==="replay";$("snap").disabled=mode==="replay";$("zeroIK").disabled=mode==="replay";
   refreshDragAvailability();
   evaluate();ragdoll?.reset();updateTimeline();renderInspector();return true;
 }
@@ -183,7 +184,7 @@ function addKey(){
 function bake(){
   if(mode!=="clip")return;
   play(false);const max=dur();if(max>36000){tell("Clip ist zu lang.");return;}
-  const baked=[];for(let t=0;t<=max;t++){rig.evaluate(clip,t/TICK_RATE);baked.push({tick:t,pose:rig.capture()});}
+  const baked=[];for(let t=0;t<=max;t++){clipSource.evaluate(clip,t/TICK_RATE);baked.push({tick:t,pose:rig.capture()});}
   frames=baked;setMode("replay");seek(0);tell(baked.length+" Pose-Samples gebacken (60 Ticks/s, inklusive IK/FK).");
 }
 function exportReplay(){
@@ -251,7 +252,7 @@ function updateView(){
   $("viewHelp").textContent=viewMode==="colliders"?"Gelb: Kopf folgt Animation · Mint: Körper · keine Gameplay-Physik":viewMode==="compare"?"Gelb: Zielpose · Mint: Ragdoll-Skelett · Punkt ziehen = IK":"Punkt ziehen = IK · Leere Fläche ziehen = Kamera · Mausrad = Zoom";
   updateBones();
 }
-function alignTargets(){rig.resetOffsets();rig.evaluate(clip,tick/TICK_RATE);rig.snapControls();dirty=true;renderInspector();updateTargetStates();}
+function alignTargets(){rig.resetOffsets();clipSource.evaluate(clip,tick/TICK_RATE);rig.snapControls();dirty=true;renderInspector();updateTargetStates();}
 async function ensureHavok(){
   if(!physicsReady)physicsReady=(async()=>{
     const {default:HavokPhysics}=await import("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics_es.js");
@@ -323,6 +324,11 @@ async function init(readyEngine){
   await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
   binding=bindLabActor(B,scene,"Solo");rig=binding.rig;
+  clipSource=createSoloClipSource(rig);
+  let catalogWarning="";
+  try{clipSource=createSoloClipSource(rig,await loadCombatCatalog(rig.names));}
+  catch(error){console.warn("Solo combat catalog unavailable",error);catalogWarning=" · Kampfkatalog nicht verfügbar";}
+
   const camera=scene.activeCamera;camera.attachControl(canvas,true);
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   gizmos=new B.GizmoManager(scene);gizmos.positionGizmoEnabled=true;gizmos.usePointerToAttachGizmos=false;gizmos.clearGizmoOnEmptyPointerEvent=false;
@@ -350,17 +356,30 @@ async function init(readyEngine){
   drag.onDragStartObservable.add(()=>{if(mode==="clip")play(false);});
   drag.onDragObservable.add(()=>{if(mode==="clip"&&selected.type==="target"){activateIK(selected.name);dirty=true;updateInspectorValues();}});
   drag.onDragEndObservable.add(()=>{dirty=true;updateInspectorValues();});
-  rig.evaluate(clip,0);rig.snapControls();
-  const options=[["Bind pose","Bind pose / FK"],...Object.entries(GODOT_STATES).map(([state,name])=>[name,state+" · "+name]),...([...rig.clips.keys()].filter(k=>!Object.values(GODOT_STATES).includes(k))).map(k=>[k,k])];
-  for(const [v,label] of options){const o=document.createElement("option");o.value=v;o.textContent=label;$("clip").append(o);}
-  $("clip").value=clip;makeList();select("target","LeftHand");updateTimeline();
+  function refreshClipOptions(){
+    const selector=$("clip");selector.replaceChildren();
+    for(const category of soloClipGroups(clipSource,rig,$("technicalClips").checked)){
+      const group=document.createElement("optgroup");group.label=category.label;
+      for(const motion of category.options){const o=document.createElement("option");o.value=motion.value;o.textContent=motion.label;group.append(o);}
+      selector.append(group);
+    }
+    if(![...selector.options].some(o=>o.value===clip))clip=selector.options[0]?.value??"Bind pose";
+    selector.value=clip;
+  }
+  refreshClipOptions();
+  clipSource.evaluate(clip,0);rig.snapControls();
+  $("technicalClips").onchange=()=>{
+    const previous=clip;refreshClipOptions();
+    if(clip!==previous){play(false);tick=0;alignTargets();seek(0);}
+  };
+  makeList();select("target","LeftHand");updateTimeline();
   const mat=scene.getMeshByName("face").material;faceTexture=mat.albedoTexture;
   $("face").onchange=()=>{if(faceTexture)faceTexture.dispose();faceTexture=new B.Texture(new URL("../assets/",import.meta.url).href+$("face").value+".png",scene,true,false);faceTexture.hasAlpha=true;mat.albedoTexture=faceTexture;mat.useAlphaFromAlbedoTexture=true;mat.transparencyMode=B.Material.MATERIAL_ALPHABLEND;};
   $("color").oninput=()=>scene.getMeshByName("body").material.albedoColor=B.Color3.FromHexString($("color").value);
   $("filter").oninput=renderBones;
   $("clip").onchange=()=>{play(false);clip=$("clip").value;tick=0;alignTargets();seek(0);tell("Clip gewechselt; IK-Offsets zurückgesetzt.");};
   $("snap").onclick=()=>{if(mode==="clip"){evaluate();rig.snapControls();dirty=true;updateInspectorValues();tell("Punkte an aktuelle Pose gesetzt.");}};
-  $("zeroIK").onclick=()=>{rig.resetOffsets();rig.evaluate(clip,tick/TICK_RATE);rig.snapControls();dirty=true;renderInspector();updateTargetStates();tell("IK und FK gelöst · Punkte an der Originalpose.");};
+  $("zeroIK").onclick=()=>{rig.resetOffsets();clipSource.evaluate(clip,tick/TICK_RATE);rig.snapControls();dirty=true;renderInspector();updateTargetStates();tell("IK und FK gelöst · Punkte an der Originalpose.");};
   $("reset").onclick=()=>{play(false);setMode("clip");tick=0;alignTargets();seek(0);};
   $("clipMode").onclick=()=>setMode("clip");$("replayMode").onclick=()=>setMode("replay");
   $("play").onclick=()=>{if(tick>=dur())seek(0);play(!playing);};$("first").onclick=()=>{play(false);seek(0);};$("prev").onclick=()=>{play(false);seek(tick-1);};$("next").onclick=()=>{play(false);seek(tick+1);};$("seek").oninput=()=>{play(false);seek(Number($("seek").value));};
@@ -393,7 +412,7 @@ async function init(readyEngine){
   };
   $("ragNudge").onclick=()=>ragdoll?.nudge();
   $("ragReset").onclick=()=>{evaluate();ragdoll?.reset();};
-  $("status").textContent="Szene bereit · "+rig.clips.size+" Clips";$("loading").hidden=true;
+  $("status").textContent="Szene bereit · "+rig.clips.size+" Szenen-Clips · "+clipSource.options.length+" Combat-Clips"+catalogWarning;$("loading").hidden=true;
   // Physics steps run before onBeforeCameraRender; the overlay must reflect
   // the latest integrated bodies even while the animation timeline is paused.
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===scene.activeCamera)updateBones();});

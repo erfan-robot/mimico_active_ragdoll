@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Default Solo selector lists Combat/Movement and appropriate stance clips with accurate labels, no unrelated clips, necessary technical pose access explicit",
-      "met": false
+      "met": true
     },
     {
       "text": "All 11 distinct supplied combat motions available without duplicated assets",
-      "met": false
+      "met": true
     },
     {
       "text": "Sample, scrub, play and existing pose bake/replay work with the catalog while root/rig invariants hold",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno regressions and actual browser Solo controls verified",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -38,5 +38,6 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:04:49.373Z",
-  "updatedAt": "2026-12-28T23:10:14.861Z"
+  "updatedAt": "2026-12-28T23:20:21.145Z",
+  "assignee": null
 }

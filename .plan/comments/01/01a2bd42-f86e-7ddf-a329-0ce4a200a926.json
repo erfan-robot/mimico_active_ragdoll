@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bd42-f86e-7ddf-a329-0ce4a200a926",
+  "ticketId": "01a2aaf1-975e-7f9e-837d-b9b6dd0f4c7f",
+  "body": "Solo catalog is wired to the existing playback/edit/bake paths and shares immutable rotation data with Fight Lab. Actual native rig test validates all 11 unique clips, names/durations, scrub samples, FK/IK, bake/replay, host root and partner isolation; 72 full tests, 66 runtime files and static HTTP 200 on all catalog shards. Browser play/pause click-through still needs verification (Chromium executable absent); leave acceptance 2 open. No deployment.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T15:26:52.527Z"
+}

@@ -1,0 +1,197 @@
+{
+  "mainBase": "2f81d66a69e04477eaf38d92757c539906bb0ed8",
+  "priorDraftHead": "8169ca8b36b4ac6bf95dccfb1c3e9375c166996f",
+  "scope": "Local verification on reconciled PR12; no deployment or remote CI.",
+  "nativeAllowlist": {
+    "stance": [
+      "idle_02",
+      "idle",
+      "idle_01"
+    ],
+    "movement": [
+      "Walk",
+      "Run",
+      "running",
+      "dash",
+      "jump",
+      "fall",
+      "fall_01"
+    ],
+    "combat": [
+      "punch",
+      "stunned"
+    ]
+  },
+  "sourceGroupsExcludedFromDefault": [
+    "sitting",
+    "sitting_01",
+    "taunt",
+    "flying",
+    "Tot"
+  ],
+  "technicalOptIn": "Bind pose / FK",
+  "fullDeno": {
+    "strictActorCheck": "passed",
+    "passed": 76,
+    "failed": 0
+  },
+  "builds": {
+    "web": "passed, 70 runtime files",
+    "roadmap": "passed, 103 tickets"
+  },
+  "sourceAssetsChanged": false,
+  "fightRuntimeChanged": false,
+  "browser": {
+    "engine": "Chromium headless shell, SwiftShader WebGL, local static web export",
+    "viewport": [
+      1280,
+      800
+    ],
+    "solo": {
+      "menu": [
+        {
+          "value": "idle_02",
+          "label": "Idle 02 \u00b7 1.73 s",
+          "group": "Stance \u00b7 Grundhaltung"
+        },
+        {
+          "value": "idle",
+          "label": "Idle \u00b7 1.73 s",
+          "group": "Stance \u00b7 Grundhaltung"
+        },
+        {
+          "value": "idle_01",
+          "label": "Idle 01 \u00b7 2.03 s",
+          "group": "Stance \u00b7 Grundhaltung"
+        },
+        {
+          "value": "Walk",
+          "label": "Walk \u00b7 1.03 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "Run",
+          "label": "Run \u00b7 0.67 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "running",
+          "label": "Running \u00b7 0.67 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "dash",
+          "label": "Dash \u00b7 0.87 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "jump",
+          "label": "Jump \u00b7 0.83 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "fall",
+          "label": "Fall \u00b7 0.70 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "fall_01",
+          "label": "Fall 01 \u00b7 2.30 s",
+          "group": "Movement \u00b7 Bewegung"
+        },
+        {
+          "value": "punch",
+          "label": "Punch \u00b7 2.07 s",
+          "group": "Combat \u00b7 Szenenclips"
+        },
+        {
+          "value": "stunned",
+          "label": "Stunned \u00b7 7.43 s",
+          "group": "Combat \u00b7 Szenenclips"
+        },
+        {
+          "value": "combat:punch",
+          "label": "Punching \u00b7 1.00 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:receive",
+          "label": "Receive Uppercut To The Face \u00b7 1.23 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:hook-punch",
+          "label": "Hook Punch \u00b7 2.17 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:mutant-punch",
+          "label": "Mutant Punch \u00b7 1.10 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:punching-1",
+          "label": "Punching (1) \u00b7 1.03 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:punching-3",
+          "label": "Punching (3) \u00b7 1.27 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:punching-bag",
+          "label": "Punching Bag \u00b7 3.23 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:body-block",
+          "label": "Body Block \u00b7 3.43 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:inward-block",
+          "label": "Inward Block \u00b7 1.47 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:outward-block",
+          "label": "Outward Block \u00b7 2.53 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        },
+        {
+          "value": "combat:roundhouse-kick",
+          "label": "Roundhouse Kick \u00b7 2.50 s",
+          "group": "Combat \u00b7 Gelieferte Animationen"
+        }
+      ],
+      "technicalToggle": true,
+      "scrubTick": 75,
+      "playPauseTick": 78,
+      "replayFrames": 151,
+      "replayPoseMatches": true,
+      "replayMaxComponentDelta": 1.1102230246251565e-16,
+      "rootStable": true,
+      "renderHashes": [
+        "bacda28fa3960f0237c0c4b22cbf5cdc40a50a7c3dda97125776269972d37ee0",
+        "b841ca2cf8d2760c238a635096421ae66d8d57649bc9c805690d3ab62793eebd"
+      ],
+      "havokRagdollEnabled": true
+    },
+    "fight": {
+      "status": "Havok bereit \u00b7 2 unabh\u00e4ngige Rigs",
+      "mode": "ragdoll",
+      "camera": "false",
+      "canvas": {
+        "x": 0,
+        "y": 173.78125,
+        "width": 1280,
+        "height": 300
+      },
+      "actors": 2,
+      "approach": "0.408333333333333"
+    },
+    "pageErrors": [],
+    "httpErrors": []
+  }
+}

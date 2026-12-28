@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bef3-54b4-7c1e-a457-f8bb0cca4c0f",
+  "ticketId": "01a2aaf1-975e-7f9e-837d-b9b6dd0f4c7f",
+  "body": "Reconcile PR12 with current main. Explicit allowlist of native stance/movement/attack/reaction clips and unique supplied combat catalog; bind pose via opt-in technical checkbox (normal default idle_02). Keep unrelated source animation groups intact and preserve native/rotation-only sampling, host root, IK/FK, and replay. Verify full suite, static builds, real Solo controls and Fight smoke.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:19:07.700Z"
+}

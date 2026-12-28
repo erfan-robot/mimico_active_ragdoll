@@ -1,6 +1,7 @@
 // Source pose/IK only. Asset discovery remains in the lab adapter.
-import type {Animation,Scene,TransformNode} from "babylonjs";
+import type {Animation,Quaternion,Scene,TransformNode} from "babylonjs";
 import {CHAINS,LIMB_NAMES, type ActorJointName,type ActorControlName,type LimbName} from "./rig-profile.mjs";
+import {applyCombatRotations} from "./rotation-catalog.mjs";
 import {clamp,EPS,worldPosition,aimDirection,solveTwoBone,jointRotation,type RigMathEngine} from "./rig-math.mjs";
 export type LocalTransform = readonly [number,number,number,number,number,number,number,number,number,number];
 export type LocalPose = readonly LocalTransform[];
@@ -86,7 +87,19 @@ export class CharacterRig {
     }
   }
   evaluate(name:string,time:number){
-    const B=this.B;this.base(name,time);
+    this.base(name,time);
+    this.applyOffsets();
+  }
+  // Rotation-only sources share exactly the native IK/FK pipeline. Restore
+  // bind positions/scales first; neither input rotations nor host root move.
+  evaluateRotations(rotations:readonly Quaternion[]){
+    if(rotations.length!==this.names.length)throw Error("Combat pose size mismatch");
+    this.apply(this.rest);
+    applyCombatRotations(this,rotations);
+    this.applyOffsets();
+  }
+  private applyOffsets(){
+    const B=this.B;
     for(const [k,xyz] of Object.entries(this.fk)){
       const n=this.nodes.get(k as ActorJointName);if(!n||!xyz)continue;
       const q=B.Quaternion.FromEulerAngles(xyz[0]*Math.PI/180,xyz[1]*Math.PI/180,xyz[2]*Math.PI/180);
