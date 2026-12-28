@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bd0c-e973-71d6-9632-b8b409fc0816",
+  "ticketId": "01a2a9f9-dab2-77ba-b36c-b4ebfc070757",
+  "body": "Fixed 630-tick native fixture covers bind/idle/walk/run/punch/recovery, actual visual/raw endpoints and 33 joints, bone lengths and no source pose mutations. Reference measures identical in four local runs; explicit hard invariants and diagnostic tolerances documented. No actor tuning, visual acceptance or deployment claimed.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T14:27:49.747Z"
+}
