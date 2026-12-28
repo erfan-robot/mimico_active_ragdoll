@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be81-629c-7c4a-9942-d9d074c76e1d",
+  "ticketId": "01a2be7d-f296-7dd1-8dd0-51eda71edc51",
+  "body": "Second graph trial: 6/7 at 64 KB, 7/7 at 96 KB, eight fallback files. Implementation + test adaptation 56.654s, first strict check clean, 6 focused and 71 full native tests and actual browser query pass. Cold setup measured separately. See docs/evidence/rag100-second-graph-trial-2026-12-28.json. Next control without graph; no causal speedup claim. CI pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:14:40.156Z"
+}

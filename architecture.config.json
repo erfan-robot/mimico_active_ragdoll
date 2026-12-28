@@ -43,7 +43,7 @@
       "module": "compatibility"
     },
     {
-      "path": "src/collider-debug.mjs",
+      "path": "src/collider-debug.ts",
       "mode": "file",
       "module": "lab"
     },
@@ -93,7 +93,7 @@
       "module": "lab"
     },
     {
-      "path": "src/lab-player-body.mjs",
+      "path": "src/lab-player-body.ts",
       "mode": "file",
       "module": "lab"
     },

@@ -103,6 +103,14 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
         assert.ok(resolved.href.startsWith(dest.href)&&entries.includes(resolved.href.slice(dest.href.length)),dependency);
       }
     }
+    const browserPlayerBody=await import(new URL("src/lab-player-body.mjs",dest).href);
+    const browserCollider=await import(new URL("src/collider-debug.mjs",dest).href);
+    const typedPlayerBody=await import("../src/lab-player-body.ts");
+    assert.deepEqual(browserPlayerBody.LAB_PLAYER_CAPSULE,typedPlayerBody.LAB_PLAYER_CAPSULE);
+    const separated=[[-1,0,0],[1,0,0]],requested=[[-.8,0,0],[.8,0,0]];
+    assert.deepEqual(browserPlayerBody.resolvePlayerBodyMovementPair(separated,requested),typedPlayerBody.resolvePlayerBodyMovementPair(separated,requested));
+    assert.equal(typeof browserPlayerBody.LabPlayerBody,"function");
+    assert.equal(typeof browserCollider.createColliderDebug,"function");
     const browserHitboxes=await import(new URL("src/player-hitboxes.mjs",dest).href);
     const browserWindows=await import(new URL("src/host-hit-windows.mjs",dest).href);
     const typedHitboxes=await import("../src/player-hitboxes.ts");
