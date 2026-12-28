@@ -8,7 +8,7 @@ Deno.test("fight lab has four primary tests, one collider switch per channel and
   for(const [,id] of script.matchAll(/\$\("([^"]+)"\)/g))assert.ok(ids.includes(id),id+" must exist");
   const cut=html.indexOf('<details class="technical-panel" id="technicalPanel">');
   assert.ok(cut>html.indexOf('id="canvas"'),"technical disclosure starts closed below scene");
-  for(const id of ["preset","approach","play","speed","reset","layersPanel","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders","manualReaction","triggerHit"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
+  for(const id of ["preset","approach","play","speed","reset","fightCamera","layersPanel","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders","manualReaction","triggerHit"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
   for(const id of ["legacyPreset","freeze","step","hitPanel","headClearance","headClearanceStrength","hostDiagnostics","hitOnlyColliders","actorHud","hudPhaseA","hudPhaseB","clipCatalogText","fps"])assert.ok(html.indexOf('id="'+id+'"')>cut,id);
   const primary=html.match(/<select id="preset"[^>]*>([\s\S]*?)<\/select>/)![1];
   const secondary=html.match(/<select id="legacyPreset"[^>]*>([\s\S]*?)<\/select>/)![1];
