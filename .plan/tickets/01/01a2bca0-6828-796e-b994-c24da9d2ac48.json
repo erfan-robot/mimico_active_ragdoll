@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bca0-6828-796e-b994-c24da9d2ac48",
+  "number": 95,
+  "title": "Type canonical Actor lifecycle and public imports",
+  "kind": "task",
+  "description": "Migrate existing createVisualActor lifecycle without changing behavior. Provide typed host environment, actor contract and public index; preserve compatibility exports and verify both lab builds. Public Pages smoke remains separate RAG-86 acceptance.",
+  "status": "done",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2ad20-efa9-790b-98f8-3b01a9a63973",
+  "why": "Bound the first Factory-assisted API extraction to actual reusable actor work",
+  "acceptance": [
+    {
+      "text": "Canonical lifecycle and public index type-check with independent positive/negative witnesses",
+      "met": true
+    },
+    {
+      "text": "Legacy compatibility path and isolated actor imports preserve the existing behavior",
+      "met": true
+    },
+    {
+      "text": "Full Deno tests and local web/roadmap builds pass",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T12:29:18.760Z",
+  "updatedAt": "2026-12-28T12:32:19.465Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical actor lifecycle, public typed index and explicit environment/diagnostic contracts are implemented directly; compatibility forwarder and existing behavior preserved. Local Factory data-only signature extraction scored 14/16, failed chain contracts for reset and disable; both were corrected against the frozen behavior. No model code executed.",
+    "verifiedBy": "Strict actor check; 71 full native/functional tests passed, including repeated actor reset/disable and onHit. Deno info confirms 19 actor-local modules plus pinned Babylon type declaration. Both static lab (69 files) and 95-ticket roadmap exports pass; public Pages smoke not claimed."
+  },
+  "completedAt": "2026-12-28T12:32:19.465Z"
+}

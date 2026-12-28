@@ -40,6 +40,9 @@
     "./src/actor/visual-rig-authoring.mjs": "./src/actor/visual-rig-authoring.ts",
     "./src/actor/visual-native-resources.mjs": "./src/actor/visual-native-resources.ts",
     "./src/actor/active-visual-ragdoll.mjs": "./src/actor/active-visual-ragdoll.ts",
-    "./src/actor/expressive-visual-ragdoll.mjs": "./src/actor/expressive-visual-ragdoll.ts"
+    "./src/actor/expressive-visual-ragdoll.mjs": "./src/actor/expressive-visual-ragdoll.ts",
+    "./src/actor/actor-api.mjs": "./src/actor/actor-api.ts",
+    "./src/actor/visual-actor.mjs": "./src/actor/visual-actor.ts",
+    "./src/actor/index.mjs": "./src/actor/index.ts"
   }
 }
