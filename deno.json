@@ -52,6 +52,9 @@
     "./src/host-hit-windows.mjs": "./src/host-hit-windows.ts",
     "./src/lab-player-body.mjs": "./src/lab-player-body.ts",
     "./src/collider-debug.mjs": "./src/collider-debug.ts",
-    "./src/interaction-preview.mjs": "./src/interaction-preview.ts"
+    "./src/interaction-preview.mjs": "./src/interaction-preview.ts",
+    "./src/actor/actor-api.mjs": "./src/actor/actor-api.ts",
+    "./src/actor/visual-actor.mjs": "./src/actor/visual-actor.ts",
+    "./src/actor/index.mjs": "./src/actor/index.ts"
   }
 }

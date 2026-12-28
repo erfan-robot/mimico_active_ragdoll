@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bebb-06a0-7bc5-adfc-81a254a0d6fa",
+  "ticketId": "01a2ad20-efa9-790b-98f8-3b01a9a63973",
+  "body": "Reviewed and reconciled original Draft PR9 with current main 666b242: separate actor API, lifecycle and index types; retained all newer browser mappings, PLAN-INDEX additions. Strict typecheck, 71 native tests, 69-file static export, 101-ticket roadmap, real local chromium Solo/Fight and confirmed 1/2 hit query; no runtime behavior change. Public Pages verification still pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T22:17:37.697Z"
+}

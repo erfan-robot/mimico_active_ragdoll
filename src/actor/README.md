@@ -28,7 +28,10 @@ The current modules are incremental steps, not the finished migration.
 - [visual-native-resources.ts](visual-native-resources.ts): typed owned resources, native engine and calibrated constraint limits (RAG-89).
 - [active-visual-ragdoll.ts](active-visual-ragdoll.ts): typed core lifecycle, goal/endpoint tracking and step methods (RAG-89/90). The old `src/active-ragdoll.mjs` forwards the canonical class.
 - [expressive-visual-ragdoll.ts](expressive-visual-ragdoll.ts): typed expressive reaction controller and per-actor hit router (RAG-92). The legacy `src/actor-reactions.mjs` forwards the canonical visual-only class.
-- RAG-86: typed public Actor API and complete dependency verification.
+- [index.ts](index.ts), [visual-actor.ts](visual-actor.ts), [actor-api.ts](actor-api.ts):
+  canonical typed public lifecycle, environment and input/diagnostic contracts (RAG-95).
+  The previous `src/visual-actor.mjs` import is a compatibility forwarder.
+  RAG-86 still requires owner-visible public Pages verification after integration.
 - RAG-28: later independent integration example and release documentation.
 
 The host/UI remain outside this folder. Source modules use browser-compatible

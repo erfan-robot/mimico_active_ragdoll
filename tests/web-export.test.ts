@@ -84,6 +84,12 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(browserReaction.ExpressiveVisualRagdoll,canonicalReaction.ExpressiveVisualRagdoll);
     assert.equal(browserReaction.createActorHitController,canonicalReaction.createActorHitController);
     assert.equal(Object.getPrototypeOf(canonicalReaction.ExpressiveVisualRagdoll.prototype),browserNative.ActiveVisualRagdoll.prototype);
+    const publicActor=await import(new URL("src/actor/index.mjs",dest).href);
+    const legacyActor=await import(new URL("src/visual-actor.mjs",dest).href);
+    assert.equal(publicActor.createVisualActor,legacyActor.createVisualActor);
+    assert.equal(publicActor.ACTOR_FIXED_DT,1/60);
+    assert.equal(publicActor.createActorBinding,browserBinding.createActorBinding);
+    assert.equal(publicActor.LAYERS,browserPhysics.LAYERS);
     for(const [browserPath] of Object.entries(ACTOR_BROWSER_MODULES)){
       const module=await Deno.readTextFile(new URL(browserPath.slice(1),dest));
       for(const [,dependency] of module.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
