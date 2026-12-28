@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2befa-68fa-7917-a7c3-d16f49a0f0b0",
+  "ticketId": "01a2aaf1-975e-7f9e-837d-b9b6dd0f4c7f",
+  "body": "Exact PR12 CI 52407611211 green, merged 86d5af1d478339b54e40a0207886a90cee2c434a, main CI 52407909525 green. Public Solo index exact revision, technicalClips control present, main/combat-clips modules byte-identical actual local browser-tested export. 76 tests and real 23-option browser checks; 11 supplied plus 12 curated native, original scene and source files preserved. This closes catalog only, not owner visual-quality review.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:26:51.642Z"
+}

@@ -5,7 +5,7 @@
   "title": "Expose the supplied animation catalog in the solo Character Lab",
   "kind": "task",
   "description": "Owner wants only combat and movement in the normal animation menu. Integrate the validated 11 distinct supplied combat clips in Solo with labeled durations and independent pose sampling, and curate default native clips by explicit category (idle/stance and locomotion/attack/reaction). Unrelated native sitting/taunt etc. not listed by default; keep necessary bind-pose and technical diagnostics in optional mode, retain original scene and source archive unchanged. Preserve existing IK/FK, scrub/play/bake/replay and host-root ownership. No duplicate conversion or raw FBX publication.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -38,6 +38,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:04:49.373Z",
-  "updatedAt": "2026-12-28T23:20:21.145Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T23:26:51.624Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR12 CI 52407611211 green, merged 86d5af1d478339b54e40a0207886a90cee2c434a, main CI 52407909525 green. Public Solo index exact revision, technicalClips control present, main/combat-clips modules byte-identical actual local browser-tested export. 76 tests and real 23-option browser checks; 11 supplied plus 12 curated native, original scene and source files preserved. This closes catalog only, not owner visual-quality review."
+  },
+  "completedAt": "2026-12-28T23:26:51.624Z"
 }
