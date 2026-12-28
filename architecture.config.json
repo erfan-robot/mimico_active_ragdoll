@@ -78,7 +78,7 @@
       "module": "lab"
     },
     {
-      "path": "src/host-hit-windows.mjs",
+      "path": "src/host-hit-windows.ts",
       "mode": "file",
       "module": "lab"
     },
@@ -103,7 +103,7 @@
       "module": "lab"
     },
     {
-      "path": "src/player-hitboxes.mjs",
+      "path": "src/player-hitboxes.ts",
       "mode": "file",
       "module": "lab"
     },

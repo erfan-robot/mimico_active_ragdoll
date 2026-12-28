@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be77-4215-7b81-950c-41698abf393b",
+  "ticketId": "01a2be72-d903-762f-afba-04f67ccefab9",
+  "body": "Measured fixed graph on c5b8130: 6/6 predeclared inputs at 64 KB in 1.274s, 48 KB also 6/6. Four fallback reads needed. strict TS, five focused + 71 full native tests pass, actual browser query confirmed 1/2, stable old URLs, 102-file graph no missing references. No controlled coding-speed claim; detailed evidence linked. Independent CI pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:03:36.469Z"
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be72-d903-762f-afba-04f67ccefab9",
+  "number": 99,
+  "title": "Migrate host query and animation-window adapters to strict TypeScript",
+  "kind": "task",
+  "description": "Migrate player-hitboxes and host-hit-windows, preserving all existing parameters, geometry, runtime behavior and public .mjs URLs; no new gameplay logic, no physics tuning. Verify strict checks, native hit-window/regression tests, static/local entrypoints. Measure revised graph retrieval, manual lookups and build/test time separately.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "Host-side visual-demo interaction contracts should be type-safe without coupling the reusable Actor to its lab.",
+  "acceptance": [
+    {
+      "text": "Both canonical modules strict TS without duplicate JS implementation",
+      "met": true
+    },
+    {
+      "text": "Legacy browser URLs and caller contracts unchanged",
+      "met": true
+    },
+    {
+      "text": "Native tests and static/architecture builds pass",
+      "met": true
+    },
+    {
+      "text": "Measure graph context coverage, fallback lookup, implementation and test timings",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "src/player-hitboxes.mjs",
+    "src/host-hit-windows.mjs",
+    "tests/player-hitboxes.test.mjs",
+    "tests/host-hit-windows.test.mjs"
+  ],
+  "createdAt": "2026-12-28T20:58:47.427Z",
+  "updatedAt": "2026-12-28T21:03:36.606Z",
+  "assignee": null
+}
