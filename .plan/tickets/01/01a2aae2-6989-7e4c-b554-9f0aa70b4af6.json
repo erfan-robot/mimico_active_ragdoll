@@ -5,7 +5,7 @@
   "title": "Version and validate small actor-only interaction timeline fixtures",
   "kind": "task",
   "description": "Define a versioned immutable fixed-tick interaction fixture referencing per-actor authored clip IDs, time ranges, externally supplied mock host transforms and explicit visual cue events. Validate finite values, actor IDs, monotonic ticks, caps and duplicates. Reuse reset/step semantics rather than network rollback; no game combat logic or predicted physics. Include small sparring and OnHit fixtures, no arbitrary external code.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Versioned bounded fixture schema and two small valid examples plus malformed input tests",
-      "met": false
+      "met": true
     },
     {
       "text": "Host transform/pose authoring is explicit and cosmetic events isolated",
-      "met": false
+      "met": true
     },
     {
       "text": "No networking or full Havok checkpoint restoration claimed",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -33,5 +33,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:14.601Z",
-  "updatedAt": "2026-12-25T01:48:14.601Z"
+  "updatedAt": "2026-12-28T13:35:36.489Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Typed bounded local timeline validator using a trusted catalog and existing visual cue validation; two directly authored local data fixtures (sparring, OnHit/recovery), immutable host root/clip tracks, separate authored cosmetic cues; reject malformed data and no code/URL/network/rollback. RAG64/65 playback/import remain distinct. Factory model-candidate data rejected by frozen checker; no generated runtime code executed.",
+    "verifiedBy": "74 full Deno tests green (3 new timeline tests including 30 malformed variants/getter and examples); strict actor check, 66-runtime-file static lab and 94-ticket roadmap exports. Existing behavior and public demo unchanged."
+  },
+  "completedAt": "2026-12-28T13:35:36.489Z"
 }
