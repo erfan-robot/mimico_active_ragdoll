@@ -69,3 +69,49 @@ single-actor scriptfighter.pose-replay/v1 keys assigned to A or B. Two-actor
 scenario files may refer to supplied clips or explicit validated pose keys.
 Reject invalid data before replacing the current scenario. No external URL
 fetch, executable code or live-world rollback.
+
+## RAG-63 — versioned timeline data and validation
+
+The Deno/TypeScript validator is [src/actor/interaction-timeline.ts](../src/actor/interaction-timeline.ts).
+The two independently validated examples are [two-role sparring](../examples/interaction/sparring.json) and
+[cosmetic OnHit + recovery](../examples/interaction/recovery.json). Both use
+the actual local authored clip catalog. This is a new bounded file
+contract, separate from the existing hardcoded preview and single-actor
+pose keys. Browser playback and local file picker are RAG-64/65; these
+fixtures are not exposed in the live demo yet.
+
+- `format: "mimico.actor-interaction/v1"`, `tickRate: 60`, a duration
+  of 60–1800 ticks (1–30 seconds). Exactly tracks `A` and `B`.
+- Each track has 2–200 explicit root keys `[tick,x,y,z,yaw]`, metres
+  relative to the mock host scene, yaw radians in [-π,π], position
+  components within ±10 m. Strictly ascending integer ticks from 0 to
+  duration inclusive. The host chooses how to interpolate and apply these
+  keys; the visual actor does not own its real root.
+- Each actor has up to 100 non-overlapping half-open clip intervals
+  `{startTick,endTick,clip,fromSeconds,toSeconds}`. Times must be finite,
+  nondecreasing and within the approved catalog duration; intervals are
+  bounded by the timeline and ascending. Empty clip tracks are allowed.
+  Fixture references are local catalog IDs, never paths or URLs.
+- At most 100 authored visual cues
+  `{tick,actor,id,region,intensity,directionWorld,options?}`. A cue occurs
+  before the final tick, with strictly ascending tick and globally
+  ascending nonnegative safe integer ID (one cue per tick in v1).
+  Validate using the existing visual cue validator, normalize direction,
+  and allow only optional boolean animation/impulse/slack flags. No host
+  contact-query evidence is accepted in this format.
+- Validate a parsed plain JSON data value against a trusted local catalog
+  supplied by the caller, reject unknown fields, accessors, sparse arrays,
+  invalid bounds, unknown clips/actors, duplicate or out-of-order keys/cues.
+  Copy and recursively freeze all accepted data before use. The importer
+  must bound file size and parse JSON before calling this validator. It is
+  not a sandbox for arbitrary JavaScript Proxy objects.
+- Seek uses a future clean reset followed by bounded fixed ticks (both
+  actors and one shared world). Neither validation nor fixture data
+  writes to any host transform, runs physics, infers a hit, restores
+  native Havok state, or implements networking. Native playback and
+  visual appearance remain separate acceptance work.
+
+The real Factory pilot only produced a candidate recovery JSON document.
+The frozen validator rejected its local clip time and review identified
+wrong actor sides and a cue outside both clip intervals. The checked-in
+examples were authored directly; no model-generated code was run.

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bcdd-1a3b-7757-b3d3-42f5d967d962",
+  "ticketId": "01a2aae2-6989-7e4c-b554-9f0aa70b4af6",
+  "body": "Typed bounded local timeline validator using a trusted catalog and existing visual cue validation; two directly authored local data fixtures (sparring, OnHit/recovery), immutable host root/clip tracks, separate authored cosmetic cues; reject malformed data and no code/URL/network/rollback. RAG64/65 playback/import remain distinct. Factory model-candidate data rejected by frozen checker; no generated runtime code executed.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T13:35:36.507Z"
+}
