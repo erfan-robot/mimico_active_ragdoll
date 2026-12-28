@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6d-d3c6-7e15-8102-39140d091fab",
+  "ticketId": "01a2be5c-aefa-7e24-bbd6-ca6f4768ac2d",
+  "body": "User approved PR14, merged as 6777dace. All 71 local/full and changed tests, actual browser smoke, independent PR CI green; evidence in docs/evidence/rag97-migration-tool-trial-2026-12-28.json.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:53:18.406Z"
+}
