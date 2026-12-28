@@ -20,6 +20,8 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'tools/build-web.ts'
+      - 'tools/architecture-*.ts'
+      - 'architecture.config.json'
       - 'tools/lab-files.mjs'
       - 'tools/browser-modules.mjs'
       - 'tools/ensure-dependencies.ts'
@@ -79,6 +81,9 @@ jobs:
           deno task plan:roadmap
           mkdir -p dist/web/roadmap
           cp dist/plantool-pages/index.html dist/plantool-pages/.nojekyll dist/web/roadmap/
+      - run: deno task architecture:setup
+      - run: deno task architecture:generate
+      - run: deno task architecture:pages
       - name: Upload static lab and public roadmap
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

@@ -945,3 +945,21 @@ transparenter Grenzwert für diesen vielseitigeren Testlauf, keine
 ästhetische Freigabe. Bitte im Browser prüfen, ob Bewegungsübergänge,
 Kopf und Fußkontakt überzeugend aussehen; RAG-26 bleibt die abschließende
 Owner-Review. Die UI bleibt bewusst einfach.
+
+### Optional deterministic architecture and ticket context
+
+```sh
+deno task architecture:setup
+deno task architecture:generate
+deno task architecture:context --seed src/actor/host-pose.ts --budget 64000
+```
+
+Open `dist/architecture/architecture.html`. The external architecture generator
+is pinned to `a254c1b9cbd0c9f173306898fb5d1524b11282bd`, checked before running, and installed locally
+without recursive submodules; its compiler is cached by Deno. Runtime and
+ordinary tests remain unchanged. Graphs are scoped to committed TypeScript
+sources; nonliteral calls, external APIs and import-map aliases can remain
+unresolved. Context includes actual source and must stay local. Generated
+artifacts are ignored; no private data is published by this local command.
+
+When the Pages integration is merged, the roadmap links to the current scoped graph. Only generated metadata and diagrams are published, not raw context packets.
