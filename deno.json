@@ -48,6 +48,7 @@
     "./src/build-stamp.mjs": "./src/lab/build-stamp.ts",
     "./src/lab-startup.mjs": "./src/lab/lab-startup.ts",
     "./src/actor-status.mjs": "./src/lab/actor-status.ts",
+    "./src/fight-camera.mjs": "./src/lab/fight-camera.ts",
     "./src/player-hitboxes.mjs": "./src/player-hitboxes.ts",
     "./src/host-hit-windows.mjs": "./src/host-hit-windows.ts",
     "./src/lab-player-body.mjs": "./src/lab-player-body.ts",

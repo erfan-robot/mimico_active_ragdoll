@@ -767,6 +767,15 @@ Falls der vollständige Katalog nicht geladen werden kann, ist nur das
 tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
 Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
 
+### RAG-102 — Adaptive Kampf-Kamera
+
+Im Fight-Replay ist die automatische **Kampf-Kamera** standardmäßig aktiv.
+Sie folgt dem Mittelpunkt der Figuren und passt den Abstand an die Breite
+und die Figurenpositionen an. Über die gleichnamige Schaltfläche oder
+Front/3D/Hände unter **Technik & Einstellungen** ist die freie Kamera
+weiter verfügbar. Die Kamera verändert weder die Actor-Physik noch die
+Trefferabfrage. [Kameradesign und Prüfnachweis](docs/FIGHT-CAMERA.md).
+
 ### RAG-55 — Statischer Webexport (ohne Backend)
 
 ```bash

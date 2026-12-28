@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bee5-d38c-7583-86f8-34f3a196b2d7",
+  "ticketId": "01a2bee4-6e97-7d54-affe-98e3c542eede",
+  "body": "Baseline actual rendered replay was distant; first tighter candidate cropped the oversized heads, so calibrated against the actual 2.56m mesh envelope. Corrected camera radius 3.78m on 1280x800 and 4.70m on 390x844 initial replay. Actual Chromium both viewport sizes, button toggle, manual orbit/reset passed. Camera framing only, no improvement claimed for underlying fight dynamics. Full final CI/public verification pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:04:22.668Z"
+}
