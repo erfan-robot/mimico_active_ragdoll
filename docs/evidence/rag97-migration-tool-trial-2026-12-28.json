@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-97",
+  "baseRevision": "9a3633b64e9fc5a6af59ed86039b81be745e6928",
+  "testedSourceRevision": "9653f4a84529126fe613c14da6466d713d5c9b28",
+  "testedSourceTree": "0a6dfe260aa1a53905cbd85eca4c0b89951b18f6",
+  "tools": {
+    "plantoolPin": "16d70839b41740a20b281b2444a5cbf8ec395836",
+    "architecturePin": "a254c1b9cbd0c9f173306898fb5d1524b11282bd",
+    "deno": "2.9.10"
+  },
+  "sourceFilesBefore": {
+    "mjs": 25,
+    "ts": 16
+  },
+  "sourceFilesAfter": {
+    "mjs": 22,
+    "ts": 19
+  },
+  "planningRetrieval": {
+    "pairedRuns": [
+      {
+        "next": {
+          "ms": 148.21,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "batch": {
+          "ms": 142.63,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "sameOutput": true
+      },
+      {
+        "batch": {
+          "ms": 131.89,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "next": {
+          "ms": 143.28,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "sameOutput": true
+      },
+      {
+        "next": {
+          "ms": 186.55,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "batch": {
+          "ms": 194.34,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "sameOutput": true
+      },
+      {
+        "batch": {
+          "ms": 169.48,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "next": {
+          "ms": 129.78,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "sameOutput": true
+      },
+      {
+        "next": {
+          "ms": 112.36,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "batch": {
+          "ms": 132.73,
+          "bytes": 1961,
+          "keys": [
+            "RAG-86",
+            "RAG-14",
+            "RAG-63",
+            "RAG-66"
+          ],
+          "sha256": "bd56d0f544c8d2ab5f9a8e7f9b9fa55d04737a878d7b1a29de981ecf5b435975"
+        },
+        "sameOutput": true
+      }
+    ],
+    "nextMedianMs": 143.28,
+    "batchMedianMs": 142.63,
+    "identicalAll": true
+  },
+  "initialRetrieval": {
+    "batch": {
+      "seconds": 0.2108,
+      "bytes": 1961,
+      "exit": 0
+    },
+    "legacy-next": {
+      "seconds": 0.1873,
+      "bytes": 1961,
+      "exit": 0
+    },
+    "source-search": {
+      "seconds": 0.0073,
+      "bytes": 211,
+      "exit": 0
+    },
+    "graph-actor": {
+      "seconds": 0.766,
+      "bytes": 13980,
+      "exit": 0
+    },
+    "graph-legacy-seed": {
+      "seconds": 0.4795,
+      "bytes": 0,
+      "exit": 1
+    }
+  },
+  "directLegacyReferences": [
+    "HEAD:duet.html",
+    "HEAD:index.html",
+    "HEAD:src/duet.mjs",
+    "HEAD:src/main.mjs",
+    "HEAD:tests/actor-status.test.mjs",
+    "HEAD:tests/lab-startup.test.mjs",
+    "HEAD:tests/web-export.test.ts",
+    "HEAD:tools/build-web.ts",
+    "HEAD:tools/lab-files.mjs"
+  ],
+  "graphBefore": {
+    "seed": "src/actor/expressive-visual-ragdoll.ts",
+    "included": [
+      "src/actor/expressive-visual-ragdoll.ts"
+    ],
+    "legacySeedRejected": true
+  },
+  "graphAfter": {
+    "seeds": [
+      "src/lab/actor-status.ts",
+      "src/lab/build-stamp.ts",
+      "src/lab/lab-startup.ts"
+    ],
+    "included": [
+      "src/lab/actor-status.ts",
+      "src/lab/build-stamp.ts",
+      "src/lab/lab-startup.ts",
+      "src/actor/expressive-visual-ragdoll.ts",
+      "tests/lab-types.typecheck.ts"
+    ],
+    "packetBytes": 24297,
+    "omitted": [],
+    "files": 31,
+    "symbols": 316,
+    "calls": 325,
+    "unresolved": 1769,
+    "edges": 17
+  },
+  "checks": {
+    "strictTypeCheck": "PASS",
+    "fullTests": {
+      "passed": 71,
+      "failed": 0,
+      "wallMilliseconds": 45568
+    },
+    "changedTests": {
+      "passed": 71,
+      "failed": 0,
+      "wallMilliseconds": 45000
+    },
+    "staticExport": {
+      "files": 66,
+      "bytes": 32841989,
+      "result": "PASS"
+    },
+    "roadmapAndArchitectureBuild": "PASS",
+    "localServer": {
+      "index.html": 200,
+      "duet.html": 200,
+      "src/build-stamp.mjs": 200,
+      "src/lab-startup.mjs": 200,
+      "src/actor-status.mjs": 200,
+      "src/lab/build-stamp.ts": 404
+    },
+    "browser": {
+      "browser": "151.0.7922.34",
+      "pages": [
+        {
+          "page": "index.html",
+          "elapsedSeconds": 1.319,
+          "state": {
+            "status": "Szene bereit · 17 Clips",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 21:37:50 MEZ"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        },
+        {
+          "page": "duet.html",
+          "elapsedSeconds": 0.981,
+          "state": {
+            "status": "Havok bereit · 2 unabhängige Rigs",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 21:37:50 MEZ"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        }
+      ],
+      "externalRequests": [],
+      "staticPrefix": "/mimico_active_ragdoll/"
+    }
+  },
+  "limitations": [
+    "Five paired retrieval measurements on one warm machine, not model coding speed; next and next batch returned identical JSON, no observed practical benefit here.",
+    "Current graph is scoped to TypeScript. Legacy .mjs sources, browser HTML and Deno .mjs alias imports are missing or unresolved; direct git grep was necessary. New TS direct type imports reveal ActorHitStatus and typecheck dependencies, not all runtime callers.",
+    "Changed-test selection ran the entire suite due to broad configuration/allowlist changes; no observed time savings.",
+    "Initial Deno registry bootstrap did not finish promptly; five exact packages downloaded from official registry, SHA512 independently matched deno.lock, unpacked locally without scripts, then deno task setup verified package versions and scene. Not a change to distributed setup.",
+    "First static export correctly refused a preexisting partial Pages directory without marker; relocated only previous generated local output. CI-equivalent static/roadmap/graph builds succeeded; no public publication.",
+    "Existing four unrelated draft PRs were preserved. No controlled A/B implementation trial or conclusion about coding productivity."
+  ]
+}
