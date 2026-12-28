@@ -14,7 +14,7 @@
   "acceptance": [
     {
       "text": "Solo clip selector lists existing original clips and all available supplied unique catalog clips with accurate labels",
-      "met": false
+      "met": true
     },
     {
       "text": "Sample, scrub, play and existing pose bake/replay work with the catalog while root/rig invariants hold",
@@ -22,7 +22,7 @@
     },
     {
       "text": "Deno regression and solo static HTTP entrypoint verified, no duplicated assets",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -34,5 +34,6 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T02:04:49.373Z",
-  "updatedAt": "2026-12-25T02:04:49.373Z"
+  "updatedAt": "2026-12-28T15:26:52.651Z",
+  "assignee": null
 }

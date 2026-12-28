@@ -1,6 +1,6 @@
 // Lab-specific catalog fetching and clip picker. Canonical rotation validation,
 // immutable actor catalog and sampling live in actor/rotation-catalog.ts.
-import {validateCombatClips} from "./actor/rotation-catalog.mjs";
+import {validateCombatClips,copyRotationCatalog,sampleCombatClip} from "./actor/rotation-catalog.mjs";
 export {validateCombatClips,sampleCombatClip,applyCombatRotations,resolveCombatClip} from "./actor/rotation-catalog.mjs";
 export const COMBAT_CLIP_URL=new URL("../assets/animations/combat-preview.json",import.meta.url).href;
 // Load a versioned catalog without changing the two-clip lab entry point.
@@ -57,4 +57,30 @@ export function describeCombatCatalog(clips,aliases={}){
     return Object.freeze({id,clip:a.clip,source:a.source,canonicalSource:clips[a.clip].source});
   });
   return Object.freeze({motions:Object.freeze(motions),aliases:Object.freeze(duplicates)});
+}
+
+// The solo editor consumes the same verified catalog as the duet. Prefix
+// option values so native "punch" and supplied "punch" stay independent.
+// Native groups and rotation-only clips retain their own duration and sampler.
+export function createSoloClipSource(rig,catalog=null){
+  const frozen=catalog===null?null:copyRotationCatalog(catalog,rig.names);
+  const supplied=new Map();
+  if(frozen)for(const motion of describeCombatCatalog(frozen.clips,frozen.aliases).motions){
+    const value="combat:"+motion.id;
+    if(rig.clips.has(value))throw Error("Conflicting native clip "+value);
+    supplied.set(value,Object.freeze({...motion,value,label:motion.source.replace(/\.fbx$/i,"")+" · "+motion.duration.toFixed(2)+" s"}));
+  }
+  return Object.freeze({
+    options:Object.freeze([...supplied.values()]),
+    label(value){return supplied.get(value)?.label??value;},
+    duration(value){return supplied.get(value)?.duration??rig.duration(value);},
+    evaluate(value,time){
+      const motion=supplied.get(value);
+      if(motion)rig.evaluateRotations(sampleCombatClip(rig.B,frozen.clips[motion.id],time));
+      else{
+        if(value.startsWith("combat:"))throw Error("Unknown catalog clip "+value);
+        rig.evaluate(value,time);
+      }
+    },
+  });
 }

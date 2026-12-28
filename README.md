@@ -945,3 +945,14 @@ transparenter Grenzwert für diesen vielseitigeren Testlauf, keine
 ästhetische Freigabe. Bitte im Browser prüfen, ob Bewegungsübergänge,
 Kopf und Fußkontakt überzeugend aussehen; RAG-26 bleibt die abschließende
 Owner-Review. Die UI bleibt bewusst einfach.
+
+### Solo Lab: mitgelieferte Combat-Animationen
+
+Im Clip-Menü stehen die bisherigen Szenen-Clips und zusätzlich die
+eindeutigen Bewegungen aus demselben validierten Combat-Katalog wie im
+Fight Lab. Der zweite identische FBX-Quellclip bleibt ein Alias. Die
+Combat-Clips zeigen Namen und Dauer; Start/Pause, Scrubbing, IK/FK,
+Pose-Keys und „Clip backen“ benutzen dieselbe Pose-Auswertung. Der
+Host-Root bleibt unverändert. Ist der optionale Katalog nicht verfügbar,
+bleiben die Szenen-Clips nutzbar. Es werden keine zusätzlichen
+Animationsdateien ausgeliefert.
