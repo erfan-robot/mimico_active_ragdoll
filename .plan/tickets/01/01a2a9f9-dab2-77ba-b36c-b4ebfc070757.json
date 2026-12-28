@@ -5,7 +5,7 @@
   "title": "Create a baseline animation-quality fixture",
   "kind": "task",
   "description": "Use existing idle/walk/run/punch clips and bind pose to record fixed input sequences without touching original assets. Measure visible tracking, raw endpoint separation, per-joint error, bone lengths, invalid poses and recovery. Record baseline and reasonable acceptance tolerances before tuning.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Versioned small fixture with repeatable input, fixed tick count and baseline metrics",
-      "met": false
+      "met": true
     },
     {
       "text": "Track errors and finite outputs",
-      "met": false
+      "met": true
     },
     {
       "text": "preserve original target pose",
-      "met": false
+      "met": true
     },
     {
       "text": "Document which metrics are deterministic checks versus human visual review",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -37,5 +37,11 @@
     "tools/benchmark-endpoints.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.681Z",
-  "updatedAt": "2026-12-24T22:17:03.922Z"
+  "updatedAt": "2026-12-28T14:27:49.723Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Fixed 630-tick native fixture covers bind/idle/walk/run/punch/recovery, actual visual/raw endpoints and 33 joints, bone lengths and no source pose mutations. Reference measures identical in four local runs; explicit hard invariants and diagnostic tolerances documented. No actor tuning, visual acceptance or deployment claimed.",
+    "verifiedBy": "72 full tests, 1 selected native test via Deno changed and related fixture, strict actor typecheck, 66-runtime-file web and 94-ticket roadmap builds pass. Focused task wall 6.29s cold check / 3.16s warm, full 51.06s; related test-only 1.39s. Full suite still required."
+  },
+  "completedAt": "2026-12-28T14:27:49.723Z"
 }

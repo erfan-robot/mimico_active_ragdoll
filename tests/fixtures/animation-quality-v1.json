@@ -1,0 +1,20 @@
+{
+  "format": "mimico.animation-quality/v1",
+  "tickRate": 60,
+  "phases": [
+    {"name":"bind","clip":"Bind pose","ticks":90,"nudgeAt":null},
+    {"name":"idle","clip":"idle_02","ticks":90,"nudgeAt":null},
+    {"name":"walk","clip":"Walk","ticks":90,"nudgeAt":null},
+    {"name":"run","clip":"running","ticks":90,"nudgeAt":null},
+    {"name":"punch","clip":"punch","ticks":90,"nudgeAt":30},
+    {"name":"recovery","clip":"Bind pose","ticks":180,"nudgeAt":0}
+  ],
+  "recoveryWindowTicks": 30,
+  "invariants": {
+    "maxBodyOffsetM": 1.6,
+    "maxHeadAngleDeg": 0.08,
+    "maxBoneLengthErrorM": 0.001,
+    "sourcePoseMutations": 0,
+    "invalidFrames": 0
+  }
+}
