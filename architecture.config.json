@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "Mimico Active Ragdoll (TypeScript scope)",
+  "roots": [
+    {
+      "path": "src/actor",
+      "mode": "module",
+      "module": "actor"
+    },
+    {
+      "path": "tests",
+      "mode": "module",
+      "module": "tests"
+    },
+    {
+      "path": "tools",
+      "mode": "module",
+      "module": "tools"
+    }
+  ],
+  "repositoryUrl": "https://github.com/erfan-robot/mimico_active_ragdoll"
+}
