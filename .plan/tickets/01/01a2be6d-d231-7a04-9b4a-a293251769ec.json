@@ -5,7 +5,7 @@
   "title": "Adopt mixed JS/TS architecture generator and local Deno alias resolution",
   "kind": "task",
   "description": "Pin verified ARCH-14 generator main revision 3b268d2. Expand explicit lab/compatibility source paths, preserve actor boundary. Verify actual post-migration graph and bounded context, keep previous draft PRs unchanged. No gameplay or physics changes.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -31,6 +31,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T20:53:18.001Z",
-  "updatedAt": "2026-12-28T20:54:37.964Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T21:01:21.201Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "User approved PR15; merged c5b8130, independent PR and Main CI green. New generator pin and mixed graph verified. RAG99 uses new pin.",
+    "verifiedBy": "PR 52383719653; main 52384161881; 71 tests and static builds."
+  },
+  "completedAt": "2026-12-28T21:01:21.201Z"
 }

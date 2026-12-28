@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-99",
+  "baseRevision": "c5b8130bea0137f133699a283a3d9afa53e3ce3e",
+  "testedSourceRevision": "824cafd3d3a1e598464f8c1db48da4e0bc70331d",
+  "testedSourceTree": "97beba66a52f2f830a3d3f5a671ebc0323e34f1e",
+  "generatorPin": "3b268d2601c5b1f806533f3f70f958e1258c11a9",
+  "plantoolBatchReady": [
+    [
+      "RAG-86",
+      "Expose typed reusable Actor entrypoint and verify module isolation"
+    ],
+    [
+      "RAG-14",
+      "Create a baseline animation-quality fixture"
+    ],
+    [
+      "RAG-63",
+      "Version and validate small actor-only interaction timeline fixtures"
+    ],
+    [
+      "RAG-98",
+      "Adopt mixed JS/TS architecture generator and local Deno alias resolution"
+    ],
+    [
+      "RAG-66",
+      "Expose the supplied animation catalog in the solo Character Lab"
+    ]
+  ],
+  "sourceCount": {
+    "before": {
+      "mjs": 22,
+      "ts": 19
+    },
+    "after": {
+      "mjs": 20,
+      "ts": 21
+    }
+  },
+  "retrieval": {
+    "base": "c5b8130bea0137f133699a283a3d9afa53e3ce3e",
+    "budget": 64000,
+    "seeds": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs",
+      "tests/host-hit-windows.test.mjs",
+      "tests/player-hitboxes.test.mjs"
+    ],
+    "required": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs",
+      "src/visual-hit-cue.mjs",
+      "src/actor/visual-hit-cue.ts",
+      "tests/host-hit-windows.test.mjs",
+      "tests/player-hitboxes.test.mjs"
+    ],
+    "covered": [
+      "src/host-hit-windows.mjs",
+      "src/player-hitboxes.mjs",
+      "src/visual-hit-cue.mjs",
+      "src/actor/visual-hit-cue.ts",
+      "tests/host-hit-windows.test.mjs",
+      "tests/player-hitboxes.test.mjs"
+    ],
+    "missing": [],
+    "ms": 1274.01,
+    "wireBytes": 63780,
+    "files": 15,
+    "omitted": 15
+  },
+  "manualFallback": {
+    "files": [
+      {
+        "path": "deno.json",
+        "bytes": 4797
+      },
+      {
+        "path": "architecture.config.json",
+        "bytes": 2985
+      },
+      {
+        "path": "tools/lab-files.mjs",
+        "bytes": 3195
+      },
+      {
+        "path": "src/duet-rig.mjs",
+        "bytes": 26827
+      }
+    ],
+    "readMs": 6.89,
+    "why": "browser allowlist, typecheck map, source scope, actual omitted caller contract"
+  },
+  "baselineFilenameSearch": {
+    "ms": 5.78,
+    "bytes": 150,
+    "paths": [
+      "HEAD:src/duet-rig.mjs",
+      "HEAD:src/host-hit-windows.mjs",
+      "HEAD:tests/host-hit-windows.test.mjs",
+      "HEAD:tests/player-hitboxes.test.mjs",
+      "HEAD:tools/lab-files.mjs"
+    ],
+    "note": "filename search only; no equivalent coding comparison"
+  },
+  "baselineKnownPaths": {
+    "operation": "Read six exact pre-known paths with git show; ignores work required to discover them; lower bound, not a coding comparison",
+    "ms": 12.71,
+    "wireBytes": 37689
+  },
+  "budgetSweep": [
+    {
+      "budget": 40000,
+      "wireBytes": 39922,
+      "ms": 1388.02,
+      "covered": 4,
+      "required": 6,
+      "missing": [
+        "src/visual-hit-cue.mjs",
+        "src/actor/visual-hit-cue.ts"
+      ],
+      "omitted": 22
+    },
+    {
+      "budget": 48000,
+      "wireBytes": 47911,
+      "ms": 1177.91,
+      "covered": 6,
+      "required": 6,
+      "missing": [],
+      "omitted": 21
+    },
+    {
+      "budget": 64000,
+      "wireBytes": 63780,
+      "ms": 823.23,
+      "covered": 6,
+      "required": 6,
+      "missing": [],
+      "omitted": 15
+    }
+  ],
+  "wallIntervals": {
+    "planningAndContextUntilCodingMs": 39051,
+    "implementationThroughPassingTypecheckMs": 63075,
+    "implementationIncludingTestAdaptationMs": 81837,
+    "focusedTestMs": 4084,
+    "fullTestMs": 42516,
+    "staticAndGraphBuildMs": 1511,
+    "browserSmokeMs": 4268,
+    "note": "Measured wall-clock intervals include assistant/tool waits; not token-level inference telemetry. CI wait recorded separately once CI finishes."
+  },
+  "typecheck": {
+    "firstErrors": 10,
+    "reason": "TypeScript could not narrow optional validated callback/actorId parameters captured by nested closures; bound validated values to local constants. No runtime logic or numeric values changed.",
+    "retryPassed": true
+  },
+  "verification": {
+    "focusedTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "fullTests": {
+      "passed": 71,
+      "failed": 0
+    },
+    "staticFiles": 66,
+    "staticBytes": 32843574,
+    "localServer": {
+      "index.html": 200,
+      "duet.html": 200,
+      "src/player-hitboxes.mjs": 200,
+      "src/host-hit-windows.mjs": 200,
+      "src/player-hitboxes.ts": 404,
+      "src/host-hit-windows.ts": 404
+    },
+    "browser": {
+      "browser": "151.0.7922.34",
+      "pages": [
+        {
+          "page": "index.html",
+          "elapsedSeconds": 1.085,
+          "state": {
+            "status": "Szene bereit · 17 Clips",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:02:03 MEZ"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        },
+        {
+          "page": "duet.html",
+          "elapsedSeconds": 1.533,
+          "state": {
+            "status": "Havok bereit · 2 unabhängige Rigs",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:02:03 MEZ",
+            "hitQuery": "Bestätigte Treffer: 1/2 · B: Linker Arm (leftUpperArm)",
+            "preset": "hitquery"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        }
+      ],
+      "externalRequests": [],
+      "staticPrefix": "/mimico_active_ragdoll/"
+    },
+    "postGraph": {
+      "files": 102,
+      "edges": 456,
+      "calls": 2579,
+      "missingScopedReferences": 0,
+      "diagnostics": []
+    }
+  },
+  "interpretation": [
+    "New graph retrieves all six manually predeclared inputs in one query when test seeds are supplied. 48,000-byte budget also retains all six; 40,000 bytes does not. Four configuration/caller fallback files needed (no HTML or external analysis).",
+    "Git grep returns filenames, not equivalent source context; reading exact six paths is a lower bound with prior knowledge. Graph query has higher raw latency and larger payload than reading known paths. Its potential benefit is relevance/dependency discovery, not faster file I/O.",
+    "No matched blind A/B programming trial: RAG97 and RAG99 differ in work and no identical-task direct mode coding time was measured. Do not claim a percentage coding time saving.",
+    "Existing four unrelated drafts unchanged; no game logic, physical parameters, or authored animation values intentionally changed. Browser actual host-only lab query witness was observed; native regression tests checked both modules."
+  ]
+}

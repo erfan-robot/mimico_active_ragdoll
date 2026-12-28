@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildWeb, buildMetadata, parseBuildRevision } from "../tools/build-web.ts";
 import { localBuildTime, localizeBuildStamp } from "../src/build-stamp.mjs";
-import { LAB_FILES, BROWSER_MODULES } from "../tools/lab-files.mjs";
+import { LAB_FILES, BROWSER_MODULES, ACTOR_BROWSER_MODULES, LAB_BROWSER_MODULES } from "../tools/lab-files.mjs";
 
 Deno.test("static web export copies only runtime allowlist, with scene intact and subpath-safe entry references",async()=>{
   const testsDir=new URL("./",import.meta.url);
@@ -84,7 +84,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(browserReaction.ExpressiveVisualRagdoll,canonicalReaction.ExpressiveVisualRagdoll);
     assert.equal(browserReaction.createActorHitController,canonicalReaction.createActorHitController);
     assert.equal(Object.getPrototypeOf(canonicalReaction.ExpressiveVisualRagdoll.prototype),browserNative.ActiveVisualRagdoll.prototype);
-    for(const [browserPath] of Object.entries(BROWSER_MODULES)){
+    for(const [browserPath] of Object.entries(ACTOR_BROWSER_MODULES)){
       const module=await Deno.readTextFile(new URL(browserPath.slice(1),dest));
       for(const [,dependency] of module.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
         assert.ok(/^\.\/[a-z-]+\.mjs$/.test(dependency),"Actor module imports outside its own package: "+browserPath+" -> "+dependency);
@@ -93,6 +93,25 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     }
 
 
+    // Lab adapters are allowed to depend on the reusable actor, never the
+    // reverse. Ensure every emitted native import resolves under this export.
+    for(const browserPath of Object.keys(LAB_BROWSER_MODULES)){
+      const moduleUrl=new URL(browserPath.slice(1),dest),code=await Deno.readTextFile(moduleUrl);
+      for(const [,dependency] of code.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
+        assert.ok(dependency.startsWith("./"),"Non-relative lab module import: "+dependency);
+        const resolved=new URL(dependency,moduleUrl);
+        assert.ok(resolved.href.startsWith(dest.href)&&entries.includes(resolved.href.slice(dest.href.length)),dependency);
+      }
+    }
+    const browserHitboxes=await import(new URL("src/player-hitboxes.mjs",dest).href);
+    const browserWindows=await import(new URL("src/host-hit-windows.mjs",dest).href);
+    const typedHitboxes=await import("../src/player-hitboxes.ts");
+    const typedWindows=await import("../src/host-hit-windows.ts");
+    assert.deepEqual(browserHitboxes.PLAYER_HITBOX_PROFILE,typedHitboxes.PLAYER_HITBOX_PROFILE);
+    assert.equal(browserHitboxes.PLAYER_HIT_QUERY,typedHitboxes.PLAYER_HIT_QUERY);
+    assert.deepEqual(browserWindows.LAB_HIT_WINDOWS,typedWindows.LAB_HIT_WINDOWS);
+    const emptyWindows=browserWindows.createHostHitWindows({actorIds:["A","B"],windows:[],activate(){},query:()=>[],submit:()=>({ok:false,reason:"none"}),lastAcceptedId:()=>null});
+    assert.equal(emptyWindows.step(0),null);assert.equal(emptyWindows.status().windowCount,0);
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
