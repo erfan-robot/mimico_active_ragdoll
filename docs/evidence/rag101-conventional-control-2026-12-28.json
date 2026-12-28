@@ -183,5 +183,33 @@
     "No graph context during work; manual search and reads supplied the source, callers, tests and config. Same baseline project and test suite, but only one larger source module; tasks differ in complexity and are not matched blind A/B.",
     "Previous graph trials affected subsequent familiarity with project. Control includes an interleaved approved PR17 merge (9s connector time). No causal claim; direct known path read is not equivalent to discovering unfamiliar code.",
     "All execution equality, native and browser checks passed. Browser includes additional prepared interaction cue. No new gameplay, physics tuning or animation values."
-  ]
+  ],
+  "ci": {
+    "pullRequest": {
+      "number": 18,
+      "runId": 52388149341,
+      "headRevision": "8a1e57f132af0d4ea05b21ec38b12ea7822744fb",
+      "conclusion": "success",
+      "runnerQueueSeconds": 5,
+      "buildJobSeconds": 64,
+      "verifyLabTestsSeconds": 46
+    },
+    "main": {
+      "runId": 52389237199,
+      "revision": "42fe39a24fe1040ab467b13381cb9c54cb2eb939",
+      "tree": "b5bdb5bb58ae5835b8097440284a4870a056c7e7",
+      "conclusion": "success",
+      "runnerQueueSeconds": 15,
+      "buildJobSeconds": 72,
+      "verifyLabTestsSeconds": 53,
+      "deployConclusion": "success",
+      "deployQueueSeconds": 7,
+      "deployJobSeconds": 9
+    },
+    "publicRevisionVerified": {
+      "index.html": "42fe39a24fe1040ab467b13381cb9c54cb2eb939",
+      "duet.html": "42fe39a24fe1040ab467b13381cb9c54cb2eb939",
+      "architecture/architecture.json": "42fe39a24fe1040ab467b13381cb9c54cb2eb939"
+    }
+  }
 }

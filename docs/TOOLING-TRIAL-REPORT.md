@@ -21,13 +21,19 @@ Architektur-Build ist Teil der Projektprüfung, auch im Kontrolllauf.
 | Volltests | 71/71, 42,5 s | 71/71, 42,5 s | 71/71, 44,0 s |
 | Statischer Build + Graph | 1,5 s | 1,4 s | 1,8 s |
 | Browserprüfung | 4,3 s | 4,8 s | 7,2 s* |
-| GitHub Runner-Wartezeit / Build | 6 s / 78 s | 7 s / 89 s | CI ausstehend |
+| GitHub Runner-Wartezeit / Build | 6 s / 78 s | 7 s / 89 s | 5 s / 64 s |
 
 \* Kontrolllauf prüft zusätzlich einen vorbereiteten Interaktions-Cue.
 9.140 Vergleichsabfragen zwischen alter und neuer Implementierung sind exakt
 identisch. Alle drei Durchläufe bestehen die reale Solo-/Fight-Browserprüfung
 und die unveränderten nativen Tests. Beim zweiten Durchlauf wurde eine frische
 Cloud-Umgebung aufgebaut (105,4 s separat; nicht Teil der Coding-Zeit).
+
+Der Kontroll-PR [#18](https://github.com/erfan-robot/mimico_active_ragdoll/pull/18)
+beendete die unabhängige CI erfolgreich: 46 s Testschritt (Build 64 s,
+Wartezeit 5 s). Main-Build 72 s, davon 53 s Testschritt, mit 15 s
+Runner-Wartezeit; Pages-Deployment erfolgreich. Solo, Fight und Architektur-JSON
+zeigen dieselbe geprüfte Revision `42fe39a24fe1040ab467b13381cb9c54cb2eb939`.
 
 ## Kontextbefund
 

@@ -5,7 +5,7 @@
   "title": "Migrate interaction preview to strict TypeScript (conventional control without graph)",
   "kind": "task",
   "description": "Conventional manual traversal: 214-line interaction-preview module with native replay tests, same strict TypeScript and old .mjs URLs as two previous graph trials (182 and 195 lines). No architecture context/graph used for coding, only git search and direct file reads; architecture generation remains final CI check. Preserve all authored scene/animation sampling and validated data; no gameplay or physics changes. Record time and source payload, no causal claim because modules differ.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -31,6 +31,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T21:16:05.440Z",
-  "updatedAt": "2026-12-28T21:20:42.802Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T21:30:02.315Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "PR #18 merged after independent CI green; main build and deployed Solo/Fight/architecture revision 42fe39a verified. Complete comparative report and raw evidence in docs. Graph speedup not established.",
+    "verifiedBy": "71 tests, strict typecheck, 9140 parity comparisons, static/browser smoke, GitHub PR run 52388149341 and main run 52389237199 successful."
+  },
+  "completedAt": "2026-12-28T21:30:02.315Z"
 }
