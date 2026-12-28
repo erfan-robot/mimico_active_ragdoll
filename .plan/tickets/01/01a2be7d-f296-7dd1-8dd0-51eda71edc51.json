@@ -5,7 +5,7 @@
   "title": "Migrate host body and collider debug adapters to strict TypeScript (second graph-assisted trial)",
   "kind": "task",
   "description": "Move lab-player-body and collider-debug to canonical strict TS with existing physical values, visual display semantics and browser .mjs URLs intact; no gameplay or physics tuning. Same tests, measurement categories and architecture context as RAG99 (182 JS lines versus 195). Fresh cloud setup recorded separately. Control without graph follows in next batch.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -38,6 +38,11 @@
     "tests/three-collider-overlays.test.mjs"
   ],
   "createdAt": "2026-12-28T21:10:54.870Z",
-  "updatedAt": "2026-12-28T21:14:40.261Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T21:20:42.076Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "User authorized discretionary Ragdoll merges after review and green CI. PR17 merged c4a2b97; queue 7s, job build 89s, test step 74s. Main CI 52387480532 passed. Second graph trial recorded; RAG101 conventional control follows.",
+    "verifiedBy": "PR 52387130556; main 52387480532; 71 native tests and actual browser query."
+  },
+  "completedAt": "2026-12-28T21:20:42.076Z"
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be86-e876-7561-bad0-3a5619daabee",
+  "ticketId": "01a2be7d-f296-7dd1-8dd0-51eda71edc51",
+  "body": "User authorized discretionary Ragdoll merges after review and green CI. PR17 merged c4a2b97; queue 7s, job build 89s, test step 74s. Main CI 52387480532 passed. Second graph trial recorded; RAG101 conventional control follows.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:20:42.102Z"
+}

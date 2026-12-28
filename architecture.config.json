@@ -83,7 +83,7 @@
       "module": "lab"
     },
     {
-      "path": "src/interaction-preview.mjs",
+      "path": "src/interaction-preview.ts",
       "mode": "file",
       "module": "lab"
     },

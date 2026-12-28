@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be86-eacd-7153-8afc-33177d1802f0",
+  "ticketId": "01a2be82-afc0-72ce-9cc6-1775b93e034c",
+  "body": "Conventional control: zero graph-context requests during implementation; 214-line source, 10 manually read files, 30.501s context + 87.455s coding/test adaptation wall (includes RAG100 merge connector 9s). 71 tests and static/architecture build, actual Browser interaction & hitquery, 9140 exact old/new parity checks. Comparative report docs/TOOLING-TRIAL-REPORT.md; CI pending. No causal percentage claim.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:20:42.702Z"
+}
