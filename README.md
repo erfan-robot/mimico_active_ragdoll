@@ -8,6 +8,8 @@ The [Plantool plan](.plan/) is versioned alongside the project. Use Deno 2; no s
 
 The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
 
+[Development context seed](docs/DEVELOPMENT-CONTEXT-SEED.md) records the historical plan/code/tool baseline for future comparisons without interrupting normal work.
+
 From the repository root:
 
 ```powershell
