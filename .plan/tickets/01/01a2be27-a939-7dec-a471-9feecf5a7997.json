@@ -5,7 +5,7 @@
   "title": "Adopt pinned architecture generator and contextual source lookup",
   "kind": "task",
   "description": "Optional offline graph and context after setup; Pages shows scoped committed TypeScript architecture.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -22,15 +22,16 @@
     },
     {
       "text": "Publish only metadata through existing Pages build",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:36:39.993Z",
-  "updatedAt": "2026-12-28T19:37:08.555Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T19:37:08.240Z",
-    "expiresAt": "2026-12-28T20:37:08.240Z"
-  }
+  "updatedAt": "2026-12-28T19:46:58.133Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Merged reviewed PR #13; live TypeScript-scope graph and HTML HTTP 200 on source revision 780e4c0, 27 files, 289 symbols, 306 resolved calls. Older MJS/alias and external references remain incomplete.",
+    "verifiedBy": "Green PR and main Pages workflow; public graph revision verified"
+  },
+  "completedAt": "2026-12-28T19:46:58.133Z"
 }
