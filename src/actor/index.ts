@@ -1,0 +1,10 @@
+// Public reusable actor boundary. The host supplies assets, world and inputs.
+export {createVisualActor,ACTOR_FIXED_DT,type ActorEnvironment,type VisualActorEngine} from "./visual-actor.mjs";
+export {createActorBinding,cloneActorBinding,validateActorBinding,ACTOR_JOINT_NAMES,type ActorAsset,type ActorBinding,type BindingEngine} from "./actor-binding.mjs";
+export {ACTOR_POSE_FORMAT,ACTOR_ROTATION_POSE_FORMAT,type HostPoseInput,type HostClipOptions,type HostClipIds,type HostPoseDiagnostics} from "./host-pose.mjs";
+export {LAYERS,type VisualMembershipLayer,type VisualProxyKey} from "./visual-physics-profile.mjs";
+export {authorVisualRig,type AuthoredVisualRig,type VisualRigAuthorOptions} from "./visual-rig-authoring.mjs";
+export type {VisualActor,ActorDiagnostics,ActorOnHitResult} from "./actor-api.mjs";
+export type {VisualHitCueInput,VisualHitRegion,WorldVector} from "./visual-hit-cue.mjs";
+export type {ActorHitStatus,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
+export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";

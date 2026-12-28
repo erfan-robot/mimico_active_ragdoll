@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import B from "babylonjs";
 import {bindLabActor} from "../src/lab-actor-binding.mjs";
 import {cloneActorBinding} from "../src/actor-binding.mjs";
-import {createSoloClipSource,loadCombatCatalog,sampleCombatClip} from "../src/combat-clips.mjs";
+import {createSoloClipSource,loadCombatCatalog,sampleCombatClip,soloClipGroups} from "../src/combat-clips.mjs";
 import {replayPose,validateReplay} from "../src/rig.mjs";
 
 Deno.test("solo catalog keeps original clips and samples, edits, bakes and replays all unique supplied motions",async()=>{
@@ -18,6 +18,17 @@ Deno.test("solo catalog keeps original clips and samples, edits, bakes and repla
     assert.equal(new Set(source.options.map(x=>x.value)).size,11);
     assert.ok(source.options.every(x=>x.value==="combat:"+x.id&&rig.clips.has(x.value)===false));
     assert.ok(!source.options.some(x=>x.id==="punching-2"));
+    const groups=soloClipGroups(source,rig);
+    assert.deepEqual(groups.map(g=>g.label),["Stance · Grundhaltung","Movement · Bewegung","Combat · Szenenclips","Combat · Gelieferte Animationen"]);
+    const menu=groups.flatMap(g=>g.options);
+    assert.deepEqual(menu.slice(0,12).map(m=>m.value),["idle_02","idle","idle_01","Walk","Run","running","dash","jump","fall","fall_01","punch","stunned"]);
+    assert.equal(menu.length,23);
+    assert.equal(new Set(menu.map(m=>m.value)).size,23);
+    assert.ok(menu.every(m=>m.label.includes(source.duration(m.value).toFixed(2)+" s")));
+    for(const hidden of ["Bind pose","sitting","sitting_01","taunt","flying","Tot"])assert.ok(!menu.some(m=>m.value===hidden));
+    assert.deepEqual(soloClipGroups(source,rig,true).at(-1),{label:"Technik",options:[{value:"Bind pose",label:"Bind pose / FK"}]});
+    for(const hidden of ["sitting","sitting_01","taunt","flying","Tot"])assert.ok(rig.clips.has(hidden));
+    assert.deepEqual(soloClipGroups(native,rig).flatMap(g=>g.options),menu.slice(0,12));
     const root=()=>[...a.root.position.asArray(),...(a.root.rotationQuaternion?.asArray()??a.root.rotation.asArray()),...a.root.scaling.asArray()];
     const host=root(),partner=b.rig.capture(),nativeIds=[...rig.clips.keys()];
     for(const id of nativeIds){

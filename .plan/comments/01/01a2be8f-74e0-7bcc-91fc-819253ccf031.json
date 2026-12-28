@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be8f-74e0-7bcc-91fc-819253ccf031",
+  "ticketId": "01a2be82-afc0-72ce-9cc6-1775b93e034c",
+  "body": "PR #18 merged after independent CI green; main build and deployed Solo/Fight/architecture revision 42fe39a verified. Complete comparative report and raw evidence in docs. Graph speedup not established.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:30:02.336Z"
+}

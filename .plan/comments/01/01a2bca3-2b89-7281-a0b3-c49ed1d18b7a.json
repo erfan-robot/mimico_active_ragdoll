@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bca3-2b89-7281-a0b3-c49ed1d18b7a",
+  "ticketId": "01a2ad20-efa9-790b-98f8-3b01a9a63973",
+  "body": "RAG-95 completed on isolated Factory pilot branch; canonical typed lifecycle, public index and dependency isolation, local verification complete (71 tests). Keep RAG-86 open until independent exact-head CI and public deployment/smoke after approval.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T12:32:19.849Z"
+}

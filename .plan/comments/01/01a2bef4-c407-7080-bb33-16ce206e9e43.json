@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bef4-c407-7080-bb33-16ce206e9e43",
+  "ticketId": "01a2aaf1-975e-7f9e-837d-b9b6dd0f4c7f",
+  "body": "Reconciled PR12 against 2f81d66: 12 native curated clips + 11 unique supplied clips (23 normal selector options); bind pose opt-in, sitting/sitting_01/taunt/flying/Tot preserved in source but hidden from normal menu. Deno strict/full 76 passed, static web (70 files) and roadmap (103 tickets) passed. Local Chromium/SwiftShader rendered and exercised selector/technical toggle, scrub and play/pause, 151-frame Roundhouse Kick bake/replay (max transform component delta 1.11e-16 at tick 75), stable root, Havok Ragdoll enabled, Fight movement smoke with 2 independent rigs, no HTTP/page errors. Evidence docs/evidence/rag66-solo-catalog-2026-12-29.json. All existing acceptance verified locally; ticket remains todo without claim until parent verifies CI/live. No deployment.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:20:41.736Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be62-4f2c-7c51-af6b-193b89751605",
+  "ticketId": "01a2be5c-aefa-7e24-bbd6-ca6f4768ac2d",
+  "body": "Local verification 71/71 full and changed tests, strict typecheck, actual Solo and Fight Chromium smoke, emitted old URLs and static/roadmap/graph builds PASS. See docs/evidence/rag97-migration-tool-trial-2026-12-28.json. No measured Batch advantage; legacy graph scope and alias limits. Independent PR CI pending; do not close yet.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:40:43.564Z"
+}

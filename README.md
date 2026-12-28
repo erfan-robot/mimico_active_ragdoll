@@ -1,10 +1,14 @@
 # Scriptfighter — Character Lab 0.2.6
 
+[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+
 ## Shared project plan
 
 The [Plantool plan](.plan/) is versioned alongside the project. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
 
-Open the [public roadmap and task list](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) or the [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html). The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
+The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
+
+[Development context seed](docs/DEVELOPMENT-CONTEXT-SEED.md) records the historical plan/code/tool baseline for future comparisons without interrupting normal work.
 
 From the repository root:
 
@@ -763,6 +767,15 @@ Falls der vollständige Katalog nicht geladen werden kann, ist nur das
 tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
 Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
 
+### RAG-102 — Adaptive Kampf-Kamera
+
+Im Fight-Replay ist die automatische **Kampf-Kamera** standardmäßig aktiv.
+Sie folgt dem Mittelpunkt der Figuren und passt den Abstand an die Breite
+und die Figurenpositionen an. Über die gleichnamige Schaltfläche oder
+Front/3D/Hände unter **Technik & Einstellungen** ist die freie Kamera
+weiter verfügbar. Die Kamera verändert weder die Actor-Physik noch die
+Trefferabfrage. [Kameradesign und Prüfnachweis](docs/FIGHT-CAMERA.md).
+
 ### RAG-55 — Statischer Webexport (ohne Backend)
 
 ```bash
@@ -946,13 +959,45 @@ transparenter Grenzwert für diesen vielseitigeren Testlauf, keine
 Kopf und Fußkontakt überzeugend aussehen; RAG-26 bleibt die abschließende
 Owner-Review. Die UI bleibt bewusst einfach.
 
-### Solo Lab: mitgelieferte Combat-Animationen
+### Optional deterministic architecture and ticket context
 
-Im Clip-Menü stehen die bisherigen Szenen-Clips und zusätzlich die
-eindeutigen Bewegungen aus demselben validierten Combat-Katalog wie im
-Fight Lab. Der zweite identische FBX-Quellclip bleibt ein Alias. Die
-Combat-Clips zeigen Namen und Dauer; Start/Pause, Scrubbing, IK/FK,
-Pose-Keys und „Clip backen“ benutzen dieselbe Pose-Auswertung. Der
-Host-Root bleibt unverändert. Ist der optionale Katalog nicht verfügbar,
-bleiben die Szenen-Clips nutzbar. Es werden keine zusätzlichen
-Animationsdateien ausgeliefert.
+```sh
+deno task architecture:setup
+deno task architecture:generate
+deno task architecture:context --seed src/actor/host-pose.ts --budget 64000
+```
+
+Open `dist/architecture/architecture.html`. The external architecture generator
+is pinned to `a254c1b9cbd0c9f173306898fb5d1524b11282bd`, checked before running, and installed locally
+without recursive submodules; its compiler is cached by Deno. Runtime and
+ordinary tests remain unchanged. Graphs are scoped to committed TypeScript
+sources; nonliteral calls, external APIs and import-map aliases can remain
+unresolved. Context includes actual source and must stay local. Generated
+artifacts are ignored; no private data is published by this local command.
+
+When the Pages integration is merged, the roadmap links to the current scoped graph. Only generated metadata and diagrams are published, not raw context packets.
+
+### Mixed-source architecture
+
+The pinned architecture generator now resolves scoped JavaScript and TypeScript
+files and local Deno inline import-map aliases from the committed revision.
+Use `deno task architecture:context --seed src/lab/actor-status.ts --budget 64000`
+for a local bounded context. HTML entrypoints, external modules and dynamic
+runtime references are still outside the static graph.
+
+### Solo: kuratierter Animationskatalog
+
+Das normale Solo-Menü startet mit `idle_02` und zeigt ausschließlich
+Grundhaltungen (Idle), Bewegung (Walk, Run, Running, Dash, Jump und Fall),
+Kampf (Punch, Stunned) sowie alle 11 eindeutigen gelieferten Kampf-Motions
+aus dem validierten, gemeinsamen Rotationskatalog mit ihren Originalnamen
+und Dauern. Die Alias-Datei Punching (2) erzeugt keinen weiteren Eintrag.
+Native Sitting-, Taunt-, Flying- und Tot-Clips bleiben unverändert in
+der Quellszene, werden aber nicht im normalen Menü angezeigt.
+
+Unter „Pose bearbeiten, Replay & Debug“ → „Animation“ kann die technische
+Bind-Pose/FK bei Bedarf im Menü eingeblendet werden. Beim Ausblenden einer
+aktiven Bind-Pose wird die normale Grundhaltung gewählt. Die gelieferten
+Clips verwenden dieselbe IK/FK-, Scrub-, Play- und Bake/Replay-Pipeline
+wie native Clips; ihre lokalen Rotationen verändern nicht den Host-Root.
+Der Fight Lab verwendet weiterhin seinen bestehenden separaten Picker.

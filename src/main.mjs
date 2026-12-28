@@ -1,13 +1,13 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
-import {CHAINS,CONTROL_NAMES,GODOT_STATES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
+import {CHAINS,CONTROL_NAMES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
 import {bindLabActor} from "./lab-actor-binding.mjs";
 import {ActiveVisualRagdoll,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
-import {createSoloClipSource,loadCombatCatalog} from "./combat-clips.mjs";
+import {createSoloClipSource,loadCombatCatalog,soloClipGroups} from "./combat-clips.mjs";
 import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const canvas=$("canvas");
 let engine;
-let scene,rig,binding,clipSource,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="Bind pose",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
+let scene,rig,binding,clipSource,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="idle_02",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
 const dragBehaviors=new Map();
 const TARGET_NAMES={LeftHand:"Linke Hand",LeftHandPole:"Ellenbogen links",RightHand:"Rechte Hand",RightHandPole:"Ellenbogen rechts",LeftFoot:"Linker Fuß",LeftFootPole:"Knie links",RightFoot:"Rechter Fuß",RightFootPole:"Knie rechts",HeadLook:"Blickrichtung",Hips:"Becken"};
 const VIEW_NAMES={target:"Zielpose",ragdoll:"Ragdoll",compare:"Vergleich",colliders:"Collider"};
@@ -60,7 +60,7 @@ function updateTimeline(){
   const max=dur();$("seek").max=max;$("seek").value=tick;
   $("frameLabel").textContent=num(tick/TICK_RATE)+" s · Tick "+tick;
   $("duration").textContent=num(max/TICK_RATE)+" s · 60 Ticks/s";
-  $("keyCount").textContent=frames.length+" Keys";$("clipLabel").textContent=mode==="replay"?"Replay":clipSource.label(clip);
+  $("keyCount").textContent=frames.length+" Keys";$("clipLabel").textContent=mode==="replay"?"Replay":$("clip").selectedOptions[0]?.textContent??clipSource.label(clip);
   $("timelineTitle").textContent=mode==="replay"?"Replay Timeline":"Animation Timeline";
   $("keyTrack").replaceChildren();
   for(const f of frames)if(f.tick<=max){
@@ -77,7 +77,7 @@ function setMode(m){
   if(m==="replay"&&!frames.length){tell("Noch keine Pose-Keys. Setze einen Key oder backe einen Clip.");return false;}
   play(false);mode=m;tick=Math.min(tick,dur());dirty=true;
   $("clipMode").classList.toggle("active",mode==="clip");$("replayMode").classList.toggle("active",mode==="replay");
-  $("bake").disabled=mode==="replay";$("clip").disabled=mode==="replay";$("snap").disabled=mode==="replay";$("zeroIK").disabled=mode==="replay";
+  $("bake").disabled=mode==="replay";$("clip").disabled=mode==="replay";$("technicalClips").disabled=mode==="replay";$("snap").disabled=mode==="replay";$("zeroIK").disabled=mode==="replay";
   refreshDragAvailability();
   evaluate();ragdoll?.reset();updateTimeline();renderInspector();return true;
 }
@@ -356,15 +356,23 @@ async function init(readyEngine){
   drag.onDragStartObservable.add(()=>{if(mode==="clip")play(false);});
   drag.onDragObservable.add(()=>{if(mode==="clip"&&selected.type==="target"){activateIK(selected.name);dirty=true;updateInspectorValues();}});
   drag.onDragEndObservable.add(()=>{dirty=true;updateInspectorValues();});
-  clipSource.evaluate(clip,0);rig.snapControls();
-  const options=[["Bind pose","Bind pose / FK"],...Object.entries(GODOT_STATES).map(([state,name])=>[name,state+" · "+name]),...([...rig.clips.keys()].filter(k=>!Object.values(GODOT_STATES).includes(k))).map(k=>[k,k])];
-  for(const [v,label] of options){const o=document.createElement("option");o.value=v;o.textContent=label;$("clip").append(o);}
-  if(clipSource.options.length){
-    const group=document.createElement("optgroup");group.label="Combat-Animationen";
-    for(const motion of clipSource.options){const o=document.createElement("option");o.value=motion.value;o.textContent=motion.label;group.append(o);}
-    $("clip").append(group);
+  function refreshClipOptions(){
+    const selector=$("clip");selector.replaceChildren();
+    for(const category of soloClipGroups(clipSource,rig,$("technicalClips").checked)){
+      const group=document.createElement("optgroup");group.label=category.label;
+      for(const motion of category.options){const o=document.createElement("option");o.value=motion.value;o.textContent=motion.label;group.append(o);}
+      selector.append(group);
+    }
+    if(![...selector.options].some(o=>o.value===clip))clip=selector.options[0]?.value??"Bind pose";
+    selector.value=clip;
   }
-  $("clip").value=clip;makeList();select("target","LeftHand");updateTimeline();
+  refreshClipOptions();
+  clipSource.evaluate(clip,0);rig.snapControls();
+  $("technicalClips").onchange=()=>{
+    const previous=clip;refreshClipOptions();
+    if(clip!==previous){play(false);tick=0;alignTargets();seek(0);}
+  };
+  makeList();select("target","LeftHand");updateTimeline();
   const mat=scene.getMeshByName("face").material;faceTexture=mat.albedoTexture;
   $("face").onchange=()=>{if(faceTexture)faceTexture.dispose();faceTexture=new B.Texture(new URL("../assets/",import.meta.url).href+$("face").value+".png",scene,true,false);faceTexture.hasAlpha=true;mat.albedoTexture=faceTexture;mat.useAlphaFromAlbedoTexture=true;mat.transparencyMode=B.Material.MATERIAL_ALPHABLEND;};
   $("color").oninput=()=>scene.getMeshByName("body").material.albedoColor=B.Color3.FromHexString($("color").value);

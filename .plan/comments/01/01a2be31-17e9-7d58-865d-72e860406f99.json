@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be31-17e9-7d58-865d-72e860406f99",
+  "ticketId": "01a2be27-a939-7dec-a471-9feecf5a7997",
+  "body": "Merged reviewed PR #13; live TypeScript-scope graph and HTML HTTP 200 on source revision 780e4c0, 27 files, 289 symbols, 306 resolved calls. Older MJS/alias and external references remain incomplete.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:46:58.153Z"
+}

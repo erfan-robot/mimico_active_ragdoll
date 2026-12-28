@@ -193,3 +193,32 @@ function expressiveVisualContract(engine:NativeVisualEngine,scene:Scene,bound:Ac
   status.progress=1;
 }
 void expressiveVisualContract;
+
+// Strongly typed public entrypoint; only the host drives pose and clock.
+import {createVisualActor, type ActorEnvironment, type VisualActorEngine,
+  type VisualActor,type ActorOnHitResult,type ActorDiagnostics} from "../src/actor/index.mjs";
+function publicActorContract(engine:VisualActorEngine,environment:ActorEnvironment,binding:ActorBinding) {
+  const actor:VisualActor=createVisualActor(engine,environment,binding);
+  const chain:VisualActor=actor.enable().reset().disable().enable();
+  const result:ActorOnHitResult=chain.onHit(cue);
+  if(!result.ok&&result.reason==="step-in-progress"){void result.reason;}
+  const snapshot:ActorDiagnostics=actor.diagnostics();
+  const options=actor.setVisualHitOptions({slack:false});
+  actor.sampleHostClip("Walk",0);
+  actor.beforeStep();actor.afterStep();
+  actor.dispose();
+  // @ts-expect-error a visual actor does not accept a gameplay collider layer
+  createVisualActor(engine,{...environment,visualMembership:LAYERS.GAMEPLAY},binding);
+  // @ts-expect-error pose sampling requires seconds
+  actor.sampleHostClip("Walk");
+  // @ts-expect-error reject malformed region at the public typed boundary
+  actor.onHit({...cue,region:"invalid-region"});
+  // @ts-expect-error public direction must contain three coordinates
+  actor.setHeadClearance(.5,[1,0]);
+  // @ts-expect-error immutable diagnostic snapshot
+  snapshot.completedSteps=0;
+  // @ts-expect-error a fixed-step command returns no actor
+  actor.beforeStep().reset();
+  void [snapshot,options];
+}
+void publicActorContract;

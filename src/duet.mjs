@@ -5,6 +5,7 @@ import {worldPosition} from "./rig.mjs";
 import {createColliderDebug} from "./collider-debug.mjs";
 import {readActorStatus} from "./actor-status.mjs";
 import {startLab} from "./lab-startup.mjs";
+import {sampleFightCamera,dampFightCamera,FIGHT_CAMERA_ALPHA,FIGHT_CAMERA_BETA} from "./fight-camera.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 let engine;
 let scene,demo,mode="ragdoll",playing=false,frozen=false,elapsed=0,last=0,simTicks=0;
@@ -262,12 +263,32 @@ async function init(readyEngine){
   // scales elapsed simulation time rather than changing the solver timestep.
   demo.enable({observers:false});scene.physicsEnabled=false;
   const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
+  let fightCamera=false,cameraPose=null;
+  function updateFightCamera(dt,snap=false){
+    if(!fightCamera)return;
+    const canvas=$("canvas"),a=demo.actors[0].root.position,b=demo.actors[1].root.position;
+    if(!canvas.clientWidth||!canvas.clientHeight)return;
+    const goal=sampleFightCamera(a,b,canvas.clientWidth/canvas.clientHeight,camera.fov);
+    cameraPose=snap||!cameraPose||globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches?goal:dampFightCamera(cameraPose,goal,dt);
+    camera.alpha=FIGHT_CAMERA_ALPHA;camera.beta=FIGHT_CAMERA_BETA;
+    camera.target.set(cameraPose.target.x,cameraPose.target.y,cameraPose.target.z);camera.radius=cameraPose.radius;
+  }
+  function setFightCamera(enabled){
+    if(fightCamera!==enabled){
+      fightCamera=enabled;cameraPose=null;
+      if(enabled){camera.detachControl();updateFightCamera(0,true);}
+      else camera.attachControl($("canvas"),true);
+    }
+    $("fightCamera").setAttribute("aria-pressed",String(enabled));
+    $("fightCamera").textContent=enabled?"Kampf-Kamera an":"Kampf-Kamera aus";
+  }
+  $("fightCamera").onclick=()=>setFightCamera(!fightCamera);
   scene.setRenderingAutoClearDepthStencil(2,true,true,true);scene.setRenderingAutoClearDepthStencil(3,true,true,true);
   makeDebug();setView("ragdoll");$("loading").hidden=true;$("status").textContent="Havok bereit · 2 unabhängige Rigs";
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   for(const id of ["approach","height","offset"]){$(id).oninput=()=>{play(false);
     if((id==="approach"&&demo.state.preset==="interaction")||demo.state.preset==="hitquery"||demo.state.preset==="clips"){demo.reset();$("hitMessage").textContent="Zeitpunkt-Vorschau · bei Neustart werden die Cues erneut abgespielt.";}
-    inputs();elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
+    inputs();if(id==="approach")updateFightCamera(0,true);elapsed=timelineDuration()?timelineDuration()*demo.state.approach:1.6*Math.acos(1-2*demo.state.approach)/Math.PI;};}
   const mainModes=["interaction","movement","hitquery","onhit"];
   function choosePreset(value){
     if(!Object.hasOwn(PRESETS,value))return;
@@ -292,7 +313,7 @@ async function init(readyEngine){
     if(value!=="onhit")demo.setVisualHitOptions({animation:true,impulse:true,slack:true});
     $("demoDescription").textContent=PRESETS[value][1];
     if(value==="interaction")$("demoDescription").textContent=demo.interactionStatus().title+" · Vorbereitete Animationen und visuelle Reaktionen.";
-    setView("ragdoll");inputs();updateStats();
+    setView("ragdoll");inputs();setFightCamera(value==="interaction");updateFightCamera(0,true);updateStats();
     if(["interaction","authored","hitquery"].includes(value)&&!frozen&&!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)play(true);
   }
   $("preset").onchange=()=>{if(mainModes.includes($("preset").value))choosePreset($("preset").value);};
@@ -373,11 +394,11 @@ async function init(readyEngine){
     if(timelineDuration()&&!hostHeld())advanceTimeline();
     demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();simTicks++;updateColliderLayers();updateStats();
   }};
-  $("reset").onclick=()=>{play(false);elapsed=0;simTicks=0;$("approach").value=0;demo.reset();$("hitMessage").textContent="Host-Cues zurückgesetzt.";inputs();updateStats();};
-  $("front").onclick=()=>{camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
-  $("orbit").onclick=()=>{camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
-  $("focusHands").onclick=()=>{camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed"])$(id).disabled=false;
+  $("reset").onclick=()=>{play(false);elapsed=0;simTicks=0;$("approach").value=0;demo.reset();$("hitMessage").textContent="Host-Cues zurückgesetzt.";inputs();updateFightCamera(0,true);updateStats();};
+  $("front").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
+  $("orbit").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
+  $("focusHands").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
+  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
   // The actual supplied clips are the first visual showcase, not the
@@ -396,7 +417,7 @@ async function init(readyEngine){
         demo.beforeStep();scene.getPhysicsEngine()._step(1/60);demo.afterStep();simTicks++;
       }
     }
-    scene.render();if(now-ui>100){ui=now;updateStats();}
+    updateFightCamera(dt);scene.render();if(now-ui>100){ui=now;updateStats();}
   });
   new ResizeObserver(()=>engine.resize()).observe($("canvas"));
   globalThis.duetLab={scene,demo,get mode(){return mode;},get frozen(){return frozen;}};

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be27-a939-7dec-a471-9feecf5a7997",
+  "number": 96,
+  "title": "Adopt pinned architecture generator and contextual source lookup",
+  "kind": "task",
+  "description": "Optional offline graph and context after setup; Pages shows scoped committed TypeScript architecture.",
+  "status": "done",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Reduce repeated source discovery without adding runtime dependencies.",
+  "acceptance": [
+    {
+      "text": "Pin generator and verify checkout",
+      "met": true
+    },
+    {
+      "text": "Verify graph CLI and context",
+      "met": true
+    },
+    {
+      "text": "Publish only metadata through existing Pages build",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:36:39.993Z",
+  "updatedAt": "2026-12-28T19:46:58.133Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Merged reviewed PR #13; live TypeScript-scope graph and HTML HTTP 200 on source revision 780e4c0, 27 files, 289 symbols, 306 resolved calls. Older MJS/alias and external references remain incomplete.",
+    "verifiedBy": "Green PR and main Pages workflow; public graph revision verified"
+  },
+  "completedAt": "2026-12-28T19:46:58.133Z"
+}

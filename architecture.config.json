@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "name": "Mimico Active Ragdoll (mixed JS/TS scope)",
+  "roots": [
+    {
+      "path": "src/actor",
+      "mode": "module",
+      "module": "actor"
+    },
+    {
+      "path": "src/lab",
+      "mode": "module",
+      "module": "lab"
+    },
+    {
+      "path": "tests",
+      "mode": "module",
+      "module": "tests"
+    },
+    {
+      "path": "tools",
+      "mode": "module",
+      "module": "tools"
+    },
+    {
+      "path": "src/active-ragdoll.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/actor-binding.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/actor-pose.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/actor-reactions.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/collider-debug.ts",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/combat-clips.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/duet-rig.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/duet.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/hand-proxies.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/hand-proxy-data.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/head-clearance.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/host-hit-windows.ts",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/interaction-preview.ts",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/lab-actor-binding.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/lab-player-body.ts",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/main.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/player-hitboxes.ts",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/rig.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/visual-actor.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
+      "path": "src/visual-hit-animation.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/visual-hit-cue.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    },
+    {
+      "path": "src/visual-hit-impulse.mjs",
+      "mode": "file",
+      "module": "compatibility"
+    }
+  ],
+  "descriptions": {
+    "actor": "Reusable typed visual actor.",
+    "lab": "Host-owned lab, display, and demo modules.",
+    "compatibility": "Legacy public paths and compatibility adapters.",
+    "tests": "Runtime and type checks.",
+    "tools": "Build and inspection tools."
+  },
+  "repositoryUrl": "https://github.com/erfan-robot/mimico_active_ragdoll"
+}

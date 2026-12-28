@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2beeb-32b7-7d9b-9b86-bc4448318670",
+  "number": 103,
+  "title": "Expose reusable face, appearance, animation and state customization",
+  "kind": "feature",
+  "description": "After owner accepts convincing active-ragdoll movement and combat quality, extend the existing typed VisualActor host interface only where necessary. Provide a small independent presentation API for face/appearance, animation selection and host-provided visual state selection. The gameplay host retains movement, hit rules and state authority. Keep camera separate. Demonstrate two independent actors with different visual settings and a second host example consuming the same typed API. Do not start before owner visual acceptance; no game-specific implementation.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "The owner wants to reuse the same Mimico Actor in Scriptfighter and other games, without rewriting the physical rig or duplicating state logic.",
+  "acceptance": [
+    {
+      "text": "Owner visual-quality acceptance gate satisfied before implementation",
+      "met": false
+    },
+    {
+      "text": "Small strict typed API supports independent face/appearance, clip and visual state choices without altering gameplay/root/physics",
+      "met": false
+    },
+    {
+      "text": "Two actors and alternate host example demonstrate isolation and reuse",
+      "met": false
+    },
+    {
+      "text": "Deno and real browser tests verify configuration and stable behavior",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T23:10:14.711Z",
+  "updatedAt": "2026-12-28T23:10:14.711Z"
+}
