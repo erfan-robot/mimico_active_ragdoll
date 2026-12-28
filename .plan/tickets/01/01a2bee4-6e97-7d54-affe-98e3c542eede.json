@@ -5,7 +5,7 @@
   "title": "Frame both actors with a damped virtual fight camera",
   "kind": "task",
   "description": "Adapt the owner-provided Player Camera Lab virtual-camera/damping idea to the existing Babylon Fight Lab. Follow the midpoint of two independent host roots, size the framing to the viewport and separation, keep free/orbit/debug camera accessible. The camera is presentation only; no dependency on the actor runtime or Editor/Next.js. No original archive or scene assets are published.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -22,11 +22,11 @@
     },
     {
       "text": "Strict TypeScript and Deno regressions pass with unchanged actor/physics controls, static web export and CI verified",
-      "met": false
+      "met": true
     },
     {
       "text": "Owner can compare the visual fight against prior framing without changing hit detection",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -38,10 +38,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T23:02:51.287Z",
-  "updatedAt": "2026-12-28T23:04:22.553Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T23:04:22.220Z",
-    "expiresAt": "2026-12-29T00:04:22.220Z"
-  }
+  "updatedAt": "2026-12-28T23:10:14.578Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR19 CI 52405048031 passed; merged a0e946e959ffc69ce605ec5fb6245e504998ecf1, main CI 52405386651 succeeded. Public duet.html stamped the exact revision with new camera control, live camera JS byte-identical to locally verified browser build. Owner received camera comparison and a real 10.87s Fight Replay recording; accepted goal is still believable fight, not camera effects."
+  },
+  "completedAt": "2026-12-28T23:10:14.578Z"
 }
