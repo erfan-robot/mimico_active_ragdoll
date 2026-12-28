@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be7f-da5c-77be-b6ea-d5c0be3c959e",
+  "ticketId": "01a2be72-d903-762f-afba-04f67ccefab9",
+  "body": "Reviewed green RAG99 merged as 2a4bb49 under user Ragdoll merge authorization. PR runner queue 6s, job build 78s, verify lab test step 61s. Main CI 52385791031 passed. Full local evidence in docs/evidence/rag99-migration-measurement-2026-12-28.json.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T21:12:59.740Z"
+}

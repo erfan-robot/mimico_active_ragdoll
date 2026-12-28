@@ -5,7 +5,7 @@
   "title": "Migrate host query and animation-window adapters to strict TypeScript",
   "kind": "task",
   "description": "Migrate player-hitboxes and host-hit-windows, preserving all existing parameters, geometry, runtime behavior and public .mjs URLs; no new gameplay logic, no physics tuning. Verify strict checks, native hit-window/regression tests, static/local entrypoints. Measure revised graph retrieval, manual lookups and build/test time separately.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -37,6 +37,11 @@
     "tests/host-hit-windows.test.mjs"
   ],
   "createdAt": "2026-12-28T20:58:47.427Z",
-  "updatedAt": "2026-12-28T21:03:36.606Z",
-  "assignee": null
+  "updatedAt": "2026-12-28T21:12:59.720Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Reviewed green RAG99 merged as 2a4bb49 under user Ragdoll merge authorization. PR runner queue 6s, job build 78s, verify lab test step 61s. Main CI 52385791031 passed. Full local evidence in docs/evidence/rag99-migration-measurement-2026-12-28.json.",
+    "verifiedBy": "PR Actions 52385212306; main Actions 52385791031; 71 native tests and actual browser hitquery."
+  },
+  "completedAt": "2026-12-28T21:12:59.720Z"
 }
