@@ -70,6 +70,7 @@ function setView(next){
 }
 function updateColliderLayers(){
   if(!colliderDebug)return;
+  demo.setPhysicalHeadDebug($("showRagdollColliders").checked&&mode!=="target");
   const hasHost=demo.playerBodies.length>0,showHitbox=$("showPlayerHitboxes").checked;
   // Skip live query geometry sampling when hidden; sample anew before
   // showing and clear stale render meshes when leaving a host scene.
@@ -208,8 +209,9 @@ function updateHud(){
 }
 function updateStats(){
   const s=demo.state;
-  const clearance=demo.headClearanceStatus();
-  $("headClearanceAmount").textContent=clearance.enabled?Math.round(clearance.amount*100)+" % · "+clearance.maxAddedHeadDegrees.toFixed(1)+"°":"Aus";
+  const clearance=demo.headClearanceStatus(),physical=demo.physicalHeadStatus();
+  $("physicalHeadEvents").textContent=physical?String(physical.events):"Aus";$("physicalHeadOverlap").textContent=physical?cm(physical.overlap):"–";
+  $("headClearanceAmount").textContent=clearance.enabled||physical?Math.round(clearance.amount*100)+" % · "+clearance.maxAddedHeadDegrees.toFixed(1)+"°":"Aus";
   $("headClearanceDeficit").textContent=cm(clearance.estimatedDeficit);
   $("headNativeOverlap").textContent=cm(clearance.nativeOverlap);
   $("contactCount").textContent=String(s.pairEvents);
@@ -301,8 +303,11 @@ async function init(readyEngine){
     play(false);elapsed=0;simTicks=0;demo.setPreset(value);$("approach").value=0;
     // Clear per-scenario defaults, never couple these independent switches
     // to the skin/view mode or to simulation activation.
-    $("headClearance").checked=["authored","interaction","hitquery"].includes(value);
+    demo.setPhysicalHeadContact(false);
+    $("physicalHeadContact").checked=value==="interaction";
+    $("headClearance").checked=["authored","hitquery"].includes(value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
+    demo.setPhysicalHeadContact($("physicalHeadContact").checked);
     $("showPlayerBodyCollider").checked=["playerbody","movement"].includes(value);
     $("showPlayerHitboxes").checked=value==="hitquery";
     $("showRagdollColliders").checked=false;
@@ -330,7 +335,9 @@ async function init(readyEngine){
   };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
-  $("headClearance").onchange=$("headClearanceStrength").oninput=setHeadClearance;
+  $("headClearance").onchange=()=>{if($("headClearance").checked)$("physicalHeadContact").checked=false;setHeadClearance();};
+  $("headClearanceStrength").oninput=setHeadClearance;
+  $("physicalHeadContact").onchange=()=>{if($("physicalHeadContact").checked){$("headClearance").checked=false;setHeadClearance();}demo.setPhysicalHeadContact($("physicalHeadContact").checked);updateColliderLayers();updateStats();};
   $("showPlayerBodyCollider").onchange=$("showPlayerHitboxes").onchange=$("showRagdollColliders").onchange=$("hitOnlyColliders").onchange=updateColliderLayers;
   $("hitStrength").oninput=()=>$("hitStrengthValue").textContent=Math.round(+$("hitStrength").value*100)+" %";
   $("triggerHit").onclick=()=>{
@@ -398,7 +405,7 @@ async function init(readyEngine){
   $("front").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
+  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","physicalHeadContact","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
   // The actual supplied clips are the first visual showcase, not the

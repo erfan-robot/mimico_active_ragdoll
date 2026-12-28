@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf12-575c-7f6c-a213-bcf42ee2c8e4",
+  "number": 104,
+  "title": "Collide both heads using isolated dynamic Havok spheres",
+  "kind": "task",
+  "description": "Owner requested actual mutual spherical head collision. Existing native 0.40 m kinematic head followers cannot mutually repel. Add optional Fight Lab head-only dynamic sphere pair (0.64 m measured fit), soft animation-center servo, actual native contact drives bounded connected visual head/torso response. Use exclusive collision layer so original actor limbs, kinematic head, PlayerBody, hitboxes and gameplay masks stay unchanged. Default in Fight Replay, old virtual clearance comparison remains available. No game rules or detached skin/host push. Verify native impulses, overlap, toggle/reset, finite joint transforms and actual browser preview.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "The visible large heads should react to actual mutual contact, not merely an animation clearance estimate.",
+  "acceptance": [
+    {
+      "text": "Two dynamic spherical Havok bodies generate genuine head/head contact and measured impulses while excluding all other layers",
+      "met": true
+    },
+    {
+      "text": "Physical overlap remains bounded and visual response improves head separation in repeated fixed-tick fixture",
+      "met": true
+    },
+    {
+      "text": "Connected visual head and source rig, host roots/masks and hit-query authority remain unchanged",
+      "met": true
+    },
+    {
+      "text": "Actual browser default Fight Replay, diagnostic collider visibility, off/virtual/reset and preset reentry work",
+      "met": true
+    },
+    {
+      "text": "Strict Deno full regression, static export, exact CI and live proof verified",
+      "met": false
+    }
+  ],
+  "files": [
+    "src/physical-head-contact.ts",
+    "src/duet-rig.mjs",
+    "src/duet.mjs",
+    "duet.html",
+    "tests/physical-head-contact.test.mjs"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T23:52:59.996Z",
+  "updatedAt": "2026-12-28T23:53:00.580Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T23:53:00.066Z",
+    "expiresAt": "2026-12-29T00:53:00.066Z"
+  }
+}
