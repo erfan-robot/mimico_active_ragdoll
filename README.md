@@ -1,10 +1,12 @@
 # Scriptfighter — Character Lab 0.2.6
 
+[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live TypeScript architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+
 ## Shared project plan
 
 The [Plantool plan](.plan/) is versioned alongside the project. Use Deno 2; no separate Node.js installation or global npm CLI is needed.
 
-Open the [public roadmap and task list](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) or the [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html). The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
+The roadmap is a read-only snapshot of the committed plan, rebuilt automatically on planning changes.
 
 From the repository root:
 
