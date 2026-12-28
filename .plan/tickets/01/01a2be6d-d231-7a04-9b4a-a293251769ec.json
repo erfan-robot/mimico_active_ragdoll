@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6d-d231-7a04-9b4a-a293251769ec",
+  "number": 98,
+  "title": "Adopt mixed JS/TS architecture generator and local Deno alias resolution",
+  "kind": "task",
+  "description": "Pin verified ARCH-14 generator main revision 3b268d2. Expand explicit lab/compatibility source paths, preserve actor boundary. Verify actual post-migration graph and bounded context, keep previous draft PRs unchanged. No gameplay or physics changes.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-d724-7065-b982-c46f0f1afc8f",
+  "why": "The previous architecture graph omitted legacy JS and alias dependencies needed for migration.",
+  "acceptance": [
+    {
+      "text": "Exact verified generator pin",
+      "met": true
+    },
+    {
+      "text": "Complete declared mixed source scope and no missing scoped references",
+      "met": true
+    },
+    {
+      "text": "CLI context query and static graph build work on actual Git revision",
+      "met": true
+    },
+    {
+      "text": "Existing native and static regression suite passes",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T20:53:18.001Z",
+  "updatedAt": "2026-12-28T20:54:37.964Z",
+  "assignee": null
+}

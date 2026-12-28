@@ -1,6 +1,6 @@
 # Scriptfighter — Character Lab 0.2.6
 
-[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live TypeScript architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
 
 ## Shared project plan
 
@@ -965,3 +965,11 @@ unresolved. Context includes actual source and must stay local. Generated
 artifacts are ignored; no private data is published by this local command.
 
 When the Pages integration is merged, the roadmap links to the current scoped graph. Only generated metadata and diagrams are published, not raw context packets.
+
+### Mixed-source architecture
+
+The pinned architecture generator now resolves scoped JavaScript and TypeScript
+files and local Deno inline import-map aliases from the committed revision.
+Use `deno task architecture:context --seed src/lab/actor-status.ts --budget 64000`
+for a local bounded context. HTML entrypoints, external modules and dynamic
+runtime references are still outside the static graph.

@@ -1,6 +1,6 @@
 // Optional local architecture analysis, independent of the project's runtime.
 // A pinned, nonrecursive checkout avoids a recursive Plantool submodule chain.
-const PIN = "a254c1b9cbd0c9f173306898fb5d1524b11282bd";
+const PIN = "3b268d2601c5b1f806533f3f70f958e1258c11a9";
 const URL = "https://github.com/erfan-robot/der_architektur_generator.git";
 const cache = ".architecture-tool";
 const run = async (command: string, args: string[], capture = false) => {

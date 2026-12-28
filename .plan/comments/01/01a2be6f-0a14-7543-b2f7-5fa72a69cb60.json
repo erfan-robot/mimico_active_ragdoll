@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be6f-0a14-7543-b2f7-5fa72a69cb60",
+  "ticketId": "01a2be6d-d231-7a04-9b4a-a293251769ec",
+  "body": "Pinned main 3b268d2: actual clean mixed graph 101 files, 448 edges, 2544 calls, zero missing scoped references. 64KiB HUD context includes legacy JS caller and runtime test, 71 tests and static/roadmap/architecture builds pass. RAG97 completion recorded after approved merge; independent RAG98 CI pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:54:37.844Z"
+}
