@@ -5,7 +5,7 @@
   "title": "Collide both heads using isolated dynamic Havok spheres",
   "kind": "task",
   "description": "Owner requested actual mutual spherical head collision. Existing native 0.40 m kinematic head followers cannot mutually repel. Add optional Fight Lab head-only dynamic sphere pair (0.64 m measured fit), soft animation-center servo, actual native contact drives bounded connected visual head/torso response. Use exclusive collision layer so original actor limbs, kinematic head, PlayerBody, hitboxes and gameplay masks stay unchanged. Default in Fight Replay, old virtual clearance comparison remains available. No game rules or detached skin/host push. Verify native impulses, overlap, toggle/reset, finite joint transforms and actual browser preview.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -30,7 +30,7 @@
     },
     {
       "text": "Strict Deno full regression, static export, exact CI and live proof verified",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -43,10 +43,10 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T23:52:59.996Z",
-  "updatedAt": "2026-12-28T23:53:00.580Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T23:53:00.066Z",
-    "expiresAt": "2026-12-29T00:53:00.066Z"
-  }
+  "updatedAt": "2026-12-28T23:57:41.272Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR20 CI52412180701 green, merged 04b21bcc210280d710e538105d059bb3a074fc69 exact tested tree; main CI52412424210 green; live duet.html stamped exact revision with physicalHeadContact, live physical-head-contact and duet-rig module bytes identical to locally verified browser build. 77 tests. Owner visual quality gate RAG26 remains open."
+  },
+  "completedAt": "2026-12-28T23:57:41.272Z"
 }

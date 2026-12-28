@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf16-a228-7836-84ac-3547e77fdc9d",
+  "ticketId": "01a2bf12-575c-7f6c-a213-bcf42ee2c8e4",
+  "body": "Exact PR20 CI52412180701 green, merged 04b21bcc210280d710e538105d059bb3a074fc69 exact tested tree; main CI52412424210 green; live duet.html stamped exact revision with physicalHeadContact, live physical-head-contact and duet-rig module bytes identical to locally verified browser build. 77 tests. Owner visual quality gate RAG26 remains open.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:57:41.288Z"
+}
