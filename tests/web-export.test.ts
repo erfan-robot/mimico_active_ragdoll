@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildWeb, buildMetadata, parseBuildRevision } from "../tools/build-web.ts";
 import { localBuildTime, localizeBuildStamp } from "../src/build-stamp.mjs";
-import { LAB_FILES, ACTOR_BROWSER_MODULES } from "../tools/lab-files.mjs";
+import { LAB_FILES, BROWSER_MODULES } from "../tools/lab-files.mjs";
 
 Deno.test("static web export copies only runtime allowlist, with scene intact and subpath-safe entry references",async()=>{
   const testsDir=new URL("./",import.meta.url);
@@ -29,6 +29,17 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.deepEqual(entries.sort(),[...LAB_FILES.map(x=>x.slice(1)),".nojekyll",".mimico-static-web-export"].sort());
     // Import the actual emitted browser path, outside the source import-map
     // aliases. This exercises the JavaScript artifact rather than Deno's TS.
+    // Lab adapters are emitted under their original browser URLs. Import the
+    // actual exported bytes, not the Deno source alias.
+    const browserStamp=await import(new URL("src/build-stamp.mjs",dest).href);
+    const browserStartup=await import(new URL("src/lab-startup.mjs",dest).href);
+    const browserStatus=await import(new URL("src/actor-status.mjs",dest).href);
+    assert.equal(browserStamp.localBuildTime("2026-12-25T11:41:08.123Z",{timeZone:"UTC"}),localBuildTime("2026-12-25T11:41:08.123Z",{timeZone:"UTC"}));
+    assert.equal(browserStamp.localBuildTime(null),null);
+    assert.equal(browserStartup.describeLabStartupError("WebGL unavailable","engine").status,"WebGL nicht verfügbar");
+    const hud=browserStatus.readActorStatus({actors:[{name:"A"}],playerBodySamples:()=>[],visualHitStatus:()=>null,sourceProfile:()=>"idle"},{ticks:60});
+    assert.deepEqual(hud.actors,[{id:"A",phase:"tracking",source:"idle",current:null,queued:null,authority:"demo",hostPosition:null,rootOffset:null}]);
+    assert.equal(hud.transport.seconds,1);
     const browserCue=await import(new URL("src/visual-hit-cue.mjs",dest).href);
     const typedCue=await import("../src/actor/visual-hit-cue.ts");
     const event={id:1,region:"head",intensity:.5,directionWorld:[3,0,0]};
@@ -73,7 +84,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(browserReaction.ExpressiveVisualRagdoll,canonicalReaction.ExpressiveVisualRagdoll);
     assert.equal(browserReaction.createActorHitController,canonicalReaction.createActorHitController);
     assert.equal(Object.getPrototypeOf(canonicalReaction.ExpressiveVisualRagdoll.prototype),browserNative.ActiveVisualRagdoll.prototype);
-    for(const [browserPath] of Object.entries(ACTOR_BROWSER_MODULES)){
+    for(const [browserPath] of Object.entries(BROWSER_MODULES)){
       const module=await Deno.readTextFile(new URL(browserPath.slice(1),dest));
       for(const [,dependency] of module.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
         assert.ok(/^\.\/[a-z-]+\.mjs$/.test(dependency),"Actor module imports outside its own package: "+browserPath+" -> "+dependency);
@@ -85,7 +96,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
-    for(const [browserPath,sourcePath] of Object.entries(ACTOR_BROWSER_MODULES)){
+    for(const [browserPath,sourcePath] of Object.entries(BROWSER_MODULES)){
       assert.equal(denoConfig.imports["."+browserPath],"."+sourcePath,"Deno and browser path maps must agree");
       assert.ok(LAB_FILES.includes(browserPath));
     }
