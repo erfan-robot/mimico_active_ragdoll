@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf12-5a13-7154-bd89-31dd1f805387",
+  "ticketId": "01a2bf12-575c-7f6c-a213-bcf42ee2c8e4",
+  "body": "Actual native 384-tick authored fixture: 383 head contact callbacks, peak native impulse 2.0857, max physical overlap 0.0000025 m and mean 0 after initial nonpenetrating placement. Existing visual head sphere mean overlap 0.461397 m without response versus 0.001443 m with physical contact. Head rotation bounded at 45 degrees; original rig, masks and host unchanged. Actual browser default interaction, 265 head callbacks, debug two orange spheres, compare/off/reset/preset reentry, no page/HTTP errors. First local export import-path failure corrected and actual exported module smoke passed; final CI/live pending. No claim triangle mesh separation or overall fight quality.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T23:53:00.691Z"
+}

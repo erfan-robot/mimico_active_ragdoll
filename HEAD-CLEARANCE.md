@@ -102,3 +102,35 @@ masks, animated head motion and body counts verified. Coincident-root,
 vertical separation, crossed head centers, release after wide separation,
 toggle/reset/dispose tests pass. No claim of true triangle separation,
 actual browser appearance or universally possible clearance.
+
+## RAG-104 — Actual dynamic head-to-head contact (Fight Lab)
+
+The original small animated head followers remain for the existing visual
+rig and contacts. They cannot repel each other. The new experiment adds two
+**dynamic** Havok spheres with the measured 0.64 m fit radius and exclusive
+head-only mask 32. Each is softly driven toward the source head center by
+bounded impulses. Initial reset/scrub placement separates overlapping
+private proxies before simulation, without moving the actors. Native head
+contact callbacks plus proxy displacement drive the existing bounded
+connected visual head/torso response. No gameplay hit or damage is emitted.
+The visual skeleton stays connected; the native proxies are not raw detached
+skin transforms. The original actor, PlayerBody and limb colliders are
+unchanged. This is a true physical head/head *proxy* collision experiment,
+not a dynamic neck constraint or a guarantee of zero triangle penetration.
+
+The Fight-Replay UI enables the mode by default. In **Technik & Einstellungen
+→ Ragdoll-Abstimmung → Kopf**, turn off **Dynamische Kopf-Kugeln** or select the
+previous virtual clearance for comparison. Turn on the Ragdoll overlay to
+see the two orange head-only spheres; their collision count and actual
+sphere overlap are shown independently. Other diagnostic presets retain the
+old behavior. Contact off/reset and mode disposal clear native resources.
+
+Local fixed-step evidence, 384 ticks in the authored replay: 383 native
+contact callbacks, peak impulse 2.085734 (native units), maximum dynamics
+sphere overlap 0.00000247 m, mean 0 m over ticks 30–323; existing visible
+head proxy overlap mean 0.461397 m without response versus 0.001443 m with
+physical sphere response. Visual head rotation remains at or below 45°
+(with floating-point tolerance). Browser rendered actual default Fight Replay,
+including 265 native head callbacks, nonzero impulse, zero sphere overlap at
+the sampled frame, contact-off/reset/virtual and preset reentry verified.
+These are scoped measurements, not owner visual-quality acceptance.

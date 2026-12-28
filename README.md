@@ -767,6 +767,16 @@ Falls der vollständige Katalog nicht geladen werden kann, ist nur das
 tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
 Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
 
+### RAG-104 — Dynamische Kopf-Kollision
+
+Im Fight-Replay berühren sich zwei echte dynamische Havok-Kugeln (Radius
+0,64 m) und die gemessene Reaktion steuert die begrenzte sichtbare Kopf- und
+Oberkörperneigung. PlayerBody, Gameplay-Trefferabfrage und die ursprünglichen
+Rig-Collider bleiben unverändert. Unter **Technik & Einstellungen →
+Ragdoll-Abstimmung** lässt sich der physische Kopfkontakt abschalten oder
+mit dem bisherigen virtuellen Ausweichen vergleichen. **Collider anzeigen →
+Ragdoll** zeigt auch die Kopf-Kugeln. Details und Messwerte: [Head Clearance](HEAD-CLEARANCE.md#rag-104--actual-dynamic-head-to-head-contact-fight-lab).
+
 ### RAG-102 — Adaptive Kampf-Kamera
 
 Im Fight-Replay ist die automatische **Kampf-Kamera** standardmäßig aktiv.
