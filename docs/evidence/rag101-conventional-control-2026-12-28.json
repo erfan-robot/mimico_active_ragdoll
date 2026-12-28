@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-101",
+  "method": "conventional git grep and direct reads; no architecture context queries or graph analysis before implementation. Final architecture generation only as standard acceptance check.",
+  "baseRevision": "c4a2b970672a53e5b7f232582a58423677bd9763",
+  "originalLocalBaseRevision": "485568aef51d07424f174a4a9876f08172878b35",
+  "originalLocalBaseTree": "d0d7ad03dcd4a31341ab8a572032672933a21aaf",
+  "baseTreeVerifiedIdenticalAfterApprovedMerge": true,
+  "testedSourceRevision": "e319e8ad0e2ec4c55feea95da501ef0248f36739",
+  "testedSourceTree": "7d7aa6149d57d0d4e45d110e9036bcba8e136e27",
+  "plantoolBatchReady": [
+    [
+      "RAG-86",
+      "Expose typed reusable Actor entrypoint and verify module isolation"
+    ],
+    [
+      "RAG-14",
+      "Create a baseline animation-quality fixture"
+    ],
+    [
+      "RAG-63",
+      "Version and validate small actor-only interaction timeline fixtures"
+    ],
+    [
+      "RAG-100",
+      "Migrate host body and collider debug adapters to strict TypeScript (second graph-assisted trial)"
+    ],
+    [
+      "RAG-66",
+      "Expose the supplied animation catalog in the solo Character Lab"
+    ]
+  ],
+  "sourceCount": {
+    "before": {
+      "mjs": 18,
+      "ts": 23
+    },
+    "after": {
+      "mjs": 17,
+      "ts": 24
+    }
+  },
+  "originalSourceLines": 214,
+  "originalModules": 1,
+  "graphContextQueriesDuringCoding": 0,
+  "conventionalSearch": [
+    "HEAD:src/duet-rig.mjs:11:import {INTERACTION_PREVIEW,selectInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from \"./interaction-preview.mjs\";",
+    "HEAD:tests/interaction-lab.test.mjs:5:import {INTERACTION_PREVIEW as F,sampleInteractionPreview} from \"../src/interaction-preview.mjs\";",
+    "HEAD:tests/interaction-lab.test.mjs:57:import {EXPANDED_INTERACTION_PREVIEW as E} from \"../src/interaction-preview.mjs\";",
+    "HEAD:tests/interaction-preview.test.mjs:2:import {INTERACTION_PREVIEW as F,validateInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from \"../src/interaction-preview.mjs\";",
+    "HEAD:tests/interaction-preview.test.mjs:34:import {EXPANDED_INTERACTION_PREVIEW as E,selectInteractionPreview} from \"../src/interaction-preview.mjs\";",
+    "HEAD:tools/lab-files.mjs:34:export const LAB_FILES = Object.freeze([\"/index.html\",\"/duet.html\",\"/duet.css\",\"/src/duet.mjs\",\"/src/duet-rig.mjs\",\"/src/combat-clips.mjs\",\"/src/visual-hit-cue.mjs\",...Object.keys(BROWSER_MODU"
+  ],
+  "directReads": {
+    "files": [
+      {
+        "path": "src/interaction-preview.mjs",
+        "bytes": 10492
+      },
+      {
+        "path": "tests/interaction-preview.test.mjs",
+        "bytes": 3925
+      },
+      {
+        "path": "tests/interaction-lab.test.mjs",
+        "bytes": 8999
+      },
+      {
+        "path": "src/duet-rig.mjs",
+        "bytes": 26827
+      },
+      {
+        "path": "tools/lab-files.mjs",
+        "bytes": 3313
+      },
+      {
+        "path": "deno.json",
+        "bytes": 5207
+      },
+      {
+        "path": "architecture.config.json",
+        "bytes": 2981
+      },
+      {
+        "path": "src/actor/visual-hit-cue.ts",
+        "bytes": 7545
+      },
+      {
+        "path": "src/actor/rotation-catalog.ts",
+        "bytes": 8129
+      },
+      {
+        "path": "tests/web-export.test.ts",
+        "bytes": 13849
+      }
+    ],
+    "wallMs": 12.1,
+    "fullWireBytes": 95178,
+    "extraReadMs": 4.03,
+    "extraTestReadMs": 2.02
+  },
+  "wallIntervals": {
+    "planningAndContextUntilCodingMs": 30501,
+    "implementationThroughPassingTypecheckMs": 58951,
+    "implementationIncludingTestAdaptationMs": 87455,
+    "interleavedRemoteRag100MergeToolSeconds": 9.0,
+    "focusedTestMs": 8018,
+    "fullTestMs": 43968,
+    "staticAndGraphBuildMs": 1756,
+    "browserSmokeMs": 7206,
+    "note": "Exact wall intervals include remote merge call during control implementation. Connector reported 9.0s; no attempt to reconstruct exact model active time. Browser check includes additional interaction cue witness. No fresh setup during control; RAG100 setup reported separately."
+  },
+  "typecheck": {
+    "firstErrors": 1,
+    "reason": "Array.isArray narrowing discarded readonly element type in the validated clip track; restored typed track iterator via type assertion. No runtime logic changed.",
+    "retryPassed": true
+  },
+  "verification": {
+    "focusedTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "fullTests": {
+      "passed": 71,
+      "failed": 0
+    },
+    "baselineParityComparisons": 9140,
+    "fixtureJsonIdentical": true,
+    "staticFiles": 66,
+    "staticBytes": 32850362,
+    "localServer": {
+      "index.html": 200,
+      "duet.html": 200,
+      "src/interaction-preview.mjs": 200,
+      "src/interaction-preview.ts": 404
+    },
+    "browser": {
+      "browser": "151.0.7922.34",
+      "pages": [
+        {
+          "page": "index.html",
+          "elapsedSeconds": 1.222,
+          "state": {
+            "status": "Szene bereit · 17 Clips",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:19:13 MEZ"
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        },
+        {
+          "page": "duet.html",
+          "elapsedSeconds": 3.611,
+          "state": {
+            "status": "Havok bereit · 2 unabhängige Rigs",
+            "loading": true,
+            "canvas": true,
+            "build": "28.12.2026, 22:19:13 MEZ",
+            "interactionCue": "Vorbereitete OnHit-Cues · 1/9 · 1.83 s / 4.50 s / 5.93 s / 8.07 s / 10.90 s / 14.33 s / 17.42 s / 21.33 s / 23.67 s",
+            "hitQuery": "Bestätigte Treffer: 1/2 · B: Linker Arm (leftUpperArm)",
+            "preset": "hitquery",
+            "hitboxEnabled": true
+          },
+          "pageErrors": [],
+          "console": [],
+          "httpErrors": []
+        }
+      ],
+      "externalRequests": [],
+      "staticPrefix": "/mimico_active_ragdoll/"
+    },
+    "postGraph": {
+      "files": 104,
+      "edges": 472,
+      "calls": 2595,
+      "missingScopedReferences": 0,
+      "diagnostics": []
+    }
+  },
+  "interpretation": [
+    "No graph context during work; manual search and reads supplied the source, callers, tests and config. Same baseline project and test suite, but only one larger source module; tasks differ in complexity and are not matched blind A/B.",
+    "Previous graph trials affected subsequent familiarity with project. Control includes an interleaved approved PR17 merge (9s connector time). No causal claim; direct known path read is not equivalent to discovering unfamiliar code.",
+    "All execution equality, native and browser checks passed. Browser includes additional prepared interaction cue. No new gameplay, physics tuning or animation values."
+  ]
+}

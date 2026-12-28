@@ -103,6 +103,12 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
         assert.ok(resolved.href.startsWith(dest.href)&&entries.includes(resolved.href.slice(dest.href.length)),dependency);
       }
     }
+    const browserPreview=await import(new URL("src/interaction-preview.mjs",dest).href);
+    const typedPreview=await import("../src/interaction-preview.ts");
+    assert.deepEqual(browserPreview.INTERACTION_PREVIEW,typedPreview.INTERACTION_PREVIEW);
+    assert.deepEqual(browserPreview.EXPANDED_INTERACTION_PREVIEW,typedPreview.EXPANDED_INTERACTION_PREVIEW);
+    assert.deepEqual(browserPreview.sampleInteractionPreview(91),typedPreview.sampleInteractionPreview(91));
+    assert.deepEqual(browserPreview.interactionCuesAtTick(91),typedPreview.interactionCuesAtTick(91));
     const browserPlayerBody=await import(new URL("src/lab-player-body.mjs",dest).href);
     const browserCollider=await import(new URL("src/collider-debug.mjs",dest).href);
     const typedPlayerBody=await import("../src/lab-player-body.ts");
