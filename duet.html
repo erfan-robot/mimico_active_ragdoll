@@ -82,6 +82,8 @@
     <label for="trackingProfile">Winkel-Tracking</label>
     <select id="trackingProfile" disabled><option value="default">Standard (unverändert)</option><option value="softArms">Lockerere Arme</option></select>
     <small>Vergleicht dieselbe Bewegung mit sanfterem Winkel-Tracking in den Armen. Hand-/Fuß-Stabilisierung und Kopfbindung bleiben unverändert.</small>
+    <label class="switch-row"><input id="smoothTransitions" type="checkbox" disabled> Sanftere Posenübergänge (Vergleich)</label>
+    <small>Begrenzt nur kosmetische Servo-Ziele pro Physik-Tick. Standard bleibt unverändert.</small>
     <div class="subhead">Boxhandschuhe</div><label class="switch-row"><input id="boxingGloves" type="checkbox" disabled> Beide Figuren mit Boxhandschuhen</label>
     <div class="rag-stats"><span>Handschuh ↔ Handschuh</span><strong id="gloveClashes">Aus</strong><span>Handschuh ↔ Körper</span><strong id="gloveBodyContacts">–</strong><span>Letzter Kontakt (Weltposition / Impuls)</span><strong id="glovePoint">–</strong></div><small>Die runden Handschuhe bleiben über Clips und Modi hinweg an den Hand-Slots und nutzen die vorhandenen dynamischen Handkörper am Unterarm. Die Kontaktpositionen sind nur physikalische Beobachtungen; Treffer oder Block entscheidet der Host.</small>
     <div class="subhead">Kopf</div><label class="switch-row"><input id="headClearance" type="checkbox" disabled> Köpfe visuell ausweichen lassen</label>

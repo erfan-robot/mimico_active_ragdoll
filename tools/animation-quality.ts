@@ -75,7 +75,7 @@ function sha(bytes: Uint8Array<ArrayBuffer>) {
 const equal = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b);
 
-export async function measureAnimationQuality(profile?: TrackingProfile) {
+export async function measureAnimationQuality(profile?: TrackingProfile, smooth=false, renderCadence=1) {
   const input = await Deno.readFile(fixtureUrl),
     fixture = JSON.parse(new TextDecoder().decode(input)) as Fixture;
   if (
@@ -115,6 +115,7 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
       compactHead: fixture.compactHead,
     });
     if (profile) rag.setTrackingProfile(profile);
+    rag.setTransitionSmoothing(smooth);
     gloves = createBoxingGloves(B, scene, "QualityFixture", rag, "#214F9B");
     rag.enable({ observers: false });
     gloves.setBoth(fixture.roundGloves);
@@ -129,6 +130,7 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
       maxBoneLengthDelta = 0,
       maxLocalLengthDelta = 0;
     const phases = [];
+    const previousVisual=new Map<string,TransformNode["position"]>();
     const perJoint = Object.fromEntries(
       ACTOR_JOINT_NAMES.map(
         (k) => [k, { position: metric(), angle: metric() }],
@@ -157,7 +159,8 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
         jointAngle = metric(),
         worldBoneDelta = metric(),
         recoveryEarly = metric(),
-        recoveryLate = metric();
+        recoveryLate = metric(),
+        firstSixVisibleEndpointStep = metric();
       // A continuous sequence preserves dynamics across clip changes. Recovery
       // uses the same held target, with an explicit one-time cosmetic nudge.
       for (let tick = 0; tick < phase.ticks; tick++) {
@@ -171,7 +174,9 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
         rag.beforeStep(fixture.dtSeconds);
         physics._step(fixture.dtSeconds);
         rag.afterStep();
+        // Presentation samples never advance the smoothing state.
         gloves.sync();
+        if(smooth&&totalTicks%renderCadence===0)rag.syncHead();
         totalTicks++;
         if (!equal(rig.capture(), before)) sourceMutations++;
         if (
@@ -222,6 +227,9 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
         }
         for (const k of LIMB_NAMES) {
           const target = sourcePoses.get(k)!.p;
+          const visible=visualPoses.get(k)!.p, previous=previousVisual.get(k);
+          if(tick<6&&previous)firstSixVisibleEndpointStep.add(B.Vector3.Distance(previous,visible));
+          previousVisual.set(k,visible.clone());
           endpoints[k].visible.add(
             B.Vector3.Distance(target, visualPoses.get(k)!.p),
           );
@@ -242,6 +250,7 @@ export async function measureAnimationQuality(profile?: TrackingProfile) {
         jointPositionM: jointPosition.result(),
         jointAngleDeg: jointAngle.result(),
         worldBoneDeltaM: worldBoneDelta.result(),
+        firstSixVisibleEndpointStepM: firstSixVisibleEndpointStep.result(),
         endpoints: Object.fromEntries(
           LIMB_NAMES.map(
             (k) => [k, {

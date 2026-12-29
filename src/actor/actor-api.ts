@@ -37,6 +37,8 @@ export interface VisualActor {
   getVisualHitOptions():VisualReactionOptions;
   setTrackingProfile(profile:TrackingProfile):TrackingProfile;
   getTrackingProfile():TrackingProfile;
+  setTransitionSmoothing(enabled:boolean):boolean;
+  getTransitionSmoothing():boolean;
   visualHitStatus():ActorHitStatus;
   setHeadClearance(amount:number,directionWorld:WorldVector):VisualActor;
   beforeStep(dt?:number):void;

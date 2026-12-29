@@ -155,3 +155,27 @@ Deno.test("RAG-15 soft arms preserve source, root, lengths and bounded endpoints
   assert.ok(result.phases.some((a,i)=>Math.abs(a.endpoints.RightHand.rawM.mean-prior.phases[i].endpoints.RightHand.rawM.mean)>.001),"Profiles should differ in physical response");
   console.log("Soft arms",JSON.stringify(result.phases.map(p=>({phase:p.id,rightHand:p.endpoints.RightHand,foot:p.endpoints.RightFoot}))));
 });
+
+Deno.test("RAG-16 bounded cosmetic transitions recover on fixed ticks independently of presentation cadence", async () => {
+  const prior=JSON.parse(await Deno.readTextFile(new URL("./fixtures/animation-quality-baseline-v1.json",import.meta.url))) as Awaited<ReturnType<typeof measureAnimationQuality>>;
+  const smooth=await measureAnimationQuality(undefined,true,1);
+  const sparse=await measureAnimationQuality(undefined,true,4);
+  const standard=await measureAnimationQuality();
+  assert.deepEqual(smooth,sparse);
+  assert.equal(smooth.sourceSequenceSha256,prior.sourceSequenceSha256);
+  assert.equal(smooth.totalTicks,780);
+  assert.equal(smooth.sourceMutations,0);
+  assert.equal(smooth.rootMutations,0);
+  assert.equal(smooth.invalidOutputs,0);
+  assert.ok(smooth.maxLocalLengthDeltaM<.00001);
+  assert.ok(smooth.maxBoneLengthDeltaM<.0001);
+  for(let i=0;i<smooth.phases.length;i++){
+    const a=smooth.phases[i],b=prior.phases[i];
+    assert.ok(a.firstSixVisibleEndpointStepM.max<=standard.phases[i].firstSixVisibleEndpointStepM.max+.000001,a.id+" transition peak");
+    assert.ok(a.jointPositionM.mean<=b.jointPositionM.mean*1.25+.015,a.id+" mean position");
+    assert.ok(a.jointPositionM.max<=b.jointPositionM.max*1.25+.03,a.id+" peak position");
+    for(const k of LIMB_NAMES)assert.ok(a.endpoints[k].visibleM.max<=b.endpoints[k].visibleM.max*1.25+.03,a.id+" "+k);
+  }
+  assert.ok(smooth.phases.at(-1)!.recovery!.late30MeanJointErrorM.mean<=prior.phases.at(-1)!.recovery!.late30MeanJointErrorM.mean*1.25+.01);
+  console.log("Smoothed recovery",JSON.stringify(smooth.phases.at(-1)!.recovery));
+});
