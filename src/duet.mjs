@@ -14,6 +14,7 @@ let colliderDebug;
 const lines=[],contactMarkers=[],wristMarkers=[];
 const PRESETS={
   press:["Hand an Hand","Beide Hände treffen direkt aufeinander."],
+  gloveClash:["Boxhandschuhe · Faust an Faust","Beide Figuren strecken gleichzeitig eine Faust aus. Echte native Handschuhkontakte, ohne Spiel-Trefferentscheidung."],
   sweep:["Seitlicher Handkontakt","A führt eine Hand seitlich an Bs ausgestreckte Hand."],
   torso:["Hand an Oberkörper","A nähert seine Hand an Bs Oberkörper; Bs Arme bleiben unten."],
   sparring:["Sparring · Animationsschleife","Abwechselnde linke und rechte Roboter-Gesten mit echten kosmetischen Kontakten und Rückfederung."],
@@ -22,7 +23,7 @@ const PRESETS={
   authored:["Sparring · Gelieferte Animationen","Original Punching und Receive: zwei Rigs wechseln die Rollen. Havok reagiert kosmetisch; Animationen laufen unabhängig von Kollisionen."],
   playerbody:["PlayerBody · Trennungstest","Zwei unabhängige native Host-Körper bewegen die Actor-Roots; visuelle Ragdoll-Physik folgt und schreibt nicht zurück."],
   movement:["PlayerBody · Bewegungscollider","Die grünen Host-Kapseln laufen aufeinander zu, stoppen am Kontakt und bewegen sich wieder auseinander. Visuelle Physik entscheidet keine Bewegung."],
-  hitquery:["Hitbox · Trefferfenster","Original-Punching mit festen Host-Trefferfenstern: die rechte Hand fragt die Quellpose des Partners ab. Nur bestätigte Überlappungen lösen eine visuelle Reaktion aus."],
+  hitquery:["Hitbox · Trefferfenster","Original-Punching mit festen Host-Trefferfenstern: der rechte Handschuh (ohne Ausrüstung die rechte Hand) fragt die Quellpose des Partners ab. Nur bestätigte Überlappungen lösen eine visuelle Reaktion aus."],
   onhit:["OnHit · Actor-Test","Host-gesteuerte Bewegung und manuelle kosmetische Reaktion, mit unabhängigem Gameplay-Collider."]
 };
 let palette;
@@ -209,7 +210,11 @@ function updateHud(){
 }
 function updateStats(){
   const s=demo.state;
-  const clearance=demo.headClearanceStatus(),physical=demo.physicalHeadStatus();
+  const clearance=demo.headClearanceStatus(),physical=demo.physicalHeadStatus(),gloves=demo.gloveStatus();
+  $("gloveClashes").textContent=gloves.equipped?String(gloves.clashes):"Aus";
+  $("gloveBodyContacts").textContent=gloves.equipped?String(gloves.bodyContacts):"–";
+  const recent=gloves.recent.at(-1);
+  $("glovePoint").textContent=recent?recent.pointWorld.map(x=>x.toFixed(2)).join(", ")+" m · "+recent.impulse.toFixed(3):"–";
   $("physicalHeadEvents").textContent=physical?String(physical.events):"Aus";$("physicalHeadOverlap").textContent=physical?cm(physical.overlap):"–";
   $("headClearanceAmount").textContent=clearance.enabled||physical?Math.round(clearance.amount*100)+" % · "+clearance.maxAddedHeadDegrees.toFixed(1)+"°":"Aus";
   $("headClearanceDeficit").textContent=cm(clearance.estimatedDeficit);
@@ -308,11 +313,12 @@ async function init(readyEngine){
     $("headClearance").checked=["authored","hitquery"].includes(value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
     demo.setPhysicalHeadContact($("physicalHeadContact").checked);
+    $("boxingGloves").checked=["interaction","gloveClash","hitquery"].includes(value);demo.setGlovesEquipped($("boxingGloves").checked);
     $("showPlayerBodyCollider").checked=["playerbody","movement"].includes(value);
     $("showPlayerHitboxes").checked=value==="hitquery";
     $("showRagdollColliders").checked=false;
     $("hitOnlyColliders").checked=false;
-    $("showContactPoints").checked=["press","sweep","torso"].includes(value);
+    $("showContactPoints").checked=["press","gloveClash","sweep","torso"].includes(value);
     $("layersPanel").open=["playerbody","movement","hitquery"].includes(value);
     if(value==="clips")$("clipPanel").open=true;
     if(value!=="onhit")demo.setVisualHitOptions({animation:true,impulse:true,slack:true});
@@ -334,6 +340,7 @@ async function init(readyEngine){
     renderClipPreviewInfo();updateColliderLayers();updateStats();
   };
   $("contact").onchange=()=>demo.setContact($("contact").checked);
+  $("boxingGloves").onchange=()=>{demo.setGlovesEquipped($("boxingGloves").checked);updateColliderLayers();updateStats();};
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
   $("headClearance").onchange=()=>{if($("headClearance").checked)$("physicalHeadContact").checked=false;setHeadClearance();};
   $("headClearanceStrength").oninput=setHeadClearance;
@@ -405,7 +412,7 @@ async function init(readyEngine){
   $("front").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","physicalHeadContact","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
+  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","physicalHeadContact","boxingGloves","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
   // The actual supplied clips are the first visual showcase, not the

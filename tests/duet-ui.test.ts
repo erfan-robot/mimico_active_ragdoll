@@ -9,13 +9,13 @@ Deno.test("fight lab has four primary tests, one collider switch per channel and
   const cut=html.indexOf('<details class="technical-panel" id="technicalPanel">');
   assert.ok(cut>html.indexOf('id="canvas"'),"technical disclosure starts closed below scene");
   for(const id of ["preset","approach","play","speed","reset","fightCamera","layersPanel","showPlayerBodyCollider","showPlayerHitboxes","showRagdollColliders","manualReaction","triggerHit"])assert.ok(html.indexOf('id="'+id+'"')<cut,id);
-  for(const id of ["legacyPreset","freeze","step","hitPanel","headClearance","physicalHeadContact","physicalHeadEvents","physicalHeadOverlap","headClearanceStrength","hostDiagnostics","hitOnlyColliders","actorHud","hudPhaseA","hudPhaseB","clipCatalogText","fps"])assert.ok(html.indexOf('id="'+id+'"')>cut,id);
+  for(const id of ["legacyPreset","freeze","step","hitPanel","headClearance","physicalHeadContact","physicalHeadEvents","physicalHeadOverlap","boxingGloves","gloveClashes","gloveBodyContacts","glovePoint","headClearanceStrength","hostDiagnostics","hitOnlyColliders","actorHud","hudPhaseA","hudPhaseB","clipCatalogText","fps"])assert.ok(html.indexOf('id="'+id+'"')>cut,id);
   const primary=html.match(/<select id="preset"[^>]*>([\s\S]*?)<\/select>/)![1];
   const secondary=html.match(/<select id="legacyPreset"[^>]*>([\s\S]*?)<\/select>/)![1];
   const values=(s:string)=>[...s.matchAll(/<option value="([^"]*)"/g)].map(m=>m[1]);
   assert.deepEqual(values(primary),["interaction","movement","hitquery","onhit","diagnostic"]);
   assert.ok(primary.includes('value="diagnostic" hidden disabled'));
-  assert.deepEqual(values(secondary),["","press","sweep","torso","sparring","authored","playerbody"]);
+  assert.deepEqual(values(secondary),["","press","gloveClash","sweep","torso","sparring","authored","playerbody"]);
   assert.ok(!html.includes('id="hitStatusA"')&&!html.includes('id="bodyPosA"')&&!html.includes('id="demoTitle"'));
   assert.equal((html.match(/<details\b/g)??[]).length,(html.match(/<\/details>/g)??[]).length);
   assert.ok(/<section id="manualReaction"[^>]*hidden/.test(html));

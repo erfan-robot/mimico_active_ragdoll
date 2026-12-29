@@ -15,7 +15,7 @@ export interface NativeVisualItem {
   readonly key:VisualProxyKey;
   readonly node:TransformNode;
   readonly body:PhysicsBody;
-  readonly shape:PhysicsShape;
+  shape:PhysicsShape;
   readonly link:VisualPhysicsLink|null;
   readonly follower:boolean;
   readonly neutralQ:Quaternion|null;

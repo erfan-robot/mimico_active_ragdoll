@@ -8,3 +8,4 @@ export type {VisualActor,ActorDiagnostics,ActorOnHitResult} from "./actor-api.mj
 export type {VisualHitCueInput,VisualHitRegion,WorldVector} from "./visual-hit-cue.mjs";
 export type {ActorHitStatus,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
 export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";
+export {createBoxingGloves,createGloveContactLog,type BoxingGloves,type GloveSlotSnapshot,type GloveContactRecord} from "./boxing-gloves.mjs";

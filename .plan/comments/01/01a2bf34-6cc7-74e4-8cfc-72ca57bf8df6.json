@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf34-6cc7-74e4-8cfc-72ca57bf8df6",
+  "ticketId": "01a2bf1c-4f7e-775d-ad37-dd1e46219171",
+  "body": "Local verification 78/78 tests, strict TypeScript, 72 runtime files and Chromium full 1560-tick fight replay (root error 0, 1418 head callbacks, 134 glove clashes, 18 glove/body, 9 authored cues), native simultaneous glove clash on/off/on 557/0/557. Local host query uses source glove center/radius only in explicit attack windows; 2 accepted. Owner visual acceptance remains separate. Final criterion pending exact CI and live proof.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T00:30:13.703Z"
+}

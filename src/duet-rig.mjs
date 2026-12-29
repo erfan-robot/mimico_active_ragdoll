@@ -8,6 +8,7 @@ import {LabPlayerBody,resolvePlayerBodyMovementPair} from "./lab-player-body.mjs
 import {createPlayerHitboxRig,PLAYER_HIT_QUERY} from "./player-hitboxes.mjs";
 import {createHostHitWindows,LAB_HIT_WINDOWS} from "./host-hit-windows.mjs";
 import {HEAD_CLEARANCE_PROFILE,headSphere,clearanceMeasure,approachClearance} from "./head-clearance.mjs";
+import {createBoxingGloves,createGloveContactLog} from "./actor/boxing-gloves.mjs";
 import {createPhysicalHeadContact} from "./physical-head-contact.mjs";
 import {INTERACTION_PREVIEW,selectInteractionPreview,sampleInteractionPreview,interactionCuesAtTick} from "./interaction-preview.mjs";
 
@@ -61,6 +62,17 @@ export function createDuet(B,scene,{combatData=null}={}){
     actor.ragdoll.contactCompliance=.85;
     actor.hit=createActorHitController(actor.name,actor.ragdoll,()=>combatClips?.receive||null);
   }
+  const gloves=actors.map((a,i)=>createBoxingGloves(B,scene,a.name,a.ragdoll,i?"#CF421C":"#214F9B"));
+  const gloveLog=createGloveContactLog();
+  let glovesEquipped=false;
+  function setGlovesEquipped(on){
+    on=Boolean(on);if(on===glovesEquipped)return;
+    const before=glovesEquipped;
+    try{for(const equipment of gloves)equipment.setBoth(on);}
+    catch(error){for(const equipment of gloves)equipment.setBoth(before);throw error;}
+    glovesEquipped=on;gloveLog.reset();
+  }
+  const gloveStatus=()=>Object.freeze({equipped:glovesEquipped,slots:Object.freeze(gloves.flatMap(g=>g.snapshot())),...gloveLog.status()});
   const actorById=id=>actors.find(a=>a.name===id);
   let playerBodies=[],playerHitboxes=[];
   const hostMode=preset=>preset==="playerbody"||preset==="movement"||preset==="authored"||preset==="hitquery"||preset==="onhit"||preset==="interaction"||preset==="clips";
@@ -145,6 +157,10 @@ export function createDuet(B,scene,{combatData=null}={}){
   function stepHitQuery(tick){
     if(!enabled||state.preset!=="hitquery")return null;
     return hitWindows.step(tick,w=>{
+      // Optional equipped source glove provides the host query geometry.
+      // Never use the cosmetic body's position as authoritative game state.
+      const glove=gloves[actors.findIndex(a=>a.name===w.sourceActorId)].snapshot().find(s=>s.hand==="RightHand");
+      if(glove)return {center:glove.sourceCenter,radius:glove.radius,directionWorld:[w.sourceActorId==="A"?1:-1,0,0],intensity:.65};
       const source=playerHitboxes.find(r=>r.actorId===w.sourceActorId).snapshot();
       const hand=source.shapes.find(s=>s.id==="rightHand");
       const center=hand.a.map((v,i)=>(v+hand.b[i])*.5);
@@ -287,7 +303,7 @@ export function createDuet(B,scene,{combatData=null}={}){
       a.ragdoll.syncHead();
     }
   }
-  function setPreset(preset){if(!["press","sweep","torso","sparring","authored","playerbody","movement","onhit","interaction","hitquery","clips"].includes(preset)||(["authored","interaction","hitquery","clips"].includes(preset))&&!combatClips)throw Error("Unknown contact preset");hitWindows.reset();if(!hostMode(preset))disposePlayerBodies();state.preset=preset;if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=(["authored","interaction","hitquery","clips"].includes(preset))?.75:1;}reset();}
+  function setPreset(preset){if(!["press","gloveClash","sweep","torso","sparring","authored","playerbody","movement","onhit","interaction","hitquery","clips"].includes(preset)||(["authored","interaction","hitquery","clips"].includes(preset))&&!combatClips)throw Error("Unknown contact preset");hitWindows.reset();if(!hostMode(preset))disposePlayerBodies();state.preset=preset;setGlovesEquipped(preset==="gloveClash");if(hostMode(preset))ensurePlayerBodies();for(const a of actors){a.ragdoll.neutralBlend=NEUTRAL_PROFILE.defaultBlend;a.ragdoll.blend=(["authored","interaction","hitquery","clips"].includes(preset))?.75:1;}reset();}
   pose();
   let observers=[],enabled=false;
   let clearanceEnabled=false,clearanceStrength=1,clearanceAmount=0,clearanceAxis=B.Axis.X.clone(),physicalHead=null;
@@ -382,6 +398,7 @@ export function createDuet(B,scene,{combatData=null}={}){
         if(!state.contact||!other.has(otherBody))return;
         state.stepContacts++;state.pairEvents++;
         const impulse=Math.abs(ev.impulse||0),otherKey=other.get(otherBody);
+        gloveLog.record(actors[0].name,item.key,gloves[0],actors[1].name,otherKey,gloves[1],ev.point,ev.normal,impulse);
         state.lastImpulse=Math.max(state.lastImpulse,impulse);state.peakImpulse=Math.max(state.peakImpulse,impulse);
         const name=item.key+" / "+otherKey;state.lastPair=name;if(!state.lastPairs.includes(name))state.lastPairs.push(name);
         actors[0].ragdoll.touchHand(item.key);actors[1].ragdoll.touchHand(otherKey);
@@ -404,23 +421,24 @@ export function createDuet(B,scene,{combatData=null}={}){
       followPlayerBodies();
       for(const actor of actors)actor.hit.consume();
     }
+    gloveLog.beforeStep();
     physicalHead?.beforeStep(headCenters());
     updateClearance();
     state.stepContacts=0;state.lastPairs=[];state.lastImpulse=0;
     state.recentContacts=state.recentContacts.filter(c=>--c.ttl>0);
     for(const a of actors)a.ragdoll.beforeStep();
   }
-  function afterStep(){if(hostMode(state.preset))followPlayerBodies();physicalHead?.afterStep(headCenters());for(const a of actors)a.ragdoll.afterStep();}
+  function afterStep(){if(hostMode(state.preset))followPlayerBodies();physicalHead?.afterStep(headCenters());for(const a of actors)a.ragdoll.afterStep();for(const g of gloves)g.sync();}
   function clearContactStats(){state.stepContacts=0;state.pairEvents=0;state.lastPairs=[];state.lastImpulse=0;state.peakImpulse=0;state.recentContacts=[];state.lastPair="";}
   function setContact(on){
-    state.contact=Boolean(on);clearContactStats();if(!state.contact)clearClearance();physicalHead?.setContact(state.contact,headCenters());
+    state.contact=Boolean(on);clearContactStats();gloveLog.reset();if(!state.contact)clearClearance();physicalHead?.setContact(state.contact,headCenters());
     for(const a of actors)a.ragdoll.setPeerContact(on);
   }
   function reset(){
     clearClearance();for(const a of actors)a.hit.reset();emittedInteractionCues.clear();
     hitWindows.reset();previewTick=0;for(const rig of playerHitboxes)rig.setActive(false);
     pose(0,state.height,state.offset);clearContactStats();physicalHead?.reset(headCenters());
-    for(const a of actors)a.ragdoll.reset();
+    for(const a of actors)a.ragdoll.reset();gloveLog.reset();for(const g of gloves)g.sync();
   }
   function setCompliance(value){for(const a of actors)a.ragdoll.contactCompliance=clamp(value,0,1);}
   function setTorsoResponse(value){
@@ -429,6 +447,7 @@ export function createDuet(B,scene,{combatData=null}={}){
   }
   function setTolerance(hand,foot){for(const a of actors){a.ragdoll.handSlack=clamp(hand,0,.1);a.ragdoll.footSlack=clamp(foot,0,.1);}}
   function setView(mode){
+    for(const g of gloves)g.setView(mode);
     for(const a of actors){
       for(const link of a.ragdoll.skinLinks){const n=mode==="target"?link.original:a.ragdoll.visual.get(link.key);if(link.bone.getTransformNode()!==n)link.bone.linkTransformNode(n);}
       for(const m of a.meshes)m.isVisible=mode!=="colliders";
@@ -437,9 +456,9 @@ export function createDuet(B,scene,{combatData=null}={}){
   function dispose(){
     physicalHead?.dispose();physicalHead=null;clearClearance();for(const a of actors)a.hit.reset();emittedInteractionCues.clear();
     hitWindows.reset();if(observers.length){scene.onBeforePhysicsObservable.remove(observers[0]);scene.onAfterPhysicsObservable.remove(observers[1]);observers=[];}
-    for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
+    for(const g of gloves)g.dispose();glovesEquipped=false;gloveLog.reset();for(const a of actors)a.ragdoll.dispose();disposePlayerBodies();enabled=false;
   }
-  return {actors,state,pose,setPreset,setCombatClips,clipPreviewStatus,setActorPreviewClip,setPlayerBodyTransform,playerHitboxSnapshots,setPlayerHitboxActive,queryPlayerHitboxes,stepHitQuery,hitQueryStatus,onHit,emitInteractionCue,interactionStatus,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setPhysicalHeadContact,setPhysicalHeadDebug,physicalHeadStatus,setView,reset,dispose,
+  return {actors,state,pose,setPreset,setCombatClips,clipPreviewStatus,setActorPreviewClip,setPlayerBodyTransform,playerHitboxSnapshots,setPlayerHitboxActive,queryPlayerHitboxes,stepHitQuery,hitQueryStatus,onHit,emitInteractionCue,interactionStatus,takeVisualHit,visualHitStatus,sourceProfile,setVisualHitOptions,getVisualHitOptions,get playerBodies(){return [...playerBodies];},enable,beforeStep,afterStep,setContact,setTolerance,setCompliance,setTorsoResponse,setHeadClearance,headClearanceStatus,setPhysicalHeadContact,setPhysicalHeadDebug,physicalHeadStatus,setGlovesEquipped,gloveStatus,setView,reset,dispose,
     playerBodySamples:()=>playerBodies.map((body,i)=>({body:body.snapshot().position,root:actors[i].root.position.clone(),target:worldPosition(actors[i].rig.nodes.get("Spine2")),visual:worldPosition(actors[i].ragdoll.visual.get("Spine2"))})),
     torsoSamples:()=>actors.map(a=>({angle:a.ragdoll.torsoAngle(),response:a.ragdoll.torsoAmount()})),
     wristSamples:()=>actors.map(a=>({target:worldPosition(a.rig.nodes.get(a.hand)),raw:a.ragdoll.rawEndpoint(a.hand),skin:worldPosition(a.ragdoll.visual.get(a.hand)),contact:a.ragdoll.handContact(a.hand)})),

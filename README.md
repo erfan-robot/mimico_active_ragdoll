@@ -767,6 +767,24 @@ Falls der vollständige Katalog nicht geladen werden kann, ist nur das
 tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
 Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
 
+### RAG-105 — Boxhandschuhe und echte Handschuhkontakte
+
+Im Fight-Replay und in **Treffererkennung** sind beide Hände pro Figur
+mit prozeduralen Boxhandschuhen ausgerüstet. Unter **Technik & Einstellungen →
+Weitere technische Tests → Boxhandschuhe · Faust an Faust** werden beide
+Fäuste gleichzeitig ausgestreckt. **Ragdoll-Abstimmung → Boxhandschuhe**
+schaltet sie zum Vergleich aus. **Collider anzeigen → Ragdoll** zeigt die
+tatsächlich angepassten Hand-Collider. Handschuh-/Körper- und
+Handschuh-/Handschuh-Kontakte werden separat protokolliert.
+
+Die Handschuhe nutzen die vorhandenen dynamischen Handkörper am Unterarm,
+keine losen zusätzlichen RigidBodies. Die Actor-Slots stellen lokale,
+Quellpose-, sichtbare und physische Kontaktpunkte zur Verfügung. Der Host
+entscheidet weiter über Trefferfenster, Treffer/Block und Spielregeln;
+der native kosmetische Kontakt löst selbst keinen Gameplay-Treffer aus.
+Der Lab-Host fragt bei ausgerüsteter Hand ausdrücklich die Quellpose des
+Handschuhs ab. [Details und Grenzen](docs/BOXING-GLOVES.md).
+
 ### RAG-104 — Dynamische Kopf-Kollision
 
 Im Fight-Replay berühren sich zwei echte dynamische Havok-Kugeln (Radius

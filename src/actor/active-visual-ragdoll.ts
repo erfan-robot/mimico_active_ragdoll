@@ -1,6 +1,6 @@
 import {CHAINS, LIMB_NAMES, JOINT_PARENTS, type ActorJointName, type ActorControlName, type LimbName} from "./rig-profile.mjs";
 import {solveTwoBone,worldPosition,clamp,jointRotation} from "./rig-math.mjs";
-import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata} from "./visual-physics-profile.mjs";
+import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata,type CapsuleShape,type VisualProxyShape} from "./visual-physics-profile.mjs";
 import {limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological,type WorldPose} from "./visual-geometry.mjs";
 
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
@@ -22,7 +22,8 @@ export interface NativeVisualOptions {
 }
 interface SerializedProxy extends TransformNode {metadata:{visualPhysics:VisualPhysicsMetadata};}
 interface SkinLink {bone:Bone;key:ActorJointName;original:TransformNode;}
-type HandKey="LeftHand"|"RightHand";
+export type HandKey="LeftHand"|"RightHand";
+export const BOXING_GLOVE_RADIUS=.125;
 export interface VisualRagdollStats {stepMs:number;peakMs:number;steps:number;bodies:number;constraints:number;error:number;handError:number;footError:number;handPhysicsError:number;footPhysicsError:number;}
 function required<K,V>(map:ReadonlyMap<K,V>,key:K):V {
   const value=map.get(key);
@@ -61,6 +62,7 @@ export class ActiveVisualRagdoll {
   declare footSlack:number;
   declare endpointItems:Map<LimbName,NativeEndpointItem>;
   declare handItems:Map<LimbName,NativeVisualItem>;
+  private readonly equipmentShapes=new Map<HandKey,CapsuleShape>();
   declare contactCompliance:number;
   declare handContacts:Record<HandKey,number>;
   declare stats:VisualRagdollStats;
@@ -121,7 +123,7 @@ export class ActiveVisualRagdoll {
       const gravityFactor=this.baseGravityFactor*this.gravityScale;
       const byKey=new Map<VisualProxyKey,NativeVisualItem>();
       for(const def of SEGMENTS){
-        const n=required(this.proxies,def.key),{shape,mass}=n.metadata.visualPhysics;
+        const n=required(this.proxies,def.key),{mass}=n.metadata.visualPhysics,shape=this.visualShape(def.key);
         const follower=Boolean(def.follower);
         // Ignore an older serialized head link too, so no head mass/constraint
         // can pull on the torso. The head collider is an independent follower.
@@ -173,6 +175,40 @@ export class ActiveVisualRagdoll {
       pendingConstraint?.dispose();pendingBody?.dispose();pendingShape?.dispose();
       this.disable();throw error;
     }
+  }
+  // Equipment changes only the connected native hand shape. The authored
+  // source metadata is never rewritten; no additional rigid bodies or links.
+  visualShape(key:VisualProxyKey):VisualProxyShape{
+    return (isHand(key)?this.equipmentShapes.get(key):undefined)??required(this.proxies,key).metadata.visualPhysics.shape;
+  }
+  hasBoxingGlove(key:HandKey):boolean{return this.equipmentShapes.has(key);}
+  setBoxingGlove(key:HandKey,equipped:boolean):void{
+    if(!isHand(key)||typeof equipped!=="boolean")throw Error("Invalid glove slot");
+    if(equipped===this.hasBoxingGlove(key))return;
+    const bare=required(this.proxies,key).metadata.visualPhysics.shape;
+    if(bare.kind!=="capsule")throw Error("Glove requires a calibrated hand capsule");
+    const fitted:CapsuleShape=equipped?Object.freeze({...bare,radius:BOXING_GLOVE_RADIUS}):bare;
+    const item=this.handItems.get(key);
+    if(item){
+      const B=this.B,old=item.shape,next=new B.PhysicsShapeCapsule(B.Vector3.FromArray(fitted.a),B.Vector3.FromArray(fitted.b),fitted.radius,this.scene);
+      try{
+        next.filterMembershipMask=old.filterMembershipMask;
+        next.filterCollideMask=old.filterCollideMask;
+        next.material={friction:.42,restitution:.08};
+        item.body.shape=next;
+        // Recompute distribution for the new shape at the same hand mass.
+        item.body.setMassProperties({mass:item.mass});
+        const props=item.body.getMassProperties();
+        item.inertia.copyFrom(props.inertia??new B.Vector3(item.mass*.02,item.mass*.02,item.mass*.02));
+        item.inertiaQ.copyFrom(props.inertiaOrientation??B.Quaternion.Identity());
+        item.com.copyFrom(props.centerOfMass??B.Vector3.Zero());
+      }catch(error){
+        item.body.shape=old;item.body.setMassProperties({mass:item.mass});next.dispose();throw error;
+      }
+      item.shape=next;old.dispose();
+    }
+    if(equipped)this.equipmentShapes.set(key,fitted);else this.equipmentShapes.delete(key);
+    this.clearHandContacts();
   }
   reset(){
     if(!this.enabled)return;
