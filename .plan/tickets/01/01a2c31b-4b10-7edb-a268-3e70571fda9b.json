@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c31b-4b10-7edb-a268-3e70571fda9b",
+  "number": 110,
+  "title": "Reuse calibrated boxing glove attachments in Replay Lab",
+  "kind": "feature",
+  "description": "Optional Actor equipment delegates to existing Babylon TransformNode glove slots. Equip both Replay Lab figures by default, allow bare-hand comparison from same cursor, keep existing Actor default and Fight/Solo behavior unchanged. No gameplay hit or body authority changes.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Compare complete actor presentation with the same replaceable glove equipment, without copying attachment or collider logic.",
+  "acceptance": [
+    {
+      "text": "Four gloves follow visible hand joints through pose, replay and seek",
+      "met": true
+    },
+    {
+      "text": "Existing calibrated native hand spheres are used with no extra rigid bodies",
+      "met": true
+    },
+    {
+      "text": "Toggle off restores bare-hand comparison and preserves the same host input trace",
+      "met": true
+    },
+    {
+      "text": "Existing tests plus browser smoke verify the new mode",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T18:41:15.536Z",
+  "updatedAt": "2026-12-29T18:45:29.979Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T18:41:49.807Z",
+    "expiresAt": "2026-12-29T19:41:49.807Z"
+  }
+}

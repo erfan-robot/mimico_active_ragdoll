@@ -24,7 +24,7 @@ async function init(engine){
  const hk=await Havok({locateFile:()=>new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url).href});
  if(!scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk)))throw Error("Havok konnte nicht aktiviert werden.");
  scene.getPhysicsEngine().setTimeStep(1/60);scene.physicsEnabled=false;
- const replay=createReplayScene(B,scene,{A:a,B:b},catalog);
+ const replay=createReplayScene(B,scene,{A:a,B:b},catalog,{gloves:true});
  const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=6.7;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
  let selected,player,playing=false,acc=0,last=0,stopped=false,importVersion=0;
  const rigs={A:a.rig,B:b.rig};
@@ -45,6 +45,7 @@ async function init(engine){
  scene.setRenderingAutoClearDepthStencil(3,true,true,true);
  function visualOverlay(snapshot=replay.diagnosticSnapshot()){
   for(const actor of [a,b])for(const mesh of actor.meshes)mesh.setEnabled($("skinView").checked);
+  for(const actor of Object.values(replay.actors))actor.gloves.setVisible($("skinView").checked);
   for(const {mesh,lines} of sourceLines){mesh.setEnabled($("sourceView").checked);if(mesh.isEnabled())B.MeshBuilder.CreateLineSystem(mesh.name,{lines:lines(),instance:mesh},scene);}
   for(const {mesh,key} of wristLines){mesh.setEnabled($("wristView").checked);if(mesh.isEnabled())B.MeshBuilder.CreateLineSystem(mesh.name,{lines:snapshot.flatMap(d=>d.wrists.map(w=>[B.Vector3.FromArray(w.target),B.Vector3.FromArray(w[key])])),instance:mesh},scene);}
  }
@@ -52,8 +53,8 @@ async function init(engine){
  function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;const c=replay.contactStatus();$("contactInfo").textContent=`${c.total} · Arme ${c.armEvents} · Körper ${c.bodyEvents} · Kopf ${c.headEvents}`;const snapshot=replay.diagnosticSnapshot();for(const d of snapshot){const r=d.reaction,cm=v=>(v*100).toFixed(1),worst=key=>Math.max(...d.wrists.map(w=>w[key]));$("diagnostic"+d.id).textContent=`${d.id} · ${r.region??"–"} / ${r.reactionPhase} ${Math.round(r.progress*100)}% · Hand max. Havok ${cm(worst("rawError"))} cm / Haut ${cm(worst("visibleError"))} cm · Schritt ${d.stepMs.toFixed(2)} ms`;}visualOverlay(snapshot);}
  function select(id){const next=fixtures.get(id);if(!next)throw Error("Unknown fixture");selectTimeline(next);}
  function selectTimeline(next){setPlaying(false);player=replay.load(next);selected=next;$("tick").max=String(selected.durationTicks);$("markers").replaceChildren(...selected.cues.map(c=>{const marker=document.createElement("span");marker.className="key-marker";marker.style.left=`${100*c.tick/selected.durationTicks}%`;marker.title=`${c.actor} · ${c.region} · Tick ${c.tick}`;return marker;}));render();}
- function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replaySpeed","poseActor","replayFile"])$(id).disabled=true;console.error(e);}}
- for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replaySpeed","poseActor","replayFile"])$(id).disabled=false;
+ function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replayGloves","replaySpeed","poseActor","replayFile"])$(id).disabled=true;console.error(e);}}
+ for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replayGloves","replaySpeed","poseActor","replayFile"])$(id).disabled=false;
  $("fixture").onchange=()=>{importVersion++;$("importInfo").textContent="Lokale JSON-Datei auswählen, um ein Replay zu laden.";run(()=>select($("fixture").value));};
  $("poseActor").onchange=()=>{importVersion++;$("importInfo").textContent="Einzelpose der gewählten Figur zuordnen."};
  $("replayFile").onchange=async()=>{
@@ -88,7 +89,7 @@ async function init(engine){
  $("tick").oninput=()=>{setPlaying(false);};
  $("skinView").onchange=()=>run(()=>visualOverlay());$("sourceView").onchange=()=>run(()=>visualOverlay());$("wristView").onchange=()=>run(()=>visualOverlay());
  function applyComparison(){setPlaying(false);player.compare({profile:$("replayProfile").value,peerContact:$("peerContact").checked});render();}
- $("replayProfile").onchange=()=>run(applyComparison);$("peerContact").onchange=()=>run(applyComparison);$("replaySpeed").onchange=()=>{acc=0;};
+ $("replayProfile").onchange=()=>run(applyComparison);$("peerContact").onchange=()=>run(applyComparison);$("replayGloves").onchange=()=>run(()=>{setPlaying(false);player.setGloves($("replayGloves").checked);render();});$("replaySpeed").onchange=()=>{acc=0;};
  select("sparring");$("loading").hidden=true;$("status").textContent="Havok bereit · Replay Lab";
  engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;if(playing&&!stopped)run(()=>{acc+=dt*Number($("replaySpeed").value);while(acc>=1/60){acc-=1/60;if(!player.step()){setPlaying(false);break;}}render();});scene.render();});
  new ResizeObserver(()=>engine.resize()).observe($("canvas"));

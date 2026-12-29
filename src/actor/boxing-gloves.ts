@@ -4,7 +4,7 @@ import {type ActiveVisualRagdoll, type HandKey} from "./active-visual-ragdoll.mj
 import {pose,rotate} from "./visual-geometry.mjs";
 import type {SphereShape,VisualProxyKey} from "./visual-physics-profile.mjs";
 
-type Engine=Pick<typeof Babylon,"Vector3"|"Quaternion"|"Axis"|"MeshBuilder"|"StandardMaterial"|"Color3"|"TransformNode">;
+export type BoxingGloveEngine=Pick<typeof Babylon,"Vector3"|"Quaternion"|"Axis"|"MeshBuilder"|"StandardMaterial"|"Color3"|"TransformNode">;
 type Binding=Pick<ActiveVisualRagdoll,"visual"|"rig"|"proxies"|"handItems"|"visualShape"|"hasBoxingGlove"|"setBoxingGlove">;
 type Point=readonly [number,number,number];
 const hands=["LeftHand","RightHand"] as const;
@@ -28,7 +28,7 @@ export interface GloveContactRecord {
 // Independently equipped Actor slots. The procedural padded meshes and
 // native sphere share the calibrated hand-local geometry. The pose-follow
 // node borrows the wrist's world orientation/translation, not skin scaling.
-export function createBoxingGloves(B:Engine,scene:Scene,actorId:string,rag:Binding,color:string){
+export function createBoxingGloves(B:BoxingGloveEngine,scene:Scene,actorId:string,rag:Binding,color:string){
  const slots=new Map<HandKey,Slot>();
  let view:"target"|"ragdoll"|"compare"|"colliders"="ragdoll",disposed=false;
  let material:StandardMaterial|null=null;

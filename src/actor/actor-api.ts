@@ -24,8 +24,14 @@ export interface ActorDiagnostics {
   readonly source:HostPoseDiagnostics;
   readonly reaction:ActorHitStatus;
 }
+export interface ActorGloveEquipment {
+  setEquipped(enabled:boolean):void;
+  setVisible(visible:boolean):void;
+  slots():readonly import("./boxing-gloves.mjs").GloveSlotSnapshot[];
+}
 export interface VisualActor {
   readonly id:string;
+  readonly gloves?:ActorGloveEquipment;
   enable():VisualActor;
   reset():VisualActor;
   setHostCatalog(catalog:RotationCatalog):VisualActor;

@@ -250,3 +250,21 @@ aktuellen Reaktionsbereich, Phase/Fortschritt, maximale Abstände beider
 Handgelenke und die gemessene Schrittzeit. Anzeige allein ändert keine
 Physik, Positionen oder Eingabedaten. Die Lab-Profile sind kein Nachweis
 eines besseren Kampfgefühls; die visuelle Bewertung bleibt separat.
+
+
+## RAG-110 — Gemeinsame Handschuh-Ausrüstung
+
+Das Replay Lab stattet beide Actors standardmäßig mit den optionalen
+vorhandenen runden Boxhandschuhen aus; per Checkbox lässt sich exakt
+derselbe Eingabeablauf am gleichen Tick ohne Handschuhe wiederholen.
+Der wiederverwendbare Actor bleibt ohne explizite Ausrüstungskonfiguration
+unverändert. Seine optionale Glove-Schnittstelle delegiert an die bereits
+getestete `createBoxingGloves`-Implementierung, nicht an eine Kopie.
+
+Ein Babylon-`TransformNode` hängt direkt am sichtbaren Handgelenk (das
+Skin-Bone ist mit dem TransformNode verlinkt); das Handschuh-Mesh ist ein
+separates, austauschbares Kind des Ankers. Die importierte Skelettskalierung
+wird am Anker kompensiert. Das native Kugelvolumen (Radius 0,19 m) ersetzt
+die bisherige Handkapsel auf demselben Ragdoll-Body und derselben visuellen
+Kollisionsschicht. Es gibt keine zusätzlichen Bodies oder Spieltreffer;
+die Host-Zielpose und der PlayerBody bleiben unberührt.

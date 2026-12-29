@@ -42,6 +42,7 @@ export function createReplayScene(
   scene: Babylon.Scene,
   bindings: Readonly<Record<TimelineActorId, ActorBinding>>,
   catalog: RotationCatalog,
+  options: Readonly<{ gloves?: boolean }> = {},
 ) {
   const pe = scene.getPhysicsEngine();
   if (!pe || pe.getPluginVersion() !== 2) {
@@ -75,12 +76,14 @@ export function createReplayScene(
       visualMembership: LAYERS.VISUAL,
       peerMask: LAYERS.VISUAL_PARTNER,
       combatCatalog: catalog,
+      boxingGloves: { engine: B, color: "#214F9B" },
     }, bindings.A);
     second = createVisualActor(B, {
       scene,
       visualMembership: LAYERS.VISUAL_PARTNER,
       peerMask: LAYERS.VISUAL,
       combatCatalog: catalog,
+      boxingGloves: { engine: B, color: "#CF421C" },
     }, bindings.B);
   } catch (error) {
     first?.dispose();
@@ -92,7 +95,7 @@ export function createReplayScene(
   const A = first, Peer = second;
   const actors = Object.freeze({ A, B: Peer });
   let disposed = false, steps = 0, generation = 0;
-  let comparison = defaultComparison;
+  let comparison = defaultComparison, glovesEquipped = options.gloves ?? false;
   let peerBodies: readonly Babylon.PhysicsBody[] = [];
   let contacts: ReturnType<typeof observeReplayPeerContacts> | undefined;
   const host: TimelineHost = {
@@ -113,6 +116,7 @@ export function createReplayScene(
       Peer.disable();
       prepare();
       for (const actor of [A, Peer]) {
+        actor.gloves!.setEquipped(glovesEquipped);
         actor.setReactionStyle(
           comparison.profile === "playful" ? "playful" : "grounded",
         );
@@ -179,6 +183,15 @@ export function createReplayScene(
           comparison = checked;
           player.seek(tick);
         },
+        setGloves: (enabled: boolean) => {
+          live();
+          if (typeof enabled !== "boolean") {
+            throw Error("Invalid glove selection");
+          }
+          if (enabled === glovesEquipped) return;
+          glovesEquipped = enabled;
+          player.seek(player.status().tick);
+        },
         status: () => {
           live();
           return player.status();
@@ -188,6 +201,7 @@ export function createReplayScene(
     actors,
     steps: () => steps,
     comparison: () => comparison,
+    glovesEquipped: () => glovesEquipped,
     diagnosticSnapshot() {
       if (disposed || !contacts) throw Error("Replay diagnostics unavailable");
       return (["A", "B"] as const).map((id) => {
