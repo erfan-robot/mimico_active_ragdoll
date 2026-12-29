@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1b9-a9ea-7493-9e76-6ab13ed753b4",
+  "ticketId": "01a2aae2-6989-7e4c-b554-9f0aa70b4af6",
+  "body": "Reconciled the validator/data from stale Draft PR10 onto the verified current main. Owner clarified Lab is not part of end product: validator is src/lab/interaction-timeline.ts, no Actor export/import, no browser emission or fixture upload before playback. Existing sparring and recovery validated; added separated movement with zero authored cues, no claim of actual no contact yet. 4 targeted typed validator tests pass, actual catalog ranges and 30 malformed variants/getter isolation verified. RAG64/65 playback/import and RAG23 actual scenarios separate.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T12:15:00.075Z"
+}

@@ -134,6 +134,9 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(emptyWindows.step(0),null);assert.equal(emptyWindows.status().windowCount,0);
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
+    // RAG63 is a Lab-only data foundation; no premature public playback
+    // support or fixture files, and no dependency from the Actor package.
+    assert.ok(!entries.some(p=>p.includes("interaction-timeline")||p.startsWith("examples/interaction/")));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
     for(const [browserPath,sourcePath] of Object.entries(BROWSER_MODULES)){
       assert.equal(denoConfig.imports["."+browserPath],"."+sourcePath,"Deno and browser path maps must agree");

@@ -1,7 +1,7 @@
 # Reusable Visual Actor — TypeScript source
 
-RAG-81: owner-prioritized migration of the reusable actor into this folder.
-The current modules are incremental steps, not the finished migration.
+RAG-81: the reusable actor TypeScript migration is verified and complete.
+The Lab is a separate development/test harness; it is not part of the production Actor package.
 
 - [visual-hit-cue.ts](visual-hit-cue.ts): canonical typed host-to-visual
   OnHit contract and router (RAG-82). No Babylon/UI/host dependency.
@@ -31,7 +31,7 @@ The current modules are incremental steps, not the finished migration.
 - [index.ts](index.ts), [visual-actor.ts](visual-actor.ts), [actor-api.ts](actor-api.ts):
   canonical typed public lifecycle, environment and input/diagnostic contracts (RAG-95).
   The previous `src/visual-actor.mjs` import is a compatibility forwarder.
-  RAG-86 still requires owner-visible public Pages verification after integration.
+  RAG-86 completed with verified public Pages integration.
 - RAG-28: later independent integration example and release documentation.
 
 The host/UI remain outside this folder. Source modules use browser-compatible
