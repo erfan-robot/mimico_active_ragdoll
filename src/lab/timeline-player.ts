@@ -1,16 +1,19 @@
 // A Lab-only host clock. No actor, browser or native-engine allocation.
 import type { VisualActor } from "../actor/actor-api.mjs";
 import type {
-  InteractionTimeline,
   TimelineActorId,
   TimelineRootKey,
   TimelineTrack,
 } from "./interaction-timeline.mjs";
 
+import { POSE_REPLAY_FORMAT, type ReplayTimeline } from "./replay-import.mjs";
+import type { ActorLocalPoseInput } from "../actor/host-pose.mjs";
+
 const ids = ["A", "B"] as const;
 const dt = 1 / 60;
 export type ReplayActor = Pick<
   VisualActor,
+  | "applyHostPose"
   | "sampleHostClip"
   | "setVisualHitOptions"
   | "onHit"
@@ -23,6 +26,10 @@ export interface TimelineHost {
     id: TimelineActorId,
     root: readonly [number, number, number, number],
   ): void;
+  samplePose?(
+    track: import("./replay-import.mjs").ImportedPoseTimeline["poseTrack"],
+    tick: number,
+  ): ActorLocalPoseInput;
   resetPhysics(prepare: () => void): void;
   stepPhysics(dt: number): void;
 }
@@ -57,7 +64,7 @@ function sample(track: TimelineTrack, actor: ReplayActor, tick: number) {
 /** Consumes a catalogue-validated immutable timeline. Cursor = completed ticks;
  * at cursor N>0 the rendered pose is the result after tick N-1. */
 export function createTimelinePlayer(
-  fixture: InteractionTimeline,
+  fixture: ReplayTimeline,
   host: TimelineHost,
 ) {
   let tick = 0, cueCount = 0, failed = false;
@@ -65,7 +72,12 @@ export function createTimelinePlayer(
   function targets(at: number) {
     for (const id of ids) {
       host.setRoot(id, rootAt(fixture.tracks[id].roots, at));
-      sample(fixture.tracks[id], host.actors[id], at);
+      if (
+        fixture.format === POSE_REPLAY_FORMAT && fixture.poseTrack.actor === id
+      ) {
+        if (!host.samplePose) throw Error("Host lacks local pose sampling");
+        host.actors[id].applyHostPose(host.samplePose(fixture.poseTrack, at));
+      } else sample(fixture.tracks[id], host.actors[id], at);
     }
   }
   function restart() {

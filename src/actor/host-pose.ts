@@ -44,17 +44,14 @@ export interface HostPoseSource {
 }
 type MutableTransform = { -readonly [K in keyof LocalTransform]: LocalTransform[K] };
 function copyTransform(v: LocalTransform): MutableTransform { return [...v]; }
-export function createHostPoseSource(B: RotationEngine, binding: ActorBinding, initialCatalog: RotationCatalog | null = null): HostPoseSource {
-  const rig = binding.rig, names = [...rig.names], rest = rig.rest.map(copyTransform),
-    indexes = new Map(names.map((name, i) => [binding.joints.get(name), i]));
+/** Pure calibrated validation shared by Actor commands and the local replay
+ * importer. Validating a file does not touch any live rig or physics. */
+export function createLocalPoseValidator(names: readonly ActorJointName[], rest: LocalPose): (pose: unknown) => LocalPose {
   // Source joint local units are asset-relative. Bound an explicit hip offset
   // by one calibrated leg length, independent of world/unit conversion.
   const leg: readonly ActorJointName[] = ["LeftUpLeg", "LeftLeg", "LeftFoot"];
   const hipLimit = leg.reduce((d, k) => d + Math.hypot(...rest[names.indexOf(k)].slice(0, 3)), 0);
-  let library = initialCatalog ? copyRotationCatalog(initialCatalog, names) : null;
-  let last: HostPoseDiagnostics = Object.freeze({ kind: "initial", id: null, seconds: null });
-  const restPose = () => rest.map(copyTransform);
-  function validateLocal(pose: unknown): LocalPose {
+  return function validateLocal(pose: unknown): LocalPose {
     if (!Array.isArray(pose) || pose.length !== names.length) throw Error("Invalid host pose joint count");
     return names.map((key, i) => {
       const v: unknown = pose[i], r = rest[i];
@@ -67,7 +64,15 @@ export function createHostPoseSource(B: RotationEngine, binding: ActorBinding, i
       if (delta > limit) throw Error("Host pose changes calibrated local translation " + key);
       return [v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9]];
     });
-  }
+  };
+}
+export function createHostPoseSource(B: RotationEngine, binding: ActorBinding, initialCatalog: RotationCatalog | null = null): HostPoseSource {
+  const rig = binding.rig, names = [...rig.names], rest = rig.rest.map(copyTransform),
+    indexes = new Map(names.map((name, i) => [binding.joints.get(name), i]));
+  const validateLocal = createLocalPoseValidator(names, rest);
+  let library = initialCatalog ? copyRotationCatalog(initialCatalog, names) : null;
+  let last: HostPoseDiagnostics = Object.freeze({ kind: "initial", id: null, seconds: null });
+  const restPose = () => rest.map(copyTransform);
   function applyRotations(rotations: unknown): void {
     if (!Array.isArray(rotations) || rotations.length !== names.length || names.some((_, i) => !unitRotation(rotations[i]))) {
       throw Error("Invalid host rotation pose");

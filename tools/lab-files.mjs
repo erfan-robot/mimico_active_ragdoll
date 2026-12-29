@@ -27,6 +27,7 @@ export const ACTOR_BROWSER_MODULES=Object.freeze({
 export const LAB_BROWSER_MODULES=Object.freeze({
   "/src/lab/interaction-timeline.mjs":"/src/lab/interaction-timeline.ts",
   "/src/lab/timeline-player.mjs":"/src/lab/timeline-player.ts",
+  "/src/lab/replay-import.mjs":"/src/lab/replay-import.ts",
   "/src/lab/replay-scene.mjs":"/src/lab/replay-scene.ts",
   "/src/lab/replay-contacts.mjs":"/src/lab/replay-contacts.ts",
   "/src/interaction-preview.mjs":"/src/interaction-preview.ts",

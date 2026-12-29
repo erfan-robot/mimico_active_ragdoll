@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Import valid local scenario JSON and existing named-joint pose replay with explicit actor assignment",
-      "met": false
+      "met": true
     },
     {
       "text": "Malformed, oversized, incompatible and duplicate event inputs safely rejected before state change",
-      "met": false
+      "met": true
     },
     {
       "text": "Playback, pause, scrub and restart use the tested shared fixed clock and existing actor behavior",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -35,5 +35,5 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:49:47.794Z",
-  "updatedAt": "2026-12-25T01:49:47.794Z"
+  "updatedAt": "2026-12-29T16:26:16.242Z"
 }

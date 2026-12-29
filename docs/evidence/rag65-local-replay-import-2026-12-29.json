@@ -1,0 +1,35 @@
+{
+  "base": "bbd3de5a219ace59c6c5e352ab1ce26ad462b3b3",
+  "tests": 98,
+  "browser": {
+    "interactionTicks": 120,
+    "poseTicks": 63,
+    "assignments": [
+      "A",
+      "B"
+    ],
+    "rejected": [
+      "unassigned",
+      "malformed",
+      "oversized",
+      "duplicate cue",
+      "wrong rig",
+      "external URL"
+    ],
+    "staleImportIgnored": true,
+    "requests": 54,
+    "importRequests": 0,
+    "external": 0,
+    "errors": 0
+  },
+  "native": {
+    "legacyFrames": 63,
+    "bothActorAssignments": true,
+    "interpolatedSparseKey": true,
+    "invalidInputPreservesState": true,
+    "singleSharedStep": true,
+    "repeatSeekSourceIdentical": true
+  },
+  "fixtureSha256": "18a231f8cd59e511570ff91c335185edc0c6faa0567029dfa562d8286fbee954",
+  "scope": "local file import; no new game state or private upload"
+}
