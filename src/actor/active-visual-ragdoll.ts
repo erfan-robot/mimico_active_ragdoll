@@ -5,7 +5,7 @@ import {limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copy
 
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
 // state are read-only to this controller. All writes go to VIS_ / PHY_ nodes.
-import type {Bone, Node, Observer, PhysicsBody, PhysicsShape, Scene, Skeleton, TransformNode, Vector3} from "babylonjs";
+import type {Bone, Node, Observer, PhysicsBody, PhysicsShape, Scene, Skeleton, TransformNode, Vector3, Quaternion} from "babylonjs";
 import {compactHeadShape,COMPACT_HEAD_SCALE} from "./head-clearance-profile.mjs";
 import type {CharacterRig} from "./character-rig.mjs";
 import {nativeConstraintLimits,type NativeVisualEngine,type NativeVisualItem,type NativeEndpointItem,type NativeVisualConstraint} from "./visual-native-resources.mjs";
@@ -57,6 +57,49 @@ export class ActiveVisualRagdoll {
     this.tracking=validateTrackingProfile(profile);return this.tracking;
   }
   getTrackingProfile():TrackingProfile{return this.tracking;}
+  // Optional cosmetic goal filter, advanced once per native fixed tick.
+  // The host pose, animated pelvis, head and collision/query layers are never filtered.
+  private smoothTransitions=false;
+  private filteredAngles=new Map<VisualProxyKey,Quaternion>();
+  private filteredEndpoints=new Map<LimbName,Vector3>();
+  private tickEndpoints=new Map<LimbName,Vector3>();
+  private effectiveTracking:TrackingProfile=TRACKING_PROFILE_DEFAULT;
+  setTransitionSmoothing(enabled:boolean):boolean{
+    if(typeof enabled!=="boolean")throw Error("Expected boolean transition smoothing");
+    if(this.smoothTransitions!==enabled){this.smoothTransitions=enabled;this.clearTransitionHistory();}
+    return this.smoothTransitions;
+  }
+  getTransitionSmoothing():boolean{return this.smoothTransitions;}
+  private clearTransitionHistory(){
+    this.filteredAngles.clear();this.filteredEndpoints.clear();this.tickEndpoints.clear();
+    this.effectiveTracking=this.tracking;
+  }
+  private smoothGoals(goals:Map<VisualProxyKey,WorldPose>,dt:number){
+    if(!this.smoothTransitions)return;
+    const B=this.B,hips=required(goals,"Hips"),alpha=1-Math.exp(-dt/.045);
+    // Compare in the current hips frame, so host movement does not become
+    // stored world-space lag. Bound residual angular/endpoint lag.
+    for(const item of this.items){
+      if(!item.link)continue;
+      const goal=required(goals,item.key),raw=hips.q.conjugate().multiply(goal.q).normalize();
+      const previous=this.filteredAngles.get(item.key);
+      let q=previous?B.Quaternion.Slerp(previous,raw,alpha).normalize():raw;
+      const error=2*Math.acos(clamp(Math.abs(B.Quaternion.Dot(q,raw)),0,1));
+      if(error>Math.PI/12)q=B.Quaternion.Slerp(raw,q,(Math.PI/12)/error).normalize();
+      this.filteredAngles.set(item.key,q);
+      goals.set(item.key,{...goal,q:hips.q.multiply(q).normalize()});
+    }
+    for(const key of LIMB_NAMES){
+      const raw=localVector(B,pos(required(this.rig.nodes,key)).subtract(hips.p),hips.q);
+      const previous=this.filteredEndpoints.get(key);
+      const candidate=previous?B.Vector3.Lerp(previous,raw,alpha):raw;
+      const filtered=raw.add(limitLength(candidate.subtract(raw),.035));
+      this.filteredEndpoints.set(key,filtered);
+      this.tickEndpoints.set(key,hips.p.add(rotate(B,filtered,hips.q)));
+    }
+    const gain=(region:keyof TrackingProfile)=>this.effectiveTracking[region]+(this.tracking[region]-this.effectiveTracking[region])*alpha;
+    this.effectiveTracking={torso:gain("torso"),arms:gain("arms"),legs:gain("legs")};
+  }
   declare stiffness:number;
   declare damping:number;
   declare blend:number;
@@ -251,7 +294,7 @@ export class ActiveVisualRagdoll {
   reset(){
     if(!this.enabled)return;
     const B=this.B;
-    this.needsReset=true;this.clearHandContacts();
+    this.needsReset=true;this.clearHandContacts();this.clearTransitionHistory();
     for(const item of this.items){
       const p=pose(B,required(this.rig.nodes,item.key));
       item.node.position.copyFrom(p.p);jointRotation(item.node).copyFrom(p.q);
@@ -317,7 +360,7 @@ export class ActiveVisualRagdoll {
   // will translate AND rotate the physical segment without teleporting it.
   driveEndpoint(item:NativeEndpointItem,dt:number){
     const B=this.B,w=this.endpointWeight(item.endpoint);
-    const target=pos(required(this.rig.nodes,item.endpoint));
+    const target=this.tickEndpoints.get(item.endpoint)??pos(required(this.rig.nodes,item.endpoint));
     const feed=item.previousEndTarget?limitLength(target.subtract(item.previousEndTarget).scale(1/Math.max(dt,1e-5)),8):B.Vector3.Zero();
     item.previousEndTarget=target;
     if(w<=0)return;
@@ -350,7 +393,12 @@ export class ActiveVisualRagdoll {
       const item=this.endpointItems.get(key);if(!item)continue;
       const contact=this.handContact(key)*clamp(this.blend,0,1),w=this.endpointWeight(key)*clamp(this.blend,0,1)*(1-.72*contact);
       const [a,b,c]=chain.map(k=>required(this.visual,k));
-      const ref=required(this.rig.nodes,key),target=worldPosition(ref);
+      const ref=required(this.rig.nodes,key),sourceTarget=worldPosition(ref);
+      // The host may move the source root between native and presentation
+      // phases; reconstruct the cached local goal in the current hips frame.
+      const offset=this.filteredEndpoints.get(key);
+      const hips=offset?pose(B,required(this.rig.nodes,"Hips")):null;
+      const target=offset&&hips?hips.p.add(rotate(B,offset,hips.q)):sourceTarget;
       if(w>1e-5||contact>1e-5){
         const mid=worldPosition(b),end=worldPosition(c),root=worldPosition(a);
         // During actual peer contact use the measured physical wrist as a candidate.
@@ -379,8 +427,8 @@ export class ActiveVisualRagdoll {
         setWorldRotation(B,c,src,orientation);c.computeWorldMatrix(true);
       }
       const type=key.endsWith("Hand")?"hand":"foot";
-      sums[type]+=B.Vector3.Distance(worldPosition(c),target);
-      sums[type==="hand"?"handRaw":"footRaw"]+=B.Vector3.Distance(this.rawEndpoint(key),target);
+      sums[type]+=B.Vector3.Distance(worldPosition(c),sourceTarget);
+      sums[type==="hand"?"handRaw":"footRaw"]+=B.Vector3.Distance(this.rawEndpoint(key),sourceTarget);
     }
     this.stats.handError=sums.hand/2;this.stats.footError=sums.foot/2;
     this.stats.handPhysicsError=sums.handRaw/2;this.stats.footPhysicsError=sums.footRaw/2;
@@ -391,7 +439,7 @@ export class ActiveVisualRagdoll {
     for(const key of Object.keys(this.handContacts) as HandKey[])this.handContacts[key]*=Math.exp(-dt/.22);
     const B=this.B;
     if(this.needsReset)return;
-    const goals=this.goalPoses();
+    const goals=this.goalPoses();this.smoothGoals(goals,dt);
     for(const item of this.items){
       const target=required(goals,item.key);
       if(item.follower){
@@ -413,7 +461,7 @@ export class ActiveVisualRagdoll {
       // to hit a different point. Give the point servo priority.
       const priority=isLimb(endpoint)?this.endpointWeight(endpoint):0;
       const angularFactor=(1-priority*(item.endpoint ? .45 : .22))*(1-.65*(isLimb(endpoint)?this.handContact(endpoint):0));
-      const region=trackingRegion(item.key),gain=region?this.tracking[region]:1;
+      const region=trackingRegion(item.key),gain=region?(this.smoothTransitions?this.effectiveTracking:this.tracking)[region]:1;
       const goal=vlen>1e-6?vec.scale(clamp(this.stiffness*gain*(item.link.servoScale||1)*angularFactor*angle,0,24)/vlen):B.Vector3.Zero();
       const velocity=item.body.getAngularVelocity();
       if(!finite(velocity)||!finite(current)){this.reset();return;}
@@ -491,7 +539,7 @@ export class ActiveVisualRagdoll {
     for(const link of this.links)link.dispose();
     for(const item of this.items){item.body.dispose();item.shape.dispose();}
     this.floor?.dispose();this.floorShape?.dispose();
-    this.floor=null;this.floorShape=null;this.links=[];this.items=[];this.endpointItems.clear();this.handItems.clear();this.clearHandContacts();this.enabled=false;this.needsReset=false;
+    this.floor=null;this.floorShape=null;this.links=[];this.items=[];this.endpointItems.clear();this.handItems.clear();this.clearHandContacts();this.clearTransitionHistory();this.enabled=false;this.needsReset=false;
     this.stats.bodies=0;this.stats.constraints=0;
   }
   dispose(){this.disable();for(const x of this.skinLinks)x.bone.linkTransformNode(x.original);this.headSkinNode?.dispose(true);this.headSkinNode=null;}

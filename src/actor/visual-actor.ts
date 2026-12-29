@@ -133,6 +133,8 @@ export function createVisualActor(B:VisualActorEngine,environment:ActorEnvironme
     getVisualHitOptions(){alive();return hit.getOptions();},
     setTrackingProfile(profile:TrackingProfile){betweenTicks();return rag.setTrackingProfile(profile);},
     getTrackingProfile(){alive();return rag.getTrackingProfile();},
+    setTransitionSmoothing(enabled:boolean){betweenTicks();return rag.setTransitionSmoothing(enabled);},
+    getTransitionSmoothing(){alive();return rag.getTransitionSmoothing();},
     visualHitStatus(){return hit.status();},
     // Host may supply a bounded cosmetic pair-clearance command; it never
     // moves a host root or decides gameplay collision/hit results.

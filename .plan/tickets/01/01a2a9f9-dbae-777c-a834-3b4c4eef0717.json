@@ -5,7 +5,7 @@
   "title": "Smooth pose transitions and visual recovery",
   "kind": "task",
   "description": "Add bounded interpolation of tracking weights and target changes across clips and reset/recovery; avoid abrupt visible snapping or long oscillations. Host root/target are unchanged; preserve head lock as default, not a gameplay requirement.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Fixed input sequence switches idle/walk/punch and recovers within documented baseline-derived tolerance",
-      "met": false
+      "met": true
     },
     {
       "text": "No cumulative offsets, non-finite poses or bone-length drift",
-      "met": false
+      "met": true
     },
     {
       "text": "Tests at supported fixed timestep and varying presentation frame cadence demonstrate invariant target processing",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,10 @@
     "tests/ragdoll.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.934Z",
-  "updatedAt": "2026-12-24T21:34:13.934Z"
+  "updatedAt": "2026-12-29T03:16:00.957Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T03:12:47.038Z",
+    "expiresAt": "2026-12-29T04:12:47.038Z"
+  }
 }

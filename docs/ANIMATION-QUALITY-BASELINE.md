@@ -101,3 +101,49 @@ evidence that regional control actually affects the rendered actor, not
 that the loose arms look better. Continuous-motion and owner visual
 acceptance remain separate. RAG-16 can use these controls to investigate
 recovery and transitions; do not simply raise global stiffness.
+
+## RAG-16 — optional bounded pose transitions
+
+The host may opt into `actor.setTransitionSmoothing(true)` (default off);
+`getTransitionSmoothing()` returns the selected mode. Fight Lab offers the
+optional comparison switch under Ragdoll-Abstimmung. The filter advances
+exactly once in `beforeStep`, not at browser render time. In the current
+source hips frame, dynamic angular goals approach the current target with
+a 45 ms time constant and at most 15° residual angular lag. Distal targets
+used by both the native point servo and render-only endpoint correction have
+a maximum 3.5 cm residual displacement. Angular tracking gains interpolate
+toward the selected profile on the same tick clock. Reset, disable and
+mode-change clear all history. The animated pelvis and head follower,
+original source pose, host root and collision/query layers are never filtered.
+
+On the frozen 780-tick native fixture, the largest visible endpoint movement
+during the first six ticks of each clip transition changed as follows (metres):
+
+| Transition | Standard | Optional smoothing |
+| --- | ---: | ---: |
+| Idle | 0.616 | 0.603 |
+| Walk | 0.245 | 0.237 |
+| Run | 0.721 | 0.690 |
+| Punch | 0.940 | 0.914 |
+| Held recovery | 0.982 | 0.953 |
+
+The effect is modest: the abrupt authoritative source target is not rewritten,
+and these large discontinuities remain. Mean punch joint tracking error
+increases from 3.90 to 4.47 cm. The final held recovery mean is essentially
+unchanged (2.006 vs 2.005 cm). Source hash, all 780 fixed ticks and root are
+unchanged; no nonfinite outputs, local bone drift or accumulated world length
+error beyond 0.5 micrometres. Running the presentation-only head sync every
+tick or every fourth tick yields identical rounded measurements. This is
+not proof of convincing fight motion, and the default remains unchanged pending
+user review. Explicit OnHit behavior and host-controlled animation remain
+separate; RAG-26 is not closed by this tuning option.
+
+Real Fight Lab smoke: fresh standard and smoothing pages advanced through
+the same 180, 360, 480 and 780 fixed replay ticks; both actors' recorded source
+poses and PlayerBody/root values were identical at all four snapshots. Visual
+orientations differed at each snapshot; the largest measured local quaternion
+angle difference across these samples was 20.47°. Browser loaded the
+actual static export, toggled the optional control, stepped via the lab UI
+and rendered all eight frames without page or HTTP errors. At tick 480 the
+gloves still visibly meet with nearly identical posture; smoothing is not a
+dramatic qualitative improvement.

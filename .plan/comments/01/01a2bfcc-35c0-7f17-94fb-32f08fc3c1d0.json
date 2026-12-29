@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfcc-35c0-7f17-94fb-32f08fc3c1d0",
+  "ticketId": "01a2a9f9-dbae-777c-a834-3b4c4eef0717",
+  "body": "780 native fixture ticks: identical rounded output when presentation sync every 1 vs 4 ticks; same source hash, zero source/root mutations/invalid output, max world length drift 0.0000005m. Peak first-six visible endpoint step reduced slightly across 5 clip transitions (punch .940→.914m, recovery .982→.953m); mean punch target error .0390→.0447m, so optional rather than new default. Four exact Fight Lab replay snapshots each in two fresh Chromium pages (180/360/480/780 ticks), source/root identical, actual rendered posture changes, no page/HTTP errors. Maintain RAG26 owner visual gate. Exact CI/live pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T03:16:01.088Z"
+}

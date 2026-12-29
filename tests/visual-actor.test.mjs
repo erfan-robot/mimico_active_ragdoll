@@ -133,3 +133,24 @@ Deno.test("explicit actor rejects invalid shared resources and releases failed n
     assert.equal(scene.transformNodes.length,baselineNodes);
   }finally{engine.dispose();}
 });
+
+Deno.test("transition smoothing is opt-in, actor-local, lifecycle-safe and validates before mutation",async()=>{
+  const {engine,scene,a,b,pe}=await fixture();
+  try{
+    const first=createVisualActor(B,env(scene,LAYERS.VISUAL),a);
+    const second=createVisualActor(B,env(scene,LAYERS.VISUAL_PARTNER),b);
+    assert.equal(first.getTransitionSmoothing(),false);
+    assert.equal(first.setTransitionSmoothing(true),true);
+    assert.equal(second.getTransitionSmoothing(),false);
+    assert.throws(()=>first.setTransitionSmoothing("true"),/boolean/);
+    assert.equal(first.getTransitionSmoothing(),true);
+    first.enable();second.enable();
+    first.beforeStep(ACTOR_FIXED_DT);second.beforeStep(ACTOR_FIXED_DT);
+    assert.throws(()=>first.setTransitionSmoothing(false),/fixed step/);
+    pe._step(ACTOR_FIXED_DT);first.afterStep();second.afterStep();
+    first.reset();assert.equal(first.getTransitionSmoothing(),true);
+    first.disable();first.enable();assert.equal(first.getTransitionSmoothing(),true);
+    assert.equal(first.setTransitionSmoothing(false),false);
+    first.dispose();second.dispose();
+  }finally{engine.dispose();}
+});

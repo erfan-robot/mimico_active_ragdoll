@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfc9-40c1-717f-8ce5-77e395e914b6",
+  "ticketId": "01a2a9f9-dbae-777c-a834-3b4c4eef0717",
+  "body": "RAG-15 defaults retained. RAG-16 introduces opt-in bounded cosmetic fixed-tick interpolation of servo targets and tracking gains, in the current hips frame; source/host, head pin, native step and default mode unchanged. Compare frozen idle/walk/run/punch/recovery sequence and different render cadences; only assert measured bounds, no visual acceptance claim.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T03:12:47.297Z"
+}
