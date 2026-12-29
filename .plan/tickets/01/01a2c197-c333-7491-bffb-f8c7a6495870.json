@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c197-c333-7491-bffb-f8c7a6495870",
+  "number": 109,
+  "title": "Evaluate PlayerBody head guard and align visible head to native contacts",
+  "kind": "task",
+  "description": "Owner suggestion 29 Dec: evaluate smaller PlayerBody head collision and optionally larger gloves. Compare actual full Fight Replay. Fixed host head spheres alone may not follow animated head lean; choose the reliable presentation-only approach when measurements show less visible overlap without reducing glove contacts or changing host authority. Preserve current default and expose a bounded opt-in comparison; no host/gameplay or glove-size default change.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "acceptance": [
+    {
+      "text": "Measure baseline, fixed host and animated head guard with glove size variations",
+      "met": true
+    },
+    {
+      "text": "Expose optional normalized and bounded native head presentation correction only when physical head contacts enabled",
+      "met": true
+    },
+    {
+      "text": "Verify two identical full native/Chromium replays, reduced visible head overlap, unchanged source, host transforms, collider contacts and glove reach",
+      "met": true
+    },
+    {
+      "text": "Document actual tradeoffs and keep current default unless reviewed",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "refs": [
+    "src/physical-head-contact.ts",
+    "src/actor/expressive-visual-ragdoll.ts",
+    "src/duet-rig.mjs",
+    "duet.html"
+  ],
+  "createdAt": "2026-12-29T11:37:58.322Z",
+  "updatedAt": "2026-12-29T11:41:06.963Z",
+  "why": "Reduce visible head intersection without sacrificing the believable contact and reusable PlayerBody boundary.",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T11:38:35.986Z",
+    "expiresAt": "2026-12-29T12:38:35.986Z"
+  }
+}

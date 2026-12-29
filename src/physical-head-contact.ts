@@ -252,6 +252,7 @@ export function createPhysicalHeadContact(
     setContact,
     setDebug,
     status,
+    centers:()=>proxies.map(p=>p.node.position.clone()),
     dispose,
   };
 }

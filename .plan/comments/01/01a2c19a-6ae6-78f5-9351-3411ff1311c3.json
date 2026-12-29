@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c19a-6ae6-78f5-9351-3411ff1311c3",
+  "ticketId": "01a2c197-c333-7491-bffb-f8c7a6495870",
+  "body": "Actual 1560-tick native and Chromium comparison: fixed host-head guard .34-.42 m never engaged; source-following guard + larger gloves reduced some overlap but required root changes and reduced glove contacts. Adopt optional 67ms smoothed render-only alignment towards separated native head sphere, max 60 degrees. Peak visible overlap 20.2→9.8 cm, second pair peak 13.2→3.6 cm, >1cm frames 327→182, identical native, source, root and glove traces all ticks, 25/194 body/clash observations unchanged. Browser checkbox and matched rendered frames verified; current default and glove sizes unchanged. docs/HEAD-PRESENTATION-EVALUATION.md + evidence.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T11:40:52.327Z"
+}
