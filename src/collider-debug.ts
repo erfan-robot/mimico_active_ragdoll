@@ -11,6 +11,7 @@ import { type RigMathEngine, shortestArc } from "./actor/rig-math.mjs";
 import type {
   VisualPhysicsMetadata,
   VisualProxyShape,
+  VisualProxyKey,
 } from "./actor/visual-physics-profile.mjs";
 import { LAB_PLAYER_CAPSULE, type LabPlayerBody } from "./lab-player-body.mjs";
 import type { PlayerHitboxRig } from "./player-hitboxes.mjs";
@@ -24,7 +25,7 @@ export type ColliderDebugEngine =
   >;
 export interface DebugActor {
   readonly name: string;
-  readonly ragdoll: { readonly proxies: ReadonlyMap<string, TransformNode> };
+  readonly ragdoll: { readonly proxies: ReadonlyMap<string, TransformNode>; visualShape?(key:VisualProxyKey):VisualProxyShape };
 }
 export interface ColliderVisibility {
   playerBody?: boolean;
@@ -39,6 +40,7 @@ type VisualRecord = MeshRecord & {
   head: boolean;
   hand: boolean;
   actorId: string;
+  shape:VisualProxyShape;
 };
 type HitboxRecord = MeshRecord & { length: number; active?: boolean };
 type ContactRecord = { mesh: Mesh; line: LinesMesh };
@@ -117,7 +119,10 @@ export function createColliderDebug(B: ColliderDebugEngine, scene: Scene) {
       const color = i ? new B.Color3(1, .58, .23) : new B.Color3(.34, .79, 1);
       for (const [key, n] of a.ragdoll.proxies) {
         vkeys.add(n.uniqueId);
-        if (visual.has(n.uniqueId)) continue;
+        const shape=a.ragdoll.visualShape?.(key as VisualProxyKey)??(n.metadata as {visualPhysics:VisualPhysicsMetadata}).visualPhysics.shape;
+        const old=visual.get(n.uniqueId);
+        if(old?.shape===shape)continue;
+        if(old)old.mesh.dispose();
         const isHead = key === "Head", isHand = key.endsWith("Hand");
         const m = mat(
           a.name + " visual " + (isHead ? "head" : isHand ? "hand" : "body"),
@@ -126,8 +131,7 @@ export function createColliderDebug(B: ColliderDebugEngine, scene: Scene) {
         const mesh = shapeMesh(
           a.name + "_DEBUG_" + key,
           n,
-          (n.metadata as { visualPhysics: VisualPhysicsMetadata }).visualPhysics
-            .shape,
+          shape,
           m,
         );
         visual.set(n.uniqueId, {
@@ -135,6 +139,7 @@ export function createColliderDebug(B: ColliderDebugEngine, scene: Scene) {
           head: isHead,
           hand: isHand,
           actorId: a.name,
+          shape,
         });
       }
     }

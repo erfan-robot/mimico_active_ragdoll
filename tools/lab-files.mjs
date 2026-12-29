@@ -20,6 +20,7 @@ export const ACTOR_BROWSER_MODULES=Object.freeze({
   "/src/actor/expressive-visual-ragdoll.mjs":"/src/actor/expressive-visual-ragdoll.ts",
   "/src/actor/actor-api.mjs":"/src/actor/actor-api.ts",
   "/src/actor/visual-actor.mjs":"/src/actor/visual-actor.ts",
+  "/src/actor/boxing-gloves.mjs":"/src/actor/boxing-gloves.ts",
   "/src/actor/index.mjs":"/src/actor/index.ts"
 });
 export const LAB_BROWSER_MODULES=Object.freeze({
