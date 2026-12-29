@@ -1,3 +1,4 @@
+import {TRACKING_PROFILE_DEFAULT,TRACKING_PROFILE_SOFT_ARMS} from "./actor/visual-physics-profile.mjs";
 import {ensureHandProxies} from "./hand-proxies.mjs";
 import {createDuet,SPARRING_DURATION,AUTHORED_DURATION} from "./duet-rig.mjs";
 import {COMBAT_CLIP_URL,loadCombatCatalog} from "./combat-clips.mjs";
@@ -361,6 +362,7 @@ async function init(readyEngine){
   $("torsoResponse").oninput=()=>{demo.setTorsoResponse(+ $("torsoResponse").value);$("torsoResponseValue").textContent=Math.round(+ $("torsoResponse").value*100)+" %";};
   const tolerances=()=>{demo.setTolerance(+($("handSlack").value),+($("footSlack").value));$("handSlackValue").textContent=cm(+$("handSlack").value);$("footSlackValue").textContent=cm(+$("footSlack").value);};
   $("handSlack").oninput=$("footSlack").oninput=tolerances;
+  $("trackingProfile").onchange=()=>{demo.setTrackingProfile($("trackingProfile").value==="softArms"?TRACKING_PROFILE_SOFT_ARMS:TRACKING_PROFILE_DEFAULT);updateStats();};
   $("play").onclick=()=>{
     if(!playing&&demo.state.preset==="clips"&&demo.clipPreviewStatus().tick>=demo.clipPreviewStatus().durationTicks){
       elapsed=0;demo.reset();$("approach").value=0;inputs();
@@ -412,7 +414,7 @@ async function init(readyEngine){
   $("front").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("orbit").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.32;camera.beta=1.28;camera.radius=4.5;camera.target.set(0,1.04,0);};
   $("focusHands").onclick=()=>{setFightCamera(false);camera.alpha=Math.PI*.48;camera.beta=1.37;camera.target.set(0,demo.state.height,-.15);camera.radius=2.5;};
-  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","physicalHeadContact","boxingGloves","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
+  for(const id of ["preset","legacyPreset","approach","height","offset","contact","headClearance","physicalHeadContact","boxingGloves","headClearanceStrength","showContactPoints","showRagdollColliders","compliance","torsoResponse","handSlack","footSlack","trackingProfile","play","reset","freeze","speed","fightCamera"])$(id).disabled=false;
   scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===camera)updateOverlay();});
   let ui=0,accumulator=0;
   // The actual supplied clips are the first visual showcase, not the

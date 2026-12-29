@@ -89,3 +89,28 @@ export const NEUTRAL_PROFILE = Object.freeze({
 export const ENDPOINT_PROFILE = Object.freeze({
   hands:.9,feet:.97,handSlack:.025,footSlack:.015,
 } as const);
+
+// Relative angular tracking gains, not a second solver. Keep head following,
+// endpoint IK, gravity, contact compliance and authored limits independent.
+export type TrackingRegion = "torso" | "arms" | "legs";
+export type TrackingProfile = Readonly<Record<TrackingRegion, number>>;
+export const TRACKING_REGIONS = Object.freeze(["torso", "arms", "legs"] as const);
+export const TRACKING_PROFILE_DEFAULT: TrackingProfile = Object.freeze({torso:1, arms:1, legs:1});
+export const TRACKING_PROFILE_SOFT_ARMS: TrackingProfile = Object.freeze({torso:1, arms:.65, legs:1});
+export function validateTrackingProfile(profile: TrackingProfile): TrackingProfile {
+  if (!profile || typeof profile !== "object" || Object.keys(profile).length !== TRACKING_REGIONS.length)
+    throw Error("Expected torso, arms and legs tracking gains");
+  const values = TRACKING_REGIONS.map(key => {
+    const value = Object.getOwnPropertyDescriptor(profile, key)?.value;
+    if (typeof value !== "number" || !Number.isFinite(value) || value < .5 || value > 1.5)
+      throw Error("Tracking gain must be a finite number in [0.5, 1.5]: " + key);
+    return value;
+  });
+  return Object.freeze({torso:values[0], arms:values[1], legs:values[2]});
+}
+export function trackingRegion(key: VisualProxyKey): TrackingRegion | null {
+  if (key === "Spine2") return "torso";
+  if (key.endsWith("Arm") || key.endsWith("Hand")) return "arms";
+  if (key.endsWith("Leg")) return "legs";
+  return null; // animated hips and head follower
+}

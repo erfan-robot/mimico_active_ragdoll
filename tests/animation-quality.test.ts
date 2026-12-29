@@ -110,3 +110,48 @@ Deno.test("RAG-14 fixed native animation and recovery fixture preserves source a
     }),
   );
 });
+
+import {
+  TRACKING_PROFILE_DEFAULT,
+  TRACKING_PROFILE_SOFT_ARMS,
+  trackingRegion,
+  validateTrackingProfile,
+} from "../src/actor/visual-physics-profile.ts";
+Deno.test("RAG-15 tracking profiles are bounded, immutable, and route only dynamic regions", () => {
+  const values = {torso:1, arms:.65, legs:1};
+  const profile = validateTrackingProfile(values);
+  values.arms = 1.5;
+  assert.equal(profile.arms,.65);
+  assert.ok(Object.isFrozen(profile));
+  assert.deepEqual(validateTrackingProfile(TRACKING_PROFILE_DEFAULT), {torso:1,arms:1,legs:1});
+  assert.equal(trackingRegion("Spine2"),"torso");
+  assert.equal(trackingRegion("LeftForeArm"),"arms");
+  assert.equal(trackingRegion("RightHand"),"arms");
+  assert.equal(trackingRegion("LeftUpLeg"),"legs");
+  assert.equal(trackingRegion("RightLeg"),"legs");
+  assert.equal(trackingRegion("Head"),null);
+  assert.equal(trackingRegion("Hips"),null);
+  for(const candidate of [null, {}, {torso:1,arms:NaN,legs:1}, {torso:1,arms:.49,legs:1}, {torso:1,arms:1,legs:1.51}, {torso:1,arms:1,legs:1,head:1}, {torso:1,get arms(){throw Error("getter executed")},legs:1}]){
+    let rejected=false;
+    try{validateTrackingProfile(candidate as typeof TRACKING_PROFILE_DEFAULT);}catch(error){rejected=true;assert.ok(!(error instanceof Error && error.message==="getter executed"));}
+    assert.ok(rejected, "Invalid profile accepted");
+  }
+});
+Deno.test("RAG-15 soft arms preserve source, root, lengths and bounded endpoints on the same native sequence", async () => {
+  const prior = JSON.parse(await Deno.readTextFile(new URL("./fixtures/animation-quality-baseline-v1.json",import.meta.url))) as Awaited<ReturnType<typeof measureAnimationQuality>>;
+  const result = await measureAnimationQuality(TRACKING_PROFILE_SOFT_ARMS);
+  assert.equal(result.sourceSequenceSha256,prior.sourceSequenceSha256);
+  assert.equal(result.sourceMutations,0);
+  assert.equal(result.rootMutations,0);
+  assert.equal(result.invalidOutputs,0);
+  assert.ok(result.maxLocalLengthDeltaM<.00001);
+  assert.ok(result.maxBoneLengthDeltaM<.0001);
+  for (let i=0;i<result.phases.length;i++){
+    const a=result.phases[i], b=prior.phases[i];
+    for(const key of LIMB_NAMES) {
+      assert.ok(a.endpoints[key].visibleM.max<=b.endpoints[key].visibleM.max*1.25+.03, a.id+" "+key+" visible error "+a.endpoints[key].visibleM.max);
+    }
+  }
+  assert.ok(result.phases.some((a,i)=>Math.abs(a.endpoints.RightHand.rawM.mean-prior.phases[i].endpoints.RightHand.rawM.mean)>.001),"Profiles should differ in physical response");
+  console.log("Soft arms",JSON.stringify(result.phases.map(p=>({phase:p.id,rightHand:p.endpoints.RightHand,foot:p.endpoints.RightFoot}))));
+});
