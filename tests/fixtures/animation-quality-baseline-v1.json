@@ -1,0 +1,845 @@
+{
+  "schemaVersion": 1,
+  "fixtureSha256": "863224708c8e396dbd2aeb1a954ababb928499fc4e7dffba06f73e93327ff438",
+  "sceneSha256": "474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2",
+  "sourceSequenceSha256": "3ce18afe3da8a80af9b28f75e830762cd5091ad2f62459f3900c161d75f8b19c",
+  "totalTicks": 780,
+  "sourceMutations": 0,
+  "rootMutations": 0,
+  "invalidOutputs": 0,
+  "maxBoneLengthDeltaM": 5e-07,
+  "maxLocalLengthDeltaM": 0,
+  "phases": [
+    {
+      "id": "bind",
+      "clip": "Bind pose",
+      "ticks": 120,
+      "jointPositionM": {
+        "mean": 0.0189786,
+        "max": 0.0728632,
+        "samples": 3960
+      },
+      "jointAngleDeg": {
+        "mean": 3.7944988,
+        "max": 20.8558358,
+        "samples": 3960
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 2e-07,
+        "samples": 3840
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.0252418,
+            "max": 0.0267377,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0352784,
+            "max": 0.0427394,
+            "samples": 120
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.0252467,
+            "max": 0.0267286,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0352988,
+            "max": 0.0426179,
+            "samples": 120
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.013206,
+            "max": 0.0150376,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0140859,
+            "max": 0.0162683,
+            "samples": 120
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.0132154,
+            "max": 0.0150376,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0140993,
+            "max": 0.016269,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "idle",
+      "clip": "idle_02",
+      "ticks": 120,
+      "jointPositionM": {
+        "mean": 0.0269413,
+        "max": 0.2870053,
+        "samples": 3960
+      },
+      "jointAngleDeg": {
+        "mean": 5.4808329,
+        "max": 60.6986192,
+        "samples": 3960
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 4e-07,
+        "samples": 3840
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.0308573,
+            "max": 0.0885176,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0769066,
+            "max": 0.7048924,
+            "samples": 120
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.0317561,
+            "max": 0.0862804,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0754056,
+            "max": 0.6224162,
+            "samples": 120
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.014777,
+            "max": 0.0224225,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0264073,
+            "max": 0.270839,
+            "samples": 120
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.0151533,
+            "max": 0.0197516,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0215504,
+            "max": 0.1802553,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "walk",
+      "clip": "Walk",
+      "ticks": 120,
+      "jointPositionM": {
+        "mean": 0.0209074,
+        "max": 0.1764705,
+        "samples": 3960
+      },
+      "jointAngleDeg": {
+        "mean": 4.6158579,
+        "max": 71.0811341,
+        "samples": 3960
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 3e-07,
+        "samples": 3840
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.0227237,
+            "max": 0.0386066,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0265234,
+            "max": 0.1395996,
+            "samples": 120
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.0240886,
+            "max": 0.0544848,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0373363,
+            "max": 0.2788299,
+            "samples": 120
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.0136622,
+            "max": 0.0179882,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0168002,
+            "max": 0.1225325,
+            "samples": 120
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.0136123,
+            "max": 0.0206599,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.020459,
+            "max": 0.2127657,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "run",
+      "clip": "running",
+      "ticks": 120,
+      "jointPositionM": {
+        "mean": 0.0283047,
+        "max": 0.2445007,
+        "samples": 3960
+      },
+      "jointAngleDeg": {
+        "mean": 5.9241485,
+        "max": 65.6516736,
+        "samples": 3960
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 3e-07,
+        "samples": 3840
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.0329405,
+            "max": 0.103673,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0910931,
+            "max": 0.8227415,
+            "samples": 120
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.031696,
+            "max": 0.100949,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0812179,
+            "max": 0.7941484,
+            "samples": 120
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.0136262,
+            "max": 0.0240786,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0235986,
+            "max": 0.3177078,
+            "samples": 120
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.013023,
+            "max": 0.0325215,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0194783,
+            "max": 0.2558833,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "punch",
+      "clip": "punch",
+      "ticks": 120,
+      "jointPositionM": {
+        "mean": 0.0390089,
+        "max": 0.4177443,
+        "samples": 3960
+      },
+      "jointAngleDeg": {
+        "mean": 9.5173236,
+        "max": 152.6972892,
+        "samples": 3960
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 5e-07,
+        "samples": 3840
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.03809,
+            "max": 0.144543,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.1250136,
+            "max": 0.8481592,
+            "samples": 120
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.041592,
+            "max": 0.1279304,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.1554671,
+            "max": 1.0147249,
+            "samples": 120
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.0153576,
+            "max": 0.025599,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0327786,
+            "max": 0.3702674,
+            "samples": 120
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.0150339,
+            "max": 0.0208523,
+            "samples": 120
+          },
+          "rawM": {
+            "mean": 0.0274792,
+            "max": 0.2057258,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "recovery",
+      "clip": "Bind pose",
+      "ticks": 180,
+      "jointPositionM": {
+        "mean": 0.025058,
+        "max": 0.2364286,
+        "samples": 5940
+      },
+      "jointAngleDeg": {
+        "mean": 5.515062,
+        "max": 99.6922738,
+        "samples": 5940
+      },
+      "worldBoneDeltaM": {
+        "mean": 0,
+        "max": 2e-07,
+        "samples": 5760
+      },
+      "endpoints": {
+        "LeftHand": {
+          "visibleM": {
+            "mean": 0.032695,
+            "max": 0.1440377,
+            "samples": 180
+          },
+          "rawM": {
+            "mean": 0.0928728,
+            "max": 1.1030202,
+            "samples": 180
+          }
+        },
+        "RightHand": {
+          "visibleM": {
+            "mean": 0.0303261,
+            "max": 0.1059808,
+            "samples": 180
+          },
+          "rawM": {
+            "mean": 0.0662035,
+            "max": 0.8461161,
+            "samples": 180
+          }
+        },
+        "LeftFoot": {
+          "visibleM": {
+            "mean": 0.0144867,
+            "max": 0.0274717,
+            "samples": 180
+          },
+          "rawM": {
+            "mean": 0.0247268,
+            "max": 0.4385702,
+            "samples": 180
+          }
+        },
+        "RightFoot": {
+          "visibleM": {
+            "mean": 0.0150972,
+            "max": 0.0223477,
+            "samples": 180
+          },
+          "rawM": {
+            "mean": 0.019249,
+            "max": 0.2627039,
+            "samples": 180
+          }
+        }
+      },
+      "recovery": {
+        "nudgeTick": 30,
+        "early30MeanJointErrorM": {
+          "mean": 0.0237543,
+          "max": 0.0352748,
+          "samples": 30
+        },
+        "late30MeanJointErrorM": {
+          "mean": 0.0200567,
+          "max": 0.0200656,
+          "samples": 30
+        }
+      }
+    }
+  ],
+  "joints": {
+    "Head": {
+      "positionM": {
+        "mean": 0.0274039,
+        "max": 0.1134415,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 5e-07,
+        "max": 5.9e-06,
+        "samples": 780
+      }
+    },
+    "HeadTop_End": {
+      "positionM": {
+        "mean": 0.0274039,
+        "max": 0.1134415,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 5e-07,
+        "max": 5.7e-06,
+        "samples": 780
+      }
+    },
+    "Hips": {
+      "positionM": {
+        "mean": 0,
+        "max": 0,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.0001214,
+        "max": 0.0309233,
+        "samples": 780
+      }
+    },
+    "LeftArm": {
+      "positionM": {
+        "mean": 0.0361501,
+        "max": 0.2289533,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 21.0797255,
+        "max": 93.2313364,
+        "samples": 780
+      }
+    },
+    "LeftFoot": {
+      "positionM": {
+        "mean": 0.0142091,
+        "max": 0.0274717,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.3662616,
+        "max": 4.1770547,
+        "samples": 780
+      }
+    },
+    "LeftForeArm": {
+      "positionM": {
+        "mean": 0.0792593,
+        "max": 0.2882981,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 20.4532917,
+        "max": 99.5893785,
+        "samples": 780
+      }
+    },
+    "LeftHand": {
+      "positionM": {
+        "mean": 0.0305994,
+        "max": 0.144543,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8613836,
+        "max": 9.6984804,
+        "samples": 780
+      }
+    },
+    "LeftHandIndex1": {
+      "positionM": {
+        "mean": 0.0312347,
+        "max": 0.1493887,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8613832,
+        "max": 9.69848,
+        "samples": 780
+      }
+    },
+    "LeftHandIndex2": {
+      "positionM": {
+        "mean": 0.0320712,
+        "max": 0.155114,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8613839,
+        "max": 9.6984821,
+        "samples": 780
+      }
+    },
+    "LeftHandIndex3": {
+      "positionM": {
+        "mean": 0.0335711,
+        "max": 0.1648712,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8613837,
+        "max": 9.6984796,
+        "samples": 780
+      }
+    },
+    "LeftHandIndex4": {
+      "positionM": {
+        "mean": 0.0345867,
+        "max": 0.1726697,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8613841,
+        "max": 9.6984815,
+        "samples": 780
+      }
+    },
+    "LeftLeg": {
+      "positionM": {
+        "mean": 0.0535748,
+        "max": 0.4177443,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 12.2086482,
+        "max": 139.2357587,
+        "samples": 780
+      }
+    },
+    "LeftShoulder": {
+      "positionM": {
+        "mean": 0.0263595,
+        "max": 0.1519458,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 15.3342336,
+        "max": 75.9072273,
+        "samples": 780
+      }
+    },
+    "LeftToeBase": {
+      "positionM": {
+        "mean": 0.0139954,
+        "max": 0.0300408,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.3662668,
+        "max": 4.1769867,
+        "samples": 780
+      }
+    },
+    "LeftToe_End": {
+      "positionM": {
+        "mean": 0.0139086,
+        "max": 0.0317912,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.3662667,
+        "max": 4.176987,
+        "samples": 780
+      }
+    },
+    "LeftUpLeg": {
+      "positionM": {
+        "mean": 1e-07,
+        "max": 1.57e-05,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 11.5394219,
+        "max": 80.4138391,
+        "samples": 780
+      }
+    },
+    "Neck": {
+      "positionM": {
+        "mean": 0.0274039,
+        "max": 0.1134415,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 5e-07,
+        "max": 5.9e-06,
+        "samples": 780
+      }
+    },
+    "RightArm": {
+      "positionM": {
+        "mean": 0.0350571,
+        "max": 0.2138056,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 20.4310355,
+        "max": 97.115299,
+        "samples": 780
+      }
+    },
+    "RightFoot": {
+      "positionM": {
+        "mean": 0.014259,
+        "max": 0.0325215,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.2792287,
+        "max": 2.6113229,
+        "samples": 780
+      }
+    },
+    "RightForeArm": {
+      "positionM": {
+        "mean": 0.0829074,
+        "max": 0.4052927,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 19.9946534,
+        "max": 152.6972892,
+        "samples": 780
+      }
+    },
+    "RightHand": {
+      "positionM": {
+        "mean": 0.030749,
+        "max": 0.1279304,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8969705,
+        "max": 11.3620928,
+        "samples": 780
+      }
+    },
+    "RightHandIndex1": {
+      "positionM": {
+        "mean": 0.0312697,
+        "max": 0.1351745,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8969712,
+        "max": 11.3620912,
+        "samples": 780
+      }
+    },
+    "RightHandIndex2": {
+      "positionM": {
+        "mean": 0.0319915,
+        "max": 0.1424015,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8969711,
+        "max": 11.3620932,
+        "samples": 780
+      }
+    },
+    "RightHandIndex3": {
+      "positionM": {
+        "mean": 0.0333321,
+        "max": 0.15597,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8969712,
+        "max": 11.3620908,
+        "samples": 780
+      }
+    },
+    "RightHandIndex4": {
+      "positionM": {
+        "mean": 0.0342277,
+        "max": 0.1648069,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 1.8969712,
+        "max": 11.3620905,
+        "samples": 780
+      }
+    },
+    "RightLeg": {
+      "positionM": {
+        "mean": 0.0422973,
+        "max": 0.321014,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 9.3079189,
+        "max": 87.0448209,
+        "samples": 780
+      }
+    },
+    "RightShoulder": {
+      "positionM": {
+        "mean": 0.0260095,
+        "max": 0.1058995,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 15.3342343,
+        "max": 75.9072194,
+        "samples": 780
+      }
+    },
+    "RightToeBase": {
+      "positionM": {
+        "mean": 0.0140399,
+        "max": 0.0325277,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.2792284,
+        "max": 2.6112096,
+        "samples": 780
+      }
+    },
+    "RightToe_End": {
+      "positionM": {
+        "mean": 0.0139772,
+        "max": 0.0324624,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.2792284,
+        "max": 2.6112106,
+        "samples": 780
+      }
+    },
+    "RightUpLeg": {
+      "positionM": {
+        "mean": 2e-07,
+        "max": 5.76e-05,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 9.1729682,
+        "max": 69.4146977,
+        "samples": 780
+      }
+    },
+    "Spine": {
+      "positionM": {
+        "mean": 1e-07,
+        "max": 4.23e-05,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.0001215,
+        "max": 0.0309226,
+        "samples": 780
+      }
+    },
+    "Spine1": {
+      "positionM": {
+        "mean": 2e-07,
+        "max": 9.48e-05,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 0.0001217,
+        "max": 0.030923,
+        "samples": 780
+      }
+    },
+    "Spine2": {
+      "positionM": {
+        "mean": 3e-07,
+        "max": 0.0001532,
+        "samples": 780
+      },
+      "angleDeg": {
+        "mean": 15.334234,
+        "max": 75.9072265,
+        "samples": 780
+      }
+    }
+  }
+}

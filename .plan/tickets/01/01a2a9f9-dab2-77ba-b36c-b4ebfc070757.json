@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Versioned small fixture with repeatable input, fixed tick count and baseline metrics",
-      "met": false
+      "met": true
     },
     {
       "text": "Track errors and finite outputs",
-      "met": false
+      "met": true
     },
     {
       "text": "preserve original target pose",
-      "met": false
+      "met": true
     },
     {
       "text": "Document which metrics are deterministic checks versus human visual review",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -37,7 +37,7 @@
     "tools/benchmark-endpoints.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.681Z",
-  "updatedAt": "2026-12-29T01:16:43.123Z",
+  "updatedAt": "2026-12-29T01:19:54.062Z",
   "assignee": {
     "agent": "Dot",
     "claimedAt": "2026-12-29T01:16:43.060Z",

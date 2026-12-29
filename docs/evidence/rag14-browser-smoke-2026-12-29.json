@@ -1,0 +1,41 @@
+{
+  "solo": [
+    {
+      "clip": "Bind pose",
+      "slots": 2,
+      "finite": true,
+      "head": 0.512
+    },
+    {
+      "clip": "idle_02",
+      "slots": 2,
+      "finite": true,
+      "head": 0.512
+    },
+    {
+      "clip": "Walk",
+      "slots": 2,
+      "finite": true,
+      "head": 0.512
+    },
+    {
+      "clip": "running",
+      "slots": 2,
+      "finite": true,
+      "head": 0.512
+    },
+    {
+      "clip": "punch",
+      "slots": 2,
+      "finite": true,
+      "head": 0.512
+    }
+  ],
+  "fight": {
+    "actors": 2,
+    "slots": 4,
+    "finite": true
+  },
+  "pageErrors": [],
+  "httpErrors": []
+}
