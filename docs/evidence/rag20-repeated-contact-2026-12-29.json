@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-20",
+  "baseRevision": "37d8864ff7e263c322f972616f44a3a6d46c93c1",
+  "runtimeChanged": false,
+  "fixture": "tests/repeated-contact.test.ts",
+  "fixtureSHA256": "73ba5e791334b1c5e826968cfd9fff9afad94593587f46ea18cf1f6a7e131cf8",
+  "native": {
+    "fixedDt": 0.016666666666666666,
+    "stepsPerCycle": 420,
+    "presets": [
+      "press with .25 m offset, bare-hand",
+      "gloveClash with zero offset, round gloves"
+    ],
+    "contactCycles": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "approachHoldReleaseRestTicks": [
+      120,
+      90,
+      60,
+      150
+    ],
+    "resetBetweenFirstTwoCycles": false,
+    "midContactDisableAndResetVerified": true,
+    "bounds": {
+      "maxSettledVisibleStepMeters": 0.003,
+      "maxSettledAngleDeltaDegrees": 1,
+      "maxSettledPoseDeviationMeters": 0.25,
+      "maxVisibleStepMeters": 0.1,
+      "maxNativeOverlapEnabledMeters": 0.005,
+      "knownVisibleOverlapBoundMeters": 0.12
+    },
+    "sourceAndRoots": "exact local source pose, root position and orientation each tick; independent host probe does not move; masks and body count unchanged",
+    "cycles": [
+      {
+        "preset": "press",
+        "cycle": 0,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.29934209287166597,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.041468954239240026,
+        "peakRestStep": 1.5460818964979512e-05,
+        "peakRestAngle": 0.0058359974723445045,
+        "peakRestDeviation": 0.06783669455434511,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "press",
+        "cycle": 1,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.2974264889955521,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.03666983801246176,
+        "peakRestStep": 1.545459326908883e-05,
+        "peakRestAngle": 0.005829682993421567,
+        "peakRestDeviation": 0.06783656718702451,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "press",
+        "cycle": 2,
+        "enabled": false,
+        "starts": 0,
+        "updates": 0,
+        "ends": 0,
+        "activeFrames": 0,
+        "holdFrames": 0,
+        "peakResponse": 0,
+        "peakHand": 0,
+        "peakVisibleStep": 0.016579605933074754,
+        "peakRestStep": 1.5504398900844698e-05,
+        "peakRestAngle": 0.005858255083334505,
+        "peakRestDeviation": 0.06783617124396399,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": []
+      },
+      {
+        "preset": "press",
+        "cycle": 3,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.2974252820014954,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.03666981558630488,
+        "peakRestStep": 1.545872316272931e-05,
+        "peakRestAngle": 0.005833453157717811,
+        "peakRestDeviation": 0.06783643788923317,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 0,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.04151912694976791,
+        "peakRestStep": 8.839695499253854e-06,
+        "peakRestAngle": 0.001749734467143398,
+        "peakRestDeviation": 0.06780824915617896,
+        "peakProxyOverlap": 2.8222195080918056e-07,
+        "peakDisplayedOverlap": 0.09703048794872654,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 1,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.016605666656192026,
+        "peakRestStep": 8.790324320991958e-06,
+        "peakRestAngle": 0.0017442367835048742,
+        "peakRestDeviation": 0.06780832418527832,
+        "peakProxyOverlap": 2.0934727412713627e-07,
+        "peakDisplayedOverlap": 0.09703054117931365,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 2,
+        "enabled": false,
+        "starts": 0,
+        "updates": 0,
+        "ends": 0,
+        "activeFrames": 0,
+        "holdFrames": 0,
+        "peakResponse": 0,
+        "peakHand": 0,
+        "peakVisibleStep": 0.015628784569856308,
+        "peakRestStep": 8.790324320991958e-06,
+        "peakRestAngle": 0.001747159686198802,
+        "peakRestDeviation": 0.06781266683273958,
+        "peakProxyOverlap": 0.378680070946011,
+        "peakDisplayedOverlap": 0.3785325885157663,
+        "pairs": []
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 3,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.016605528440599013,
+        "peakRestStep": 8.889192134170155e-06,
+        "peakRestAngle": 0.001758330190420649,
+        "peakRestDeviation": 0.06780860535789761,
+        "peakProxyOverlap": 3.2248397013878716e-07,
+        "peakDisplayedOverlap": 0.09703058455410118,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "actualChromium": true,
+    "cycles": [
+      {
+        "cycle": 0,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "peak": 0.85,
+        "peakPhysicalOverlap": 2.427363813839456e-07,
+        "peakDisplayedOverlap": 0.09699680966585622,
+        "rootError": 0,
+        "sourceMutations": 0,
+        "settled": [
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          },
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          }
+        ],
+        "remaining": 0,
+        "gloves": 4
+      },
+      {
+        "cycle": 1,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "peak": 0.85,
+        "peakPhysicalOverlap": 2.961536240686513e-07,
+        "peakDisplayedOverlap": 0.09699653480833864,
+        "rootError": 0,
+        "sourceMutations": 0,
+        "settled": [
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          },
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          }
+        ],
+        "remaining": 0,
+        "gloves": 4
+      },
+      {
+        "cycle": 2,
+        "enabled": false,
+        "starts": 0,
+        "updates": 0,
+        "ends": 0,
+        "activeFrames": 0,
+        "peak": 0,
+        "peakPhysicalOverlap": 0.37868014372714137,
+        "peakDisplayedOverlap": 0.3785327296260776,
+        "rootError": 0,
+        "sourceMutations": 0,
+        "settled": [
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          },
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          }
+        ],
+        "remaining": 0,
+        "gloves": 4
+      },
+      {
+        "cycle": 3,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "peak": 0.85,
+        "peakPhysicalOverlap": 2.410766192229019e-07,
+        "peakDisplayedOverlap": 0.09699667204087997,
+        "rootError": 0,
+        "sourceMutations": 0,
+        "settled": [
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          },
+          {
+            "torso": 0,
+            "leftShoulder": 0,
+            "rightShoulder": 0
+          }
+        ],
+        "remaining": 0,
+        "gloves": 4
+      }
+    ],
+    "fight": {
+      "ticks": 600,
+      "rootError": 3.5852235437661734e-07,
+      "sourceMutations": 0,
+      "clashes": 73,
+      "gloves": 4
+    },
+    "soloCanvas": true,
+    "pageAndHttpErrors": 0
+  },
+  "verification": {
+    "denoVersion": "2.9.10",
+    "chromiumVersion": "159.0.8154.112",
+    "fullTestsPassed": 89,
+    "strictTypecheck": true,
+    "fixtureLint": true,
+    "browserMethod": "Actual static Web export, UI diagnostic preset selection, freeze and contact checkbox; fixed-tick debug stepping using existing demo API, real canvas captured at hold and rest. Actual Fight Replay 600 ticks and Solo ragdoll rendered. Prior harness attempts: separate process sandbox connection refused; then too-strict 1e-8 m Fight root comparison rejected 3.585e-7 m, corrected to already-established native 1e-6 m tolerance without code or gameplay change."
+  },
+  "finding": "Actual native glove sphere overlap below 0.001 mm numerical residual with contact enabled, but displayed glove centers still intersect by up to 9.7 cm. Contact-disabled control nearly fully overlaps both spheres. This is measured sphere intersection, not full mesh collision. Follow-up RAG108 investigates tighter visual fit without altering gameplay or native collision.",
+  "limits": [
+    "This validates the specified two approach/hold/separate fixtures, not arbitrary choreography or all body intersections.",
+    "Recovery signals are zero and jitter bounded; no claim that visual fight feel is improved or RAG26 owner acceptance.",
+    "No runtime/asset/physics changes in this ticket."
+  ]
+}

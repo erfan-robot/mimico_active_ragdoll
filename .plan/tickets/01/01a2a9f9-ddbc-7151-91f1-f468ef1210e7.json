@@ -5,7 +5,7 @@
   "title": "Stabilize sustained and repeated cosmetic contacts",
   "kind": "task",
   "description": "Use repeatable approach/separate and repeated-contact test traces with two independently animated rigs. Check contact pair filtering, bounded compliance and release. Evaluate interpenetration, jitter and stuck states with the existing proxy geometry; do not design gameplay collision or damage.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Contact on/off and approach/separate tests reliably enter and release visual response",
-      "met": false
+      "met": true
     },
     {
       "text": "No persistent stuck contact, unbounded jitter, invalid pose or residual contact state after reset",
-      "met": false
+      "met": true
     },
     {
       "text": "Source pose and host physics remain unaffected, and current duet regressions pass",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,10 @@
     "src/active-ragdoll.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.459Z",
-  "updatedAt": "2026-12-24T21:34:14.459Z"
+  "updatedAt": "2026-12-29T06:22:10.521Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T06:19:54.580Z",
+    "expiresAt": "2026-12-29T07:19:54.580Z"
+  }
 }
