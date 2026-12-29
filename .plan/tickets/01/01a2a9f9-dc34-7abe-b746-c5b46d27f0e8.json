@@ -5,7 +5,7 @@
   "title": "M3 — Believable visual contact reactions",
   "kind": "feature",
   "description": "Expand the cosmetic contacts beyond the current minimal hand compliance into a readable whole-body visual response. The actor observes contacts or host visual cues, never decides game hits or damage.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [
     "milestone",
@@ -17,18 +17,24 @@
   "acceptance": [
     {
       "text": "Actor-scoped contact diagnostics and bounded local response",
-      "met": false
+      "met": true
     },
     {
       "text": "Visible torso and shoulder response with scripted regression cases",
-      "met": false
+      "met": true
     },
     {
       "text": "Contacts recover, remain stable and cannot affect host/gameplay physics",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T21:34:14.067Z",
-  "updatedAt": "2026-12-24T21:34:14.067Z"
+  "updatedAt": "2026-12-29T12:13:15.697Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "RAG18-21, RAG53, RAG108/109 all done with actor-local contact lifecycle, bounded shoulder/torso response, multi-cycle recovery/host isolation and actual visual contact improvements. RAG108 glove sphere alignment and optional RAG109 head presentation verified live; measured native/contact/host/source invariants and recovery. No claim of overall owner visual acceptance; RAG26 remains separate.",
+    "verifiedBy": "91 latest native tests, separately documented browser and native evidence for contact/recovery/head/glove."
+  },
+  "completedAt": "2026-12-29T12:13:15.697Z"
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1b8-1255-7e7b-8307-3594d780042a",
+  "ticketId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "body": "RAG18-21, RAG53, RAG108/109 all done with actor-local contact lifecycle, bounded shoulder/torso response, multi-cycle recovery/host isolation and actual visual contact improvements. RAG108 glove sphere alignment and optional RAG109 head presentation verified live; measured native/contact/host/source invariants and recovery. No claim of overall owner visual acceptance; RAG26 remains separate.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T12:13:15.733Z"
+}

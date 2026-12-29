@@ -5,7 +5,7 @@
   "title": "M2 — Expressive and stable animation tracking",
   "kind": "feature",
   "description": "Improve the visual tracking quality without changing the underlying animation or gameplay state. Establish measured baselines and tune grounded/playful profiles.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [
     "milestone",
@@ -17,18 +17,24 @@
   "acceptance": [
     {
       "text": "Reproducible baseline measures and fixture",
-      "met": false
+      "met": true
     },
     {
       "text": "Bounded tunable tracking across limbs/torso with preserved defaults",
-      "met": false
+      "met": true
     },
     {
       "text": "Smooth transitions, hand/foot stabilization and recovery without bone-length or root drift",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T21:34:13.552Z",
-  "updatedAt": "2026-12-24T21:34:13.552Z"
+  "updatedAt": "2026-12-29T12:13:15.200Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "All RAG14-16 children done: actual native and browser baseline, bounded region gains and optional fixed-tick target interpolation. Existing defaults, root/source and bone lengths preserved. Latest full native suite 91 tests passed; visual quality as perceived by owner remains separate RAG26.",
+    "verifiedBy": "RAG14 evidence, RAG15/16 actual paired visual and runtime regression, latest exact CI52514129993."
+  },
+  "completedAt": "2026-12-29T12:13:15.200Z"
 }

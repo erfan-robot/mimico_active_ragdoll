@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1b8-0e31-79aa-afec-7124d80284f1",
+  "ticketId": "01a2ad20-ea6b-71bc-8802-a67e511eaf3d",
+  "body": "Canonical actor folder contains TypeScript source only; host and Lab UI remain outside it, compatibility entrypoints only forward. All implementation children done including RAG86 live verification. Latest exact main CI52514129993 success and local strict actor check + 73-file static build. Asset review on exact main validated alternate skin, complete joint contract and unchanged 60-tick source/hitbox traces. The separate independent example and final owner review remain open.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T12:13:14.673Z"
+}

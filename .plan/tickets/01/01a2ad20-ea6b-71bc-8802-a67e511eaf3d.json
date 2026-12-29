@@ -5,7 +5,7 @@
   "title": "Migrate reusable Babylon actor to typed TypeScript source package",
   "kind": "feature",
   "description": "Owner 25.12: wants the reusable Actor code clearly separated and migrated to TypeScript, prioritized before replay import. Canonical reusable source belongs in src/actor/ with explicit types and typed entrypoint; host/demo UI stays separate. Deno 2 only, no Node/npm CLI, emit browser-safe JavaScript for local native server and static Pages. Incremental compatibility exports preserve existing paths/behavior, no duplicate maintained implementation. No solver rewrite or game development; integration release example remains RAG28.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Canonical reusable actor source is typed TypeScript in its own folder and host/UI imports remain one-way",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno typecheck and native regression suite pass with no handwritten duplicate JS implementations",
-      "met": false
+      "met": true
     },
     {
       "text": "Local server and public static export provide only valid JS runtime, existing scenes and actor API behavior preserved",
-      "met": false
+      "met": true
     }
   ],
   "size": "m",
@@ -33,5 +33,11 @@
     "ROADMAP.md"
   ],
   "createdAt": "2026-12-25T12:15:45.258Z",
-  "updatedAt": "2026-12-25T12:15:45.258Z"
+  "updatedAt": "2026-12-29T12:13:14.607Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Canonical actor folder contains TypeScript source only; host and Lab UI remain outside it, compatibility entrypoints only forward. All implementation children done including RAG86 live verification. Latest exact main CI52514129993 success and local strict actor check + 73-file static build. Asset review on exact main validated alternate skin, complete joint contract and unchanged 60-tick source/hitbox traces. The separate independent example and final owner review remain open.",
+    "verifiedBy": "91 latest CI tests; actor:check and build:web green; verified live roadmap; no handwritten JS duplicate inside actor."
+  },
+  "completedAt": "2026-12-29T12:13:14.607Z"
 }

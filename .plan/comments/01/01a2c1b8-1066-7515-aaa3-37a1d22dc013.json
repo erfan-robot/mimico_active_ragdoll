@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1b8-1066-7515-aaa3-37a1d22dc013",
+  "ticketId": "01a2a9f9-da30-70b3-a24d-a2dd6cb39112",
+  "body": "All RAG14-16 children done: actual native and browser baseline, bounded region gains and optional fixed-tick target interpolation. Existing defaults, root/source and bone lengths preserved. Latest full native suite 91 tests passed; visual quality as perceived by owner remains separate RAG26.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T12:13:15.238Z"
+}
