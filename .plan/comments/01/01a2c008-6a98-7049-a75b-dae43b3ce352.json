@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c008-6a98-7049-a75b-dae43b3ce352",
+  "ticketId": "01a2a9f9-dcba-777c-97fe-2e17bfd0315d",
+  "body": "RAG-18 local candidate: fixed tick per-pair coalescing, per-actor immutable views with start/update/end and reset/dispose, no game-hit path. 87 tests green including native Havok actor scope, contact toggle, torso recovery, host isolation and independent lifecycle unit test. Browser Fight Lab 240 ticks each on/off/on: start/update/end 6/22/6, 0/0/0, 9/9/9; raw callbacks 28/0/18, reset empty; Solo loaded/ragdoll view, no HTTP/page errors. Existing physical-head and glove diagnostics separate. CI and published revision still pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T04:21:46.776Z"
+}

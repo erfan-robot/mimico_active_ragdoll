@@ -36,6 +36,8 @@ Deno.test("two independent skin rigs interact only on opt-in visual layers, and 
  const results=[];
  for(const enabled of [true,false,true]){
   duet.setContact(enabled);duet.reset();rawEvents=0;
+  assert.deepEqual(duet.visualContactStatus(a.name),{actorId:a.name,tick:0,contacts:[]});
+  let starts=0,updates=0;
   let peakImpulse=0,contactPairs=new Set(),markers=0;
   for(const a of duet.actors)for(const hand of ["LeftHand","RightHand"]){
     const item=a.ragdoll.handItems.get(hand);assert.equal(item.body.getMotionType(),B.PhysicsMotionType.DYNAMIC);assert.equal(item.link.parent,hand.replace("Hand","ForeArm"));
@@ -45,6 +47,19 @@ Deno.test("two independent skin rigs interact only on opt-in visual layers, and 
    const source=duet.actors.map(x=>x.rig.capture());
    duet.beforeStep();pe._step(1/60);duet.afterStep();
    assert.deepEqual(duet.actors.map(x=>x.rig.capture()),source);
+   const one=duet.visualContactStatus(a.name),two=duet.visualContactStatus(b.name);
+   assert.equal(one.tick,f+1);assert.equal(two.tick,one.tick);
+   assert.equal(one.contacts.length,two.contacts.length);
+   const active=one.contacts.filter(x=>x.contact.phase!=="end");
+   assert.equal(new Set(active.map(x=>x.self.segment+"/"+x.peer.segment)).size,active.length);
+   assert.ok(active.length<=duet.state.stepContacts);
+   for(const [i,x] of one.contacts.entries()){
+     assert.equal(x.self.actorId,a.name);assert.equal(x.peer.actorId,b.name);
+     assert.deepEqual(two.contacts[i].self,x.peer);assert.deepEqual(two.contacts[i].peer,x.self);
+     if(x.contact.phase==="start")starts++;
+     if(x.contact.phase==="update")updates++;
+   }
+   if(!enabled)assert.equal(one.contacts.length,0);
    for(const actor of duet.actors)for(const chain of Object.values(CHAINS))for(const key of chain){
     const v=actor.ragdoll.visual.get(key);assert.ok(v.position.equals(actor.rig.nodes.get(key).position));
     assert.ok(worldPosition(v).asArray().every(Number.isFinite));
@@ -60,7 +75,7 @@ Deno.test("two independent skin rigs interact only on opt-in visual layers, and 
     assert.equal(i.shape.filterCollideMask,LAYERS.VISUAL_WORLD|(enabled?peer:0));
    }
   }
-  if(enabled){assert.ok(rawEvents>25);assert.ok(peakImpulse>.01);assert.ok(contactPairs.has("LeftHand / RightHand"));assert.ok(markers>0);}
+  if(enabled){assert.ok(starts>0&&updates>0);assert.ok(rawEvents>25);assert.ok(peakImpulse>.01);assert.ok(contactPairs.has("LeftHand / RightHand"));assert.ok(markers>0);}
   else assert.equal(rawEvents,0);
   const position=a.ragdoll.rawEndpoint(a.hand);
   results.push({enabled,rawEvents,peakImpulse,position,gap:duet.handGap()});
@@ -78,7 +93,7 @@ Deno.test("two independent skin rigs interact only on opt-in visual layers, and 
   for(const actor of duet.actors)assert.ok(actor.ragdoll.skinLinks.every(x=>x.bone.getTransformNode()===(mode==="target"?x.original:actor.ragdoll.visual.get(x.key))));
  }
  duet.setTolerance(.045,.03);assert.equal(a.ragdoll.handSlack,.045);assert.equal(b.ragdoll.footSlack,.03);
- duet.dispose();assert.equal(pe.getBodies().length,1);body.dispose();shape.dispose();gameplay.dispose();
+ duet.dispose();assert.equal(duet.visualContactStatus(a.name).contacts.length,0);assert.equal(pe.getBodies().length,1);body.dispose();shape.dispose();gameplay.dispose();
  assert.equal(pe.getBodies().length,0);
  engine.dispose();console.log("Duet peer events/peak impulse:",results.map(({enabled,rawEvents,peakImpulse})=>({enabled,rawEvents,peakImpulse})));
 });
