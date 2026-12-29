@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c075-c6e9-7ab7-8b2c-a5fb02e569ed",
+  "number": 108,
+  "title": "Reduce displayed glove overlap during sustained native contact",
+  "kind": "task",
+  "description": "RAG20 measured true native sphere separation (<0.001 mm numerical overlap) but up to 9.7 cm displayed overlap between the equipped LeftHand/RightHand spheres at identical contacts in native and browser fixtures. The skin endpoint reconstruction can differ from native hand position. Investigate the existing constrained visible wrist reconstruction and optional bounded cosmetic clearance; preserve bone lengths, glove attachment, source poses, host roots, native body/masks, and explicit hit-query geometry. Do not treat cosmetic overlap as game collision or change gameplay. Compare actual rendered repeated trace and default Fight replay with the frozen RAG20 evidence.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2a9f9-dc34-7abe-b746-c5b46d27f0e8",
+  "why": "The visible gloves should look like they meet and deflect when their native spheres already do.",
+  "acceptance": [
+    {
+      "text": "Measured displayed overlap decreases meaningfully from RAG20 baseline without worsening native sphere separation",
+      "met": false
+    },
+    {
+      "text": "Repeated-contact/finite-pose/recovery and authoritative source/host isolation remain green",
+      "met": false
+    },
+    {
+      "text": "Actual browser paired approach/release frames reviewed",
+      "met": false
+    },
+    {
+      "text": "no claim of perfect mesh collision or owner acceptance",
+      "met": false
+    }
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "src/actor/active-visual-ragdoll.ts",
+    "src/actor/boxing-gloves.ts",
+    "tests/repeated-contact.test.ts"
+  ],
+  "createdAt": "2026-12-29T06:21:13.833Z",
+  "updatedAt": "2026-12-29T06:21:13.833Z"
+}
