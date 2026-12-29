@@ -1,6 +1,6 @@
 # Scriptfighter — Character Lab 0.2.6
 
-[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Codequalität / Quality report](https://erfan-robot.github.io/mimico_active_ragdoll/quality/quality.html) · [Solo Lab](https://erfan-robot.github.io/mimico_active_ragdoll/) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
 
 ## Shared project plan
 
@@ -1008,18 +1008,27 @@ Owner-Review. Die UI bleibt bewusst einfach.
 ```sh
 deno task architecture:setup
 deno task architecture:generate
+deno task architecture:quality
 deno task architecture:context --seed src/actor/host-pose.ts --budget 64000
 ```
 
-Open `dist/architecture/architecture.html`. The external architecture generator
-is pinned to `a254c1b9cbd0c9f173306898fb5d1524b11282bd`, checked before running, and installed locally
+Open `dist/architecture/architecture.html` and `dist/quality/quality.html`. The
+external architecture generator is pinned to
+`c2f3d2acd130a4a7b414bc1bf42797747aac6d06`, checked before running, and installed locally
 without recursive submodules; its compiler is cached by Deno. Runtime and
-ordinary tests remain unchanged. Graphs are scoped to committed TypeScript
-sources; nonliteral calls, external APIs and import-map aliases can remain
+ordinary runtime tests remain unchanged. Graphs and quality findings are scoped
+to committed JavaScript and TypeScript sources; nonliteral calls, external APIs and import-map aliases can remain
 unresolved. Context includes actual source and must stay local. Generated
 artifacts are ignored; no private data is published by this local command.
 
-When the Pages integration is merged, the roadmap links to the current scoped graph. Only generated metadata and diagrams are published, not raw context packets.
+The published roadmap, architecture (including the SVG) and quality report share
+navigation and represent the same committed revision. Quality findings are
+advisory candidates with coverage limits, not confirmed bugs, a quality score,
+or automatic PR gates. Only allowlisted generated metadata and diagrams are
+published; never raw context packets, source snippets or private verification
+commands. If setup detects an old pin, move the clean, ignored
+`.architecture-tool` directory aside and rerun setup (local modifications are
+never overwritten).
 
 ### Mixed-source architecture
 

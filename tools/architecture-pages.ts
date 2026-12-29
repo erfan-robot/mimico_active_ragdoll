@@ -1,29 +1,72 @@
-// Publish only generated graph metadata and diagrams, never context source.
-const source = "dist/architecture", target = "dist/web/architecture";
-const names = [
+// Publish only generated graph/quality metadata and diagrams, never context source.
+const architectureNames = [
   "architecture.html",
   "architecture.json",
   "architecture.svg",
   "modules.puml",
   "files.puml",
-];
-await Deno.mkdir(target, { recursive: true });
-for (const n of names) {
-  const input = source + "/" + n;
-  const stat = await Deno.lstat(input);
+] as const;
+const qualityNames = ["quality.html", "quality.json"] as const;
+
+async function regularText(path: string): Promise<string> {
+  const stat = await Deno.lstat(path);
   if (!stat.isFile || stat.isSymlink) {
-    throw Error("Invalid generated architecture artifact");
+    throw Error("Invalid generated report artifact: " + path);
   }
-  await Deno.copyFile(input, target + "/" + n);
+  return Deno.readTextFile(path);
 }
-const page = "dist/web/roadmap/index.html";
-const html = await Deno.readTextFile(page);
-const link =
-  '<nav data-architecture-link style="padding:14px 20px"><a href="../architecture/architecture.html">Current project architecture ↗</a></nav>';
-const next = html.includes("data-architecture-link")
-  ? html
-  : html.replace(/<body(?:\s[^>]*)?>/, (m) => m + link);
-if (!next.includes("data-architecture-link")) {
-  throw Error("Could not link generated architecture");
+function revision(json: string): string {
+  const parsed = JSON.parse(json);
+  if (
+    parsed.schemaVersion !== 1 || typeof parsed.revision !== "string" ||
+    !/^[a-f0-9]{40}$/.test(parsed.revision)
+  ) {
+    throw Error("Invalid generated report revision");
+  }
+  return parsed.revision;
 }
-await Deno.writeTextFile(page, next);
+function withNavigation(html: string): string {
+  const links =
+    '<nav data-architecture-link style="padding:14px 20px"><a href="../roadmap/">Roadmap</a> · <a href="../architecture/architecture.html">Architecture</a> · <a href="../quality/quality.html">Codequalität</a> · <a href="../">Solo Lab</a> · <a href="../duet.html">Fight Lab</a></nav>';
+  // Replace the previous generated nav if exporting to the same staging tree.
+  const next = html.includes("data-architecture-link")
+    ? html.replace(/<nav data-architecture-link[^>]*>.*?<\/nav>/s, links)
+    : html.replace(/<body(?:\s[^>]*)?>/, (m) => m + links);
+  if (!next.includes(links)) throw Error("Could not link generated reports");
+  return next;
+}
+export async function publishArchitectureReports(root = "dist"): Promise<void> {
+  // Check all required files and the common revision before touching the site.
+  const architecture = await Promise.all(
+    architectureNames.map(async (name) =>
+      [name, await regularText(root + "/architecture/" + name)] as const
+    ),
+  );
+  const quality = await Promise.all(
+    qualityNames.map(async (name) =>
+      [name, await regularText(root + "/quality/" + name)] as const
+    ),
+  );
+  if (revision(architecture[1][1]) !== revision(quality[1][1])) {
+    throw Error("Architecture and quality must describe the same Git revision");
+  }
+  const roadmapPath = root + "/web/roadmap/index.html";
+  const roadmap = withNavigation(await regularText(roadmapPath));
+  for (
+    const [dir, files] of [["architecture", architecture], [
+      "quality",
+      quality,
+    ]] as const
+  ) {
+    const target = root + "/web/" + dir;
+    await Deno.mkdir(target, { recursive: true });
+    for (const [name, content] of files) {
+      await Deno.writeTextFile(
+        target + "/" + name,
+        name.endsWith(".html") ? withNavigation(content) : content,
+      );
+    }
+  }
+  await Deno.writeTextFile(roadmapPath, roadmap);
+}
+if (import.meta.main) await publishArchitectureReports();

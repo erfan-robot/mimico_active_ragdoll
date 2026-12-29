@@ -83,6 +83,7 @@ jobs:
           cp dist/plantool-pages/index.html dist/plantool-pages/.nojekyll dist/web/roadmap/
       - run: deno task architecture:setup
       - run: deno task architecture:generate
+      - run: deno task architecture:quality
       - run: deno task architecture:pages
       - name: Upload static lab and public roadmap
         if: github.event_name != 'pull_request'

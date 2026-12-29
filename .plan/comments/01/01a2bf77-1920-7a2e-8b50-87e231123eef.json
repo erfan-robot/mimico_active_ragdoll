@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf77-1920-7a2e-8b50-87e231123eef",
+  "ticketId": "01a2bf74-69fb-7a72-953d-128760e2c849",
+  "body": "Local verification: upgraded to reviewed Generator merge c2f3d2acd130a4a7b414bc1bf42797747aac6d06 (tree c45d14aea64a730b4118cccc3d3eb9e8134b62aa), whose source code is identical to tested candidate. Locked setup and cached-only execution, complete scoped mixed JS/TS advisory report (117 files, 1401 functions), matching graph/report revisions, 82 Deno tests and strict actor check, 72 runtime file static export, roadmap, report copies and subpath nav; local Chromium with no external requests or HTTP/page errors exercised all three project reports, filter and actual Solo/Fight playback. Report output only allowlisted metadata/diagrams. Existing assets, browser URLs, host/physics and animation remain unchanged. No benchmarking. Leave ticket open until PR CI and live Pages verification.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T01:43:03.200Z"
+}

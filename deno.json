@@ -24,8 +24,9 @@
     "test:changed": "deno task setup && deno task actor:check && deno test --no-check --no-lock --changed=origin/main --allow-read --allow-write=tests --allow-env --allow-sys --allow-run=deno tests/*.test.mjs tests/*.test.ts",
     "architecture:setup": "deno run --no-lock --no-npm --no-remote --allow-read=.architecture-tool --allow-run=git,deno tools/architecture-launch.ts setup",
     "architecture:generate": "deno run --no-lock --no-npm --no-remote --allow-read=.architecture-tool --allow-run=git,deno tools/architecture-launch.ts generate --out dist/architecture",
+    "architecture:quality": "deno run --no-lock --no-npm --no-remote --allow-read=.architecture-tool --allow-run=git,deno tools/architecture-launch.ts quality --out dist/quality",
     "architecture:context": "deno run --no-lock --no-npm --no-remote --allow-read=.architecture-tool --allow-run=git,deno tools/architecture-launch.ts context",
-    "architecture:pages": "deno run --no-lock --no-npm --no-remote --allow-read=dist/architecture,dist/web/roadmap --allow-write=dist/web/architecture,dist/web/roadmap/index.html tools/architecture-pages.ts",
+    "architecture:pages": "deno run --no-lock --no-npm --no-remote --allow-read=dist/architecture,dist/quality,dist/web/roadmap --allow-write=dist/web/architecture,dist/web/quality,dist/web/roadmap/index.html tools/architecture-pages.ts",
     "quality:baseline": "deno task setup && deno run --no-lock --no-remote --allow-read --allow-env --allow-sys tools/animation-quality.ts"
   },
   "nodeModulesDir": "manual",
