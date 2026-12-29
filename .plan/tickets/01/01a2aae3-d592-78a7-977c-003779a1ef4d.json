@@ -5,7 +5,7 @@
   "title": "Import finished local replay JSON into the duet lab",
   "kind": "task",
   "description": "Owner clarified that the demo should simply import and test finished replay files, not implement network reconciliation. Provide local file picker for validated versioned two-actor scenario replay, and compatibility path for existing scriptfighter.pose-replay/v1 single-actor keys (explicit assignment to A or B). Reuse existing validation and bounded fixed-step shared timeline. No external URL fetch, executable code, networking or game state; reject incompatible replays without changing the current scenario.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -35,5 +35,21 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:49:47.794Z",
-  "updatedAt": "2026-12-29T16:26:16.242Z"
+  "updatedAt": "2026-12-29T16:35:23.894Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR36 and Main CI green, live Replay Lab verified actual modules byte-identical tested export. Local import/browser-only, existing Fight Lab unchanged.",
+    "verifiedBy": "PR CI52563828215, Main CI52564575274; 98 tests; actual browser 54 startup requests, zero extra import requests, malformed/oversize/wrong rig/duplicate cue/URL safely rejected, stale read ignored.",
+    "changedFiles": [
+      "replay.html",
+      "src/replay.mjs",
+      "src/lab/replay-import.ts",
+      "src/lab/timeline-player.ts",
+      "src/lab/replay-scene.ts",
+      "src/actor/host-pose.ts",
+      "tests/replay-import.test.mjs",
+      "tools/replay-import-smoke.py"
+    ]
+  },
+  "completedAt": "2026-12-29T16:35:23.894Z"
 }

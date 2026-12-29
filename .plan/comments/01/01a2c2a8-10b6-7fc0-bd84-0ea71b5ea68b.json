@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c2a8-10b6-7fc0-bd84-0ea71b5ea68b",
+  "ticketId": "01a2aae3-d592-78a7-977c-003779a1ef4d",
+  "body": "Exact PR36 and Main CI green, live Replay Lab verified actual modules byte-identical tested export. Local import/browser-only, existing Fight Lab unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T16:35:23.958Z"
+}
