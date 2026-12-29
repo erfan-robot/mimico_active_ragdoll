@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-109",
+  "baseRevision": "945afc65a32748bc0f9f5ee2b17be075b17d5b4d",
+  "ticks": 1560,
+  "fixedDtSeconds": 0.016666666666666666,
+  "headFitRadiusMeters": 0.512,
+  "defaultGloveRadiusMeters": 0.19,
+  "fixedHostHeadCenterMeters": [
+    0,
+    1.877895,
+    0.01743745
+  ],
+  "measurements": [
+    {
+      "mode": "fixed",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.20186495522399417,
+      "framesWithOverlapOver1cm": 327,
+      "pair2PeakM": 0.1315371042171758,
+      "pair2FramesOver1cm": 32,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "fixed",
+      "guardRadiusM": 0.34,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.20186495522399417,
+      "framesWithOverlapOver1cm": 327,
+      "pair2PeakM": 0.1315371042171758,
+      "pair2FramesOver1cm": 32,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "fixed",
+      "guardRadiusM": 0.38,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.20186495522399417,
+      "framesWithOverlapOver1cm": 327,
+      "pair2PeakM": 0.1315371042171758,
+      "pair2FramesOver1cm": 32,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "fixed",
+      "guardRadiusM": 0.42,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.20186495522399417,
+      "framesWithOverlapOver1cm": 327,
+      "pair2PeakM": 0.1315371042171758,
+      "pair2FramesOver1cm": 32,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.38,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1467612904070077,
+      "framesWithOverlapOver1cm": 257,
+      "pair2PeakM": 0.1308048999508722,
+      "pair2FramesOver1cm": 13,
+      "maxRootCorrectionPerActorM": 0.26477362362902646,
+      "guardActiveTicks": 461,
+      "nativeGloveBodyContacts": 15,
+      "nativeGloveClashes": 81,
+      "peakPhysicalHeadOverlapM": 7.698679934886599e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.3,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1467612904070077,
+      "framesWithOverlapOver1cm": 294,
+      "pair2PeakM": 0.13146534332893833,
+      "pair2FramesOver1cm": 27,
+      "maxRootCorrectionPerActorM": 0.18407758649373399,
+      "guardActiveTicks": 134,
+      "nativeGloveBodyContacts": 19,
+      "nativeGloveClashes": 133,
+      "peakPhysicalHeadOverlapM": 6.604212209104787e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.34,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1467612904070077,
+      "framesWithOverlapOver1cm": 274,
+      "pair2PeakM": 0.13085318701544002,
+      "pair2FramesOver1cm": 18,
+      "maxRootCorrectionPerActorM": 0.22446708175942645,
+      "guardActiveTicks": 266,
+      "nativeGloveBodyContacts": 22,
+      "nativeGloveClashes": 102,
+      "peakPhysicalHeadOverlapM": 7.493341904085682e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.38,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1467612904070077,
+      "framesWithOverlapOver1cm": 257,
+      "pair2PeakM": 0.1308048999508722,
+      "pair2FramesOver1cm": 13,
+      "maxRootCorrectionPerActorM": 0.26477362362902646,
+      "guardActiveTicks": 461,
+      "nativeGloveBodyContacts": 15,
+      "nativeGloveClashes": 81,
+      "peakPhysicalHeadOverlapM": 7.698679934886599e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.42,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1467612904070077,
+      "framesWithOverlapOver1cm": 254,
+      "pair2PeakM": 0.097797973691228,
+      "pair2FramesOver1cm": 12,
+      "maxRootCorrectionPerActorM": 0.3050746004789167,
+      "guardActiveTicks": 612,
+      "nativeGloveBodyContacts": 13,
+      "nativeGloveClashes": 63,
+      "peakPhysicalHeadOverlapM": 7.53456510005357e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.21,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.1975803764375368,
+      "framesWithOverlapOver1cm": 324,
+      "pair2PeakM": 0.1313099258384547,
+      "pair2FramesOver1cm": 31,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 26,
+      "nativeGloveClashes": 260,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.3,
+      "gloveRadiusM": 0.21,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675845924491715,
+      "framesWithOverlapOver1cm": 294,
+      "pair2PeakM": 0.1313197639935596,
+      "pair2FramesOver1cm": 26,
+      "maxRootCorrectionPerActorM": 0.18407758649373399,
+      "guardActiveTicks": 134,
+      "nativeGloveBodyContacts": 26,
+      "nativeGloveClashes": 191,
+      "peakPhysicalHeadOverlapM": 6.604212209104787e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.34,
+      "gloveRadiusM": 0.21,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675845924491715,
+      "framesWithOverlapOver1cm": 268,
+      "pair2PeakM": 0.130456044242799,
+      "pair2FramesOver1cm": 18,
+      "maxRootCorrectionPerActorM": 0.22446708175942645,
+      "guardActiveTicks": 266,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 141,
+      "peakPhysicalHeadOverlapM": 7.493341904085682e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.38,
+      "gloveRadiusM": 0.21,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675845924491715,
+      "framesWithOverlapOver1cm": 249,
+      "pair2PeakM": 0.13038871530716534,
+      "pair2FramesOver1cm": 13,
+      "maxRootCorrectionPerActorM": 0.26477362362902646,
+      "guardActiveTicks": 461,
+      "nativeGloveBodyContacts": 20,
+      "nativeGloveClashes": 112,
+      "peakPhysicalHeadOverlapM": 7.698679934886599e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.34,
+      "gloveRadiusM": 0.23,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675585548125936,
+      "framesWithOverlapOver1cm": 266,
+      "pair2PeakM": 0.13070966670824258,
+      "pair2FramesOver1cm": 18,
+      "maxRootCorrectionPerActorM": 0.22446708175942645,
+      "guardActiveTicks": 266,
+      "nativeGloveBodyContacts": 24,
+      "nativeGloveClashes": 211,
+      "peakPhysicalHeadOverlapM": 7.493341904085682e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.38,
+      "gloveRadiusM": 0.23,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675585548125936,
+      "framesWithOverlapOver1cm": 248,
+      "pair2PeakM": 0.1305016088269001,
+      "pair2FramesOver1cm": 13,
+      "maxRootCorrectionPerActorM": 0.26477362362902646,
+      "guardActiveTicks": 461,
+      "nativeGloveBodyContacts": 19,
+      "nativeGloveClashes": 158,
+      "peakPhysicalHeadOverlapM": 7.698679934886599e-06
+    },
+    {
+      "mode": "source",
+      "guardRadiusM": 0.42,
+      "gloveRadiusM": 0.23,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.14675585548125936,
+      "framesWithOverlapOver1cm": 252,
+      "pair2PeakM": 0.09720989283886172,
+      "pair2FramesOver1cm": 12,
+      "maxRootCorrectionPerActorM": 0.3050746004789167,
+      "guardActiveTicks": 612,
+      "nativeGloveBodyContacts": 15,
+      "nativeGloveClashes": 124,
+      "peakPhysicalHeadOverlapM": 7.53456510005357e-06
+    },
+    {
+      "mode": "align45",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.23327461402500127,
+      "framesWithOverlapOver1cm": 230,
+      "pair2PeakM": 0.08231134637001414,
+      "pair2FramesOver1cm": 17,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "align60",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.08771717151476088,
+      "framesWithOverlapOver1cm": 215,
+      "pair2PeakM": 0.02843221434691956,
+      "pair2FramesOver1cm": 12,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "align33",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.08932736438751443,
+      "framesWithOverlapOver1cm": 197,
+      "pair2PeakM": 0.033805669776998615,
+      "pair2FramesOver1cm": 17,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "align67",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.0980787824387459,
+      "framesWithOverlapOver1cm": 182,
+      "pair2PeakM": 0.035688269161356034,
+      "pair2FramesOver1cm": 17,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    },
+    {
+      "mode": "align120",
+      "guardRadiusM": 0,
+      "gloveRadiusM": 0.19,
+      "visibleHeadRadiusM": 0.512,
+      "peakVisibleOverlapM": 0.11745897821540352,
+      "framesWithOverlapOver1cm": 194,
+      "pair2PeakM": 0.03715303907644396,
+      "pair2FramesOver1cm": 17,
+      "maxRootCorrectionPerActorM": 0,
+      "guardActiveTicks": 0,
+      "nativeGloveBodyContacts": 25,
+      "nativeGloveClashes": 194,
+      "peakPhysicalHeadOverlapM": 6.603264761650962e-06
+    }
+  ],
+  "prototypeHostProjectionBrowser": {
+    "baseline": {
+      "peak": 0.20186495522399417,
+      "frames": 327,
+      "gloveBody": 25,
+      "gloveClash": 194,
+      "samples": [
+        [
+          205,
+          0.1315371042171758
+        ],
+        [
+          270,
+          0
+        ],
+        [
+          355,
+          0.006085024361935032
+        ],
+        [
+          1050,
+          0.20186495522399417
+        ],
+        [
+          1559,
+          0
+        ]
+      ]
+    },
+    "candidate": {
+      "peak": 0.14675845924491715,
+      "frames": 294,
+      "gloveBody": 26,
+      "gloveClash": 191,
+      "samples": [
+        [
+          205,
+          0.1313197639935596
+        ],
+        [
+          270,
+          0
+        ],
+        [
+          355,
+          0.007358035586655154
+        ],
+        [
+          1050,
+          0
+        ],
+        [
+          1559,
+          0
+        ]
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  "finalNative": {
+    "baseline": {
+      "peak": 0.20186495522399417,
+      "pair2Peak": 0.1315371042171758,
+      "overlapFrames": 327,
+      "headAngle": 44.99739779602226,
+      "bodyContacts": 25,
+      "clashes": 194
+    },
+    "candidate": {
+      "peak": 0.0980787824387459,
+      "pair2Peak": 0.035688269161356034,
+      "overlapFrames": 182,
+      "headAngle": 60.00000430840339,
+      "bodyContacts": 25,
+      "clashes": 194,
+      "physicalPeak": 6.603264761650962e-06,
+      "maxHostError": 3.5859639091299143e-07
+    }
+  },
+  "finalBrowser": {
+    "baseline": {
+      "peak": 0.20186495522399417,
+      "frames": 327,
+      "gloveBody": 25,
+      "gloveClash": 194,
+      "samples": [
+        [
+          205,
+          0.1315371042171758
+        ],
+        [
+          270,
+          0
+        ],
+        [
+          355,
+          0.006085024361935032
+        ],
+        [
+          1050,
+          0.20186495522399417
+        ],
+        [
+          1559,
+          0
+        ]
+      ]
+    },
+    "candidate": {
+      "peak": 0.0980787824387459,
+      "frames": 182,
+      "gloveBody": 25,
+      "gloveClash": 194,
+      "samples": [
+        [
+          205,
+          0.025208879223147962
+        ],
+        [
+          270,
+          0
+        ],
+        [
+          355,
+          0.008799324836856304
+        ],
+        [
+          1050,
+          0.0980787824387459
+        ],
+        [
+          1559,
+          0
+        ]
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  "proof": "Final native test compares every tick native body transforms, physical head metrics, contact events/impulses, host and source poses and glove slots exactly. Measured overlap is fitted spheres, not actual mesh intersection. Owner visual acceptance not claimed. Source-pose guard is an analytical horizontal pair-position projection with a smaller sphere, not tested as a native compound shape; because PlayerBodies are animated and host-owned, a collider alone cannot move them. Larger glove radii were changed only in disposable experimental checkouts. Final production candidate retains prior default and glove geometry. Smoothed visual rotation correction is optional, bounded at 60 degrees, existing physical head contact must be enabled."
+}

@@ -1,10 +1,10 @@
-import {clamp,jointRotation} from "./rig-math.mjs";
+import {clamp,jointRotation,shortestArc} from "./rig-math.mjs";
 import type {ActorJointName,LimbName} from "./rig-profile.mjs";
-import type {Scene,TransformNode,Vector3} from "babylonjs";
+import type {Scene,TransformNode,Vector3,Quaternion} from "babylonjs";
 import type {NativeVisualEngine} from "./visual-native-resources.mjs";
 import type {RotationClip} from "./rotation-catalog.mjs";
 import {ActiveVisualRagdoll,type NativeSourceRig,type NativeVisualOptions} from "./active-visual-ragdoll.mjs";
-import {setWorldRotation} from "./visual-geometry.mjs";
+import {pose,setWorldRotation} from "./visual-geometry.mjs";
 import {createVisualImpulseGate,type VisualImpulseGate} from "./visual-hit-impulse.mjs";
 import {sampleRegionReaction,composeVisualReactionGoals,reactionEnvelope,HIT_REACTION_DURATION} from "./visual-hit-animation.mjs";
 import {HEAD_CLEARANCE_PROFILE} from "./head-clearance-profile.mjs";
@@ -58,8 +58,10 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
   declare lastReaction:ActiveReaction|null;
   private reactionStyle:VisualReactionStyle="grounded";
   private reactionStyleBlend=0;
+  private headPresentationDelta:Quaternion;
   constructor(B:NativeVisualEngine,scene:Scene,rig:ExpressiveSourceRig,options:NativeVisualOptions={}){
     super(B,scene,rig,options);
+    this.headPresentationDelta=this.B.Quaternion.Identity();
     this.torsoResponse=.85;
     this.torsoContact=0;
     this.torsoAway=this.B.Vector3.Zero();
@@ -86,6 +88,33 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     // Only the visual head rotates; the neck stays connected/pinned and all
     // joint translations/scales remain the original authored data.
     for(const [key] of this.headEntries)requiredNode(this.visual,key).computeWorldMatrix(true);
+  }
+  clearPhysicalHeadPresentation(){
+    this.headPresentationDelta.copyFrom(this.B.Quaternion.Identity());
+    this.syncHead();
+  }
+  // Optional render-only alignment toward the separate native cosmetic head
+  // sphere. Apply after the ordinary visual pose; never alter a native target,
+  // source pose, parent transform, local position or bone length.
+  alignPhysicalHeadPresentation(center:Vector3,overlap:number,dt=1/60){
+    if(!this.enabled||!center.asArray().every(Number.isFinite)||!Number.isFinite(overlap)||!Number.isFinite(dt)||dt<=0)return;
+    const B=this.B,target=requiredNode(this.visual,"Head"),ref=requiredNode(this.rig.nodes,"Head");
+    const shape=this.visualShape("Head");if(shape.kind!=="sphere")return;
+    const current=pose(B,target),src=pose(B,ref);
+    const from=B.Vector3.Zero();B.Vector3.FromArray(shape.center).rotateByQuaternionToRef(current.q,from);
+    const to=center.subtract(current.p);
+    const limit=60,angle=(q:Quaternion)=>2*Math.acos(clamp(Math.abs(B.Quaternion.Dot(src.q,q)),0,1))*180/Math.PI;
+    const bounded=(q:Quaternion)=>{const a=angle(q);return a>limit?B.Quaternion.Slerp(src.q,q,limit/a).normalize():q;};
+    let delta=B.Quaternion.Identity();
+    if(overlap>.0001&&from.lengthSquared()>1e-8&&to.lengthSquared()>1e-8){
+      const ideal=bounded(shortestArc(B,from,to).multiply(current.q).normalize());
+      delta=ideal.multiply(current.q.conjugate()).normalize();
+    }
+    this.headPresentationDelta.copyFrom(B.Quaternion.Slerp(this.headPresentationDelta,delta,1-Math.exp(-dt/.067)).normalize());
+    const goal=bounded(this.headPresentationDelta.multiply(current.q).normalize());
+    setWorldRotation(B,target,src,goal);target.computeWorldMatrix(true);
+    for(const [key] of this.headEntries)requiredNode(this.visual,key).computeWorldMatrix(true);
+    this.syncSkinAppearance();
   }
   setReactionStyle(style:VisualReactionStyle):VisualReactionStyle{
     this.reactionStyle=validateVisualReactionStyle(style);return this.reactionStyle;
@@ -254,9 +283,9 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
   }
   applyVisualHitImpulse(cue:unknown){return this.visualImpulseGate.apply(this,cue);}
-  override reset(){this.reactionStyleBlend=this.reactionStyle==="playful"?1:0;this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
+  override reset(){this.headPresentationDelta.copyFrom(this.B.Quaternion.Identity());this.reactionStyleBlend=this.reactionStyle==="playful"?1:0;this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
   override setPeerContact(on:boolean){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
-  override disable(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
+  override disable(){this.headPresentationDelta.copyFrom(this.B.Quaternion.Identity());this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
 }
 
 // One bounded event channel per actor. The lab and standalone component

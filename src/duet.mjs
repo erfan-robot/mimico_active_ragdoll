@@ -315,6 +315,7 @@ async function init(readyEngine){
     $("headClearance").checked=["authored","hitquery"].includes(value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
     demo.setPhysicalHeadContact($("physicalHeadContact").checked);
+    $("headPresentation").disabled=!$("physicalHeadContact").checked;
     $("boxingGloves").checked=demo.gloveStatus().equipped;
     $("showPlayerBodyCollider").checked=["playerbody","movement"].includes(value);
     $("showPlayerHitboxes").checked=value==="hitquery";
@@ -344,9 +345,10 @@ async function init(readyEngine){
   $("contact").onchange=()=>demo.setContact($("contact").checked);
   $("boxingGloves").onchange=()=>{demo.setGlovesEquipped($("boxingGloves").checked);updateColliderLayers();updateStats();};
   const setHeadClearance=()=>{demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);$("headClearanceStrengthValue").textContent=Math.round(+$("headClearanceStrength").value*100)+" %";updateStats();};
-  $("headClearance").onchange=()=>{if($("headClearance").checked)$("physicalHeadContact").checked=false;setHeadClearance();};
+  $("headClearance").onchange=()=>{if($("headClearance").checked)$("physicalHeadContact").checked=false;$("headPresentation").disabled=!$("physicalHeadContact").checked;setHeadClearance();};
   $("headClearanceStrength").oninput=setHeadClearance;
-  $("physicalHeadContact").onchange=()=>{if($("physicalHeadContact").checked){$("headClearance").checked=false;setHeadClearance();}demo.setPhysicalHeadContact($("physicalHeadContact").checked);updateColliderLayers();updateStats();};
+  $("physicalHeadContact").onchange=()=>{if($("physicalHeadContact").checked){$("headClearance").checked=false;setHeadClearance();}demo.setPhysicalHeadContact($("physicalHeadContact").checked);$("headPresentation").disabled=!$("physicalHeadContact").checked;updateColliderLayers();updateStats();};
+  $("headPresentation").onchange=()=>{demo.setHeadPresentation($("headPresentation").checked);updateStats();};
   $("showPlayerBodyCollider").onchange=$("showPlayerHitboxes").onchange=$("showRagdollColliders").onchange=$("hitOnlyColliders").onchange=updateColliderLayers;
   $("hitStrength").oninput=()=>$("hitStrengthValue").textContent=Math.round(+$("hitStrength").value*100)+" %";
   $("triggerHit").onclick=()=>{

@@ -811,6 +811,14 @@ Ragdoll-Abstimmung** lässt sich der physische Kopfkontakt abschalten oder
 mit dem bisherigen virtuellen Ausweichen vergleichen. **Collider anzeigen →
 Ragdoll** zeigt auch die Kopf-Kugeln. Details und Messwerte: [Head Clearance](HEAD-CLEARANCE.md#rag-104--actual-dynamic-head-to-head-contact-fight-lab).
 
+### RAG-109 — Sichtbare Kopfangleichung (optional)
+
+In **Ragdoll-Abstimmung** kann die sichtbare Kopfrotation zusätzlich sanft an
+die vorhandene physische Kopfkugel angenähert werden. Der Vergleich bleibt
+standardmäßig aus; PlayerBody, Handschuhgröße und Trefferboxen sind unverändert.
+[Evaluation der kleineren PlayerBody-Kopfkugel und der visuellen Alternative](docs/HEAD-PRESENTATION-EVALUATION.md).
+
+
 ### RAG-102 — Adaptive Kampf-Kamera
 
 Im Fight-Replay ist die automatische **Kampf-Kamera** standardmäßig aktiv.
