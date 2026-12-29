@@ -5,7 +5,7 @@
   "title": "Evaluate PlayerBody head guard and align visible head to native contacts",
   "kind": "task",
   "description": "Owner suggestion 29 Dec: evaluate smaller PlayerBody head collision and optionally larger gloves. Compare actual full Fight Replay. Fixed host head spheres alone may not follow animated head lean; choose the reliable presentation-only approach when measurements show less visible overlap without reducing glove contacts or changing host authority. Preserve current default and expose a bounded opt-in comparison; no host/gameplay or glove-size default change.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -36,11 +36,15 @@
     "duet.html"
   ],
   "createdAt": "2026-12-29T11:37:58.322Z",
-  "updatedAt": "2026-12-29T11:41:06.963Z",
+  "updatedAt": "2026-12-29T11:48:17.535Z",
   "why": "Reduce visible head intersection without sacrificing the believable contact and reusable PlayerBody boundary.",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T11:38:35.986Z",
-    "expiresAt": "2026-12-29T12:38:35.986Z"
-  }
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR32 merged 014995ba4c46e06fc130c881d20ee9f4041284d8, main CI52513582306 success, public index/duet/roadmap exact revision and four changed runtime modules byte-identical tested export. Fixed/animated PlayerBody-head ideas measured; optional 67ms visual alignment reduces peak and second-sequence visible overlap without moving host or changing gloves/native contact. Default off; owner visual acceptance remains open.",
+    "verifiedBy": "91 Deno tests; actual matched 1560-tick native and Chromium traces, opt-in UI, visible comparison, strict checks and live module byte equality",
+    "commits": [
+      "014995ba4c46e06fc130c881d20ee9f4041284d8"
+    ]
+  },
+  "completedAt": "2026-12-29T11:48:17.535Z"
 }
