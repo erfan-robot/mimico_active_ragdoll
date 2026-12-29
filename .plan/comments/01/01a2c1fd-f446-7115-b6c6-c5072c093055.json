@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1fd-f446-7115-b6c6-c5072c093055",
+  "ticketId": "01a2aae2-6a67-7061-a643-06d7e9265800",
+  "body": "Closed on exact merged and published PR #34. Three validated examples playable in independent Replay Lab; shared 60 Hz host clock, bounded restart/seek, actual controls. Fight Lab default/runtime and Actor source remain unchanged. Authored cues are not measured contacts; RAG23 and owner visual acceptance remain open.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T13:29:35.558Z"
+}
