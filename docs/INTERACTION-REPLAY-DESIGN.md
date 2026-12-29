@@ -230,3 +230,23 @@ Optional reproducible browser test:
 python tools/replay-import-smoke.py --browser /path/to/chrome-headless-shell
 after deno task build:web (Playwright 1.62 tested; browser tooling only).
 See [machine evidence](evidence/rag65-local-replay-import-2026-12-29.json).
+
+
+## RAG-24 — Profilvergleich
+
+Das Replay Lab bietet Standard/Bodenständig (bestehender Default), Verspielt
+(bestehender sichtbarer Ellenbogenstil) und Bodenständig mit weicheren Armen
+(bestehendes Tracking-Profil). Profil und wechselseitiger visueller
+Peer-Kontakt werden als Lab-Einstellungen auf dieselbe Eingabesequenz
+angewendet; beim Wechsel wird pausiert und vom Anfang bis zum gleichen
+Tick erneut simuliert. Boden-Kollisionen bleiben aktiv. Es wird keine
+zweite Simulationslogik und kein Spielzustand erzeugt. Die beiden Actors,
+Zielanimationen, Host-Positionen und vorbereiteten Cues bleiben unverändert.
+
+Zeitlupe ½×/¼× skaliert nur das Wiedergabetempo, nicht den 60-Hz-Physiktakt.
+Die Handgelenk-Overlays zeigen Ziel→native Havok-Gelenkposition (hellblau)
+und Ziel→sichtbares Hautgelenk (mint). Die Diagnose pro Actor zeigt den
+aktuellen Reaktionsbereich, Phase/Fortschritt, maximale Abstände beider
+Handgelenke und die gemessene Schrittzeit. Anzeige allein ändert keine
+Physik, Positionen oder Eingabedaten. Die Lab-Profile sind kein Nachweis
+eines besseren Kampfgefühls; die visuelle Bewertung bleibt separat.

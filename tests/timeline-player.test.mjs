@@ -18,7 +18,8 @@ Deno.test("actual two-actor replay seeks from a clean start and advances one sha
  const pe=scene.getPhysicsEngine(),baseline=pe.getBodies().length;
  const host=new B.TransformNode("Unrelated host",scene);host.position.set(1,2,3);
  const replay=createReplayScene(B,scene,{A:a,B:b},catalog);
- const actualStep=pe._step.bind(pe);let witnessed=0;pe._step=dt=>{const before=[a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]);actualStep(dt);assert.deepEqual([a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]),before);witnessed++;};
+ const sampleInputs=()=>[a,b].map(x=>[x.root.position.asArray(),x.root.rotationQuaternion.asArray(),x.rig.capture()]);
+ const actualStep=pe._step.bind(pe);let witnessed=0,trace=null;pe._step=dt=>{const before=sampleInputs();if(trace)trace.push(before);actualStep(dt);assert.deepEqual(sampleInputs(),before);witnessed++;};
  const snapshot=()=>[a,b].flatMap(x=>[...x.boneKeys.keys()].map(bone=>bone.getTransformNode().computeWorldMatrix(true).getTranslation().asArray()));
  try{
   const results=[];let previous=null;
@@ -51,6 +52,37 @@ Deno.test("actual two-actor replay seeks from a clean start and advances one sha
    assert.ok(peak<.025,`${name} repeat visible-joint deviation ${peak}m`);
    results.push({name,ticks:f.durationTicks,authoredCues:f.cues.length,peakVisibleRepeatMeters:peak,initialContacts,repeatContacts});
   }
+   {
+    const f=validateInteractionTimeline(JSON.parse(await Deno.readTextFile("examples/interaction/sparring.json")),durations);
+    const player=replay.load(f); trace=[];player.seek(f.durationTicks);const inputTrace=trace;
+    const input=[a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]);
+    const oldStatus=player.status(),diag=replay.diagnosticSnapshot();
+    assert.equal(diag.length,2);
+    assert.ok(diag.every(d=>d.wrists.length===2&&d.wrists.every(w=>[...w.raw,...w.target,...w.visible,w.rawError,w.visibleError].every(Number.isFinite))));
+    assert.deepEqual([a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]),input,"diagnostics are read-only");
+    assert.deepEqual(player.status(),oldStatus);
+    assert.throws(()=>player.compare({profile:"bogus",peerContact:true}),/Invalid replay comparison/);
+    assert.deepEqual(player.status(),oldStatus);
+    for(const profile of ["playful","softArms","grounded"]){
+      trace=[];player.compare({profile,peerContact:false});
+      assert.deepEqual(trace,inputTrace,"all host inputs match at every tick");
+      assert.equal(player.status().tick,oldStatus.tick);assert.equal(replay.steps(),oldStatus.tick);
+      assert.equal(player.status().cueCount,oldStatus.cueCount);
+      assert.deepEqual([a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]),input,"comparison must replay identical targets");
+      assert.equal(replay.contactStatus().total,0,"peer contact disabled");
+      for(const actor of Object.values(replay.actors)){
+        assert.equal(actor.getReactionStyle(),profile==="playful"?"playful":"grounded");
+        assert.equal(actor.getTrackingProfile().arms,profile==="softArms"?.65:1);
+      }
+    }
+    trace=[];player.compare({profile:"grounded",peerContact:true});
+    assert.deepEqual(trace,inputTrace);trace=null;
+    assert.deepEqual([a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]),input);
+    assert.ok(replay.contactStatus().armEvents>0&&replay.contactStatus().bodyEvents>0);
+    assert.equal(replay.diagnosticSnapshot().length,2);
+    assert.deepEqual(player.status(),oldStatus);
+    console.log("Profile comparison: three profiles, peer contact off/on, same captured input/cue clock, read-only wrist diagnostics.");
+   }
   assert.ok(witnessed>=540);console.log("Replay repeat evidence",JSON.stringify(results));
  }finally{replay.dispose();assert.equal(pe.getBodies().length,baseline);engine.dispose();}
 });

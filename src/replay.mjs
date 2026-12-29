@@ -36,17 +36,24 @@ async function init(engine){
   mesh.color=B.Color3.FromHexString(i?"#FFCF78":"#74EAD3");mesh.renderingGroupId=3;mesh.isPickable=false;mesh.setEnabled(false);
   return {mesh,lines};
  });
+ const wristLines = [
+  {key:"raw",color:"#79CBFF"},{key:"visible",color:"#61F2CA"}
+ ].map(({key,color})=>{
+  const mesh=B.MeshBuilder.CreateLineSystem("Replay wrist "+key,{lines:Array.from({length:4},()=>[B.Vector3.Zero(),B.Vector3.Zero()]),updatable:true},scene);
+  mesh.color=B.Color3.FromHexString(color);mesh.renderingGroupId=3;mesh.isPickable=false;mesh.setEnabled(false);return {mesh,key};
+ });
  scene.setRenderingAutoClearDepthStencil(3,true,true,true);
- function visualOverlay(){
+ function visualOverlay(snapshot=replay.diagnosticSnapshot()){
   for(const actor of [a,b])for(const mesh of actor.meshes)mesh.setEnabled($("skinView").checked);
   for(const {mesh,lines} of sourceLines){mesh.setEnabled($("sourceView").checked);if(mesh.isEnabled())B.MeshBuilder.CreateLineSystem(mesh.name,{lines:lines(),instance:mesh},scene);}
+  for(const {mesh,key} of wristLines){mesh.setEnabled($("wristView").checked);if(mesh.isEnabled())B.MeshBuilder.CreateLineSystem(mesh.name,{lines:snapshot.flatMap(d=>d.wrists.map(w=>[B.Vector3.FromArray(w.target),B.Vector3.FromArray(w[key])])),instance:mesh},scene);}
  }
  function setPlaying(v){playing=v;acc=0;$("play").textContent=v?"❚❚ Pause":"▶ Abspielen";}
- function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;const c=replay.contactStatus();$("contactInfo").textContent=`${c.total} · Arme ${c.armEvents} · Körper ${c.bodyEvents} · Kopf ${c.headEvents}`;visualOverlay();}
+ function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;const c=replay.contactStatus();$("contactInfo").textContent=`${c.total} · Arme ${c.armEvents} · Körper ${c.bodyEvents} · Kopf ${c.headEvents}`;const snapshot=replay.diagnosticSnapshot();for(const d of snapshot){const r=d.reaction,cm=v=>(v*100).toFixed(1),worst=key=>Math.max(...d.wrists.map(w=>w[key]));$("diagnostic"+d.id).textContent=`${d.id} · ${r.region??"–"} / ${r.reactionPhase} ${Math.round(r.progress*100)}% · Hand max. Havok ${cm(worst("rawError"))} cm / Haut ${cm(worst("visibleError"))} cm · Schritt ${d.stepMs.toFixed(2)} ms`;}visualOverlay(snapshot);}
  function select(id){const next=fixtures.get(id);if(!next)throw Error("Unknown fixture");selectTimeline(next);}
  function selectTimeline(next){setPlaying(false);player=replay.load(next);selected=next;$("tick").max=String(selected.durationTicks);$("markers").replaceChildren(...selected.cues.map(c=>{const marker=document.createElement("span");marker.className="key-marker";marker.style.left=`${100*c.tick/selected.durationTicks}%`;marker.title=`${c.actor} · ${c.region} · Tick ${c.tick}`;return marker;}));render();}
- function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","poseActor","replayFile"])$(id).disabled=true;console.error(e);}}
- for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","poseActor","replayFile"])$(id).disabled=false;
+ function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replaySpeed","poseActor","replayFile"])$(id).disabled=true;console.error(e);}}
+ for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","wristView","replayProfile","peerContact","replaySpeed","poseActor","replayFile"])$(id).disabled=false;
  $("fixture").onchange=()=>{importVersion++;$("importInfo").textContent="Lokale JSON-Datei auswählen, um ein Replay zu laden.";run(()=>select($("fixture").value));};
  $("poseActor").onchange=()=>{importVersion++;$("importInfo").textContent="Einzelpose der gewählten Figur zuordnen."};
  $("replayFile").onchange=async()=>{
@@ -79,9 +86,11 @@ async function init(engine){
  $("reset").onclick=()=>run(()=>{setPlaying(false);player.restart();render();});
  $("tick").onchange=()=>run(()=>{setPlaying(false);player.seek(Number($("tick").value));render();});
  $("tick").oninput=()=>{setPlaying(false);};
- $("skinView").onchange=()=>run(visualOverlay);$("sourceView").onchange=()=>run(visualOverlay);
+ $("skinView").onchange=()=>run(()=>visualOverlay());$("sourceView").onchange=()=>run(()=>visualOverlay());$("wristView").onchange=()=>run(()=>visualOverlay());
+ function applyComparison(){setPlaying(false);player.compare({profile:$("replayProfile").value,peerContact:$("peerContact").checked});render();}
+ $("replayProfile").onchange=()=>run(applyComparison);$("peerContact").onchange=()=>run(applyComparison);$("replaySpeed").onchange=()=>{acc=0;};
  select("sparring");$("loading").hidden=true;$("status").textContent="Havok bereit · Replay Lab";
- engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;if(playing&&!stopped)run(()=>{acc+=dt;while(acc>=1/60){acc-=1/60;if(!player.step()){setPlaying(false);break;}}render();});scene.render();});
+ engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;if(playing&&!stopped)run(()=>{acc+=dt*Number($("replaySpeed").value);while(acc>=1/60){acc-=1/60;if(!player.step()){setPlaying(false);break;}}render();});scene.render();});
  new ResizeObserver(()=>engine.resize()).observe($("canvas"));
 }
 export const startup=startLab({BABYLON:B,doc:document,initialize:init});

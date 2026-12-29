@@ -5,7 +5,7 @@
   "title": "Add profile A/B comparison and diagnostic playback",
   "kind": "task",
   "description": "Expose grounded/playful/default profiles, pause, 60Hz single-step, slow motion and target/raw/visual overlays using same actor state and input traces. Show bounded motion and contacts, not game scores. Keep UI small and actionable.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Same input sequence can be replayed with two profile choices and contact toggles",
-      "met": false
+      "met": true
     },
     {
       "text": "Show current regions, raw/visible displacement, step and recovery diagnostics",
-      "met": false
+      "met": true
     },
     {
       "text": "No changes to target pose or host state from changing presentation view",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,10 @@
     "duet.css"
   ],
   "createdAt": "2026-12-24T21:34:15.028Z",
-  "updatedAt": "2026-12-24T21:34:15.028Z"
+  "updatedAt": "2026-12-29T18:27:24.102Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T18:20:34.926Z",
+    "expiresAt": "2026-12-29T19:20:34.926Z"
+  }
 }

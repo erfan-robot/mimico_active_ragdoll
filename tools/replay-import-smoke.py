@@ -54,6 +54,26 @@ try:
             file.set_input_files(payload)
             page.locator("#importInfo").filter(has_text="Import abgelehnt").wait_for(timeout=10000)
             assert before==(fixture.input_value(),tick.input_value(),page.locator("#clock").inner_text()),label
+        seek(240)
+        baseline=page.locator("#contactInfo").inner_text()
+        assert int(baseline.split()[0])>0
+        page.locator("#replayProfile").select_option("playful")
+        assert tick.input_value()=="240"
+        page.locator("#wristView").check();page.locator("#sourceView").check()
+        assert "Havok" in page.locator("#diagnosticA").inner_text()
+        page.locator("#peerContact").uncheck()
+        assert page.locator("#contactInfo").inner_text().startswith("0 ·")
+        assert tick.input_value()=="240"
+        page.locator("#replayProfile").select_option("softArms")
+        assert tick.input_value()=="240"
+        page.locator("#replayProfile").select_option("grounded")
+        page.locator("#peerContact").check()
+        assert int(page.locator("#contactInfo").inner_text().split()[0])>0
+        seek(13)
+        page.locator("#replaySpeed").select_option(".25")
+        page.locator("#step").click()
+        assert tick.input_value()=="14"
+        page.locator("#replaySpeed").select_option("1")
         seek(13)
         reject("examples/walk.replay.json","unassigned")
         reject({"name":"bad.json","mimeType":"application/json","buffer":b"{broken"},"malformed")
@@ -78,10 +98,14 @@ try:
             reject({"name":"wrong.json","mimeType":"application/json","buffer":json.dumps({"format":"scriptfighter.pose-replay/v1","tickRate":60,"joints":[],"frames":[]}).encode()},"wrong rig")
             page.locator("#step").click()
             page.wait_for_function("document.querySelector('#tick').value==='34'")
+            page.locator("#replaySpeed").select_option(".25")
             page.locator("#play").click()
             page.wait_for_function("Number(document.querySelector('#tick').value)>34")
-            page.locator("#play").click()
+            # Pause only if still running; a slow automation client may
+            # reach the end before the second command. Never restart it.
+            page.locator("#play").evaluate("(e)=>{if(e.textContent.includes('Pause'))e.click()}")
             assert page.locator("#play").inner_text()=="▶ Abspielen"
+            page.locator("#replaySpeed").select_option("1")
             seek(63);seek(12)
             page.locator("#reset").click()
             assert tick.input_value()=="0" and page.locator("#clock").inner_text()=="0 Physiktakte"
