@@ -5,7 +5,7 @@
   "title": "Version and validate small actor-only interaction timeline fixtures",
   "kind": "task",
   "description": "Define a versioned immutable fixed-tick interaction fixture referencing per-actor authored clip IDs, time ranges, externally supplied mock host transforms and explicit visual cue events. Validate finite values, actor IDs, monotonic ticks, caps and duplicates. Reuse reset/step semantics rather than network rollback; no game combat logic or predicted physics. Include small sparring and OnHit fixtures, no arbitrary external code.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -34,10 +34,29 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:14.601Z",
-  "updatedAt": "2026-12-29T12:15:01.385Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T12:14:59.103Z",
-    "expiresAt": "2026-12-29T13:14:59.103Z"
-  }
+  "updatedAt": "2026-12-29T12:23:23.054Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Closed on exact merged PR #33 after Main CI and published revision verification. Three bounded authored Lab fixtures and typed validation; runtime and Actor exports unchanged. Playback remains RAG-64; no native contact or network replay claim.",
+    "verifiedBy": "95 full Deno tests; strict Actor/Lab check, lint, plan validation, static graph/build and Main workflow 52519198678 successful; live index, duet and roadmap revision 2635f0b49547128925ae17e943dbd8f69d5c2f80; three public runtime modules byte-identical; fixture URL 404.",
+    "changedFiles": [
+      ".plan/comments/01/01a2c1b9-a9ea-7493-9e76-6ab13ed753b4.json",
+      ".plan/tickets/01/01a2aae2-6989-7e4c-b554-9f0aa70b4af6.json",
+      "PLAN-INDEX.json",
+      "deno.json",
+      "docs/INTERACTION-REPLAY-DESIGN.md",
+      "examples/interaction/recovery.json",
+      "examples/interaction/separated.json",
+      "examples/interaction/sparring.json",
+      "src/actor/README.md",
+      "src/lab/README.md",
+      "src/lab/interaction-timeline.ts",
+      "tests/interaction-timeline.test.ts",
+      "tests/web-export.test.ts"
+    ],
+    "commits": [
+      "2635f0b49547128925ae17e943dbd8f69d5c2f80"
+    ]
+  },
+  "completedAt": "2026-12-29T12:23:23.054Z"
 }
