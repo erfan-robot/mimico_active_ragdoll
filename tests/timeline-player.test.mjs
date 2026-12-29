@@ -38,15 +38,18 @@ Deno.test("actual two-actor replay seeks from a clean start and advances one sha
    }
    assert.equal(player.step(),false);assert.equal(replay.steps(),f.durationTicks);assert.ok(distinct);
    assert.equal(player.status().cueCount,f.cues.length);
+   const checkContacts=()=>{const c=replay.contactStatus();assert.ok(c&&Object.isFrozen(c)&&Object.isFrozen(c.pairs));if(name==="separated")assert.equal(c.total,0);else if(name==="recovery"){assert.ok(c.armEvents>0);assert.equal(c.bodyEvents,0);}else{assert.ok(c.armEvents>0&&c.bodyEvents>0);}return c;};
+   const initialContacts=checkContacts();
    let peak=0;
    for(const tick of [1,Math.floor(f.durationTicks/2),f.durationTicks]){
     player.seek(tick);assert.equal(replay.steps(),tick);assert.equal(player.status().tick,tick);
     const expected=poses[tick-1],actual=snapshot();
     for(let i=0;i<actual.length;i++)peak=Math.max(peak,Math.hypot(...actual[i].map((x,j)=>x-expected[i][j])));
    }
-   player.restart();assert.equal(replay.steps(),0);assert.equal(player.status().cueCount,0);assert.equal(player.status().tick,0);
+   const repeatContacts=checkContacts();
+   player.restart();assert.equal(replay.contactStatus().total,0);assert.equal(replay.steps(),0);assert.equal(player.status().cueCount,0);assert.equal(player.status().tick,0);
    assert.ok(peak<.025,`${name} repeat visible-joint deviation ${peak}m`);
-   results.push({name,ticks:f.durationTicks,authoredCues:f.cues.length,peakVisibleRepeatMeters:peak});
+   results.push({name,ticks:f.durationTicks,authoredCues:f.cues.length,peakVisibleRepeatMeters:peak,initialContacts,repeatContacts});
   }
   assert.ok(witnessed>=540);console.log("Replay repeat evidence",JSON.stringify(results));
  }finally{replay.dispose();assert.equal(pe.getBodies().length,baseline);engine.dispose();}

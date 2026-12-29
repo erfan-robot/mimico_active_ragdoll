@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "952143e91ee07a9d15af7ed1180651c2e1ad47f0",
+  "fixtureChange": "Only interior root X keys for sparring/recovery multiplied by 0.6; preserved initial/final separation, clips and authored cues. Separated unchanged.",
+  "native": [
+    {
+      "name": "sparring",
+      "ticks": 240,
+      "authoredCues": 2,
+      "peakVisibleRepeatMeters": 0.011225524693426001,
+      "initialContacts": {
+        "total": 70,
+        "armEvents": 53,
+        "bodyEvents": 17,
+        "headEvents": 0,
+        "peakImpulse": 0.5574984550476074,
+        "pairs": [
+          {
+            "pair": "LeftForeArm / RightHand",
+            "events": 1
+          },
+          {
+            "pair": "LeftHand / RightHand",
+            "events": 6
+          },
+          {
+            "pair": "RightArm / LeftHand",
+            "events": 2
+          },
+          {
+            "pair": "RightForeArm / LeftForeArm",
+            "events": 4
+          },
+          {
+            "pair": "RightForeArm / LeftHand",
+            "events": 13
+          },
+          {
+            "pair": "RightForeArm / RightForeArm",
+            "events": 1
+          },
+          {
+            "pair": "RightForeArm / RightHand",
+            "events": 4
+          },
+          {
+            "pair": "RightHand / Hips",
+            "events": 12
+          },
+          {
+            "pair": "RightHand / LeftArm",
+            "events": 6
+          },
+          {
+            "pair": "RightHand / LeftHand",
+            "events": 5
+          },
+          {
+            "pair": "RightHand / RightForeArm",
+            "events": 4
+          },
+          {
+            "pair": "RightHand / RightHand",
+            "events": 7
+          },
+          {
+            "pair": "RightHand / Spine2",
+            "events": 5
+          }
+        ]
+      },
+      "repeatContacts": {
+        "total": 68,
+        "armEvents": 51,
+        "bodyEvents": 17,
+        "headEvents": 0,
+        "peakImpulse": 0.6930639743804932,
+        "pairs": [
+          {
+            "pair": "LeftForeArm / RightHand",
+            "events": 3
+          },
+          {
+            "pair": "LeftHand / RightHand",
+            "events": 6
+          },
+          {
+            "pair": "RightArm / LeftHand",
+            "events": 1
+          },
+          {
+            "pair": "RightForeArm / LeftForeArm",
+            "events": 4
+          },
+          {
+            "pair": "RightForeArm / LeftHand",
+            "events": 13
+          },
+          {
+            "pair": "RightForeArm / RightHand",
+            "events": 4
+          },
+          {
+            "pair": "RightHand / Hips",
+            "events": 12
+          },
+          {
+            "pair": "RightHand / LeftArm",
+            "events": 4
+          },
+          {
+            "pair": "RightHand / LeftHand",
+            "events": 5
+          },
+          {
+            "pair": "RightHand / RightForeArm",
+            "events": 3
+          },
+          {
+            "pair": "RightHand / RightHand",
+            "events": 8
+          },
+          {
+            "pair": "RightHand / Spine2",
+            "events": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "recovery",
+      "ticks": 120,
+      "authoredCues": 1,
+      "peakVisibleRepeatMeters": 0.011642684219197045,
+      "initialContacts": {
+        "total": 16,
+        "armEvents": 16,
+        "bodyEvents": 0,
+        "headEvents": 0,
+        "peakImpulse": 0.4278709888458252,
+        "pairs": [
+          {
+            "pair": "LeftHand / RightHand",
+            "events": 1
+          },
+          {
+            "pair": "RightForeArm / LeftHand",
+            "events": 8
+          },
+          {
+            "pair": "RightForeArm / RightHand",
+            "events": 1
+          },
+          {
+            "pair": "RightHand / LeftHand",
+            "events": 5
+          },
+          {
+            "pair": "RightHand / RightHand",
+            "events": 1
+          }
+        ]
+      },
+      "repeatContacts": {
+        "total": 18,
+        "armEvents": 18,
+        "bodyEvents": 0,
+        "headEvents": 0,
+        "peakImpulse": 0.41757503151893616,
+        "pairs": [
+          {
+            "pair": "LeftHand / RightHand",
+            "events": 1
+          },
+          {
+            "pair": "RightForeArm / LeftHand",
+            "events": 8
+          },
+          {
+            "pair": "RightForeArm / RightHand",
+            "events": 1
+          },
+          {
+            "pair": "RightHand / LeftHand",
+            "events": 5
+          },
+          {
+            "pair": "RightHand / RightForeArm",
+            "events": 2
+          },
+          {
+            "pair": "RightHand / RightHand",
+            "events": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "separated",
+      "ticks": 180,
+      "authoredCues": 0,
+      "peakVisibleRepeatMeters": 0.009819968280566698,
+      "initialContacts": {
+        "total": 0,
+        "armEvents": 0,
+        "bodyEvents": 0,
+        "headEvents": 0,
+        "peakImpulse": 0,
+        "pairs": []
+      },
+      "repeatContacts": {
+        "total": 0,
+        "armEvents": 0,
+        "bodyEvents": 0,
+        "headEvents": 0,
+        "peakImpulse": 0,
+        "pairs": []
+      }
+    }
+  ],
+  "browser": {
+    "entries": [
+      {
+        "fixture": "sparring",
+        "seek": 240,
+        "cues": "2 / 2",
+        "reverseSeek": 10,
+        "reset": 0,
+        "nativeContacts": [
+          68,
+          51,
+          17,
+          0
+        ],
+        "displayTogglesPreservedTickAndContact": true
+      },
+      {
+        "fixture": "recovery",
+        "seek": 120,
+        "cues": "1 / 1",
+        "reverseSeek": 10,
+        "reset": 0,
+        "nativeContacts": [
+          14,
+          14,
+          0,
+          0
+        ],
+        "displayTogglesPreservedTickAndContact": true
+      },
+      {
+        "fixture": "separated",
+        "seek": 180,
+        "cues": "0 / 0",
+        "reverseSeek": 10,
+        "reset": 0,
+        "nativeContacts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "displayTogglesPreservedTickAndContact": true
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "httpErrors": []
+  },
+  "limits": [
+    "Native callback notifications, not unique collisions, game hits or score. Classification by actual equipped Actor physics segment metadata; body=arm vs hips/spine, arm=arm vs arm.",
+    "Havok repeat sampled visible joint positions within existing 2.5cm tolerance; exact callback multiplicity varies, no cross-platform determinism claim.",
+    "Standalone Replay Lab uses bare reusable Actors; Fight Lab default glove and head presentation unchanged. Subjective owner visual acceptance remains RAG26."
+  ]
+}

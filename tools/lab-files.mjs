@@ -28,6 +28,7 @@ export const LAB_BROWSER_MODULES=Object.freeze({
   "/src/lab/interaction-timeline.mjs":"/src/lab/interaction-timeline.ts",
   "/src/lab/timeline-player.mjs":"/src/lab/timeline-player.ts",
   "/src/lab/replay-scene.mjs":"/src/lab/replay-scene.ts",
+  "/src/lab/replay-contacts.mjs":"/src/lab/replay-contacts.ts",
   "/src/interaction-preview.mjs":"/src/interaction-preview.ts",
 
   "/src/lab-player-body.mjs":"/src/lab-player-body.ts",

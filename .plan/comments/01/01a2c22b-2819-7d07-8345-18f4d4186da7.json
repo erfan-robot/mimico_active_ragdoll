@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c22b-2819-7d07-8345-18f4d4186da7",
+  "ticketId": "01a2a9f9-df4d-7292-a259-f21a2657ba75",
+  "body": "Use existing public Actor Replay Lab and three explicit fixture root tracks; retain initial/end separation and adjust only contact approach keys. Attach read-only native peer-pair counters in the lab, test actual arm/body/no-contact across repeats and add render-only skin/source overlays. Existing Fight Lab runtime and Actor code unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T14:18:57.945Z"
+}

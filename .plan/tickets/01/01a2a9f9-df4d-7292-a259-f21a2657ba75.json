@@ -5,7 +5,7 @@
   "title": "Replace hardcoded duet with external actor animation scenarios",
   "kind": "task",
   "description": "Use the reusable actor API to drive two independent scripted visual sequences from existing clip/pose assets, including a boxing-themed animation example, contact/no-contact, receiving response, movement and separation. Host provides roots. Do not add a combat loop, scoring, health, AI or input rules.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "At least three reproducible sequences including motion without contact, arm contact, and body contact",
-      "met": false
+      "met": true
     },
     {
       "text": "Both independently animated actors run through the same reusable API",
-      "met": false
+      "met": true
     },
     {
       "text": "Play/pause/reset and visual-layer toggles still work",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,10 @@
     "duet.html"
   ],
   "createdAt": "2026-12-24T21:34:14.861Z",
-  "updatedAt": "2026-12-24T21:34:14.861Z"
+  "updatedAt": "2026-12-29T14:25:30.621Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T14:18:57.316Z",
+    "expiresAt": "2026-12-29T15:18:57.316Z"
+  }
 }
