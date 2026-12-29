@@ -5,7 +5,7 @@
   "title": "Add grounded and playful visual reaction presets",
   "kind": "task",
   "description": "Provide two configurable presets using the same stable actor and contacts: subtle grounded motion and more exaggerated playful secondary motion. Avoid creating gameplay differences, bone scaling or unbounded motion. Let the host choose profile; head behavior defaults to existing lock unless separately reviewed.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -37,10 +37,14 @@
     "src/duet.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.591Z",
-  "updatedAt": "2026-12-29T11:17:56.200Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T11:14:07.640Z",
-    "expiresAt": "2026-12-29T12:14:07.640Z"
-  }
+  "updatedAt": "2026-12-29T11:25:55.663Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR31 merged 6edc24f5c19f6e8532351dccc9dcad20093a5f9a; main CI52509937219 success, public index/duet/roadmap exact revision, changed actor/duet runtime modules byte-identical to browser-tested export. Grounded/playful optional per-actor style, native/contact/host unchanged in witnessed fixture, all four local criteria met; owner RAG26 visual review remains open.",
+    "verifiedBy": "90 Deno tests; actual matched 420-tick Havok and Chromium trace, mid-contact switch, strict checks and live module byte equality",
+    "commits": [
+      "6edc24f5c19f6e8532351dccc9dcad20093a5f9a"
+    ]
+  },
+  "completedAt": "2026-12-29T11:25:55.663Z"
 }
