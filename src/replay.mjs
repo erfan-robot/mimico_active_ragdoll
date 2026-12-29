@@ -26,17 +26,31 @@ async function init(engine){
  const replay=createReplayScene(B,scene,{A:a,B:b},catalog);
  const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=6.7;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
  let selected,player,playing=false,acc=0,last=0,stopped=false;
+ const sourceLines=[a,b].map((actor,i)=>{
+  const nodes=new Set(actor.joints.values());
+  const links=[...nodes].filter(n=>nodes.has(n.parent)).map(n=>[n.parent,n]);
+  const lines=()=>links.map(pair=>pair.map(n=>n.computeWorldMatrix(true).getTranslation()));
+  const mesh=B.MeshBuilder.CreateLineSystem("Replay source "+actor.id,{lines:lines(),updatable:true},scene);
+  mesh.color=B.Color3.FromHexString(i?"#FFCF78":"#74EAD3");mesh.renderingGroupId=3;mesh.isPickable=false;mesh.setEnabled(false);
+  return {mesh,lines};
+ });
+ scene.setRenderingAutoClearDepthStencil(3,true,true,true);
+ function visualOverlay(){
+  for(const actor of [a,b])for(const mesh of actor.meshes)mesh.setEnabled($("skinView").checked);
+  for(const {mesh,lines} of sourceLines){mesh.setEnabled($("sourceView").checked);if(mesh.isEnabled())B.MeshBuilder.CreateLineSystem(mesh.name,{lines:lines(),instance:mesh},scene);}
+ }
  function setPlaying(v){playing=v;acc=0;$("play").textContent=v?"❚❚ Pause":"▶ Abspielen";}
- function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;}
+ function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;const c=replay.contactStatus();$("contactInfo").textContent=`${c.total} · Arme ${c.armEvents} · Körper ${c.bodyEvents} · Kopf ${c.headEvents}`;visualOverlay();}
  function select(id){setPlaying(false);selected=fixtures.get(id);if(!selected)throw Error("Unknown fixture");player=replay.load(selected);$("tick").max=String(selected.durationTicks);$("markers").replaceChildren(...selected.cues.map(c=>{const marker=document.createElement("span");marker.className="key-marker";marker.style.left=`${100*c.tick/selected.durationTicks}%`;marker.title=`${c.actor} · ${c.region} · Tick ${c.tick}`;return marker;}));render();}
- function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick"])$(id).disabled=true;console.error(e);}}
- for(const id of ["fixture","play","step","reset","tick"])$(id).disabled=false;
+ function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView"])$(id).disabled=true;console.error(e);}}
+ for(const id of ["fixture","play","step","reset","tick","skinView","sourceView"])$(id).disabled=false;
  $("fixture").onchange=()=>run(()=>select($("fixture").value));
  $("play").onclick=()=>run(()=>{if(player.status().tick===player.status().durationTicks)player.restart();setPlaying(!playing);render();});
  $("step").onclick=()=>run(()=>{setPlaying(false);player.step();render();});
  $("reset").onclick=()=>run(()=>{setPlaying(false);player.restart();render();});
  $("tick").onchange=()=>run(()=>{setPlaying(false);player.seek(Number($("tick").value));render();});
  $("tick").oninput=()=>{setPlaying(false);};
+ $("skinView").onchange=()=>run(visualOverlay);$("sourceView").onchange=()=>run(visualOverlay);
  select("sparring");$("loading").hidden=true;$("status").textContent="Havok bereit · Replay Lab";
  engine.runRenderLoop(()=>{const now=performance.now(),dt=Math.min(.05,(now-(last||now))/1000);last=now;if(playing&&!stopped)run(()=>{acc+=dt;while(acc>=1/60){acc-=1/60;if(!player.step()){setPlaying(false);break;}}render();});scene.render();});
  new ResizeObserver(()=>engine.resize()).observe($("canvas"));

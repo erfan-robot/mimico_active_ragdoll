@@ -7,7 +7,8 @@ These adapters and local test fixtures are not part of the reusable actor API:
 - `actor-status.ts`: read-only actor/host/overlay HUD snapshot.
 - `interaction-timeline.ts`: bounded local replay fixture validator; explicitly exposed only in the Lab browser allowlist.
 - `timeline-player.ts`: fixed-tick host sequencing, cue submission and clean restart/seek.
-- `replay-scene.ts`: two public Actor instances with a host-owned visual floor and shared clock. The separate Replay Lab uses the bare Actor, not the Fight Lab equipment/controller.
+- `replay-scene.ts`: two public Actor instances with a host-owned visual floor and shared clock.
+- `replay-contacts.ts`: read-only peer callback counters for real arm/body/head contact notifications; no game-hit inference. The separate Replay Lab uses the bare Actor, not the Fight Lab equipment/controller.
 
 The Deno import map resolves the previous browser-facing `src/*.mjs` specifiers
 to this TypeScript source. Local server and static exporter emit those same URLs

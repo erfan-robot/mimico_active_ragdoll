@@ -65,7 +65,7 @@ deno task start
 ```
 
 Der erste Start installiert fehlende, exakt versionierte Pakete und entpackt die mit Git gelieferte Szene automatisch.
-Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar. Das separate **Replay Lab** (`/replay.html`) nutzt zwei Instanzen des wiederverwendbaren Actors und spielt drei validierte Beispiele mit gemeinsamen 60-Hz-Physiktakten ab. Es zeigt die Grundfigur ohne Fight-Lab-spezifische Ausrüstung und ändert den Fight Lab nicht.
+Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar. Das separate **Replay Lab** (`/replay.html`) nutzt zwei Instanzen des wiederverwendbaren Actors und spielt drei validierte Beispiele mit gemeinsamen 60-Hz-Physiktakten ab. Es zeigt die Grundfigur ohne Fight-Lab-spezifische Ausrüstung und ändert den Fight Lab nicht. Die messbaren Arm-/Körper-Kontaktmeldungen und die kontaktfreie Sequenz sind getrennt von vorbereiteten OnHit-Cues; Zielpose und Skin lassen sich unabhängig anzeigen.
 Der Server läuft ausschließlich auf 127.0.0.1; nach der Installation ist kein Internet für den Lab-Betrieb nötig. Stoppen mit Strg+C.
 
 Wenn WebGL in einem Browser nicht verfügbar ist, zeigen beide Labs einen

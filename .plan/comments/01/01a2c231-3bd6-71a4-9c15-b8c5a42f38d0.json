@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c231-3bd6-71a4-9c15-b8c5a42f38d0",
+  "ticketId": "01a2a9f9-df4d-7292-a259-f21a2657ba75",
+  "body": "Verified 97/97 full tests, 2x native replay three scenarios: sparring 70/68 total, 53/51 arm, 17/17 body; recovery 16/18 arm; separated 0/0. Chromium observed 68/14/0 native events, play pause step seek reset and skin/source toggles; no external requests or runtime errors. Shared fixed tick, two reusable Actors, unchanged combat authority and old Fight Lab. Evidence docs/evidence/rag23-native-peer-scenarios-2026-12-29.json.",
+  "author": "local",
+  "createdAt": "2026-12-29T14:25:36.214Z"
+}

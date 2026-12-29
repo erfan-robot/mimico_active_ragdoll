@@ -7,6 +7,7 @@ import {
   type RotationCatalog,
   type VisualActor,
 } from "../actor/index.mjs";
+import { observeReplayPeerContacts } from "./replay-contacts.mjs";
 import { createTimelinePlayer, type TimelineHost } from "./timeline-player.mjs";
 import type {
   InteractionTimeline,
@@ -68,6 +69,7 @@ export function createReplayScene(
   const A = first, Peer = second;
   const actors = Object.freeze({ A, B: Peer });
   let disposed = false, steps = 0, generation = 0;
+  let contacts: ReturnType<typeof observeReplayPeerContacts> | undefined;
   const host: TimelineHost = {
     actors,
     setRoot(id, root) {
@@ -77,11 +79,16 @@ export function createReplayScene(
       n.computeWorldMatrix(true);
     },
     resetPhysics(prepare) {
+      contacts?.dispose();
+      contacts = undefined;
       A.disable();
       Peer.disable();
       prepare();
       A.enable();
       Peer.enable();
+      contacts = observeReplayPeerContacts(
+        (pe as Babylon.PhysicsEngineV2).getBodies(),
+      );
       steps = 0;
     },
     stepPhysics(dt) {
@@ -121,9 +128,11 @@ export function createReplayScene(
     },
     actors,
     steps: () => steps,
+    contactStatus: () => contacts?.status() ?? null,
     dispose() {
       if (disposed) return;
       disposed = true;
+      contacts?.dispose();
       A.dispose();
       Peer.dispose();
       floor.dispose();

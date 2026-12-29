@@ -159,3 +159,23 @@ separate in every run (<1 µm sampled overlap). Baseline visible overlap is
 has virtually no effect on peak impulse or maximum per-tick glove release
 movement in this hold/release fixture. No default, game collision or Actor
 source change is justified. See [measured evidence](evidence/rag64-replay-glove-evaluation-2026-12-29.json).
+
+## RAG-23 — measured peer contacts in external scenarios
+
+Retained the neutral initial/final root positions, original target clips and
+explicit visual OnHit cues; only interior approach root X coordinates for
+sparring/recovery were tightened. The separated movement fixture is unchanged.
+The reusable Actor API and original Fight Lab runtime are unchanged.
+`replay-contacts.ts` observes actual native callbacks from A's 13 bodies to B's
+13 bodies; unrelated floor/gameplay/self pairs are not counted. Arm-arm means
+both segments are arms/forearms/hands; body means an arm/forearm/hand contacts
+hips/spine; head notifications are separately reported. These are native
+notification counts, not unique collisions or game hits.
+
+Two real native playback runs per fixture observed sparring 70/68 peer
+notifications (17/17 arm-to-body), recovery 16/18 all arm-arm, separated 0/0.
+The repeated sampled visual joint deviation stayed below 1.2 cm. Browser
+full seeks observed 68/14/0 respectively; source skeleton and visible skin
+switches did not advance tick or change contact counts. Restart clears counts.
+See [reproducible evidence](evidence/rag23-native-peer-scenarios-2026-12-29.json).
+No owner visual acceptance or guarantee of precise mesh overlap is inferred.
