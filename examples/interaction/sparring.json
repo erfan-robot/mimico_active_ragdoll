@@ -1,0 +1,16 @@
+{
+  "format":"mimico.actor-interaction/v1",
+  "tickRate":60,
+  "durationTicks":240,
+  "tracks":{
+    "A":{
+      "roots":[[0,-1.2,0,0,1.57],[40,-0.75,0,0.06,1.57],[100,-1.0,0,0.08,1.57],[160,-0.85,0,0,1.57],[240,-1.2,0,0,1.57]],
+      "clips":[{"startTick":20,"endTick":80,"clip":"punch","fromSeconds":0,"toSeconds":1},{"startTick":130,"endTick":200,"clip":"receive","fromSeconds":0,"toSeconds":1.2}]
+    },
+    "B":{
+      "roots":[[0,1.2,0,0,-1.57],[40,0.75,0,0.06,-1.57],[100,1.1,0,0.08,-1.57],[160,0.8,0,0,-1.57],[240,1.2,0,0,-1.57]],
+      "clips":[{"startTick":40,"endTick":110,"clip":"receive","fromSeconds":0,"toSeconds":1.2},{"startTick":120,"endTick":180,"clip":"punch","fromSeconds":0,"toSeconds":1}]
+    }
+  },
+  "cues":[{"tick":45,"actor":"B","id":1,"region":"torso","intensity":0.8,"directionWorld":[1,0,0]},{"tick":145,"actor":"A","id":2,"region":"leftArm","intensity":0.7,"directionWorld":[-1,0,0]}]
+}

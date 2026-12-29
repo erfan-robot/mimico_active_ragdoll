@@ -5,7 +5,7 @@
   "title": "Version and validate small actor-only interaction timeline fixtures",
   "kind": "task",
   "description": "Define a versioned immutable fixed-tick interaction fixture referencing per-actor authored clip IDs, time ranges, externally supplied mock host transforms and explicit visual cue events. Validate finite values, actor IDs, monotonic ticks, caps and duplicates. Reuse reset/step semantics rather than network rollback; no game combat logic or predicted physics. Include small sparring and OnHit fixtures, no arbitrary external code.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,24 +14,30 @@
   "acceptance": [
     {
       "text": "Versioned bounded fixture schema and two small valid examples plus malformed input tests",
-      "met": false
+      "met": true
     },
     {
       "text": "Host transform/pose authoring is explicit and cosmetic events isolated",
-      "met": false
+      "met": true
     },
     {
       "text": "No networking or full Havok checkpoint restoration claimed",
-      "met": false
+      "met": true
     }
   ],
   "files": [
-    "src/interaction-timeline.mjs",
-    "tests/interaction-timeline.test.mjs",
-    "docs/INTERACTION-REPLAY-DESIGN.md"
+    "src/lab/interaction-timeline.ts",
+    "tests/interaction-timeline.test.ts",
+    "docs/INTERACTION-REPLAY-DESIGN.md",
+    "examples/interaction"
   ],
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-25T01:48:14.601Z",
-  "updatedAt": "2026-12-25T01:48:14.601Z"
+  "updatedAt": "2026-12-29T12:15:01.385Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T12:14:59.103Z",
+    "expiresAt": "2026-12-29T13:14:59.103Z"
+  }
 }
