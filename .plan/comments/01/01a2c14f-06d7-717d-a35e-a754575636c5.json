@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c14f-06d7-717d-a35e-a754575636c5",
+  "ticketId": "01a2c075-c6e9-7ab7-8b2c-a5fb02e569ed",
+  "body": "Render-only equipped hand pose alignment; native repeated fixture peak display overlap ~9.7 cm to 0.073 mm and browser paired trace 9.7 cm to 0.12 mm, native sphere separation unchanged. 89 tests green, actual approach/hold/release/rest and Fight frames reviewed, no gameplay or owner visual acceptance claim. Main CI/public check pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T10:18:31.511Z"
+}

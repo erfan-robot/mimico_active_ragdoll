@@ -5,7 +5,7 @@
   "title": "Reduce displayed glove overlap during sustained native contact",
   "kind": "task",
   "description": "RAG20 measured true native sphere separation (<0.001 mm numerical overlap) but up to 9.7 cm displayed overlap between the equipped LeftHand/RightHand spheres at identical contacts in native and browser fixtures. The skin endpoint reconstruction can differ from native hand position. Investigate the existing constrained visible wrist reconstruction and optional bounded cosmetic clearance; preserve bone lengths, glove attachment, source poses, host roots, native body/masks, and explicit hit-query geometry. Do not treat cosmetic overlap as game collision or change gameplay. Compare actual rendered repeated trace and default Fight replay with the frozen RAG20 evidence.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Measured displayed overlap decreases meaningfully from RAG20 baseline without worsening native sphere separation",
-      "met": false
+      "met": true
     },
     {
       "text": "Repeated-contact/finite-pose/recovery and authoritative source/host isolation remain green",
-      "met": false
+      "met": true
     },
     {
       "text": "Actual browser paired approach/release frames reviewed",
-      "met": false
+      "met": true
     },
     {
       "text": "no claim of perfect mesh collision or owner acceptance",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -37,5 +37,10 @@
     "tests/repeated-contact.test.ts"
   ],
   "createdAt": "2026-12-29T06:21:13.833Z",
-  "updatedAt": "2026-12-29T06:21:13.833Z"
+  "updatedAt": "2026-12-29T10:18:31.087Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T10:15:27.230Z",
+    "expiresAt": "2026-12-29T11:15:27.230Z"
+  }
 }
