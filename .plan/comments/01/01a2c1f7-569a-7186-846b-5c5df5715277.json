@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1f7-569a-7186-846b-5c5df5715277",
+  "ticketId": "01a2aae2-6a67-7061-a643-06d7e9265800",
+  "body": "Local evidence: 97 full tests, final targeted native replay + clock + static export and strict typecheck; three actual browser example selections/pausing/stepping/backward seek/restart, no external/HTTP/page errors. Two 13-body actors and one shared world, sampled repeat visible world-joint max 0.01273 m, source/host checks; authored cues not collision evidence. Existing Fight Lab runtime and Actor source unchanged. Glove comparison six actual native runs, unchanged default. Await exact PR and Main CI/public revision before closure.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T13:22:21.978Z"
+}

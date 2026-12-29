@@ -2,7 +2,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAB_FILES } from "./lab-files.mjs";
 import { emitActorBrowserModules, isEmittedModule } from "./browser-modules.mjs";
 
-// Copy the runtime allowlist, stamping only the two HTML entrypoints. No .git, source archives,
+// Copy the runtime allowlist, stamping only the HTML entrypoints. No .git, source archives,
 // editor project, planning records, credentials, or development-only files.
 // Export is local-only; hosting and publication require a separate decision.
 const ROOT = new URL("../", import.meta.url);
@@ -75,7 +75,7 @@ export async function buildWeb(dest: URL, root = ROOT, options: BuildOptions = {
       const stat = await Deno.stat(source);
       if (!stat.isFile || stat.size === 0) throw new Error("Missing required runtime file: " + pathname);
       await Deno.mkdir(new URL("./", target), { recursive: true });
-      if (file === "index.html" || file === "duet.html") {
+      if (file === "index.html" || file === "duet.html" || file === "replay.html") {
         const stamped = stampBuildHtml(await Deno.readTextFile(source), metadata);
         const data = new TextEncoder().encode(stamped);
         await Deno.writeFile(target, data);

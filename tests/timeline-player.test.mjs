@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import B from "babylonjs";
+import Havok from "@babylonjs/havok";
+import {bindLabActor} from "../src/lab-actor-binding.mjs";
+import {cloneActorBinding} from "../src/actor/index.mjs";
+import {loadCombatCatalog} from "../src/combat-clips.mjs";
+import {validateInteractionTimeline} from "../src/lab/interaction-timeline.mjs";
+import {createReplayScene} from "../src/lab/replay-scene.mjs";
+
+Deno.test("actual two-actor replay seeks from a clean start and advances one shared fixed clock",async()=>{
+ const engine=new B.NullEngine(),scene=new B.Scene(engine);scene.useRightHandedSystem=true;
+ await B.SceneLoader.AppendAsync("","data:"+await Deno.readTextFile("assets/character-lab.babylon"),scene,null,".babylon");
+ const a=bindLabActor(B,scene,"A"),b=cloneActorBinding(B,scene,a,"B");
+ const catalog=await loadCombatCatalog(a.rig.names,async url=>JSON.parse(await Deno.readTextFile(new URL(url))));
+ const durations=new Map(Object.entries(catalog.clips).map(([k,c])=>[k,c.duration]));
+ const hk=await Havok({wasmBinary:await Deno.readFile("node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm")});
+ scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk));scene.physicsEnabled=false;
+ const pe=scene.getPhysicsEngine(),baseline=pe.getBodies().length;
+ const host=new B.TransformNode("Unrelated host",scene);host.position.set(1,2,3);
+ const replay=createReplayScene(B,scene,{A:a,B:b},catalog);
+ const actualStep=pe._step.bind(pe);let witnessed=0;pe._step=dt=>{const before=[a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]);actualStep(dt);assert.deepEqual([a,b].map(x=>[x.root.position.asArray(),x.rig.capture()]),before);witnessed++;};
+ const snapshot=()=>[a,b].flatMap(x=>[...x.boneKeys.keys()].map(bone=>bone.getTransformNode().computeWorldMatrix(true).getTranslation().asArray()));
+ try{
+  const results=[];let previous=null;
+  for(const name of ["sparring","recovery","separated"]){
+   const f=validateInteractionTimeline(JSON.parse(await Deno.readTextFile(`examples/interaction/${name}.json`)),durations);
+   const player=replay.load(f);if(previous)assert.throws(()=>previous.step(),/expired/);previous=player;assert.equal(pe.getBodies().length,baseline+27);
+   assert.throws(()=>player.seek(-1),/outside/);assert.throws(()=>player.seek(f.durationTicks+1),/outside/);
+   const poses=[];let distinct=false;
+   for(let i=0;i<f.durationTicks;i++){
+    assert.equal(player.step(),true);assert.equal(replay.steps(),i+1);
+    assert.equal(player.status().tick,i+1);
+    assert.deepEqual(host.position.asArray(),[1,2,3]);
+    const ar=replay.actors.A.diagnostics(),br=replay.actors.B.diagnostics();
+    assert.equal(ar.bodies,13);assert.equal(br.bodies,13);assert.equal(ar.pendingStep,false);assert.equal(br.pendingStep,false);
+    if(ar.source.id!==br.source.id)distinct=true;
+    poses.push(snapshot());assert.ok(poses.at(-1).flat().every(Number.isFinite));
+   }
+   assert.equal(player.step(),false);assert.equal(replay.steps(),f.durationTicks);assert.ok(distinct);
+   assert.equal(player.status().cueCount,f.cues.length);
+   let peak=0;
+   for(const tick of [1,Math.floor(f.durationTicks/2),f.durationTicks]){
+    player.seek(tick);assert.equal(replay.steps(),tick);assert.equal(player.status().tick,tick);
+    const expected=poses[tick-1],actual=snapshot();
+    for(let i=0;i<actual.length;i++)peak=Math.max(peak,Math.hypot(...actual[i].map((x,j)=>x-expected[i][j])));
+   }
+   player.restart();assert.equal(replay.steps(),0);assert.equal(player.status().cueCount,0);assert.equal(player.status().tick,0);
+   assert.ok(peak<.025,`${name} repeat visible-joint deviation ${peak}m`);
+   results.push({name,ticks:f.durationTicks,authoredCues:f.cues.length,peakVisibleRepeatMeters:peak});
+  }
+  assert.ok(witnessed>=540);console.log("Replay repeat evidence",JSON.stringify(results));
+ }finally{replay.dispose();assert.equal(pe.getBodies().length,baseline);engine.dispose();}
+});

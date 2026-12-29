@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "33e786c2c0086e31b6290b1a506660a88096c84a",
+  "replay": {
+    "native": "Babylon 9.40.0 NullEngine and locked Havok WASM; two actors, 60Hz, samples at completed tick 1, midpoint, end; all finite and repeat <0.025m",
+    "results": [
+      {
+        "name": "sparring",
+        "ticks": 240,
+        "authoredCues": 2,
+        "peakVisibleRepeatMeters": 0.0059460457640289
+      },
+      {
+        "name": "recovery",
+        "ticks": 120,
+        "authoredCues": 1,
+        "peakVisibleRepeatMeters": 0.012723414673495987
+      },
+      {
+        "name": "separated",
+        "ticks": 180,
+        "authoredCues": 0,
+        "peakVisibleRepeatMeters": 0.009819968280566698
+      }
+    ],
+    "browser": {
+      "entries": [
+        {
+          "fixture": "sparring",
+          "seek": 100,
+          "cues": "1 / 2",
+          "reverseSeek": 10,
+          "reset": 0
+        },
+        {
+          "fixture": "recovery",
+          "seek": 60,
+          "cues": "1 / 1",
+          "reverseSeek": 10,
+          "reset": 0
+        },
+        {
+          "fixture": "separated",
+          "seek": 140,
+          "cues": "0 / 0",
+          "reverseSeek": 10,
+          "reset": 0
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "httpErrors": []
+    },
+    "limits": [
+      "Cursor is completed ticks; authored cues are not measured contacts",
+      "No arbitrary snapshot rollback or cross-platform exact determinism",
+      "Bare reusable Actor; no Fight Lab equipment; owner visual approval remains open"
+    ]
+  },
+  "gloveEvaluation": {
+    "command": "deno run --no-check --no-lock --allow-read --allow-env --allow-sys tools/evaluate-glove-rebound.mjs",
+    "fixture": "300 ticks, approach 120, hold 40, release 60, settle 80; same host/source checks each tick; radius .19m per glove; one parameter at a time; baseline repeated exactly",
+    "variants": [
+      {
+        "restitution": 0.08,
+        "compliance": 0.85,
+        "clashes": 122,
+        "bodyContacts": 0,
+        "peakImpulse": 0.3270816504955292,
+        "peakPhysicalOverlap": 2.9521120997744177e-07,
+        "peakDisplayOverlap": 9.869276108565028e-05,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.3270707384748943,
+        "settledDisplay": 1.0518510028728556,
+        "settledPhysical": 1.045958706688503,
+        "releaseMotion": 0.01420566029807455
+      },
+      {
+        "restitution": 0.35,
+        "compliance": 0.85,
+        "clashes": 121,
+        "bodyContacts": 0,
+        "peakImpulse": 0.3270801901817322,
+        "peakPhysicalOverlap": 2.639352403854822e-07,
+        "peakDisplayOverlap": 9.856691057469336e-05,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.32706850548896144,
+        "settledDisplay": 1.0518510861529569,
+        "settledPhysical": 1.045958843264457,
+        "releaseMotion": 0.014205633262591956
+      },
+      {
+        "restitution": 0.65,
+        "compliance": 0.85,
+        "clashes": 120,
+        "bodyContacts": 0,
+        "peakImpulse": 0.3270804286003113,
+        "peakPhysicalOverlap": 2.627276263766909e-07,
+        "peakDisplayOverlap": 0.00019155350235311452,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.32705788256730395,
+        "settledDisplay": 1.0518509936260265,
+        "settledPhysical": 1.0459586639580387,
+        "releaseMotion": 0.0142055996136223
+      },
+      {
+        "restitution": 0.08,
+        "compliance": 0.5,
+        "clashes": 122,
+        "bodyContacts": 0,
+        "peakImpulse": 0.34673869609832764,
+        "peakPhysicalOverlap": 2.579253796652914e-07,
+        "peakDisplayOverlap": 0.08481700984770058,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.3232321737346204,
+        "settledDisplay": 1.051783898766646,
+        "settledPhysical": 1.045866961670997,
+        "releaseMotion": 0.013889422496008996
+      },
+      {
+        "restitution": 0.08,
+        "compliance": 1,
+        "clashes": 121,
+        "bodyContacts": 0,
+        "peakImpulse": 0.31860268115997314,
+        "peakPhysicalOverlap": 3.3964115642159953e-07,
+        "peakDisplayOverlap": 5.034635319700609e-05,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.32905225262483495,
+        "settledDisplay": 1.0518709620258833,
+        "settledPhysical": 1.0459854211000066,
+        "releaseMotion": 0.014282441829972105
+      },
+      {
+        "restitution": 0.08,
+        "compliance": 0.85,
+        "clashes": 122,
+        "bodyContacts": 0,
+        "peakImpulse": 0.3270816504955292,
+        "peakPhysicalOverlap": 2.9521120997744177e-07,
+        "peakDisplayOverlap": 9.869276108565028e-05,
+        "peakSourceOverlap": 0.3766289406081587,
+        "maxDeflection": 0.3270707384748943,
+        "settledDisplay": 1.0518510028728556,
+        "settledPhysical": 1.045958706688503,
+        "releaseMotion": 0.01420566029807455
+      }
+    ],
+    "conclusion": "Higher restitution produces negligible release displacement or impulse difference in this slow scripted hold/release. Lower compliance .5 raises displayed sphere overlap to 8.48cm despite native overlap below 1 micrometre. Compliance 1 changes negligible absolute overlap vs already-good .85. Keep defaults.",
+    "limits": "Only this controlled native glove-clash sequence; no contact-energy model, mesh-perfect collision, fast punch or whole-fight subjective conclusion."
+  }
+}
