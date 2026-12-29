@@ -1,11 +1,12 @@
 import {CHAINS, LIMB_NAMES, JOINT_PARENTS, type ActorJointName, type ActorControlName, type LimbName} from "./rig-profile.mjs";
 import {solveTwoBone,worldPosition,clamp,jointRotation} from "./rig-math.mjs";
-import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata,type CapsuleShape,type VisualProxyShape} from "./visual-physics-profile.mjs";
+import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata,type SphereShape,type VisualProxyShape} from "./visual-physics-profile.mjs";
 import {limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological,type WorldPose} from "./visual-geometry.mjs";
 
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
 // state are read-only to this controller. All writes go to VIS_ / PHY_ nodes.
 import type {Bone, Node, Observer, PhysicsBody, PhysicsShape, Scene, Skeleton, TransformNode, Vector3} from "babylonjs";
+import {compactHeadShape,COMPACT_HEAD_SCALE} from "./head-clearance-profile.mjs";
 import type {CharacterRig} from "./character-rig.mjs";
 import {nativeConstraintLimits,type NativeVisualEngine,type NativeVisualItem,type NativeEndpointItem,type NativeVisualConstraint} from "./visual-native-resources.mjs";
 
@@ -19,11 +20,12 @@ export interface NativeVisualOptions {
   ownFloor?:boolean;
   visualLayer?:VisualMembershipLayer;
   peerLayer?:VisualMembershipLayer|0;
+  compactHead?:boolean;
 }
 interface SerializedProxy extends TransformNode {metadata:{visualPhysics:VisualPhysicsMetadata};}
 interface SkinLink {bone:Bone;key:ActorJointName;original:TransformNode;}
 export type HandKey="LeftHand"|"RightHand";
-export const BOXING_GLOVE_RADIUS=.125;
+export const BOXING_GLOVE_RADIUS=.19;
 export interface VisualRagdollStats {stepMs:number;peakMs:number;steps:number;bodies:number;constraints:number;error:number;handError:number;footError:number;handPhysicsError:number;footPhysicsError:number;}
 function required<K,V>(map:ReadonlyMap<K,V>,key:K):V {
   const value=map.get(key);
@@ -62,7 +64,10 @@ export class ActiveVisualRagdoll {
   declare footSlack:number;
   declare endpointItems:Map<LimbName,NativeEndpointItem>;
   declare handItems:Map<LimbName,NativeVisualItem>;
-  private readonly equipmentShapes=new Map<HandKey,CapsuleShape>();
+  private readonly equipmentShapes=new Map<HandKey,SphereShape>();
+  private compactShape:SphereShape|null=null;
+  private headSkinNode:TransformNode|null=null;
+  private skinVisual=false;
   declare contactCompliance:number;
   declare handContacts:Record<HandKey,number>;
   declare stats:VisualRagdollStats;
@@ -74,7 +79,7 @@ export class ActiveVisualRagdoll {
   declare measureStart:number;
   declare skinLinks:SkinLink[];
 
-  constructor(B:NativeVisualEngine,scene:Scene,rig:NativeSourceRig,{visualNodes,physicsNodes,floorNode,skeletons=scene.skeletons,boneKeys=null,ownFloor=true,visualLayer=LAYERS.VISUAL,peerLayer=0}:NativeVisualOptions={}){
+  constructor(B:NativeVisualEngine,scene:Scene,rig:NativeSourceRig,{visualNodes,physicsNodes,floorNode,skeletons=scene.skeletons,boneKeys=null,ownFloor=true,visualLayer=LAYERS.VISUAL,peerLayer=0,compactHead=false}:NativeVisualOptions={}){
     this.B=B;this.scene=scene;this.rig=rig;
     this.visual=new Map();this.proxies=new Map();this.entries=topological(rig);
     const neck=rig.nodes.get("Neck");
@@ -103,7 +108,36 @@ export class ActiveVisualRagdoll {
       const key=boneKeys?boneKeys.get(bone):bone.name.replace(/^mixamorig/,"");
       if(isJoint(key)&&this.visual.has(key))this.skinLinks.push({bone,key,original:required(rig.nodes,key)});
     }
+    if(compactHead){
+      const shape=required(this.proxies,"Head").metadata.visualPhysics.shape;
+      if(shape.kind!=="sphere")throw Error("Compact head requires calibrated sphere");
+      this.compactShape=compactHeadShape(shape);
+      this.headSkinNode=new B.TransformNode(required(rig.nodes,"Head").name+"_CompactSkin",scene);
+      this.headSkinNode.rotationQuaternion=B.Quaternion.Identity();
+      this.setSkinView(false);
+    }
   }
+  // An appearance-only skin link: animation nodes, collider anchors and
+  // local bone lengths are unchanged. Skeleton children inherit this head
+  // bone's uniform scale, including the face skin.
+  syncSkinAppearance():void{
+    if(!this.headSkinNode)return;
+    const source=required(this.skinVisual?this.visual:this.rig.nodes,"Head");
+    this.headSkinNode.parent=source.parent;
+    copyLocal(this.B,source,this.headSkinNode);
+    this.headSkinNode.scaling.scaleInPlace(COMPACT_HEAD_SCALE);
+    this.headSkinNode.computeWorldMatrix(true);
+  }
+  setSkinView(visual:boolean):void{
+    this.skinVisual=Boolean(visual);
+    this.syncSkinAppearance();
+    for(const x of this.skinLinks){
+      const target=x.key==="Head"&&this.headSkinNode?this.headSkinNode:visual?required(this.visual,x.key):x.original;
+      if(x.bone.getTransformNode()!==target)x.bone.linkTransformNode(target);
+    }
+  }
+  get compactHeadEnabled(){return this.compactShape!==null;}
+
   enable({observers=true}={}){
     if(this.enabled)return;
     const B=this.B,scene=this.scene,pe=scene.getPhysicsEngine();
@@ -165,8 +199,7 @@ export class ActiveVisualRagdoll {
         }
       }
       this.stats.bodies=this.items.length;this.stats.constraints=this.links.length;
-      for(const x of this.skinLinks)x.bone.linkTransformNode(required(this.visual,x.key));
-      this.enabled=true;this.reset();
+      this.enabled=true;this.setSkinView(true);this.reset();
       if(observers){
         this.beforeObserver=scene.onBeforePhysicsObservable.add(()=>this.beforeStep());
         this.afterObserver=scene.onAfterPhysicsObservable.add(()=>this.afterStep());
@@ -179,7 +212,7 @@ export class ActiveVisualRagdoll {
   // Equipment changes only the connected native hand shape. The authored
   // source metadata is never rewritten; no additional rigid bodies or links.
   visualShape(key:VisualProxyKey):VisualProxyShape{
-    return (isHand(key)?this.equipmentShapes.get(key):undefined)??required(this.proxies,key).metadata.visualPhysics.shape;
+    return (key==="Head"?this.compactShape:isHand(key)?this.equipmentShapes.get(key):undefined)??required(this.proxies,key).metadata.visualPhysics.shape;
   }
   hasBoxingGlove(key:HandKey):boolean{return this.equipmentShapes.has(key);}
   setBoxingGlove(key:HandKey,equipped:boolean):void{
@@ -187,10 +220,10 @@ export class ActiveVisualRagdoll {
     if(equipped===this.hasBoxingGlove(key))return;
     const bare=required(this.proxies,key).metadata.visualPhysics.shape;
     if(bare.kind!=="capsule")throw Error("Glove requires a calibrated hand capsule");
-    const fitted:CapsuleShape=equipped?Object.freeze({...bare,radius:BOXING_GLOVE_RADIUS}):bare;
+    const fitted:VisualProxyShape=equipped?Object.freeze({kind:"sphere",center:Object.freeze(bare.a.map((v,i)=>(v+bare.b[i])*.5) as [number,number,number]),radius:BOXING_GLOVE_RADIUS}):bare;
     const item=this.handItems.get(key);
     if(item){
-      const B=this.B,old=item.shape,next=new B.PhysicsShapeCapsule(B.Vector3.FromArray(fitted.a),B.Vector3.FromArray(fitted.b),fitted.radius,this.scene);
+      const B=this.B,old=item.shape,next=fitted.kind==="sphere"?new B.PhysicsShapeSphere(B.Vector3.FromArray(fitted.center),fitted.radius,this.scene):new B.PhysicsShapeCapsule(B.Vector3.FromArray(fitted.a),B.Vector3.FromArray(fitted.b),fitted.radius,this.scene);
       try{
         next.filterMembershipMask=old.filterMembershipMask;
         next.filterCollideMask=old.filterCollideMask;
@@ -207,7 +240,7 @@ export class ActiveVisualRagdoll {
       }
       item.shape=next;old.dispose();
     }
-    if(equipped)this.equipmentShapes.set(key,fitted);else this.equipmentShapes.delete(key);
+    if(fitted.kind==="sphere")this.equipmentShapes.set(key,fitted);else this.equipmentShapes.delete(key);
     this.clearHandContacts();
   }
   reset(){
@@ -223,6 +256,7 @@ export class ActiveVisualRagdoll {
       item.previousEndTarget=null;
     }
     for(const [key,n] of this.entries)copyLocal(B,n,required(this.visual,key));
+    this.syncSkinAppearance();
   }
   // Scale only dynamic cosmetic bodies; world/gameplay gravity never changes.
   setGravityScale(value:number){
@@ -412,6 +446,7 @@ export class ActiveVisualRagdoll {
       target.computeWorldMatrix(true);
     }
     this.correctVisualEndpoints();
+    this.syncSkinAppearance();
     const ms=performance.now()-this.measureStart;
     this.stats.stepMs=this.stats.steps?this.stats.stepMs*.93+ms*.07:ms;
     this.stats.peakMs=Math.max(this.stats.peakMs,ms);this.stats.steps++;
@@ -420,7 +455,7 @@ export class ActiveVisualRagdoll {
   // The target rig may be evaluated between two physics steps (or after
   // physics in the native Editor lifecycle). Keep the head exact at render time.
   syncHead(){
-    if(!this.enabled)return;
+    if(!this.enabled){this.syncSkinAppearance();return;}
     const B=this.B;
     for(const [key,ref] of this.headEntries){
       const target=required(this.visual,key);copyLocal(B,ref,target);
@@ -429,6 +464,7 @@ export class ActiveVisualRagdoll {
       }
       target.computeWorldMatrix(true);
     }
+    this.syncSkinAppearance();
   }
   nudge(){
     if(!this.enabled)return;
@@ -445,12 +481,12 @@ export class ActiveVisualRagdoll {
     if(this.beforeObserver)scene.onBeforePhysicsObservable.remove(this.beforeObserver);
     if(this.afterObserver)scene.onAfterPhysicsObservable.remove(this.afterObserver);
     this.beforeObserver=this.afterObserver=null;
-    for(const x of this.skinLinks)x.bone.linkTransformNode(x.original);
+    this.setSkinView(false);
     for(const link of this.links)link.dispose();
     for(const item of this.items){item.body.dispose();item.shape.dispose();}
     this.floor?.dispose();this.floorShape?.dispose();
     this.floor=null;this.floorShape=null;this.links=[];this.items=[];this.endpointItems.clear();this.handItems.clear();this.clearHandContacts();this.enabled=false;this.needsReset=false;
     this.stats.bodies=0;this.stats.constraints=0;
   }
-  dispose(){this.disable();}
+  dispose(){this.disable();for(const x of this.skinLinks)x.bone.linkTransformNode(x.original);this.headSkinNode?.dispose(true);this.headSkinNode=null;}
 }

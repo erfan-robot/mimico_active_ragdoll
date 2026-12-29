@@ -8,7 +8,7 @@ import {rad} from "./visual-geometry.mjs";
 import type {VisualPhysicsLink, VisualProxyKey} from "./visual-physics-profile.mjs";
 
 export type NativeVisualEngine = GeometryEngine & Pick<typeof Babylon,
-  "PhysicsBody" | "PhysicsShapeBox" | "PhysicsShapeSphere" | "PhysicsShapeCapsule" |
+  "TransformNode" | "PhysicsBody" | "PhysicsShapeBox" | "PhysicsShapeSphere" | "PhysicsShapeCapsule" |
   "PhysicsMotionType" | "PhysicsPrestepType" | "PhysicsConstraintAxis" | "Physics6DoFConstraint">;
 
 export interface NativeVisualItem {

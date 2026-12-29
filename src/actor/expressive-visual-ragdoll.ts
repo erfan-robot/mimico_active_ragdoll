@@ -71,8 +71,8 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     // joint translations/scales remain the original authored data.
     for(const [key] of this.headEntries)requiredNode(this.visual,key).computeWorldMatrix(true);
   }
-  override afterStep(){super.afterStep();this.applyVisualHeadClearance();}
-  override syncHead(){super.syncHead();this.applyVisualHeadClearance();}
+  override afterStep(){super.afterStep();this.applyVisualHeadClearance();this.syncSkinAppearance();}
+  override syncHead(){super.syncHead();this.applyVisualHeadClearance();this.syncSkinAppearance();}
   clearTorsoContact(){
     this.torsoContact=0;
     this.torsoAway.setAll(0);

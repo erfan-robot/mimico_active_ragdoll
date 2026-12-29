@@ -767,6 +767,22 @@ Falls der vollständige Katalog nicht geladen werden kann, ist nur das
 tatsächlich vorhandene Originalpaar (Punching / Receive) auswählbar.
 Ohne Clips bleiben die Bewegungs- und manuellen Reaktionstests verfügbar.
 
+### RAG-106 — Runde Handschuhe und kompakter Kopf
+
+In **Solo Lab** und **Fight Lab** bleiben die runden Handschuhe (Radius
+0,19 m) an beiden Hand-Slots über alle Clips, Clip-Wechsel, Replay und
+Ziel-/Ragdoll-Ansicht befestigt. Die runden Mesh-Platzhalter sind Kinder
+von echten Babylon-TransformNodes an den ausgewählten Hand-Joints;
+das spätere Modell muss nur an diesen Austauschpunkt. Im Fight Lab
+bleibt die Ausrüstungseinstellung unabhängig vom Modus erhalten.
+
+Der sichtbare Kopf einschließlich Gesicht ist um 20 % verkleinert.
+Die Kopfposition und Quellanimation bleiben unverändert. Eine gemessene
+Kugel mit Radius 0,512 m und passender lokaler Mittelpunktposition wird
+für den kosmetischen Kopfcollider, die dynamischen Kopfkugeln und die
+Host-Trefferabfrage benutzt. Der Hit-Query-Collider bleibt rein
+lesend. [Geometrie und Verifikation](docs/COMPACT-APPEARANCE.md).
+
 ### RAG-105 — Boxhandschuhe und echte Handschuhkontakte
 
 Im Fight-Replay und in **Treffererkennung** sind beide Hände pro Figur

@@ -42,7 +42,7 @@ type VisualRecord = MeshRecord & {
   actorId: string;
   shape:VisualProxyShape;
 };
-type HitboxRecord = MeshRecord & { length: number; active?: boolean };
+type HitboxRecord = MeshRecord & { length: number; radius:number; kind:"sphere"|"capsule"; active?: boolean };
 type ContactRecord = { mesh: Mesh; line: LinesMesh };
 
 // Render-only scene meshes. No physics bodies, masks or gameplay transforms
@@ -169,7 +169,7 @@ export function createColliderDebug(B: ColliderDebugEngine, scene: Scene) {
             d = b.subtract(a),
             length = d.length();
           let record = hitboxes.get(key);
-          if (record && Math.abs(record.length - length) > 1e-4) {
+          if (record && (Math.abs(record.length - length)>1e-4||record.radius!==shape.radius||record.kind!==shape.kind)) {
             record.mesh.dispose();
             hitboxes.delete(key);
             record = undefined;
@@ -181,13 +181,13 @@ export function createColliderDebug(B: ColliderDebugEngine, scene: Scene) {
           if (!record) {
             record = {
               mesh: shapeMesh("HITBOX_DEBUG_" + key, null, shape, material),
-              length,
+              length, radius:shape.radius, kind:shape.kind,
             };
             hitboxes.set(key, record);
           }
           record.mesh.material = material;
           record.mesh.position.copyFrom(a.add(b).scale(.5));
-          record.mesh.rotationQuaternion = shortestArc(B, B.Axis.Y, d);
+          record.mesh.rotationQuaternion = shape.kind==="sphere"?B.Quaternion.Identity():shortestArc(B, B.Axis.Y, d);
           record.active = snapshot.active;
         }
       }

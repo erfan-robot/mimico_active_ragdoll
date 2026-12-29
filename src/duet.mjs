@@ -247,7 +247,7 @@ async function init(readyEngine){
   const hk=await Havok({locateFile:()=>new URL("../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",import.meta.url).href});
   if(!scene.enablePhysics(new B.Vector3(0,-9.81,0),new B.HavokPlugin(true,hk)))throw Error("Havok konnte nicht aktiviert werden.");
   scene.getPhysicsEngine().setTimeStep(1/60);scene.getPhysicsEngine().setSubTimeStep(1000/60);
-  demo=createDuet(B,scene);
+  demo=createDuet(B,scene,{compactHead:true,persistentGloves:true});
   const authoredOption=$("legacyPreset").querySelector('option[value="authored"]'),interactionOption=$("preset").querySelector('option[value="interaction"]'),hitQueryOption=$("preset").querySelector('option[value="hitquery"]');
   try{
     let data,aliasCount=0;
@@ -313,7 +313,7 @@ async function init(readyEngine){
     $("headClearance").checked=["authored","hitquery"].includes(value);
     demo.setHeadClearance($("headClearance").checked,+$("headClearanceStrength").value);
     demo.setPhysicalHeadContact($("physicalHeadContact").checked);
-    $("boxingGloves").checked=["interaction","gloveClash","hitquery"].includes(value);demo.setGlovesEquipped($("boxingGloves").checked);
+    $("boxingGloves").checked=demo.gloveStatus().equipped;
     $("showPlayerBodyCollider").checked=["playerbody","movement"].includes(value);
     $("showPlayerHitboxes").checked=value==="hitquery";
     $("showRagdollColliders").checked=false;

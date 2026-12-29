@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf48-2dff-7906-9be3-9a20ba8b9d5b",
+  "ticketId": "01a2bf42-5a13-77ef-a8ff-c8633c4f789a",
+  "body": "Compact skin head/face fit exact 80%: 1673 sampled, 1467 fully weighted vertices, max scale error 7.86e-8 m, max fitted radius .509762 m vs .512 m sphere. Larger .19 m round gloves directly parented to source/visual hand slots; all 24 Solo choices (72 native samples), all 11 Fight clips per actor, replay, view/toggle, 1560-tick browser fight (875 head,192 glove clash,23 glove/body, zero root error), host sphere verified. 80 tests green, 72 runtime files. Final criterion pending exact CI and live proof.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T00:51:48.352Z"
+}

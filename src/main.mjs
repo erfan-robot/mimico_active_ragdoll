@@ -1,13 +1,14 @@
 import {ensureHandProxies} from "./hand-proxies.mjs";
 import {CHAINS,CONTROL_NAMES,TICK_RATE,PREFIX,replayPose,validateReplay,worldPosition,shortestArc} from "./rig.mjs";
 import {bindLabActor} from "./lab-actor-binding.mjs";
+import {createBoxingGloves} from "./actor/boxing-gloves.mjs";
 import {ActiveVisualRagdoll,NEUTRAL_PROFILE} from "./active-ragdoll.mjs";
 import {createSoloClipSource,loadCombatCatalog,soloClipGroups} from "./combat-clips.mjs";
 import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
 const canvas=$("canvas");
 let engine;
-let scene,rig,binding,clipSource,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="idle_02",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
+let scene,rig,binding,clipSource,gizmos,boneLines,visualLines,colliderMeshes=[],faceTexture,ragdoll,boxingGloves,physicsReady,viewMode="target",physicsBusy=false,mode="clip",clip="idle_02",tick=0,playing=false,frames=[],selected={type:"target",name:"LeftHand"},lastTime=0,acc=0,dirty=true;
 const dragBehaviors=new Map();
 const TARGET_NAMES={LeftHand:"Linke Hand",LeftHandPole:"Ellenbogen links",RightHand:"Rechte Hand",RightHandPole:"Ellenbogen rechts",LeftFoot:"Linker Fuß",LeftFootPole:"Knie links",RightFoot:"Rechter Fuß",RightFootPole:"Knie rechts",HeadLook:"Blickrichtung",Hips:"Becken"};
 const VIEW_NAMES={target:"Zielpose",ragdoll:"Ragdoll",compare:"Vergleich",colliders:"Collider"};
@@ -219,7 +220,7 @@ function makeColliderMeshes(){
   mat.wireframe=true;mat.alpha=.85;mat.backFaceCulling=false;
   const headMat=mat.clone("Animation follower debug");headMat.emissiveColor=new B.Color3(.98,.78,.28);
   for(const [key,node] of ragdoll.proxies){
-    const shape=node.metadata.visualPhysics.shape;
+    const shape=ragdoll.visualShape(key);
     let mesh;
     if(shape.kind==="sphere"){
       mesh=B.MeshBuilder.CreateSphere("DEBUG_"+key,{diameter:shape.radius*2,segments:12},scene);
@@ -234,7 +235,7 @@ function makeColliderMeshes(){
 }
 function updateView(){
   const running=Boolean(ragdoll?.enabled),physical=running&&viewMode!=="target";
-  if(ragdoll)for(const link of ragdoll.skinLinks){const node=physical?ragdoll.visual.get(link.key):link.original;if(link.bone.getTransformNode()!==node)link.bone.linkTransformNode(node);}
+  ragdoll?.setSkinView(physical);boxingGloves?.setView(viewMode==="colliders"?"colliders":physical?viewMode:"target");
   for(const name of ["body","face"])scene.getMeshByName(name).isVisible=viewMode!=="colliders";
   if(running)makeColliderMeshes();
   for(const m of colliderMeshes)m.setEnabled(running&&viewMode==="colliders");
@@ -298,7 +299,7 @@ async function setSimulation(enabled,nextView){
   updateView();
   try{
     if(enabled){
-      await ensureHavok();ragdoll??=new ActiveVisualRagdoll(B,scene,rig,{skeletons:binding.skeletons,boneKeys:binding.boneKeys});
+      await ensureHavok();
       if(!ragdoll.enabled){
         evaluate();ragdoll.stiffness=Number($("ragStiffness").value);ragdoll.damping=Number($("ragDamping").value);ragdoll.blend=Number($("ragBlend").value);
         ragdoll.neutralBlend=Number($("ragNeutral").value);ragdoll.setGravityScale(Number($("ragGravity").value));
@@ -324,6 +325,9 @@ async function init(readyEngine){
   await B.SceneLoader.AppendAsync(new URL("../assets/",import.meta.url).href,"character-lab.babylon",scene);
   ensureHandProxies(B,scene);
   binding=bindLabActor(B,scene,"Solo");rig=binding.rig;
+  // Appearance is available even with Havok disabled or on a baked replay.
+  ragdoll=new ActiveVisualRagdoll(B,scene,rig,{skeletons:binding.skeletons,boneKeys:binding.boneKeys,compactHead:true});
+  boxingGloves=createBoxingGloves(B,scene,"Solo",ragdoll,"#214F9B");boxingGloves.setView("target");boxingGloves.setBoth(true);
   clipSource=createSoloClipSource(rig);
   let catalogWarning="";
   try{clipSource=createSoloClipSource(rig,await loadCombatCatalog(rig.names));}
@@ -415,7 +419,7 @@ async function init(readyEngine){
   $("status").textContent="Szene bereit · "+rig.clips.size+" Szenen-Clips · "+clipSource.options.length+" Combat-Clips"+catalogWarning;$("loading").hidden=true;
   // Physics steps run before onBeforeCameraRender; the overlay must reflect
   // the latest integrated bodies even while the animation timeline is paused.
-  scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===scene.activeCamera)updateBones();});
+  scene.onBeforeCameraRenderObservable.add(cam=>{if(cam===scene.activeCamera){ragdoll.syncSkinAppearance();boxingGloves.sync();updateBones();}});
   let uiTime=0;
   engine.runRenderLoop(()=>{
     const now=performance.now(),dt=Math.min(.25,(now-(lastTime||now))/1000);lastTime=now;
@@ -428,6 +432,6 @@ async function init(readyEngine){
   });
   new ResizeObserver(()=>engine.resize()).observe(canvas);
   // Read-only debug API for test harness and game integration exploration.
-  globalThis.characterLab={scene,rig,get ragdoll(){return ragdoll;},get viewMode(){return viewMode;},get tick(){return tick;},get frames(){return frames;},controls,seek,setMode};
+  globalThis.characterLab={scene,rig,get ragdoll(){return ragdoll;},get viewMode(){return viewMode;},get tick(){return tick;},get frames(){return frames;},gloveStatus:()=>boxingGloves.snapshot(),controls,seek,setMode};
 }
 export const startup=startLab({BABYLON:B,doc:document,initialize:init});
