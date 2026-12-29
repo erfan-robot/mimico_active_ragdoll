@@ -5,7 +5,7 @@
   "title": "Add localized receiving upper-body visual response",
   "kind": "task",
   "description": "Generalize and tune the accepted visual receiving response/profiles from RAG-35/36 and OnHit preview RAG-37 for the reused actor interface after M1–M2; reuse the consolidated mechanisms. Keep pinned head default, source pose and host root untouched. Any added bodies/constraints need separate review.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -34,10 +34,14 @@
     "tests/neutral.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.331Z",
-  "updatedAt": "2026-12-29T05:16:29.094Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T05:12:20.262Z",
-    "expiresAt": "2026-12-29T06:12:20.262Z"
-  }
+  "updatedAt": "2026-12-29T05:22:38.207Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Localized bounded shoulder response on coalesced real peer arm contacts implemented, tested and live; visual change deliberately subtle, owner overall fight approval still open.",
+    "verifiedBy": "Exact PR28 CI52455211365 and main CI52455514494 green. Public Solo/Fight revision 4fdc2b7f7b074ecfe8e5d43416ec9bd18138f8f3 and 2 runtime modules byte-identical tested export; 88 tests green and actual browser forearm/default Fight/Solo proof.",
+    "commits": [
+      "4fdc2b7f7b074ecfe8e5d43416ec9bd18138f8f3"
+    ]
+  },
+  "completedAt": "2026-12-29T05:22:38.207Z"
 }
