@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf74-69fb-7a72-953d-128760e2c849",
+  "number": 107,
+  "title": "Publish updated architecture SVG and advisory quality report",
+  "kind": "task",
+  "description": "Upgrade existing immutable Generator pin with separate TypeScript/JavaScript quality metadata and new diagram. Link Roadmap, architecture, quality and existing labs; publish allowlisted sanitized metadata only, never source packets or private verification commands. No runtime, animation, physics, or architecture mapping changes.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requests updated Generator report rollout to existing consumers.",
+  "acceptance": [
+    {
+      "text": "Pinned generator and matched committed revision architecture and quality outputs",
+      "met": true
+    },
+    {
+      "text": "Allowlisted public artifacts and working README and Pages navigation",
+      "met": true
+    },
+    {
+      "text": "Deno regressions, local static export and actual browser checks pass",
+      "met": true
+    }
+  ],
+  "files": [
+    "tools/architecture-launch.ts",
+    "tools/architecture-pages.ts",
+    "deno.json",
+    ".github/workflows/pages.yml",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T01:40:07.291Z",
+  "updatedAt": "2026-12-29T01:43:03.056Z",
+  "assignee": null
+}
