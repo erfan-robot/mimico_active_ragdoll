@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf4e-e33b-7819-8369-c579fc37dd78",
+  "ticketId": "01a2bf42-5a13-77ef-a8ff-c8633c4f789a",
+  "body": "Exact PR22 CI52420431831 green, merged b4b49856addb196e2c842156298251009cdf2d97 tested tree a4c4a568b87394b99fe22c5343cbb3fe5fa7cb4d. Main CI52420735269 success. Both public HTML entrypoints exact revision, all eight involved runtime modules byte-identical tested local build, live roadmap RAG106; all 80 strict tests, actual 24 Solo choices and 11 Fight clips per actor, replay/native full fight, owner quality gate RAG26 remains separate.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T00:59:07.963Z"
+}
