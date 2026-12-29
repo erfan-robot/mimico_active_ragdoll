@@ -5,7 +5,7 @@
   "title": "Add grounded and playful visual reaction presets",
   "kind": "task",
   "description": "Provide two configurable presets using the same stable actor and contacts: subtle grounded motion and more exaggerated playful secondary motion. Avoid creating gameplay differences, bone scaling or unbounded motion. Let the host choose profile; head behavior defaults to existing lock unless separately reviewed.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,19 +14,19 @@
   "acceptance": [
     {
       "text": "Two named presets visibly differ at identical target/host input and contact traces",
-      "met": false
+      "met": true
     },
     {
       "text": "Both meet finite-pose, bounded response, bone-length and recovery tests",
-      "met": false
+      "met": true
     },
     {
       "text": "Expose profile parameters in the demo",
-      "met": false
+      "met": true
     },
     {
       "text": "document defaults and stylistic tradeoffs",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -37,5 +37,10 @@
     "src/duet.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.591Z",
-  "updatedAt": "2026-12-24T21:34:14.591Z"
+  "updatedAt": "2026-12-29T11:17:56.200Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T11:14:07.640Z",
+    "expiresAt": "2026-12-29T12:14:07.640Z"
+  }
 }

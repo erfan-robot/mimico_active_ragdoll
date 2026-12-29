@@ -6,7 +6,7 @@ export {LAYERS,TRACKING_PROFILE_DEFAULT,TRACKING_PROFILE_SOFT_ARMS,type Tracking
 export {authorVisualRig,type AuthoredVisualRig,type VisualRigAuthorOptions} from "./visual-rig-authoring.mjs";
 export type {VisualActor,ActorDiagnostics,ActorOnHitResult} from "./actor-api.mjs";
 export type {VisualHitCueInput,VisualHitRegion,WorldVector} from "./visual-hit-cue.mjs";
-export type {ActorHitStatus,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
+export {VISUAL_REACTION_STYLES,type ActorHitStatus,type VisualReactionOptions,type VisualReactionStyle} from "./expressive-visual-ragdoll.mjs";
 export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";
 export {createBoxingGloves,createGloveContactLog,type BoxingGloves,type GloveSlotSnapshot,type GloveContactRecord} from "./boxing-gloves.mjs";
 export {createVisualContactLifecycle,type VisualContact,type VisualContactEndpoint} from "./visual-contacts.mjs";

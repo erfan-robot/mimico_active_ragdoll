@@ -49,6 +49,12 @@ Deno.test("two explicit actors independently spawn, step, reset, disable and dis
       assert.throws(()=>createVisualActor(B,env(scene,LAYERS.VISUAL),a),/already in use/);
       const standard={torso:1,arms:1,legs:1},soft={torso:1,arms:.65,legs:1};
       assert.deepEqual(A.getTrackingProfile(),standard);
+      assert.equal(A.getReactionStyle(),"grounded");
+      assert.equal(A.setReactionStyle("playful"),"playful");
+      assert.equal(BActor.getReactionStyle(),"grounded");
+      assert.throws(()=>A.setReactionStyle("invalid"),/Unknown visual reaction style/);
+      assert.equal(A.getReactionStyle(),"playful");
+      A.setReactionStyle("grounded");
       assert.deepEqual(A.setTrackingProfile(soft),soft);
       assert.deepEqual(BActor.getTrackingProfile(),standard);
       assert.throws(()=>A.setTrackingProfile({...soft,arms:Infinity}),/Tracking gain/);
@@ -69,6 +75,7 @@ Deno.test("two explicit actors independently spawn, step, reset, disable and dis
         assert.equal(hostSteps,n);
         assert.throws(()=>A.beforeStep(),/called twice/);
         assert.throws(()=>A.setTrackingProfile(soft),/unfinished fixed step/);
+        assert.throws(()=>A.setReactionStyle("playful"),/unfinished fixed step/);
         pe._step(ACTOR_FIXED_DT);A.afterStep();BActor.afterStep();
         assert.equal(hostSteps,n+1);
         assert.deepEqual(sourcePose(),source);

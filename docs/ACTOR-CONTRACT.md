@@ -404,3 +404,28 @@ the isolated receiving forearm contact shows a small, measurable shoulder
 deviation (peak 1.23 degrees vs the same contact with response disabled),
 identical source/host roots and comparable settled pose. This is intentionally
 bounded, not a claim that the full fight is visually convincing yet.
+
+### Optional visual reaction style (RAG-21)
+
+Hosts may choose a presentation-only style per actor with
+`actor.setReactionStyle("grounded" | "playful")`; `getReactionStyle()`
+returns the chosen name. The exported `VISUAL_REACTION_STYLES` constants
+document the bounds. Changes are accepted between fixed steps only, and the
+profile transition ramps over eight fixed ticks (approximately 133 ms).
+Reset preserves the selected style.
+
+- **grounded** (default): unchanged native and rendered behavior, zero added
+  elbow sweep.
+- **playful**: up to 45° added bend-plane rotation for either displayed arm,
+  weighted by the existing local shoulder/contact or explicit OnHit slack
+  envelope. The wrist goal and orientation, fixed bone lengths, native servo
+  and head/foot pose are not changed. The result is a more expressive arm
+  silhouette, not stronger gameplay hits or physical forces.
+
+The visual-only pole rotation is applied before the existing two-bone endpoint
+solver. The analytical reach/flex constraints and glove alignment still apply.
+No contacts accumulate extra impulses; no source or host state is written.
+The Fight Lab exposes both under Technik & Einstellungen → Ragdoll-Abstimmung
+→ Reaktionsstil. Independent arms and actors recover with the existing envelope.
+This is a stylistic option, not proof that the whole Fight Replay is more
+convincing. Owner visual acceptance remains a separate requirement.

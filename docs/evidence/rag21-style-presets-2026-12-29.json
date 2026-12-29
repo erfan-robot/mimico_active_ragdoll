@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-21",
+  "baseRevision": "e14f8a0a1583e2012af360adb1102d4877afe570",
+  "fixedDtSeconds": 0.016666666666666666,
+  "fixtureTicksPerRun": 420,
+  "presets": [
+    "grounded",
+    "playful",
+    "mid-contact switch (160/190)"
+  ],
+  "native": {
+    "grounded": {
+      "active": 172,
+      "peakOverlap": 0.00011956163296239497,
+      "peakStep": 0.041300542097125734,
+      "peakRestStep": 8.80259217641087e-06,
+      "peakRestAngle": 0.0017456545849519548
+    },
+    "playful": {
+      "active": 172,
+      "peakOverlap": 3.343671658995184e-07,
+      "peakStep": 0.05481324787153478,
+      "peakRestStep": 8.80259217641087e-06,
+      "peakRestAngle": 0.0017456545849519548
+    },
+    "peakElbow": 0.14623634453435339,
+    "peakWrist": 0.00013582471531152748,
+    "peakOther": 0,
+    "peakRest": 0,
+    "peakNative": 0,
+    "peakImpulse": 0,
+    "peakTick": 210,
+    "switchDelta": 0.14617370191384826,
+    "switchPeakStep": 0.041300542097125734
+  },
+  "browser": {
+    "peakElbow": 0.1462363293482872,
+    "peakWrist": 0.00013582570925895095,
+    "peakOther": 0,
+    "peakNative": 0,
+    "peakImpulse": 0,
+    "peakRest": 0,
+    "groundedOverlap": 0.00011937514837867536,
+    "playfulOverlap": 2.6630632471436044e-07,
+    "activeFrames": 172,
+    "errors": [],
+    "external": [],
+    "renderedPairedFrames": [
+      120,
+      180,
+      210,
+      250,
+      420
+    ],
+    "actualFightAndSoloCanvasSmoke": "PASS",
+    "uiSelection": "actual select control",
+    "browserVersion": "Chrome Headless Shell 159.0.8154.112"
+  },
+  "limits": {
+    "headAndFeetNativeAndDisplayUnchanged": true,
+    "wristAndGloveCenterDifferenceGuardMeters": 0.005,
+    "visualOverlapGuardMeters": 0.01,
+    "wholeFightVisualAcceptance": "not asserted"
+  },
+  "notes": "Fresh independent native scenes replay identical targets and native contact traces. Style is render-only elbow pole rotation; 8-tick ramp for mid-contact changes. Browser first harness attempt did not open the nested camera disclosure; corrected without runtime change. Rounded spheres are fitted bounds, not arbitrary mesh intersection."
+}

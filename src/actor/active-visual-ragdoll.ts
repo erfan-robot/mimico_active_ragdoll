@@ -382,6 +382,9 @@ export class ActiveVisualRagdoll {
     const impulse=axis.scale(magnitude);
     if(finite(impulse))item.body.applyImpulse(impulse,point);
   }
+  // Presentation-only extension point: the target wrist and native bodies stay
+  // untouched. The default uses the original simulated bend plane.
+  protected visualElbowPole(_key:LimbName,_root:Vector3,_desired:Vector3,pole:Vector3):Vector3{return pole;}
   // Final render-only positional correction. The actual simulated bend plane
   // supplies the pole; only the endpoint is moved towards the reference.
   // The analytical solver preserves both bone lengths and clamps unreachable targets.
@@ -424,6 +427,7 @@ export class ActiveVisualRagdoll {
             pole=control?worldPosition(control):referenceMid;
           }
         }
+        pole=this.visualElbowPole(key,root,desired,pole);
         const limits=this.rig.limits?.[key]||{minFlex:1,maxFlex:key.endsWith("Foot")?145:155};
         solveTwoBone(B,a,b,c,desired,pole,{...limits,weight:1});
         // Use the measured hand orientation, then blend back toward the source.

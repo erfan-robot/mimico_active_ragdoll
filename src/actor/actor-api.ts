@@ -2,7 +2,7 @@
 // no game state, host simulation, UI or native engine initialization.
 import type {HostClipIds,HostClipOptions,HostPoseDiagnostics,HostPoseInput} from "./host-pose.mjs";
 import type {RotationCatalog} from "./rotation-catalog.mjs";
-import type {ActorHitStatus,ActorHitSubmission,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
+import type {ActorHitStatus,ActorHitSubmission,VisualReactionOptions,VisualReactionStyle} from "./expressive-visual-ragdoll.mjs";
 import type {VisualHitCueInput,WorldVector} from "./visual-hit-cue.mjs";
 
 import type {TrackingProfile} from "./visual-physics-profile.mjs";
@@ -35,6 +35,8 @@ export interface VisualActor {
   onHit(cue:VisualHitCueInput):ActorOnHitResult;
   setVisualHitOptions(options?:Partial<VisualReactionOptions>|null):VisualReactionOptions;
   getVisualHitOptions():VisualReactionOptions;
+  setReactionStyle(style:VisualReactionStyle):VisualReactionStyle;
+  getReactionStyle():VisualReactionStyle;
   setTrackingProfile(profile:TrackingProfile):TrackingProfile;
   getTrackingProfile():TrackingProfile;
   setTransitionSmoothing(enabled:boolean):boolean;

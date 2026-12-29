@@ -204,6 +204,10 @@ function publicActorContract(engine:VisualActorEngine,environment:ActorEnvironme
   if(!result.ok&&result.reason==="step-in-progress"){void result.reason;}
   const snapshot:ActorDiagnostics=actor.diagnostics();
   const options=actor.setVisualHitOptions({slack:false});
+  const style:"grounded"|"playful"=actor.setReactionStyle("playful");
+  void style;
+  // @ts-expect-error unknown visual style
+  actor.setReactionStyle("unbounded");
   const profile=actor.setTrackingProfile({torso:1,arms:.65,legs:1});
   // @ts-expect-error a complete profile is required
   actor.setTrackingProfile({arms:.7});
