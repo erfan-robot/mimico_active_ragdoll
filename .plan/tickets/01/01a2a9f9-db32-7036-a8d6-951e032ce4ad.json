@@ -5,7 +5,7 @@
   "title": "Expose bounded per-region tracking and stabilization",
   "kind": "task",
   "description": "Refactor tunable visual tracking profiles for torso, shoulder/arms and legs using existing servo, slack and endpoint IK. Preserve default head-lock and hand/foot weighting. Tune one region at a time; no new solver or gameplay colliders.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,10 +33,11 @@
     "tests/neutral.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.810Z",
-  "updatedAt": "2026-12-29T02:15:07.762Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T02:12:04.928Z",
-    "expiresAt": "2026-12-29T03:12:04.928Z"
-  }
+  "updatedAt": "2026-12-29T02:27:00.267Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR25 reviewed/merged 9692cc3; optional regional angular tracking only; native and real rendered paired samples verified, no claim of improved wrist lag or final fight acceptance.",
+    "verifiedBy": "84 tests, strict types, exact CI52431756504 and main CI52432392830 success, live stamped duet and 4 modules byte-identical tested local build"
+  },
+  "completedAt": "2026-12-29T02:27:00.267Z"
 }
