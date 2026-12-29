@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c341-98aa-7ff2-a08a-10a57a20d3c6",
+  "ticketId": "01a2a9f9-e07d-7587-ab8d-dae59713e77e",
+  "body": "Checklist and measured regression proof documented. 98 tests, repeated fixture native and actual Chromium static export smoke, 26 s repeats and contact off/on; manual owner aesthetic/device acceptance RAG-26 remains open.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T19:23:05.770Z"
+}

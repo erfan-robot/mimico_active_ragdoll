@@ -454,3 +454,10 @@ timeline scrub is a target-pose preview, not full checkpoint restore; future
 local replay import tracked separately. Manual owner visual review remains.
 
 Full Deno regression: **39 passed, 0 failed**.
+
+## RAG-25 — scripted contact and owner review preparation (2026-12-29)
+
+See [Contact and animation review](docs/CONTACT-REVIEW.md) for the exact
+baseline, reproducible full Deno and rendered Chromium results, fixture
+metrics, known device limitations and visual review checklist. No runtime
+or default changes. RAG-26 remains a manual owner acceptance gate.
