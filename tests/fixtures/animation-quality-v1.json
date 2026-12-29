@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "dtSeconds": 0.016666666666666666,
+  "compactHead": true,
+  "roundGloves": true,
+  "phases": [
+    { "id": "bind", "clip": "Bind pose", "ticks": 120, "sample": "held" },
+    { "id": "idle", "clip": "idle_02", "ticks": 120, "sample": "clip" },
+    { "id": "walk", "clip": "Walk", "ticks": 120, "sample": "clip" },
+    { "id": "run", "clip": "running", "ticks": 120, "sample": "clip" },
+    { "id": "punch", "clip": "punch", "ticks": 120, "sample": "clip" },
+    {
+      "id": "recovery",
+      "clip": "Bind pose",
+      "ticks": 180,
+      "sample": "held",
+      "nudgeTick": 30
+    }
+  ]
+}

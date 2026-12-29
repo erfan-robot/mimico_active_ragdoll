@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf5e-fd5c-7cce-b9e2-5ba63cdd56d8",
+  "ticketId": "01a2a9f9-dab2-77ba-b36c-b4ebfc070757",
+  "body": "Freeze the native current compact-head/round-glove visual lab baseline with explicit source clips at 60 Hz and a held-pose nudge/recovery window. Track visible and native endpoints, per-joint translation/orientation, finite poses, bone lengths and authoritative source/root. Do not tune tracking or claim visual acceptance.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T01:16:43.228Z"
+}
