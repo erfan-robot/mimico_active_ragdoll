@@ -3,6 +3,7 @@ import {bindLabActor} from "./lab-actor-binding.mjs";
 import {cloneActorBinding} from "./actor/index.mjs";
 import {loadCombatCatalog} from "./combat-clips.mjs";
 import {validateInteractionTimeline} from "./lab/interaction-timeline.mjs";
+import {checkReplayFileSize,parseReplayFile,POSE_REPLAY_FORMAT} from "./lab/replay-import.mjs";
 import {createReplayScene} from "./lab/replay-scene.mjs";
 import {startLab} from "./lab-startup.mjs";
 const B=globalThis.BABYLON,$=id=>document.getElementById(id);
@@ -25,7 +26,8 @@ async function init(engine){
  scene.getPhysicsEngine().setTimeStep(1/60);scene.physicsEnabled=false;
  const replay=createReplayScene(B,scene,{A:a,B:b},catalog);
  const camera=scene.activeCamera;camera.alpha=Math.PI/2;camera.beta=1.44;camera.radius=6.7;camera.target.set(0,1.04,0);camera.attachControl($("canvas"),true);
- let selected,player,playing=false,acc=0,last=0,stopped=false;
+ let selected,player,playing=false,acc=0,last=0,stopped=false,importVersion=0;
+ const rigs={A:a.rig,B:b.rig};
  const sourceLines=[a,b].map((actor,i)=>{
   const nodes=new Set(actor.joints.values());
   const links=[...nodes].filter(n=>nodes.has(n.parent)).map(n=>[n.parent,n]);
@@ -41,10 +43,37 @@ async function init(engine){
  }
  function setPlaying(v){playing=v;acc=0;$("play").textContent=v?"❚❚ Pause":"▶ Abspielen";}
  function render(){const s=player.status();$("tick").value=String(s.tick);$("tickValue").textContent=`${s.tick} / ${s.durationTicks} · ${(s.tick/60).toFixed(2)} s`;$("clock").textContent=`${replay.steps()} Physiktakte`;$("cueInfo").textContent=`${s.cueCount} / ${selected.cues.length} vorbereitete OnHit-Cues`+(selected.cues.length?" · "+selected.cues.map(c=>`${c.actor}: ${(c.tick/60).toFixed(2)} s`).join(" / "):"");$("step").disabled=s.tick===s.durationTicks;const c=replay.contactStatus();$("contactInfo").textContent=`${c.total} · Arme ${c.armEvents} · Körper ${c.bodyEvents} · Kopf ${c.headEvents}`;visualOverlay();}
- function select(id){setPlaying(false);selected=fixtures.get(id);if(!selected)throw Error("Unknown fixture");player=replay.load(selected);$("tick").max=String(selected.durationTicks);$("markers").replaceChildren(...selected.cues.map(c=>{const marker=document.createElement("span");marker.className="key-marker";marker.style.left=`${100*c.tick/selected.durationTicks}%`;marker.title=`${c.actor} · ${c.region} · Tick ${c.tick}`;return marker;}));render();}
- function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView"])$(id).disabled=true;console.error(e);}}
- for(const id of ["fixture","play","step","reset","tick","skinView","sourceView"])$(id).disabled=false;
- $("fixture").onchange=()=>run(()=>select($("fixture").value));
+ function select(id){const next=fixtures.get(id);if(!next)throw Error("Unknown fixture");selectTimeline(next);}
+ function selectTimeline(next){setPlaying(false);player=replay.load(next);selected=next;$("tick").max=String(selected.durationTicks);$("markers").replaceChildren(...selected.cues.map(c=>{const marker=document.createElement("span");marker.className="key-marker";marker.style.left=`${100*c.tick/selected.durationTicks}%`;marker.title=`${c.actor} · ${c.region} · Tick ${c.tick}`;return marker;}));render();}
+ function run(action){if(stopped)return;try{action();}catch(e){setPlaying(false);stopped=true;$("status").textContent="Replay fehlgeschlagen: "+e.message;for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","poseActor","replayFile"])$(id).disabled=true;console.error(e);}}
+ for(const id of ["fixture","play","step","reset","tick","skinView","sourceView","poseActor","replayFile"])$(id).disabled=false;
+ $("fixture").onchange=()=>{importVersion++;$("importInfo").textContent="Lokale JSON-Datei auswählen, um ein Replay zu laden.";run(()=>select($("fixture").value));};
+ $("poseActor").onchange=()=>{importVersion++;$("importInfo").textContent="Einzelpose der gewählten Figur zuordnen."};
+ $("replayFile").onchange=async()=>{
+  const file=$("replayFile").files[0],version=++importVersion,actor=$("poseActor").value||null;
+  $("replayFile").value="";
+  if(!file||stopped)return;
+  let next;
+  $("importInfo").textContent="Prüfe lokale Datei…";
+  try{
+   checkReplayFileSize(file.size);
+   const text=await file.text();
+   if(version!==importVersion||stopped)return;
+   next=parseReplayFile(text,durations,rigs,actor);
+  }catch(e){
+   if(version===importVersion&&!stopped)$("importInfo").textContent="Import abgelehnt: "+String(e.message).slice(0,240);
+   return;
+  }
+  if(version!==importVersion||stopped)return;
+  run(()=>{
+   selectTimeline(next);
+   const select=$("fixture"),old=select.querySelector('option[value="local"]');
+   old?.remove();
+   const option=document.createElement("option");option.value="local";option.textContent="Lokal · "+file.name;
+   select.append(option);fixtures.set("local",next);select.value="local";
+   $("importInfo").textContent=next.format===POSE_REPLAY_FORMAT?"Pose importiert · Actor "+next.poseTrack.actor+" · "+next.durationTicks+" Ticks":"Szenario importiert · "+next.durationTicks+" Ticks";
+  });
+ };
  $("play").onclick=()=>run(()=>{if(player.status().tick===player.status().durationTicks)player.restart();setPlaying(!playing);render();});
  $("step").onclick=()=>run(()=>{setPlaying(false);player.step();render();});
  $("reset").onclick=()=>run(()=>{setPlaying(false);player.restart();render();});

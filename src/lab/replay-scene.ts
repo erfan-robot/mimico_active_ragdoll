@@ -9,10 +9,9 @@ import {
 } from "../actor/index.mjs";
 import { observeReplayPeerContacts } from "./replay-contacts.mjs";
 import { createTimelinePlayer, type TimelineHost } from "./timeline-player.mjs";
-import type {
-  InteractionTimeline,
-  TimelineActorId,
-} from "./interaction-timeline.mjs";
+import type { TimelineActorId } from "./interaction-timeline.mjs";
+
+import { type ReplayTimeline, sampleImportedPose } from "./replay-import.mjs";
 
 export function createReplayScene(
   B: typeof Babylon,
@@ -78,6 +77,9 @@ export function createReplayScene(
       n.rotationQuaternion = B.Quaternion.FromEulerAngles(0, root[3], 0);
       n.computeWorldMatrix(true);
     },
+    samplePose(track, tick) {
+      return sampleImportedPose(B, track, tick);
+    },
     resetPhysics(prepare) {
       contacts?.dispose();
       contacts = undefined;
@@ -98,7 +100,7 @@ export function createReplayScene(
     },
   };
   return Object.freeze({
-    load(fixture: InteractionTimeline) {
+    load(fixture: ReplayTimeline) {
       if (disposed) throw Error("Replay scene disposed");
       const version = ++generation;
       const player = createTimelinePlayer(fixture, host);

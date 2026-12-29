@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c29f-b638-7241-820b-79dc72ecf71a",
+  "ticketId": "01a2aae3-d592-78a7-977c-003779a1ef4d",
+  "body": "Native/actual Chromium proof of local two-Actor JSON and existing 63-frame walk pose replay assigned to A or B; independent rig/clock, malformed/oversize/duplicate cue/wrong rig/URL rejected without current scenario reset, stale read ignored, no additional HTTP requests. All 98 local tests green; exact CI/live pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T16:26:16.504Z"
+}

@@ -179,3 +179,54 @@ full seeks observed 68/14/0 respectively; source skeleton and visible skin
 switches did not advance tick or change contact counts. Restart clears counts.
 See [reproducible evidence](evidence/rag23-native-peer-scenarios-2026-12-29.json).
 No owner visual acceptance or guarantee of precise mesh overlap is inferred.
+
+## RAG-65 — Lokaler Replay-Import
+
+The independent Replay Lab accepts a local JSON file without fetching or
+uploading that file, storing it in Git, or executing data as code. The
+existing public fixture selectors and original Fight Lab remain unchanged.
+The 12 MiB file limit is checked before reading, and again before JSON
+parsing. All content is validated before selecting/resetting a scene.
+The parsed immutable result replaces the current timeline only after
+validation succeeds. Superseded asynchronous file reads are ignored.
+
+Two supported formats:
+
+- **mimico.actor-interaction/v1**: the existing versioned two-actor
+  scenario schema, 60 Hz and 60–1800 ticks, with known clip IDs, explicitly
+  bounded roots, sorted non-overlapping clip ranges and ordered unique
+  cue ticks/IDs. Unknown fields/URLs are rejected by the same validator
+  as built-in scenarios.
+- **scriptfighter.pose-replay/v1**: the existing named-joint local pose
+  keys (60 Hz, exact ordered canonical 33 joints, 1–1800 frames, strictly
+  increasing integer ticks 0–1799). Choose A or B explicitly. Each key
+  is checked against that exact Actor's calibrated rest offsets, allowed
+  pelvis translation, scale and unit rotations using the same pure
+  validator as applyHostPose. This preserves valid local translation,
+  rotation and scale rather than dropping the pelvis animation.
+  Between keys, translation and scale are linearly interpolated and
+  quaternions use normalized shortest-arc slerp as in the older Solo
+  replay sampler. Before/after key extent, hold the endpoint. Host
+  positions are a fixed separated pair, the other actor remains in bind
+  pose, no authored cues are inferred and no game state is accepted.
+  The duration includes the final key (last tick + 1 in the existing
+  completed-tick cursor convention). Older longer or uncalibrated
+  files are rejected here rather than silently altered; Solo remains
+  independent.
+
+No arbitrary URLs, networking, upload, new gameplay, or hardware-specific
+bitwise replay promise. The same two reusable actors and single host fixed
+clock handle pause/play/step/seek/restart. Import selection is lab-only.
+
+Proof: actual existing 63-frame walk.replay.json with both A/B assignments
+and a synthetic sparse-key version, real native NullEngine/Havok, current
+pose/bind-pose independence, identical source pose at repeated seek,
+native world step count, bounded release of actor-owned bodies and
+prevalidation failure with active replay state untouched. Full Deno suite
+98 tests. Actual Chrome static browser import/reject/seek/play/pause/reset,
+stale read cancellation, no extra HTTP request during imports, 54 local
+startup HTTP requests, zero external requests, HTTP failures/page errors.
+Optional reproducible browser test:
+python tools/replay-import-smoke.py --browser /path/to/chrome-headless-shell
+after deno task build:web (Playwright 1.62 tested; browser tooling only).
+See [machine evidence](evidence/rag65-local-replay-import-2026-12-29.json).
