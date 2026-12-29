@@ -54,7 +54,14 @@ try:
             file.set_input_files(payload)
             page.locator("#importInfo").filter(has_text="Import abgelehnt").wait_for(timeout=10000)
             assert before==(fixture.input_value(),tick.input_value(),page.locator("#clock").inner_text()),label
+        def glove_meshes():
+            return page.evaluate("BABYLON.EngineStore.LastCreatedScene.meshes.filter(m=>m.name.includes(' padded ')).map(m=>({name:m.name,enabled:m.isEnabled(),parent:m.parent.name}))")
+        assert page.locator("#replayGloves").is_checked()
+        gloves=glove_meshes()
+        assert len(gloves)==4 and all(g["enabled"] and "boxing glove" in g["parent"] for g in gloves)
         seek(240)
+        page.locator("#replayGloves").uncheck()
+        assert tick.input_value()=="240" and not glove_meshes()
         baseline=page.locator("#contactInfo").inner_text()
         assert int(baseline.split()[0])>0
         page.locator("#replayProfile").select_option("playful")
@@ -69,6 +76,12 @@ try:
         page.locator("#replayProfile").select_option("grounded")
         page.locator("#peerContact").check()
         assert int(page.locator("#contactInfo").inner_text().split()[0])>0
+        page.locator("#replayGloves").check()
+        assert tick.input_value()=="240" and len(glove_meshes())==4
+        page.locator("#skinView").uncheck()
+        assert all(not g["enabled"] for g in glove_meshes())
+        page.locator("#skinView").check()
+        assert all(g["enabled"] for g in glove_meshes())
         seek(13)
         page.locator("#replaySpeed").select_option(".25")
         page.locator("#step").click()

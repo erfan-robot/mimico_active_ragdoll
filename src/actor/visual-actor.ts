@@ -5,7 +5,8 @@ import {validateActorBinding,type ActorBinding} from "./actor-binding.mjs";
 import type {ActorJointName} from "./rig-profile.mjs";
 import type {HostClipOptions,HostPoseInput} from "./host-pose.mjs";
 import type {RotationCatalog} from "./rotation-catalog.mjs";
-import type {VisualActor} from "./actor-api.mjs";
+import type {VisualActor,ActorGloveEquipment} from "./actor-api.mjs";
+import {createBoxingGloves,type BoxingGloveEngine} from "./boxing-gloves.mjs";
 import type {VisualHitCueInput,WorldVector} from "./visual-hit-cue.mjs";
 import type {NativeVisualEngine} from "./visual-native-resources.mjs";
 import {createHostPoseSource} from "./host-pose.mjs";
@@ -25,6 +26,7 @@ export interface ActorEnvironment {
   readonly visualNodes?:CosmeticMaps["visualNodes"];
   readonly physicsNodes?:CosmeticMaps["physicsNodes"];
   readonly combatCatalog?:RotationCatalog|null;
+  readonly boxingGloves?:Readonly<{engine:BoxingGloveEngine;color:string}>;
 }
 export const ACTOR_FIXED_DT=1/60;
 const claimed=new WeakSet<object>(); // prevent cross-linking the same live host asset
@@ -71,8 +73,9 @@ function verifyNodes(scene:Scene,binding:ActorBinding,visualNodes:CosmeticMaps["
   return nodes;
 }
 export function createVisualActor(B:VisualActorEngine,environment:ActorEnvironment,binding:ActorBinding):VisualActor{
-  const {scene,visualMembership,peerMask=0,visualWorldMask=LAYERS.VISUAL_WORLD,visualNodes,physicsNodes,combatCatalog=null}=environment??{} as ActorEnvironment;
+  const {scene,visualMembership,peerMask=0,visualWorldMask=LAYERS.VISUAL_WORLD,visualNodes,physicsNodes,combatCatalog=null,boxingGloves}=environment??{} as ActorEnvironment;
   verifyLayer(visualMembership,peerMask);
+  if(boxingGloves&&!/^#[0-9a-f]{6}$/i.test(boxingGloves.color))throw Error("Invalid glove color");
   if(visualWorldMask!==LAYERS.VISUAL_WORLD)throw Error("Current actor profile requires VISUAL_WORLD layer");
   getPhysics(scene);validateActorBinding(scene,binding);
   if(binding.rig?.scene!==scene||binding.rig.nodes!==binding.joints)throw Error("Expected an explicit actor binding with its rig");
@@ -101,25 +104,33 @@ export function createVisualActor(B:VisualActorEngine,environment:ActorEnvironme
     });
   }catch(error){releaseOwned();for(const n of reservedNodes)claimed.delete(n);throw error;}
   const hit=createActorHitController(binding.id,rag,target.receiveClip);
-  let disposed=false,pending=false,completedSteps=0;
+  const gloves=boxingGloves?createBoxingGloves(boxingGloves.engine,scene,binding.id,rag,boxingGloves.color):undefined;
+  let disposed=false,pending=false,completedSteps=0,glovesVisible=true;
   const alive=()=>{if(disposed)throw Error("Actor disposed");};
   const enabled=()=>{alive();if(!rag.enabled)throw Error("Actor not enabled");};
   const betweenTicks=()=>{alive();if(pending)throw Error("Cannot change host pose during an unfinished fixed step");};
+  const equipmentView=()=>gloves?.setView(rag.enabled&&glovesVisible?"ragdoll":"colliders");
+  const gloveEquipment:ActorGloveEquipment|undefined=gloves?Object.freeze({
+    setEquipped(value:boolean){betweenTicks();if(typeof value!=="boolean")throw Error("Invalid glove equipment state");gloves.setBoth(value);equipmentView();},
+    setVisible(value:boolean){betweenTicks();if(typeof value!=="boolean")throw Error("Invalid glove visibility");if(glovesVisible===value)return;glovesVisible=value;equipmentView();},
+    slots(){alive();return gloves.snapshot();}
+  }):undefined;
   const api:VisualActor=Object.freeze({
     id:binding.id,
+    ...(gloveEquipment?{gloves:gloveEquipment}:{}),
     enable(){
       alive();if(!rag.enabled){
         getPhysics(scene);
         // A host may have attached a body to a previously disabled borrowed
         // proxy. Reject before allocating or overwriting that body.
         verifyNodes(scene,binding,maps.visualNodes,maps.physicsNodes);
-        rag.enable({observers:false});
+        rag.enable({observers:false});equipmentView();
       }
       return api;
     },
     reset(){
       alive();if(pending)throw Error("Cannot reset during an unfinished fixed step");
-      hit.reset();if(rag.enabled)rag.reset();return api;
+      hit.reset();if(rag.enabled)rag.reset();gloves?.sync();return api;
     },
     setHostCatalog(catalog:RotationCatalog){betweenTicks();target.setCatalog(catalog);return api;},
     applyHostPose(pose:HostPoseInput){betweenTicks();target.applyPose(pose);return api;},
@@ -158,16 +169,16 @@ export function createVisualActor(B:VisualActorEngine,environment:ActorEnvironme
     },
     afterStep(){
       enabled();if(!pending)throw Error("Actor afterStep requires beforeStep");
-      try{rag.afterStep();completedSteps++;}finally{pending=false;}
+      try{rag.afterStep();gloves?.sync();completedSteps++;}finally{pending=false;}
     },
     disable(){
       if(disposed)return api;
-      if(rag.enabled)rag.disable();
+      if(rag.enabled)rag.disable();equipmentView();
       hit.reset();pending=false;return api;
     },
     dispose(){
       if(disposed)return;
-      try{api.disable();}finally{
+      try{api.disable();gloves?.dispose();}finally{
         disposed=true;releaseOwned();for(const n of reservedNodes)claimed.delete(n);
       }
     },

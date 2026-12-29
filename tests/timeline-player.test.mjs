@@ -82,6 +82,43 @@ Deno.test("actual two-actor replay seeks from a clean start and advances one sha
     assert.equal(replay.diagnosticSnapshot().length,2);
     assert.deepEqual(player.status(),oldStatus);
     console.log("Profile comparison: three profiles, peer contact off/on, same captured input/cue clock, read-only wrist diagnostics.");
+    trace=[];player.setGloves(true);assert.deepEqual(trace,inputTrace);trace=null;
+    assert.equal(player.status().tick,oldStatus.tick);
+    assert.equal(pe.getBodies().length,baseline+27);
+    function verifyGloveSlots(){
+      const slots=Object.values(replay.actors).flatMap(actor=>actor.gloves.slots());
+      assert.equal(slots.length,4);
+      for(const slot of slots){
+        const binding=slot.actorId==="A"?a:b;
+        const bone=[...binding.boneKeys].find(([,key])=>key===slot.hand)[0];
+        const visible=bone.getTransformNode(),anchor=scene.getTransformNodeByName(slot.actorId+" boxing glove "+slot.hand);
+        assert.equal(anchor.parent,visible,"native TransformNode attachment parent");
+        assert.ok(B.Vector3.Distance(anchor.computeWorldMatrix(true).getTranslation(),visible.computeWorldMatrix(true).getTranslation())<1e-6);
+        const mesh=scene.getMeshByName(slot.actorId+" padded "+slot.hand);
+        assert.equal(mesh.parent,anchor);
+        assert.ok(B.Vector3.Distance(mesh.computeWorldMatrix(true).getTranslation(),B.Vector3.FromArray(slot.displayedCenter))<1e-6);
+        const layer=slot.actorId==="A"?4:16;
+        const body=pe.getBodies().find(body=>body.shape?.filterMembershipMask===layer&&body.transformNode.metadata?.visualPhysics?.joint===slot.hand);
+        assert.equal(body.shape.type,B.PhysicsShapeType.SPHERE);
+        assert.equal(slot.radius,.19);
+        assert.ok(slot.physicalCenter.every(Number.isFinite));
+      }
+    }
+    player.restart();trace=[];
+    for(let i=0;i<f.durationTicks;i++){player.step();verifyGloveSlots();}
+    assert.deepEqual(trace,inputTrace);trace=null;
+    verifyGloveSlots();
+    replay.actors.A.gloves.setVisible(false);
+    assert.equal(scene.getMeshByName("A padded LeftHand").isEnabled(),false);
+    assert.equal(scene.getMeshByName("B padded RightHand").isEnabled(),true);
+    replay.actors.A.gloves.setVisible(true);player.seek(101);verifyGloveSlots();
+    player.seek(f.durationTicks);trace=[];player.setGloves(false);assert.deepEqual(trace,inputTrace);trace=null;
+    assert.equal(Object.values(replay.actors).flatMap(actor=>actor.gloves.slots()).length,0);
+    assert.equal(scene.meshes.filter(m=>m.name.includes(" padded ")).length,0);
+    assert.equal(pe.getBodies().length,baseline+27);
+    assert.ok(pe.getBodies().filter(body=>body.transformNode.metadata?.visualPhysics?.joint?.endsWith("Hand")).every(body=>body.shape.type===B.PhysicsShapeType.CAPSULE));
+    console.log("Equipped replay verified: 960 wrist attachments and matching native spheres, no change to 240-tick host inputs, seek and bare restore.");
+
    }
   assert.ok(witnessed>=540);console.log("Replay repeat evidence",JSON.stringify(results));
  }finally{replay.dispose();assert.equal(pe.getBodies().length,baseline);engine.dispose();}

@@ -4,7 +4,7 @@ export {createActorBinding,cloneActorBinding,validateActorBinding,ACTOR_JOINT_NA
 export {ACTOR_POSE_FORMAT,ACTOR_ROTATION_POSE_FORMAT,type HostPoseInput,type HostClipOptions,type HostClipIds,type HostPoseDiagnostics} from "./host-pose.mjs";
 export {LAYERS,TRACKING_PROFILE_DEFAULT,TRACKING_PROFILE_SOFT_ARMS,type TrackingProfile,type TrackingRegion,type VisualMembershipLayer,type VisualProxyKey} from "./visual-physics-profile.mjs";
 export {authorVisualRig,type AuthoredVisualRig,type VisualRigAuthorOptions} from "./visual-rig-authoring.mjs";
-export type {VisualActor,ActorDiagnostics,ActorOnHitResult} from "./actor-api.mjs";
+export type {VisualActor,ActorDiagnostics,ActorOnHitResult,ActorGloveEquipment} from "./actor-api.mjs";
 export type {VisualHitCueInput,VisualHitRegion,WorldVector} from "./visual-hit-cue.mjs";
 export {VISUAL_REACTION_STYLES,type ActorHitStatus,type VisualReactionOptions,type VisualReactionStyle} from "./expressive-visual-ragdoll.mjs";
 export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";
