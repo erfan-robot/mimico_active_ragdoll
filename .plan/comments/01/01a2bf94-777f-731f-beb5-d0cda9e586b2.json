@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf94-777f-731f-beb5-d0cda9e586b2",
+  "ticketId": "01a2a9f9-db32-7036-a8d6-951e032ce4ad",
+  "body": "Strict types + 84 tests green including fixed 780-tick compatibility/soft-arm native fixture; all source/root mutations zero, visible endpoints within prior thresholds. Actual Chromium static Fight Lab same 780 ticks, 4 paired rendered samples, source and PlayerBody snapshots identical, visible joint poses differ for both profiles. No assertion of overall visual quality improvement. CI/public check pending.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T02:15:07.903Z"
+}

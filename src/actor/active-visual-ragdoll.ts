@@ -1,6 +1,6 @@
 import {CHAINS, LIMB_NAMES, JOINT_PARENTS, type ActorJointName, type ActorControlName, type LimbName} from "./rig-profile.mjs";
 import {solveTwoBone,worldPosition,clamp,jointRotation} from "./rig-math.mjs";
-import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata,type SphereShape,type VisualProxyShape} from "./visual-physics-profile.mjs";
+import {LAYERS,VIS_PREFIX,PHY_PREFIX,SEGMENTS,NEUTRAL_PROFILE,ENDPOINT_PROFILE,TRACKING_PROFILE_DEFAULT,validateTrackingProfile,trackingRegion,type TrackingProfile,type VisualMembershipLayer,type VisualProxyKey,type VisualPhysicsMetadata,type SphereShape,type VisualProxyShape} from "./visual-physics-profile.mjs";
 import {limitLength,outsideSlack,endpointInBody,rotate,pose,pos,localVector,copyLocal,finite,setWorldRotation,topological,type WorldPose} from "./visual-geometry.mjs";
 
 // Cosmetic physics only. The original mixamorig nodes, animation groups and replay
@@ -52,6 +52,11 @@ export class ActiveVisualRagdoll {
   declare links:NativeVisualConstraint[];
   declare items:NativeVisualItem[];
   declare enabled:boolean;
+  private tracking:TrackingProfile=TRACKING_PROFILE_DEFAULT;
+  setTrackingProfile(profile:TrackingProfile):TrackingProfile{
+    this.tracking=validateTrackingProfile(profile);return this.tracking;
+  }
+  getTrackingProfile():TrackingProfile{return this.tracking;}
   declare stiffness:number;
   declare damping:number;
   declare blend:number;
@@ -408,7 +413,8 @@ export class ActiveVisualRagdoll {
       // to hit a different point. Give the point servo priority.
       const priority=isLimb(endpoint)?this.endpointWeight(endpoint):0;
       const angularFactor=(1-priority*(item.endpoint ? .45 : .22))*(1-.65*(isLimb(endpoint)?this.handContact(endpoint):0));
-      const goal=vlen>1e-6?vec.scale(clamp(this.stiffness*(item.link.servoScale||1)*angularFactor*angle,0,24)/vlen):B.Vector3.Zero();
+      const region=trackingRegion(item.key),gain=region?this.tracking[region]:1;
+      const goal=vlen>1e-6?vec.scale(clamp(this.stiffness*gain*(item.link.servoScale||1)*angularFactor*angle,0,24)/vlen):B.Vector3.Zero();
       const velocity=item.body.getAngularVelocity();
       if(!finite(velocity)||!finite(current)){this.reset();return;}
       const dv=goal.subtract(velocity).scale(1-Math.exp(-clamp(this.damping*(item.link.dampingScale||1),2,28)*dt));

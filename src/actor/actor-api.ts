@@ -5,6 +5,8 @@ import type {RotationCatalog} from "./rotation-catalog.mjs";
 import type {ActorHitStatus,ActorHitSubmission,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
 import type {VisualHitCueInput,WorldVector} from "./visual-hit-cue.mjs";
 
+import type {TrackingProfile} from "./visual-physics-profile.mjs";
+
 export type ActorOnHitResult = ActorHitSubmission | Readonly<{ok:false;reason:"step-in-progress"}>;
 export interface ActorDiagnostics {
   readonly id:string;
@@ -33,6 +35,8 @@ export interface VisualActor {
   onHit(cue:VisualHitCueInput):ActorOnHitResult;
   setVisualHitOptions(options?:Partial<VisualReactionOptions>|null):VisualReactionOptions;
   getVisualHitOptions():VisualReactionOptions;
+  setTrackingProfile(profile:TrackingProfile):TrackingProfile;
+  getTrackingProfile():TrackingProfile;
   visualHitStatus():ActorHitStatus;
   setHeadClearance(amount:number,directionWorld:WorldVector):VisualActor;
   beforeStep(dt?:number):void;

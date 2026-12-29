@@ -10,7 +10,7 @@ import type {VisualHitCueInput,WorldVector} from "./visual-hit-cue.mjs";
 import type {NativeVisualEngine} from "./visual-native-resources.mjs";
 import {createHostPoseSource} from "./host-pose.mjs";
 import {authorVisualRig,type VisualRigAuthorEngine} from "./visual-rig-authoring.mjs";
-import {SEGMENTS,LAYERS,type VisualMembershipLayer,type VisualProxyKey} from "./visual-physics-profile.mjs";
+import {SEGMENTS,LAYERS,type TrackingProfile,type VisualMembershipLayer,type VisualProxyKey} from "./visual-physics-profile.mjs";
 import {ExpressiveVisualRagdoll,createActorHitController,type VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
 export type VisualActorEngine = NativeVisualEngine & VisualRigAuthorEngine;
 interface CosmeticMaps {
@@ -131,6 +131,8 @@ export function createVisualActor(B:VisualActorEngine,environment:ActorEnvironme
     },
     setVisualHitOptions(options?:Partial<VisualReactionOptions>|null){betweenTicks();return hit.setOptions(options);},
     getVisualHitOptions(){alive();return hit.getOptions();},
+    setTrackingProfile(profile:TrackingProfile){betweenTicks();return rag.setTrackingProfile(profile);},
+    getTrackingProfile(){alive();return rag.getTrackingProfile();},
     visualHitStatus(){return hit.status();},
     // Host may supply a bounded cosmetic pair-clearance command; it never
     // moves a host root or decides gameplay collision/hit results.

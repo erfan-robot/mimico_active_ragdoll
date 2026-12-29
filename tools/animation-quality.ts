@@ -11,6 +11,7 @@ import {
   LIMB_NAMES,
 } from "../src/actor/rig-profile.ts";
 import { createBoxingGloves } from "../src/actor/boxing-gloves.ts";
+import { type TrackingProfile } from "../src/actor/visual-physics-profile.ts";
 import { pose } from "../src/actor/visual-geometry.ts";
 
 interface Phase {
@@ -74,7 +75,7 @@ function sha(bytes: Uint8Array<ArrayBuffer>) {
 const equal = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b);
 
-export async function measureAnimationQuality() {
+export async function measureAnimationQuality(profile?: TrackingProfile) {
   const input = await Deno.readFile(fixtureUrl),
     fixture = JSON.parse(new TextDecoder().decode(input)) as Fixture;
   if (
@@ -113,6 +114,7 @@ export async function measureAnimationQuality() {
       boneKeys: a.boneKeys,
       compactHead: fixture.compactHead,
     });
+    if (profile) rag.setTrackingProfile(profile);
     gloves = createBoxingGloves(B, scene, "QualityFixture", rag, "#214F9B");
     rag.enable({ observers: false });
     gloves.setBoth(fixture.roundGloves);

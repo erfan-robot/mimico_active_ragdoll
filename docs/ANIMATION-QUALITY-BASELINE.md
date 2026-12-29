@@ -69,3 +69,35 @@ convincing fight additionally needs readable contact, torso/weight transfer,
 stable stance and a believable recovery, manually judged in the working Fight
 Lab. No numerical threshold alone proves those qualities, and RAG-26 remains
 explicit owner visual acceptance.
+
+## RAG-15 — bounded region tuning
+
+The host can call `actor.setTrackingProfile({torso: 1, arms: .65, legs: 1})`
+between fixed ticks and read an immutable copy with `getTrackingProfile()`.
+Each region is a relative gain for the existing angular servo, in [0.5, 1.5].
+The default (1, 1, 1) preserves all previous servo math. The Fight Lab offers
+"Standard" and "Lockerere Arme" under Technik & Einstellungen → Ragdoll-
+Abstimmung. The latter is a deliberate single-region tuning trial, not a new
+default or a new solver. The native constraints, damping, hand/foot point
+servo, endpoint correction, compact head, gloves, contact options and host
+control stay unchanged. There is no requirement to use this profile in a
+host game; the selected profile persists across resets of the same actor.
+
+The same 780-tick native fixture with .65 arm gain produced zero source/root
+mutations, zero invalid sampled outputs and length bounds unchanged; all
+four visible endpoints stayed inside the existing conservative phase
+thresholds. For punch, raw right wrist max was 1.018 m (standard 1.015 m),
+visible max 0.1283 m (standard 0.1279 m). Thus this experiment **did not
+solve native wrist lag**. No change to the default is warranted yet.
+
+The real static Fight Lab was loaded in two fresh Chromium pages. At the
+same 180, 360, 480 and 780 fixed replay ticks, both actors' recorded source
+poses and PlayerBody/root samples were identical, but visual local joint
+orientations differed in every paired snapshot. Largest observed arm/hand
+local quaternion rotation difference among those four pairs: 9.51 degrees
+at tick 360. Rendered frames showed small visible differences in stance/arm
+bend rather than a dramatic improvement; no page/HTTP errors. This is
+evidence that regional control actually affects the rendered actor, not
+that the loose arms look better. Continuous-motion and owner visual
+acceptance remain separate. RAG-16 can use these controls to investigate
+recovery and transitions; do not simply raise global stiffness.

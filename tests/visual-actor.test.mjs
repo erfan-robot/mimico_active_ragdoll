@@ -47,6 +47,13 @@ Deno.test("two explicit actors independently spawn, step, reset, disable and dis
       const A=createVisualActor(tracked.engineB,env(scene,LAYERS.VISUAL,LAYERS.VISUAL_PARTNER),a),
         BActor=createVisualActor(tracked.engineB,env(scene,LAYERS.VISUAL_PARTNER,LAYERS.VISUAL),b);
       assert.throws(()=>createVisualActor(B,env(scene,LAYERS.VISUAL),a),/already in use/);
+      const standard={torso:1,arms:1,legs:1},soft={torso:1,arms:.65,legs:1};
+      assert.deepEqual(A.getTrackingProfile(),standard);
+      assert.deepEqual(A.setTrackingProfile(soft),soft);
+      assert.deepEqual(BActor.getTrackingProfile(),standard);
+      assert.throws(()=>A.setTrackingProfile({...soft,arms:Infinity}),/Tracking gain/);
+      assert.deepEqual(A.getTrackingProfile(),soft);
+      A.setTrackingProfile(standard);
       assert.equal(scene.transformNodes.length,baseNodes+2*(33+13));
       assert.equal(pe.getBodies().length,baseBodies);
       A.reset();A.enable().enable();BActor.enable().enable();
@@ -61,6 +68,7 @@ Deno.test("two explicit actors independently spawn, step, reset, disable and dis
         const n=hostSteps;A.beforeStep();BActor.beforeStep(ACTOR_FIXED_DT);
         assert.equal(hostSteps,n);
         assert.throws(()=>A.beforeStep(),/called twice/);
+        assert.throws(()=>A.setTrackingProfile(soft),/unfinished fixed step/);
         pe._step(ACTOR_FIXED_DT);A.afterStep();BActor.afterStep();
         assert.equal(hostSteps,n+1);
         assert.deepEqual(sourcePose(),source);
