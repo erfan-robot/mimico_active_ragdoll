@@ -348,10 +348,12 @@ Deno.test("sustained and repeated native cosmetic contacts recover without reset
         if (preset === "gloveClash") {
           if (enabled) {
             assert.ok(peakProxyOverlap < .005, "native spheres must separate");
-            // Known visible reconstruction gap: bound the measured overlap,
-            // not claim perfect rendered clearance. Address separately if
-            // visual review requires a tighter fit.
-            assert.ok(peakDisplayedOverlap < .12);
+            // RAG108: reduce the RAG20 ~9.7 cm sphere-fit gap to <1 cm.
+            // This measures fitted spheres, not arbitrary mesh collision.
+            assert.ok(
+              peakDisplayedOverlap < .01,
+              "displayed glove overlap <1 cm",
+            );
           } else {
             assert.ok(
               peakProxyOverlap > .30 && peakDisplayedOverlap > .30,

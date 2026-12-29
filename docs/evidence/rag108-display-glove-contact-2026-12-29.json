@@ -1,0 +1,263 @@
+{
+  "baseRevision": "92047bcd20c3665dd8d6e2b0a602c4b60d45f2f0",
+  "baseEvidence": "docs/evidence/rag20-repeated-contact-2026-12-29.json",
+  "native": {
+    "beforePeakDisplayedOverlapMeters": 0.09703058455410118,
+    "afterPeakDisplayedOverlapMeters": 7.219507175904027e-05,
+    "cycles": [
+      {
+        "preset": "press",
+        "cycle": 0,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.29934209287166597,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.041468954239240026,
+        "peakRestStep": 1.5460818964979512e-05,
+        "peakRestAngle": 0.0058359974723445045,
+        "peakRestDeviation": 0.06783669455434511,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "press",
+        "cycle": 1,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.2974264889955521,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.03666983801246176,
+        "peakRestStep": 1.545459326908883e-05,
+        "peakRestAngle": 0.005829682993421567,
+        "peakRestDeviation": 0.06783656718702451,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "press",
+        "cycle": 2,
+        "enabled": false,
+        "starts": 0,
+        "updates": 0,
+        "ends": 0,
+        "activeFrames": 0,
+        "holdFrames": 0,
+        "peakResponse": 0,
+        "peakHand": 0,
+        "peakVisibleStep": 0.016579605933074754,
+        "peakRestStep": 1.5504398900844698e-05,
+        "peakRestAngle": 0.005858255083334505,
+        "peakRestDeviation": 0.06783617124396399,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": []
+      },
+      {
+        "preset": "press",
+        "cycle": 3,
+        "enabled": true,
+        "starts": 1,
+        "updates": 100,
+        "ends": 1,
+        "activeFrames": 101,
+        "holdFrames": 90,
+        "peakResponse": 0.2974252820014954,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.03666981558630488,
+        "peakRestStep": 1.545872316272931e-05,
+        "peakRestAngle": 0.005833453157717811,
+        "peakRestDeviation": 0.06783643788923317,
+        "peakProxyOverlap": 0,
+        "peakDisplayedOverlap": 0,
+        "pairs": [
+          "LeftHand/RightForeArm"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 0,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.04151912694976791,
+        "peakRestStep": 8.839695499253854e-06,
+        "peakRestAngle": 0.001749734467143398,
+        "peakRestDeviation": 0.06780824406838694,
+        "peakProxyOverlap": 2.8222195080918056e-07,
+        "peakDisplayedOverlap": 7.211649540617149e-05,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 1,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.02017396276880373,
+        "peakRestStep": 8.790324320991958e-06,
+        "peakRestAngle": 0.0017442367835048742,
+        "peakRestDeviation": 0.06780836085993568,
+        "peakProxyOverlap": 2.0934727412713627e-07,
+        "peakDisplayedOverlap": 7.219507175904027e-05,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 2,
+        "enabled": false,
+        "starts": 0,
+        "updates": 0,
+        "ends": 0,
+        "activeFrames": 0,
+        "holdFrames": 0,
+        "peakResponse": 0,
+        "peakHand": 0,
+        "peakVisibleStep": 0.015628784569856308,
+        "peakRestStep": 8.790324320991958e-06,
+        "peakRestAngle": 0.001747159686198802,
+        "peakRestDeviation": 0.06781266683273958,
+        "peakProxyOverlap": 0.378680070946011,
+        "peakDisplayedOverlap": 0.3785325885157663,
+        "pairs": []
+      },
+      {
+        "preset": "gloveClash",
+        "cycle": 3,
+        "enabled": true,
+        "starts": 1,
+        "updates": 171,
+        "ends": 1,
+        "activeFrames": 172,
+        "holdFrames": 90,
+        "peakResponse": 1,
+        "peakHand": 0.85,
+        "peakVisibleStep": 0.020174221848071033,
+        "peakRestStep": 8.889192134170155e-06,
+        "peakRestAngle": 0.001758330190420649,
+        "peakRestDeviation": 0.06780861249559926,
+        "peakProxyOverlap": 3.2248397013878716e-07,
+        "peakDisplayedOverlap": 7.202444173115552e-05,
+        "pairs": [
+          "LeftHand/RightHand"
+        ]
+      }
+    ],
+    "fixture": "tests/repeated-contact.test.ts",
+    "regressionThresholdMeters": 0.01
+  },
+  "browser": {
+    "base": {
+      "maxPhysical": 2.9521120997744177e-07,
+      "maxDisplayed": 0.09699679711162401,
+      "sourceMutations": 0,
+      "rootError": 0,
+      "samples": [
+        {
+          "f": 99,
+          "phys": 0,
+          "disp": 0.04994099528987267
+        },
+        {
+          "f": 179,
+          "phys": 1.937086602232796e-10,
+          "disp": 0.09575904049747641
+        },
+        {
+          "f": 249,
+          "phys": 0,
+          "disp": 0
+        },
+        {
+          "f": 419,
+          "phys": 0,
+          "disp": 0
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "fightGloves": 4
+    },
+    "candidate": {
+      "maxPhysical": 2.9521120997744177e-07,
+      "maxDisplayed": 0.00011949727864113413,
+      "sourceMutations": 0,
+      "rootError": 0,
+      "samples": [
+        {
+          "f": 99,
+          "phys": 0,
+          "disp": 1.908872099276593e-08
+        },
+        {
+          "f": 179,
+          "phys": 1.937086602232796e-10,
+          "disp": 1.7477996827608422e-08
+        },
+        {
+          "f": 249,
+          "phys": 0,
+          "disp": 0
+        },
+        {
+          "f": 419,
+          "phys": 0,
+          "disp": 0
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "fightGloves": 4
+    }
+  },
+  "images": {
+    "candidate-250.png": "ab9c695da51fdb4ee908288db25d4b6f94803c2d34ebd58a7eab1399259cc820",
+    "base-100.png": "f76b6a72b7f3930a135990eca4f61d7a1d2deccd674f32c2ec3b7bd14802757e",
+    "base-fight.png": "36daf9667d39bee2eb9922675df6cb1d230276ca1fa899eb1b7377cc96b7d975",
+    "candidate-fight.png": "2fb17e0584eae081937793bb1381982c18e5a342c3eb72e7c19f2ba04905b360",
+    "candidate-100.png": "118bd220f9f813a28a985c7c1d5323621f6e44175b5a0c26d9387024221c48e4",
+    "base-420.png": "72da2df2e6f130e527719478d6c8998cf71a2eafea0987d5b8d272fc4ce94d06",
+    "candidate-180.png": "98a953afe3e7db9a4c443dee0c0ee40980d400b2e731ec6d4f26beed7a496d0e",
+    "base-180.png": "1511a35a3733ccb7342be5371d69f380678e3825344f61bd9afc1636ef9506a1",
+    "base-250.png": "64076ea0e15cbaba99410004b9fe40610b9b17066944587073d58bc4885a8d1f",
+    "candidate-420.png": "72da2df2e6f130e527719478d6c8998cf71a2eafea0987d5b8d272fc4ce94d06"
+  },
+  "verified": {
+    "fullTests": 89,
+    "typecheck": "pass",
+    "fixtureLint": "pass",
+    "browser": "actual static exports, frozen diagnostic approach/hold/separate at matched ticks, actual Fight mode 600 fixed ticks, zero external requests/page/HTTP errors, held frame camera focused on hands"
+  },
+  "limits": [
+    "Fitted sphere intersection only, not universal mesh collision.",
+    "No game collision, native solver, root or source changes.",
+    "Owner visual acceptance RAG26 remains open."
+  ]
+}

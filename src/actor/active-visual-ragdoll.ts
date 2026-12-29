@@ -404,8 +404,14 @@ export class ActiveVisualRagdoll {
         // During actual peer contact use the measured physical wrist as a candidate.
         // Never translate bones: solve within their fixed reach and let IK regain
         // the recorded target smoothly after the contact fades.
-        const natural=B.Vector3.Lerp(end,this.rawEndpoint(key),contact*.85*clamp(this.blend,0,1));
-        const desired=natural.add(outsideSlack(target.subtract(natural),this.endpointSlack(key)+.08*contact).scale(w));
+        // Equipped round gloves use the native wrist pose more faithfully during
+        // contact: matching the calibrated local sphere center requires both
+        // wrist position and orientation. Preserve the existing bare-hand/foot
+        // path and the decaying contact envelope; no physics state is changed.
+        const gloveContact=isHand(key)&&this.hasBoxingGlove(key)?clamp(contact*1.25,0,1):0;
+        const align=Math.max(contact*.85*clamp(this.blend,0,1),gloveContact);
+        const natural=B.Vector3.Lerp(end,this.rawEndpoint(key),align);
+        const desired=natural.add(outsideSlack(target.subtract(natural),this.endpointSlack(key)+.08*contact).scale(w*(1-gloveContact)));
         const direction=desired.subtract(root);
         let pole=mid;
         // A nearly straight chain has no reliable simulated bend plane.
@@ -423,7 +429,7 @@ export class ActiveVisualRagdoll {
         // Use the measured hand orientation, then blend back toward the source.
         // Feet keep the original ankle orientation treatment.
         const src=pose(B,ref),current=pose(B,c),physical=this.handItems.get(key)?.node.rotationQuaternion||current.q;
-        const orientation=B.Quaternion.Slerp(physical,src.q,w).normalize();
+        const orientation=B.Quaternion.Slerp(physical,src.q,w*(1-gloveContact)).normalize();
         setWorldRotation(B,c,src,orientation);c.computeWorldMatrix(true);
       }
       const type=key.endsWith("Hand")?"hand":"foot";
