@@ -48,8 +48,9 @@ export function createPhysicalHeadContact(
   B: Engine,
   scene: Scene,
   centers: Centers,
+  radius=HEAD_CONTACT_RADIUS,
 ) {
-  if (!centers.every(finite)) throw Error("Invalid head centers");
+  if (!Number.isFinite(radius)||radius<=0||radius>1||!centers.every(finite)) throw Error("Invalid head centers");
   const proxies: Proxy[] = [];
   let contact = true, debug = false, resetPending = false, disposed = false;
   let events = 0, recent = 0, stepEvents = 0, peakImpulse = 0, demand = 0;
@@ -78,7 +79,7 @@ export function createPhysicalHeadContact(
       );
       const shape = pending.shape = new B.PhysicsShapeSphere(
         B.Vector3.Zero(),
-        HEAD_CONTACT_RADIUS,
+        radius,
         scene,
       );
       shape.filterMembershipMask = HEAD_CONTACT_LAYER;
@@ -92,7 +93,7 @@ export function createPhysicalHeadContact(
       const mesh = pending.mesh = B.MeshBuilder.CreateSphere(
         `Head contact wire ${i}`,
         {
-          diameter: HEAD_CONTACT_RADIUS * 2,
+          diameter: radius * 2,
           segments: 12,
         },
         scene,
@@ -151,11 +152,11 @@ export function createPhysicalHeadContact(
       ? delta.normalize()
       : new B.Vector3(1, 0, 0);
     const separated = contact &&
-      B.Vector3.Distance(next[0], next[1]) < 2 * HEAD_CONTACT_RADIUS;
+      B.Vector3.Distance(next[0], next[1]) < 2 * radius;
     proxies.forEach((p, i) => {
       p.node.position.copyFrom(
         separated
-          ? midpoint.add(axis.scale((i ? 1 : -1) * HEAD_CONTACT_RADIUS))
+          ? midpoint.add(axis.scale((i ? 1 : -1) * radius))
           : next[i],
       );
       p.node.rotationQuaternion!.copyFrom(B.Quaternion.Identity());
@@ -234,8 +235,8 @@ export function createPhysicalHeadContact(
       peakImpulse,
       demand,
       distance,
-      overlap: Math.max(0, 2 * HEAD_CONTACT_RADIUS - distance),
-      radius: HEAD_CONTACT_RADIUS,
+      overlap: Math.max(0, 2 * radius - distance),
+      radius: radius,
     });
   }
   function dispose() {

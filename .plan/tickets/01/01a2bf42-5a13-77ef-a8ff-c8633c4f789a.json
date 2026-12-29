@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf42-5a13-77ef-a8ff-c8633c4f789a",
+  "number": 106,
+  "title": "Permanent round glove hand slots and compact matched head in all lab animations",
+  "kind": "feature",
+  "description": "Equip both hands throughout every Solo and Fight Lab clip, replay and diagnostic by default; keep equipment choice separate from animation and allow optional comparison. Larger round procedural placeholder sphere, native shape and mesh match, attach directly to selected source/visual hand transform via reusable unit-scale bone-slot anchor (replaceable mesh later). Reduce visible head uniformly by 20 percent using an independent skin-link transform, not animation/source pose or root scaling. Match compact head sphere fit and calibrated center across cosmetic follower, dynamic peer-head contact, and host source hit query; keep original lower-level default for existing callers. Validate source/host authority, per-actor isolation, every clip, native collisions, real browser views and strict tests. No game rules.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner requested bigger round gloves in every animation and smaller head with matching hitbox; preserve reusable Actor slots and source poses.",
+  "acceptance": [
+    {
+      "text": "Both larger round glove meshes follow separate hand attachment anchors in every Solo and Fight Lab clip and replay, survive switching and support replaceable visuals",
+      "met": true
+    },
+    {
+      "text": "Compact head skin is 20 percent smaller around the head joint, face follows, source joints and root remain untouched",
+      "met": true
+    },
+    {
+      "text": "Native cosmetic head, dynamic peer sphere and host head query share one measured fitted profile and debug visualization, while existing lower-level baseline remains available",
+      "met": true
+    },
+    {
+      "text": "Native contact, host query, lifecycle and full existing regressions pass",
+      "met": true
+    },
+    {
+      "text": "Real browser both labs, all selectable clips, comparison and live deployment verified",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T00:45:26.419Z",
+  "updatedAt": "2026-12-29T00:51:48.238Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T00:51:47.666Z",
+    "expiresAt": "2026-12-29T01:51:47.666Z"
+  }
+}

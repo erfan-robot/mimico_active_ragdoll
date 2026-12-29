@@ -1,4 +1,5 @@
 import type { Node, TransformNode } from "babylonjs";
+import type {SphereShape} from "./actor/visual-physics-profile.mjs";
 import { clamp, worldPosition } from "./actor/rig-math.mjs";
 import {
   VISUAL_HIT_REGIONS,
@@ -13,16 +14,14 @@ export interface PlayerHitboxSegment {
   readonly to: string;
   readonly radius: number;
 }
-export interface PlayerHitboxShape {
-  readonly actorId: string;
-  readonly id: string;
-  readonly region: VisualHitRegion;
-  readonly kind: "capsule";
-  readonly layer: typeof PLAYER_HIT_QUERY;
-  readonly a: WorldVector;
-  readonly b: WorldVector;
-  readonly radius: number;
+interface PlayerHitboxBase {
+  readonly actorId:string;readonly id:string;readonly region:VisualHitRegion;
+  readonly layer:typeof PLAYER_HIT_QUERY;
+  readonly a:WorldVector;readonly b:WorldVector;readonly radius:number;
 }
+export type PlayerHitboxShape=PlayerHitboxBase & (
+  {readonly kind:"capsule"} | {readonly kind:"sphere";readonly center:WorldVector}
+);
 export interface PlayerHitboxHit {
   readonly actorId: string;
   readonly segmentId: string;
@@ -34,6 +33,7 @@ export interface PlayerHitboxBinding {
   readonly actorId: string;
   readonly root: TransformNode;
   readonly joints: ReadonlyMap<string, TransformNode>;
+  readonly headSphere?:SphereShape;
 }
 export interface PlayerHitboxQuery {
   readonly actorId: string;
@@ -117,7 +117,7 @@ function below(n: TransformNode, root: TransformNode) {
 }
 function capsulePoint(center: WorldVector, shape: PlayerHitboxShape) {
   const d = sub(shape.b, shape.a), q = sub(center, shape.a);
-  const t = clamp(dot(q, d) / dot(d, d), 0, 1);
+  const t = shape.kind==="sphere"?0:clamp(dot(q, d) / dot(d, d), 0, 1);
   const axis = shape.a.map((v, i) => v + d[i] * t);
   const delta = sub(center, axis), distance = Math.hypot(...delta);
   // A point in BOTH shapes: center if inside target; nearest target
@@ -135,11 +135,13 @@ export function createPlayerHitboxRig(
   binding: PlayerHitboxBinding,
 ): PlayerHitboxRig;
 export function createPlayerHitboxRig(
-  { actorId, root, joints }: Partial<PlayerHitboxBinding> = {},
+  { actorId, root, joints, headSphere }: Partial<PlayerHitboxBinding> = {},
 ): PlayerHitboxRig {
   if (!validId(actorId) || !validTransform(root) || !(joints instanceof Map)) {
     throw Error("Invalid PlayerBody hitbox binding");
   }
+  if(headSphere&&(headSphere.kind!=="sphere"||!finite3(headSphere.center)||!Number.isFinite(headSphere.radius)||headSphere.radius<=0||headSphere.radius>1))throw Error("Invalid head hit sphere");
+  const fittedHead=headSphere?Object.freeze({center:freezeVec(headSphere.center),radius:headSphere.radius}):null;
   const boundActorId = actorId;
   const required = [
     ...new Set(PLAYER_HITBOX_PROFILE.flatMap((s) => [s.from, s.to])),
@@ -197,6 +199,16 @@ export function createPlayerHitboxRig(
         ) {
           throw Error("PlayerBody segment length changed " + def.id);
         }
+      }
+      if(def.id==="head"&&fittedHead){
+        // Same calibrated local sphere as the compact visible/physical head,
+        // sampled on the authoritative source instead of its cosmetic proxy.
+        const p=worldPosition(from),q=from.absoluteRotationQuaternion.clone();
+        from.computeWorldMatrix(true).decompose(undefined,q,p);
+        const local=p.clone().copyFromFloats(...fittedHead.center),offset=p.clone().setAll(0);
+        local.rotateByQuaternionToRef(q.normalize(),offset);const center=freezeVec(p.add(offset).asArray());
+        if(!finitePoint(center))throw Error("Invalid head hit sphere position");
+        return Object.freeze({actorId:boundActorId,id:def.id,region:def.region,kind:"sphere",layer:PLAYER_HIT_QUERY,a:center,b:center,center,radius:fittedHead.radius});
       }
       return Object.freeze({
         actorId: boundActorId,

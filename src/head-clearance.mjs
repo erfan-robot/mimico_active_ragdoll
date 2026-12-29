@@ -9,7 +9,7 @@ const finite=v=>v.asArray().every(Number.isFinite);
 // rig units. Use rotation + translation only, matching the native proxy.
 export function headSphere(B,actor,visual=false){
   const node=visual?actor.ragdoll.visual.get("Head"):actor.rig.nodes.get("Head");
-  const s=actor.ragdoll.proxies.get("Head").metadata.visualPhysics.shape;
+  const s=actor.ragdoll.visualShape("Head");
   const p=B.Vector3.Zero(),q=B.Quaternion.Identity();
   node.computeWorldMatrix(true).decompose(undefined,q,p);
   const local=B.Vector3.FromArray(s.center),offset=B.Vector3.Zero();
@@ -19,14 +19,14 @@ export function headSphere(B,actor,visual=false){
 
 // Root axis, never the head-to-head vector: even crossed head centres must
 // send the two visual actors in opposite, host-relative directions.
-export function clearanceMeasure(B,rootA,rootB,centerA,centerB,previousAxis=B.Axis.X){
+export function clearanceMeasure(B,rootA,rootB,centerA,centerB,previousAxis=B.Axis.X,fitRadius=HEAD_CLEARANCE_PROFILE.radius){
   let axis=rootB.subtract(rootA);axis.y=0;
   if(!finite(axis)||axis.lengthSquared()<1e-6)axis=previousAxis.clone();
   if(!finite(axis)||axis.lengthSquared()<1e-6)axis=B.Axis.X.clone();
   axis.normalize();
   const delta=centerB.subtract(centerA),projection=B.Vector3.Dot(delta,axis);
   if(!finite(delta)||!Number.isFinite(projection))return {axis,projection:0,deficit:0,demand:0,distance:0};
-  const radius=HEAD_CLEARANCE_PROFILE.radius*2+HEAD_CLEARANCE_PROFILE.margin;
+  const radius=fitRadius*2+HEAD_CLEARANCE_PROFILE.margin;
   const perpendicularSq=Math.max(0,delta.lengthSquared()-projection*projection);
   // Different altitude or lateral face offsets can eliminate the need for
   // an away correction even if their signed root-axis interval is small.

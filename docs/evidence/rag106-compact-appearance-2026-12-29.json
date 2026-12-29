@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-106",
+  "baseRevision": "5188459be99c29797d19f94f08b781c8152c739d",
+  "baseTree": "c8a6b0833c45fe657860efc7dd1e6f08ed142fd8",
+  "head": {
+    "scale": 0.8,
+    "sphereRadius": 0.512,
+    "selectedSkinnedVertices": 1673,
+    "fullyWeighted": 1467,
+    "maxScaledPositionErrorM": 7.85584817974213e-08,
+    "measuredP95M": 0.49627909627870664,
+    "measuredMaxM": 0.5097617552520745,
+    "sourceRigAndRootPreserved": true,
+    "sourceHostAndNativeGeometryMatch": true,
+    "native720TicksHeadContacts": 481
+  },
+  "gloves": {
+    "radius": 0.19,
+    "attachment": "TransformNode parented directly to hand joint; unit world scale",
+    "nativeOnOffOnClashes": [
+      298,
+      0,
+      298
+    ],
+    "visibleMeanWristGapM": [
+      0.3618778823230286,
+      0.018423070863550235,
+      0.3618779063398503
+    ],
+    "sameBodiesAndConstraints": true,
+    "soloNativeClipCount": 24,
+    "soloNativeClipSamples": 72,
+    "persistentFightPresets": true
+  },
+  "checks": {
+    "strictTypeScript": true,
+    "testsPassed": 80,
+    "testsFailed": 0,
+    "webRuntimeFiles": 72
+  },
+  "browser": {
+    "solo": {
+      "clips": [
+        "idle_02",
+        "idle",
+        "idle_01",
+        "Walk",
+        "Run",
+        "running",
+        "dash",
+        "jump",
+        "fall",
+        "fall_01",
+        "punch",
+        "stunned",
+        "combat:punch",
+        "combat:receive",
+        "combat:hook-punch",
+        "combat:mutant-punch",
+        "combat:punching-1",
+        "combat:punching-3",
+        "combat:punching-bag",
+        "combat:body-block",
+        "combat:inward-block",
+        "combat:outward-block",
+        "combat:roundhouse-kick",
+        "Bind pose"
+      ],
+      "replayFrames": 151,
+      "rootStable": true,
+      "skinProxy": true,
+      "allSlots": true,
+      "headRadius": 0.512,
+      "gloveRadius": 0.19
+    },
+    "fight": {
+      "clipsPerActor": [
+        "punch",
+        "receive",
+        "hook-punch",
+        "mutant-punch",
+        "punching-1",
+        "punching-3",
+        "punching-bag",
+        "body-block",
+        "inward-block",
+        "outward-block",
+        "roundhouse-kick"
+      ],
+      "fullReplay": {
+        "ticks": 1560,
+        "maxRootError": 0,
+        "finite": true,
+        "head": {
+          "events": 875,
+          "stepEvents": 0,
+          "peakImpulse": 2.7873449325561523,
+          "demand": 0,
+          "distance": 1.2990261778020682,
+          "overlap": 0,
+          "radius": 0.512
+        },
+        "gloves": {
+          "equipped": true,
+          "slots": [
+            {
+              "actorId": "A",
+              "hand": "LeftHand",
+              "localContactPoint": [
+                0.04644454758851513,
+                0.29964008708725454,
+                0.05345966412555225
+              ],
+              "sourceContactPoint": [
+                -0.7241978384698535,
+                1.5318526022955992,
+                0.07572813081324867
+              ],
+              "sourceCenter": [
+                -0.6354246535429945,
+                1.3883487314349223,
+                -0.011598620633152826
+              ],
+              "physicalContactPoint": [
+                -0.6641684121749398,
+                1.5014835889496134,
+                0.10810967407295044
+              ],
+              "displayedContactPoint": [
+                -0.6998562220907485,
+                1.501479256021838,
+                0.09937682751435994
+              ],
+              "physicalCenter": [
+                -0.6161354281778179,
+                1.357647928990852,
+                -0.006363622151067255
+              ],
+              "displayedCenter": [
+                -0.6239316274438396,
+                1.3566071143983196,
+                0.0026942705044467677
+              ],
+              "radius": 0.19
+            },
+            {
+              "actorId": "A",
+              "hand": "RightHand",
+              "localContactPoint": [
+                -0.053811924467388667,
+                0.3017930555667737,
+                0.03179673501117681
+              ],
+              "sourceContactPoint": [
+                -0.48367625141550274,
+                1.3954672723891945,
+                -0.03105050485232211
+              ],
+              "sourceCenter": [
+                -0.5989687648463836,
+                1.269084308302996,
+                0.051623444475642113
+              ],
+              "physicalContactPoint": [
+                -0.4437879389728585,
+                1.3250519131515555,
+                0.010266852291878237
+              ],
+              "displayedContactPoint": [
+                -0.4471588329956744,
+                1.351072064755459,
+                -0.011715010007181031
+              ],
+              "physicalCenter": [
+                -0.5935225698765156,
+                1.2234316676581007,
+                0.06817078780343036
+              ],
+              "displayedCenter": [
+                -0.5746037359878046,
+                1.231826696284638,
+                0.06337385549837331
+              ],
+              "radius": 0.19
+            },
+            {
+              "actorId": "B",
+              "hand": "LeftHand",
+              "localContactPoint": [
+                0.046444577063558305,
+                0.29964007672909543,
+                0.05345970219319774
+              ],
+              "sourceContactPoint": [
+                0.7241980248623998,
+                1.5318521971549892,
+                -0.07572828016556951
+              ],
+              "sourceCenter": [
+                0.6354247987583947,
+                1.3883483560687484,
+                0.011598471214433727
+              ],
+              "physicalContactPoint": [
+                0.6647295926282538,
+                1.5016664216695843,
+                -0.10784385806651231
+              ],
+              "displayedContactPoint": [
+                0.70056332977462,
+                1.5015324322273713,
+                -0.09942131630915885
+              ],
+              "physicalCenter": [
+                0.6166736185650215,
+                1.3578124660843005,
+                0.006596793057216277
+              ],
+              "displayedCenter": [
+                0.62463169909728,
+                1.3566561660478489,
+                -0.002750453024465513
+              ],
+              "radius": 0.19
+            },
+            {
+              "actorId": "B",
+              "hand": "RightHand",
+              "localContactPoint": [
+                -0.05381193355507736,
+                0.3017930213963873,
+                0.03179676143123485
+              ],
+              "sourceContactPoint": [
+                0.4836764281633744,
+                1.395466870853574,
+                0.03105032719338019
+              ],
+              "sourceCenter": [
+                0.5989689905172731,
+                1.2690839218832803,
+                -0.05162358932680636
+              ],
+              "physicalContactPoint": [
+                0.4434312454691156,
+                1.3248589173248482,
+                -0.010492233303987408
+              ],
+              "displayedContactPoint": [
+                0.4474408985462254,
+                1.3507600935246593,
+                0.011382691923769353
+              ],
+              "physicalCenter": [
+                0.5931796452623275,
+                1.2232467437609857,
+                -0.06837471891638758
+              ],
+              "displayedCenter": [
+                0.5748913153266172,
+                1.2315164778817498,
+                -0.0636996079289329
+              ],
+              "radius": 0.19
+            }
+          ],
+          "clashes": 192,
+          "bodyContacts": 23,
+          "peakImpulse": 1.1480231285095215,
+          "tick": 1560,
+          "recent": [
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftArm",
+                "glove": false
+              },
+              "pointWorld": [
+                0.45736056566238403,
+                1.1331294775009155,
+                0.35229918360710144
+              ],
+              "normalWorld": [
+                0.9195558428764343,
+                -0.3129536509513855,
+                -0.2376495897769928
+              ],
+              "impulse": 0.028513707220554352,
+              "tick": 113
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftForeArm",
+                "glove": false
+              },
+              "pointWorld": [
+                0.4393830895423889,
+                1.1363654136657715,
+                0.28010740876197815
+              ],
+              "normalWorld": [
+                0.841140627861023,
+                -0.2680346965789795,
+                -0.4697229564189911
+              ],
+              "impulse": 0.010060261934995651,
+              "tick": 114
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftForeArm",
+                "glove": false
+              },
+              "pointWorld": [
+                0.24662268161773682,
+                1.1266536712646484,
+                0.12157288193702698
+              ],
+              "normalWorld": [
+                0.7217797040939331,
+                -0.1825225055217743,
+                -0.6676222681999207
+              ],
+              "impulse": 0.11904625594615936,
+              "tick": 481
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "LeftForeArm",
+                "glove": false
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "pointWorld": [
+                0.04897379130125046,
+                1.1863796710968018,
+                0.018545538187026978
+              ],
+              "normalWorld": [
+                0.5585439801216125,
+                0.19488638639450073,
+                -0.806255578994751
+              ],
+              "impulse": 0.11689348518848419,
+              "tick": 482
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "Head",
+                "glove": false
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "pointWorld": [
+                0.1785801500082016,
+                1.4731500148773193,
+                -0.08690948784351349
+              ],
+              "normalWorld": [
+                0.7269487977027893,
+                -0.6258622407913208,
+                -0.2825637757778168
+              ],
+              "impulse": 0.10110858082771301,
+              "tick": 656
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "RightLeg",
+                "glove": false
+              },
+              "pointWorld": [
+                -0.0531831830739975,
+                1.1233563423156738,
+                -0.11890050768852234
+              ],
+              "normalWorld": [
+                0.7044913172721863,
+                -0.2679010331630707,
+                -0.6572067737579346
+              ],
+              "impulse": 0.4256078898906708,
+              "tick": 855
+            },
+            {
+              "kind": "glove-body",
+              "a": {
+                "actorId": "A",
+                "segment": "RightForeArm",
+                "glove": false
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "pointWorld": [
+                -0.0857844427227974,
+                1.0815423727035522,
+                -0.06684494018554688
+              ],
+              "normalWorld": [
+                0.4738905727863312,
+                0.8687537908554077,
+                -0.1438574343919754
+              ],
+              "impulse": 0.0760689526796341,
+              "tick": 1037
+            },
+            {
+              "kind": "glove-clash",
+              "a": {
+                "actorId": "A",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "pointWorld": [
+                0.007593505550175905,
+                1.1734167337417603,
+                0.21069204807281494
+              ],
+              "normalWorld": [
+                0.551045835018158,
+                0.7666314840316772,
+                -0.3295830190181732
+              ],
+              "impulse": 0.04336416348814964,
+              "tick": 1062
+            },
+            {
+              "kind": "glove-clash",
+              "a": {
+                "actorId": "A",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "pointWorld": [
+                -0.0892246812582016,
+                1.2194932699203491,
+                0.17777986824512482
+              ],
+              "normalWorld": [
+                0.7871400117874146,
+                0.3491033911705017,
+                -0.5084656476974487
+              ],
+              "impulse": 0.04586878418922424,
+              "tick": 1286
+            },
+            {
+              "kind": "glove-clash",
+              "a": {
+                "actorId": "A",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "pointWorld": [
+                -0.37806668877601624,
+                1.1226563453674316,
+                0.18135429918766022
+              ],
+              "normalWorld": [
+                0.5168395638465881,
+                0.1095699742436409,
+                -0.8490413427352905
+              ],
+              "impulse": 0.131567120552063,
+              "tick": 1303
+            },
+            {
+              "kind": "glove-clash",
+              "a": {
+                "actorId": "A",
+                "segment": "LeftHand",
+                "glove": true
+              },
+              "b": {
+                "actorId": "B",
+                "segment": "RightHand",
+                "glove": true
+              },
+              "pointWorld": [
+                -0.3104388415813446,
+                0.9845328330993652,
+                0.1896742582321167
+              ],
+              "normalWorld": [
+                0.16492880880832672,
+                0.7185859084129333,
+                -0.6755980253219604
+              ],
+              "impulse": 0.26040932536125183,
+              "tick": 1304
+            }
+          ]
+        },
+        "cues": 9
+      },
+      "persistentEquipAndOff": true,
+      "headHitboxMatch": true
+    },
+    "pageErrors": [],
+    "httpErrors": []
+  },
+  "notes": [
+    "Head fit measured from CPU skinned body and face vertices, not a triangle collision guarantee.",
+    "Explicit host hit windows and source-pose authority preserved; no game logic.",
+    "First test failed due test harness wrong catalog loader argument, corrected without runtime change. Final full suite and browser passed."
+  ]
+}
