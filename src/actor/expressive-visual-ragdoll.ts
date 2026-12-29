@@ -24,6 +24,9 @@ export interface VisualReactionStatus {
 }
 export type ActorHitStatus=Omit<VisualHitStatus,"visualReactionActive">&VisualReactionStatus;
 export type ActorHitSubmission=VisualHitSubmission|Readonly<{ok:false;reason:"host-mode-inactive"}>;
+const shoulderKeys=["LeftArm","RightArm"] as const;
+type ShoulderKey=typeof shoulderKeys[number];
+interface ContactShoulder {amount:number;away:Vector3;}
 const optionKeys=["animation","impulse","slack"] as const;
 function requiredNode(nodes:ReadonlyMap<ActorJointName,TransformNode>,key:ActorJointName):TransformNode{
   const node=nodes.get(key);
@@ -38,6 +41,7 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
   declare torsoResponse:number;
   declare torsoContact:number;
   declare torsoAway:Vector3;
+  declare shoulderContacts:Record<ShoulderKey,ContactShoulder>;
   declare clearanceAmount:number;
   declare clearanceAway:Vector3;
   declare visualImpulseGate:VisualImpulseGate;
@@ -48,6 +52,7 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     this.torsoResponse=.85;
     this.torsoContact=0;
     this.torsoAway=this.B.Vector3.Zero();
+    this.shoulderContacts={LeftArm:{amount:0,away:this.B.Vector3.Zero()},RightArm:{amount:0,away:this.B.Vector3.Zero()}};
     this.clearanceAmount=0;
     this.clearanceAway=this.B.Vector3.Zero();
     this.visualImpulseGate=createVisualImpulseGate();
@@ -76,6 +81,7 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
   clearTorsoContact(){
     this.torsoContact=0;
     this.torsoAway.setAll(0);
+    for(const key of shoulderKeys){this.shoulderContacts[key].amount=0;this.shoulderContacts[key].away.setAll(0);}
   }
   touchTorso(key:string,away:Pick<Vector3,"x"|"z">,impulse:number){
     if(!this.peerContact||!this.enabled||!(key==="Spine2"||key==="Hips")||!Number.isFinite(impulse)||impulse<=0)return;
@@ -85,6 +91,23 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     // Max rather than sum: repeated callbacks cannot accumulate an unbounded effect.
     this.torsoContact=Math.max(this.torsoContact,clamp(.24+impulse*4,0,1));
     this.torsoAway.copyFrom(horizontal.normalize());
+  }
+  // Route the existing coalesced cosmetic peer observation to torso or the
+  // contacted arm's shoulder. Never forward a game hit or add native bodies.
+  touchUpperBody(key:string,away:Pick<Vector3,"x"|"z">,impulse:number){
+    this.touchTorso(key,away,impulse);
+    if(!this.peerContact||!this.enabled||!Number.isFinite(impulse)||impulse<=0)return;
+    const side=key.startsWith("Left")?"Left":key.startsWith("Right")?"Right":null;
+    if(!side||!["Arm","ForeArm","Hand"].includes(key.slice(side.length)))return;
+    const horizontal=new this.B.Vector3(away.x,0,away.z);
+    if(!horizontal.asArray().every(Number.isFinite)||horizontal.lengthSquared()<1e-8)return;
+    const contact=this.shoulderContacts[`${side}Arm`],amount=clamp(.20+impulse*4,0,1);
+    // Strongest recent observation wins, no callback-count accumulation.
+    if(amount>=contact.amount){contact.amount=amount;contact.away.copyFrom(horizontal.normalize());}
+  }
+  shoulderAmount(key:ShoulderKey){return this.shoulderContacts[key].amount*clamp(this.torsoResponse,0,1);}
+  upperBodyContactStatus(){
+    return Object.freeze({torso:this.torsoAmount(),leftShoulder:this.shoulderAmount("LeftArm"),rightShoulder:this.shoulderAmount("RightArm")});
   }
   torsoAmount(){return this.torsoContact*clamp(this.torsoResponse,0,1);}
   beginVisualHit(cue:ValidatedVisualHitCue,receiveClip:RotationClip|null,options:VisualReactionOptions){
@@ -134,7 +157,11 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
       if(r.elapsed>=r.duration){r.elapsed=r.duration;this.lastReaction=r;this.hitReaction=null;}
     }
     this.torsoContact*=Math.exp(-dt/.34);
-    if(this.torsoContact<1e-4)this.clearTorsoContact();
+    if(this.torsoContact<1e-4){this.torsoContact=0;this.torsoAway.setAll(0);}
+    for(const key of shoulderKeys){
+      const contact=this.shoulderContacts[key];contact.amount*=Math.exp(-dt/.28);
+      if(contact.amount<1e-4){contact.amount=0;contact.away.setAll(0);}
+    }
     super.beforeStep(dt);
   }
   override goalPoses(){
@@ -146,6 +173,17 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
         // Havok constraints and the normal damping/recovery still govern motion.
         const lean=this.B.Quaternion.RotationAxis(axis.normalize(),amount*25*Math.PI/180);
         goals.set("Spine2",{...torso,q:lean.multiply(torso.q).normalize()});
+      }
+    }
+    for(const key of shoulderKeys){
+      const target=goals.get(key),contact=this.shoulderContacts[key],strength=this.shoulderAmount(key);
+      if(!target||strength<=0)continue;
+      const axis=this.B.Vector3.Cross(this.B.Axis.Y,contact.away);
+      if(axis.lengthSquared()>1e-8){
+        // Bounded 22-degree cosmetic shoulder target. The regular Havok
+        // joint constraints and angular servo retain sole native ownership.
+        const lean=this.B.Quaternion.RotationAxis(axis.normalize(),strength*22*Math.PI/180);
+        goals.set(key,{...target,q:lean.multiply(target.q).normalize()});
       }
     }
     const r=this.hitReaction;
