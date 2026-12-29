@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c1f0-6977-7566-9dd1-60b09174137b",
+  "ticketId": "01a2aae2-6a67-7061-a643-06d7e9265800",
+  "body": "Implement a separate Replay Lab entrypoint using the existing typed VisualActor API and a single host-owned 60 Hz world. Existing Fight Lab unchanged; explicit fixture allowlist, deterministic root/clip/cue sampling and clean restart before backward seek. Native repeat/tolerance and actual browser checks required.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T13:14:48.055Z"
+}

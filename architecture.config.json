@@ -63,6 +63,11 @@
       "module": "lab"
     },
     {
+      "path": "src/replay.mjs",
+      "mode": "file",
+      "module": "lab"
+    },
+    {
       "path": "src/hand-proxies.mjs",
       "mode": "file",
       "module": "lab"

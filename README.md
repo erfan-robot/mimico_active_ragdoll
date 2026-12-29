@@ -1,6 +1,6 @@
 # Scriptfighter — Character Lab 0.2.6
 
-[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Codequalität / Quality report](https://erfan-robot.github.io/mimico_active_ragdoll/quality/quality.html) · [Solo Lab](https://erfan-robot.github.io/mimico_active_ragdoll/) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html)
+[Roadmap](https://erfan-robot.github.io/mimico_active_ragdoll/roadmap/) · [Live JS/TS architecture](https://erfan-robot.github.io/mimico_active_ragdoll/architecture/architecture.html) · [Codequalität / Quality report](https://erfan-robot.github.io/mimico_active_ragdoll/quality/quality.html) · [Solo Lab](https://erfan-robot.github.io/mimico_active_ragdoll/) · [Fight Lab](https://erfan-robot.github.io/mimico_active_ragdoll/duet.html) · [Replay Lab](https://erfan-robot.github.io/mimico_active_ragdoll/replay.html)
 
 ## Shared project plan
 
@@ -65,7 +65,7 @@ deno task start
 ```
 
 Der erste Start installiert fehlende, exakt versionierte Pakete und entpackt die mit Git gelieferte Szene automatisch.
-Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar.
+Danach im Browser **http://127.0.0.1:5173** öffnen. Das Duo-Lab ist unter **http://127.0.0.1:5173/duet.html** erreichbar. Das separate **Replay Lab** (`/replay.html`) nutzt zwei Instanzen des wiederverwendbaren Actors und spielt drei validierte Beispiele mit gemeinsamen 60-Hz-Physiktakten ab. Es zeigt die Grundfigur ohne Fight-Lab-spezifische Ausrüstung und ändert den Fight Lab nicht.
 Der Server läuft ausschließlich auf 127.0.0.1; nach der Installation ist kein Internet für den Lab-Betrieb nötig. Stoppen mit Strg+C.
 
 Wenn WebGL in einem Browser nicht verfügbar ist, zeigen beide Labs einen
@@ -840,7 +840,7 @@ der exakt wiederhergestellten Szene, Texturen und der vorhandenen
 Animationsvorschau. Es gibt keine Node.js-Runtime und keine Server-API;
 der Browser führt die Simulation aus. Die relativen Pfade funktionieren
 auch unter einem Repository-Unterpfad wie `/mimico_active_ragdoll/`.
-`index.html` und `duet.html` sind die beiden Einstiegspunkte. Wiederholen
+`index.html`, `duet.html` und `replay.html` sind die Einstiegspunkte. Wiederholen
 des Builds ersetzt nur einen zuvor von diesem Tool erzeugten Ordner.
 
 **Build-Stand (RAG-71):** Beide exportierten Lab-Seiten zeigen im Footer

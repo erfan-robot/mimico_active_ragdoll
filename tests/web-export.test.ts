@@ -104,7 +104,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     for(const browserPath of Object.keys(LAB_BROWSER_MODULES)){
       const moduleUrl=new URL(browserPath.slice(1),dest),code=await Deno.readTextFile(moduleUrl);
       for(const [,dependency] of code.matchAll(/(?:from|import\()\s*["']([^"']+)["']/g)){
-        assert.ok(dependency.startsWith("./"),"Non-relative lab module import: "+dependency);
+        assert.ok((dependency.startsWith("./")||dependency.startsWith("../")),"Non-relative lab module import: "+dependency);
         const resolved=new URL(dependency,moduleUrl);
         assert.ok(resolved.href.startsWith(dest.href)&&entries.includes(resolved.href.slice(dest.href.length)),dependency);
       }
@@ -134,9 +134,9 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.equal(emptyWindows.step(0),null);assert.equal(emptyWindows.status().windowCount,0);
     assert.ok(entries.includes("src/actor/visual-hit-cue.mjs"));
     assert.ok(!entries.some(p=>p.endsWith(".ts")));
-    // RAG63 is a Lab-only data foundation; no premature public playback
-    // support or fixture files, and no dependency from the Actor package.
-    assert.ok(!entries.some(p=>p.includes("interaction-timeline")||p.startsWith("examples/interaction/")));
+    // Replay fixtures and modules are explicit Lab-only entries, never Actor dependencies.
+    assert.deepEqual(entries.filter(p=>p.startsWith("examples/interaction/")).sort(),["examples/interaction/recovery.json","examples/interaction/separated.json","examples/interaction/sparring.json"]);
+    for (const p of Object.keys(ACTOR_BROWSER_MODULES)) assert.ok(!p.includes("replay")&&!p.includes("timeline"));
     const denoConfig=JSON.parse(await Deno.readTextFile(new URL("../deno.json",import.meta.url)));
     for(const [browserPath,sourcePath] of Object.entries(BROWSER_MODULES)){
       assert.equal(denoConfig.imports["."+browserPath],"."+sourcePath,"Deno and browser path maps must agree");
@@ -144,7 +144,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     }
     const source=await Deno.readFile(new URL("../assets/character-lab.babylon",import.meta.url)),exported=await Deno.readFile(new URL("assets/character-lab.babylon",dest));
     assert.deepEqual(await crypto.subtle.digest("SHA-256",source),await crypto.subtle.digest("SHA-256",exported));
-    for(const html of ["index.html","duet.html"]){
+    for(const html of ["index.html","duet.html","replay.html"]){
       const text=await Deno.readTextFile(new URL(html,dest));
       assert.ok(text.includes('<span id="buildStamp" class="build-stamp">Build <time id="buildTime" datetime="2026-12-25T11:41:08.123Z"'));
       assert.ok(text.includes("25.12.2026, 11:41:08 UTC"));
@@ -174,7 +174,7 @@ Deno.test("static web export copies only runtime allowlist, with scene intact an
     assert.deepEqual(rebuild,result);
     // No false revision on a standalone build, and the same timestamp in both pages.
     await buildWeb(dest,undefined,{builtAt});
-    for(const html of ["index.html","duet.html"]){
+    for(const html of ["index.html","duet.html","replay.html"]){
       const text=await Deno.readTextFile(new URL(html,dest));
       assert.ok(text.includes('datetime="2026-12-25T11:41:08.123Z"'));
       assert.ok(text.includes("Git unbekannt"));

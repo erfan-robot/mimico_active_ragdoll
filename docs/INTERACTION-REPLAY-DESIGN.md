@@ -82,7 +82,7 @@ TypeScript Actor and real catalog, with three local, directly authored examples:
 [cosmetic OnHit + recovery](../examples/interaction/recovery.json),
 [separated movement without authored cues](../examples/interaction/separated.json).
 This is data validation only. The examples and validator are deliberately not
-included in the current public browser runtime; the playback and bounded local
+included in the RAG-63 browser runtime; playback and bounded local
 file picker remain RAG-64/65 and the three actual native scenarios RAG-23.
 
 - `format: "mimico.actor-interaction/v1"`, `tickRate: 60`, a duration
@@ -118,4 +118,44 @@ file picker remain RAG-64/65 and the three actual native scenarios RAG-23.
 
 The earlier local model candidate was rejected by the frozen independent
 checker. Only directly authored JSON fixtures are included; no generated
-runtime code was run. Current Actor source and public runtime are unchanged.
+runtime code was run. RAG-63 left Actor source and public runtime unchanged.
+
+## RAG-64 — standalone Replay Lab
+
+`replay.html` is a separate workbench, linked from Fight Lab and the README.
+It uses two instances of `createVisualActor`, a host-owned visual floor, a
+fixed 60 Hz host clock, and explicit local fixture/catalog URLs. Existing
+Fight Lab poses, gloves, head tuning and gameplay-query examples remain
+unchanged. The standalone Replay Lab intentionally uses the bare reusable
+Actor and original skin; no Fight-Lab-specific equipment or controllers are
+implicitly imported.
+
+`timeline-player.ts` samples linear root positions (shortest yaw interpolation)
+and half-open clip intervals. Gaps use the explicit bind pose. Cues are cosmetic
+and their optional flags default to true independently for each event. A native
+reset can defer a tick-zero cue; if a subsequent cue would replace a still
+pending cue, the replay fails closed rather than silently dropping it. Cursor N
+represents N completed ticks, with the displayed sampled result from tick N−1
+for N>0. Restart disables both actors, sets tick-zero host roots and clip targets,
+then enables both clean native bodies. Seek always restarts the isolated Lab
+and replays at most 1800 ticks, with exactly one shared solver step between
+both actors' before/after calls. No live-world rewind or exact cross-platform
+Havok determinism is claimed. Paused rendering does not step physics.
+
+The three fixture selectors, step, play/pause, seek and restart were exercised
+through the actual browser UI. Cue markers are authored data, not inferred
+contacts. Real cross-actor contact/no-contact evidence and full Fight Lab
+scenario unification remain RAG-23; arbitrary local files remain RAG-65.
+
+### Related glove-rebound comparison
+
+The owner asked whether native Ragdoll colliders would make gloves repel.
+They already inherit the actor's cosmetic membership and peer collision mask.
+The isolated test in `tools/evaluate-glove-rebound.mjs` measures the existing
+Fight Lab glove-clash sequence with six runs (baseline repeated, restitution
+0.35/0.65, compliance 0.5/1.0; one variable at a time). The native spheres
+separate in every run (<1 µm sampled overlap). Baseline visible overlap is
+0.099 mm; decreasing compliance to 0.5 produces 84.8 mm. Increasing restitution
+has virtually no effect on peak impulse or maximum per-tick glove release
+movement in this hold/release fixture. No default, game collision or Actor
+source change is justified. See [measured evidence](evidence/rag64-replay-glove-evaluation-2026-12-29.json).
