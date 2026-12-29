@@ -5,7 +5,7 @@
   "title": "Expose actor-scoped visual contact lifecycle",
   "kind": "task",
   "description": "Extract contact observations from the current duet callbacks into per-actor diagnostics: actor IDs, regions, point/normal if present, tick and bounded start/update/end or equivalent contact lifecycle. Avoid hardcoded A/B names. Distinguish repeated Havok callbacks from game events; do not generate game hits.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,10 +33,14 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.202Z",
-  "updatedAt": "2026-12-29T04:21:46.624Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T04:18:57.740Z",
-    "expiresAt": "2026-12-29T05:18:57.740Z"
-  }
+  "updatedAt": "2026-12-29T04:27:31.455Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Actor-scoped fixed-tick visual peer contact diagnostics and coalesced response implemented, reviewed and live.",
+    "verifiedBy": "Exact PR27 CI52448193608 and main CI52448465129 green. Public Solo/Fight revision 7ed98e66df752d0a63b5a32df5fef9d54898c7bb and runtime modules byte-identical tested export; 87 tests green, actual Chromium on/off/on, host isolation and reset verified.",
+    "commits": [
+      "7ed98e66df752d0a63b5a32df5fef9d54898c7bb"
+    ]
+  },
+  "completedAt": "2026-12-29T04:27:31.455Z"
 }
