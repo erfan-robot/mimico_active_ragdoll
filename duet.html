@@ -79,6 +79,9 @@
     <label for="torsoResponse" class="row">Oberkörper- &amp; Schulterreaktion <output id="torsoResponseValue">85 %</output></label><input id="torsoResponse" type="range" min="0" max="1" step=".05" value=".85" disabled>
     <label for="handSlack" class="row">Spielraum Hände <output id="handSlackValue">2.5 cm</output></label><input id="handSlack" type="range" min="0" max=".1" step=".005" value=".025" disabled>
     <label for="footSlack" class="row">Spielraum Füße <output id="footSlackValue">1.5 cm</output></label><input id="footSlack" type="range" min="0" max=".1" step=".005" value=".015" disabled>
+    <label for="reactionStyle">Reaktionsstil</label>
+    <select id="reactionStyle" disabled><option value="grounded">Bodenständig (Standard)</option><option value="playful">Verspielt · Ellenbogen-Nachschwingen</option></select>
+    <small id="reactionStyleDescription">Zusätzlicher Ellenbogenwinkel: 0° · nur sichtbare Arme, keine Physikänderung.</small>
     <label for="trackingProfile">Winkel-Tracking</label>
     <select id="trackingProfile" disabled><option value="default">Standard (unverändert)</option><option value="softArms">Lockerere Arme</option></select>
     <small>Vergleicht dieselbe Bewegung mit sanfterem Winkel-Tracking in den Armen. Hand-/Fuß-Stabilisierung und Kopfbindung bleiben unverändert.</small>

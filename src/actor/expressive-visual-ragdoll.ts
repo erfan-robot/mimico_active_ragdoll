@@ -12,6 +12,15 @@ import {createVisualHitRouter,type ValidatedVisualHitCue,type VisualHitRegion,ty
 
 export type ExpressiveSourceRig = NativeSourceRig & { readonly names: readonly ActorJointName[] };
 export interface VisualReactionOptions {animation:boolean;impulse:boolean;slack:boolean;}
+export const VISUAL_REACTION_STYLES=Object.freeze({
+  grounded:Object.freeze({elbowSweepDegrees:0}),
+  playful:Object.freeze({elbowSweepDegrees:45})
+} as const);
+export type VisualReactionStyle=keyof typeof VISUAL_REACTION_STYLES;
+export function validateVisualReactionStyle(style:unknown):VisualReactionStyle{
+  if(style!=="grounded"&&style!=="playful")throw Error("Unknown visual reaction style");
+  return style;
+}
 interface ActiveReaction {
   cue:ValidatedVisualHitCue;receiveClip:RotationClip|null;options:VisualReactionOptions;
   elapsed:number;duration:number;coalescedCount:number;lastCoalescedId:number|null;impulseApplied:boolean;
@@ -47,6 +56,8 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
   declare visualImpulseGate:VisualImpulseGate;
   declare hitReaction:ActiveReaction|null;
   declare lastReaction:ActiveReaction|null;
+  private reactionStyle:VisualReactionStyle="grounded";
+  private reactionStyleBlend=0;
   constructor(B:NativeVisualEngine,scene:Scene,rig:ExpressiveSourceRig,options:NativeVisualOptions={}){
     super(B,scene,rig,options);
     this.torsoResponse=.85;
@@ -75,6 +86,24 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     // Only the visual head rotates; the neck stays connected/pinned and all
     // joint translations/scales remain the original authored data.
     for(const [key] of this.headEntries)requiredNode(this.visual,key).computeWorldMatrix(true);
+  }
+  setReactionStyle(style:VisualReactionStyle):VisualReactionStyle{
+    this.reactionStyle=validateVisualReactionStyle(style);return this.reactionStyle;
+  }
+  getReactionStyle():VisualReactionStyle{return this.reactionStyle;}
+  protected override visualElbowPole(key:LimbName,root:Vector3,desired:Vector3,pole:Vector3):Vector3{
+    if(this.reactionStyleBlend===0||!key.endsWith("Hand"))return pole;
+    const side=key==="LeftHand"?"LeftArm":"RightArm";
+    const amount=Math.max(this.shoulderAmount(side),this.reactionAffectsEndpoint(key)?this.reactionSlack():0);
+    const axis=desired.subtract(root);
+    if(amount<=0||axis.lengthSquared()<1e-8)return pole;
+    // Rotate the bend plane around the SAME desired wrist axis, not the
+    // endpoint or any native body. Mirror the side, keep fixed limb lengths.
+    const radians=VISUAL_REACTION_STYLES.playful.elbowSweepDegrees*Math.PI/180*this.reactionStyleBlend*clamp(amount,0,1)*(side==="LeftArm"?1:-1);
+    const rotation=this.B.Quaternion.RotationAxis(axis.normalize(),radians);
+    const rotated=this.B.Vector3.Zero();
+    pole.subtract(root).rotateByQuaternionToRef(rotation,rotated);
+    return root.add(rotated);
   }
   override afterStep(){super.afterStep();this.applyVisualHeadClearance();this.syncSkinAppearance();}
   override syncHead(){super.syncHead();this.applyVisualHeadClearance();this.syncSkinAppearance();}
@@ -152,6 +181,10 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     return this.reactionAffectsEndpoint(key)?Math.min(.10,baseline+.045*this.reactionSlack()):baseline;
   }
   override beforeStep(dt=1/60){
+    // Style switching is presentation-only and bounded over fixed ticks; no
+    // mid-contact pose snap when the host changes the chosen profile.
+    const styleTarget=this.reactionStyle==="playful"?1:0;
+    this.reactionStyleBlend+=clamp(styleTarget-this.reactionStyleBlend,-dt*8,dt*8);
     if(this.hitReaction){
       const r=this.hitReaction;r.elapsed+=dt;
       if(r.elapsed>=r.duration){r.elapsed=r.duration;this.lastReaction=r;this.hitReaction=null;}
@@ -221,7 +254,7 @@ export class ExpressiveVisualRagdoll extends ActiveVisualRagdoll {
     return 2*Math.acos(clamp(Math.abs(this.B.Quaternion.Dot(ref,visual)),0,1))*180/Math.PI;
   }
   applyVisualHitImpulse(cue:unknown){return this.visualImpulseGate.apply(this,cue);}
-  override reset(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
+  override reset(){this.reactionStyleBlend=this.reactionStyle==="playful"?1:0;this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.reset();}
   override setPeerContact(on:boolean){super.setPeerContact(on);if(!this.peerContact)this.clearTorsoContact();}
   override disable(){this.clearHeadClearance();this.clearTorsoContact();this.clearVisualReaction();this.visualImpulseGate.reset();super.disable();}
 }
