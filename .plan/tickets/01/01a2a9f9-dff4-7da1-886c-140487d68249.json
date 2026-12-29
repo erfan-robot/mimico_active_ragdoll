@@ -5,7 +5,7 @@
   "title": "Add profile A/B comparison and diagnostic playback",
   "kind": "task",
   "description": "Expose grounded/playful/default profiles, pause, 60Hz single-step, slow motion and target/raw/visual overlays using same actor state and input traces. Show bounded motion and contacts, not game scores. Keep UI small and actionable.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,10 +33,10 @@
     "duet.css"
   ],
   "createdAt": "2026-12-24T21:34:15.028Z",
-  "updatedAt": "2026-12-29T18:27:24.102Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T18:20:34.926Z",
-    "expiresAt": "2026-12-29T19:20:34.926Z"
-  }
+  "updatedAt": "2026-12-29T18:36:49.002Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "PR37 exact-head CI52585895534 and Main CI52586628996 success. Actual public index/duet/replay/roadmap revision 75d6b0fd; replay, replay-scene, duet and duet-rig byte-identical tested build. 98 tests, final browser profile/contact/step/import smoke green, fixed cursor and per-tick host inputs verified. Owner visual preference remains open."
+  },
+  "completedAt": "2026-12-29T18:36:49.002Z"
 }
