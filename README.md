@@ -1062,3 +1062,10 @@ aktiven Bind-Pose wird die normale Grundhaltung gewählt. Die gelieferten
 Clips verwenden dieselbe IK/FK-, Scrub-, Play- und Bake/Replay-Pipeline
 wie native Clips; ihre lokalen Rotationen verändern nicht den Host-Root.
 Der Fight Lab verwendet weiterhin seinen bestehenden separaten Picker.
+
+### Visuelle Prüfung (RAG-25 / RAG-26)
+
+Die [Kontakt- und Animations-Review-Checkliste](docs/CONTACT-REVIEW.md)
+verlinkt Replay/Fight/Solo, dokumentiert aktuelle Fixture-Messungen und
+führt durch Erholung, Profilvergleich, Empfangsreaktion, Fußdrift und
+Clipping. Technische Verifikation ersetzt keine Owner-Freigabe (RAG-26).

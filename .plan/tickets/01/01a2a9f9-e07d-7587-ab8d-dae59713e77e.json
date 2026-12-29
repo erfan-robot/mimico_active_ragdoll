@@ -5,7 +5,7 @@
   "title": "Verify scripted contact scenarios and capture review checklist",
   "kind": "task",
   "description": "Run Deno unit/regression suites, browser lab smoke where supported and repeated fixture sequences. Record finite outputs, source isolation, recovery, contact on/off and known limitations with reproducible commands. Prepare a concise visual review checklist and links for owner.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Automated checks documented with actual test results (not assumed browser rendering)",
-      "met": false
+      "met": true
     },
     {
       "text": "Checklist covers natural recovery, playful preset, visible receiving response, foot drift and visual clipping",
-      "met": false
+      "met": true
     },
     {
       "text": "Any blocked browser/device tests explicitly recorded",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,11 @@
     "tests/duet.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:15.165Z",
-  "updatedAt": "2026-12-24T21:34:15.165Z"
+  "updatedAt": "2026-12-29T19:23:05.723Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Checklist and measured regression proof documented. 98 tests, repeated fixture native and actual Chromium static export smoke, 26 s repeats and contact off/on; manual owner aesthetic/device acceptance RAG-26 remains open.",
+    "verifiedBy": "docs/CONTACT-REVIEW.md; exact main 3076d63 tree 0ef594f; main CI 52590804117 success; actual Linux Chromium 151 SwiftShader, no runtime changes or introduced device claims."
+  },
+  "completedAt": "2026-12-29T19:23:05.723Z"
 }
