@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf1c-4f7e-775d-ad37-dd1e46219171",
+  "number": 105,
+  "title": "Reusable boxing glove slots and native glove clash in Fight Lab",
+  "kind": "feature",
+  "description": "Add per-hand equipment slots anchored to the corresponding visual hand bones, with calibrated glove geometry, optional equip/unequip and stable local/world contact positions. Reuse the existing dynamic hand bodies and forearm constraints, adapting their shape through an explicit optional profile instead of adding duplicate unattached fists. Demonstrate two equipped Actors whose opposing gloves genuinely collide and visibly deflect in a repeatable clash fixture. Distinguish glove/glove contact from glove/body candidates. Export read-only contact evidence (actor and slot IDs, contact point, normal, impulse) for a host; the game host owns active attack windows, validation, deduplication, blocking and gameplay effects. Never generate gameplay hits from cosmetic impulses alone. Default Fight Replay can show gloves after visual fit and regression approval; preserve old bare-hand presets, head contacts and host roots. Use original procedural demo gloves or explicitly approved assets, not a private reference archive in the public repository.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Fit the physical contacts to visible gloves and make contact positions reusable by game hosts while preserving the Actor / PlayerBody boundary.",
+  "acceptance": [
+    {
+      "text": "Two independent gloves are correctly attached per equipped actor, with pose-following calibrated collision shapes and no detached geometry",
+      "met": false
+    },
+    {
+      "text": "Native glove/glove contacts produce measured impulse and visible deflection without source or host-root writes, with a repeatable on/off comparison",
+      "met": false
+    },
+    {
+      "text": "Contact records distinguish glove/glove from glove/body and expose real positions without auto-damaging or granting game authority to the Actor",
+      "met": false
+    },
+    {
+      "text": "Unequip/reset/dispose/preset changes work, default bare-hand and head-contact tests remain green",
+      "met": false
+    },
+    {
+      "text": "Full strict TypeScript Deno tests and a real-browser Fight Lab recording verify the result, owner visual acceptance remains separate",
+      "met": false
+    }
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T00:03:53.342Z",
+  "updatedAt": "2026-12-29T00:03:53.342Z"
+}
