@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c30e-9bfe-7510-a09e-fd1551373844",
+  "ticketId": "01a2a9f9-dff4-7da1-886c-140487d68249",
+  "body": "Replay Lab comparison uses grounded/playful/soft arms with fixed cursor, native contact toggle retains floor. Verified actual 240-tick identical host pose/root+rotation inputs for each profile and toggles, finite read-only wrist diagnostics; 98 full tests green and final Chromium smoke all controls/import regression, zero external requests and page errors. Scope Lab-only; owner visual acceptance remains open. See docs/evidence/rag24-profile-comparison-2026-12-29.json.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T18:27:24.287Z"
+}

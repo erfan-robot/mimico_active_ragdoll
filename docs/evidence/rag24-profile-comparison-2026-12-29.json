@@ -1,0 +1,262 @@
+{
+  "ticket": "RAG-24",
+  "date": "2026-12-29",
+  "sceneSha256": "474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2",
+  "fullTests": {
+    "passed": 98,
+    "failed": 0
+  },
+  "nativeComparison": {
+    "fixture": "sparring",
+    "ticks": 240,
+    "profiles": [
+      "grounded",
+      "playful",
+      "softArms"
+    ],
+    "identicalHostInputsAtEveryTick": true,
+    "peerContactOffEvents": 0,
+    "peerContactReenabled": true,
+    "readOnlyWristDiagnostics": true,
+    "repeatScenarios": [
+      {
+        "name": "sparring",
+        "ticks": 240,
+        "peakVisibleRepeatMeters": 0.011225524693426001,
+        "initialContacts": {
+          "total": 70,
+          "armEvents": 53,
+          "bodyEvents": 17,
+          "headEvents": 0,
+          "peakImpulse": 0.5574984550476074,
+          "pairs": [
+            {
+              "pair": "LeftForeArm / RightHand",
+              "events": 1
+            },
+            {
+              "pair": "LeftHand / RightHand",
+              "events": 6
+            },
+            {
+              "pair": "RightArm / LeftHand",
+              "events": 2
+            },
+            {
+              "pair": "RightForeArm / LeftForeArm",
+              "events": 4
+            },
+            {
+              "pair": "RightForeArm / LeftHand",
+              "events": 13
+            },
+            {
+              "pair": "RightForeArm / RightForeArm",
+              "events": 1
+            },
+            {
+              "pair": "RightForeArm / RightHand",
+              "events": 4
+            },
+            {
+              "pair": "RightHand / Hips",
+              "events": 12
+            },
+            {
+              "pair": "RightHand / LeftArm",
+              "events": 6
+            },
+            {
+              "pair": "RightHand / LeftHand",
+              "events": 5
+            },
+            {
+              "pair": "RightHand / RightForeArm",
+              "events": 4
+            },
+            {
+              "pair": "RightHand / RightHand",
+              "events": 7
+            },
+            {
+              "pair": "RightHand / Spine2",
+              "events": 5
+            }
+          ]
+        },
+        "repeatContacts": {
+          "total": 68,
+          "armEvents": 51,
+          "bodyEvents": 17,
+          "headEvents": 0,
+          "peakImpulse": 0.6930639743804932,
+          "pairs": [
+            {
+              "pair": "LeftForeArm / RightHand",
+              "events": 3
+            },
+            {
+              "pair": "LeftHand / RightHand",
+              "events": 6
+            },
+            {
+              "pair": "RightArm / LeftHand",
+              "events": 1
+            },
+            {
+              "pair": "RightForeArm / LeftForeArm",
+              "events": 4
+            },
+            {
+              "pair": "RightForeArm / LeftHand",
+              "events": 13
+            },
+            {
+              "pair": "RightForeArm / RightHand",
+              "events": 4
+            },
+            {
+              "pair": "RightHand / Hips",
+              "events": 12
+            },
+            {
+              "pair": "RightHand / LeftArm",
+              "events": 4
+            },
+            {
+              "pair": "RightHand / LeftHand",
+              "events": 5
+            },
+            {
+              "pair": "RightHand / RightForeArm",
+              "events": 3
+            },
+            {
+              "pair": "RightHand / RightHand",
+              "events": 8
+            },
+            {
+              "pair": "RightHand / Spine2",
+              "events": 5
+            }
+          ]
+        }
+      },
+      {
+        "name": "recovery",
+        "ticks": 120,
+        "peakVisibleRepeatMeters": 0.011642684219197045,
+        "initialContacts": {
+          "total": 16,
+          "armEvents": 16,
+          "bodyEvents": 0,
+          "headEvents": 0,
+          "peakImpulse": 0.4278709888458252,
+          "pairs": [
+            {
+              "pair": "LeftHand / RightHand",
+              "events": 1
+            },
+            {
+              "pair": "RightForeArm / LeftHand",
+              "events": 8
+            },
+            {
+              "pair": "RightForeArm / RightHand",
+              "events": 1
+            },
+            {
+              "pair": "RightHand / LeftHand",
+              "events": 5
+            },
+            {
+              "pair": "RightHand / RightHand",
+              "events": 1
+            }
+          ]
+        },
+        "repeatContacts": {
+          "total": 18,
+          "armEvents": 18,
+          "bodyEvents": 0,
+          "headEvents": 0,
+          "peakImpulse": 0.41757503151893616,
+          "pairs": [
+            {
+              "pair": "LeftHand / RightHand",
+              "events": 1
+            },
+            {
+              "pair": "RightForeArm / LeftHand",
+              "events": 8
+            },
+            {
+              "pair": "RightForeArm / RightHand",
+              "events": 1
+            },
+            {
+              "pair": "RightHand / LeftHand",
+              "events": 5
+            },
+            {
+              "pair": "RightHand / RightForeArm",
+              "events": 2
+            },
+            {
+              "pair": "RightHand / RightHand",
+              "events": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "separated",
+        "ticks": 180,
+        "peakVisibleRepeatMeters": 0.009819968280566698,
+        "initialContacts": {
+          "total": 0,
+          "armEvents": 0,
+          "bodyEvents": 0,
+          "headEvents": 0,
+          "peakImpulse": 0,
+          "pairs": []
+        },
+        "repeatContacts": {
+          "total": 0,
+          "armEvents": 0,
+          "bodyEvents": 0,
+          "headEvents": 0,
+          "peakImpulse": 0,
+          "pairs": []
+        }
+      }
+    ]
+  },
+  "browser": {
+    "chrome": "151.0.7922.34",
+    "profilesAndContactToggles": true,
+    "sameCursor": true,
+    "visibleWristOverlay": true,
+    "slowMotionAndStep": true,
+    "interactionTicks": 120,
+    "poseTicks": 63,
+    "assignments": [
+      "A",
+      "B"
+    ],
+    "rejected": [
+      "unassigned",
+      "malformed",
+      "oversized",
+      "duplicate cue",
+      "wrong rig",
+      "external URL"
+    ],
+    "staleImportIgnored": true,
+    "requests": 54,
+    "importRequests": 0,
+    "external": 0,
+    "errors": 0
+  },
+  "scope": "Replay Lab only, no authoritative host, Actor implementation or Fight Lab modification. No claim of visual preference or deterministic native solver across machines."
+}
