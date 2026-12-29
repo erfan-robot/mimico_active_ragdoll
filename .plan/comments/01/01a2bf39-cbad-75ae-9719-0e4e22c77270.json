@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf39-cbad-75ae-9719-0e4e22c77270",
+  "ticketId": "01a2bf1c-4f7e-775d-ad37-dd1e46219171",
+  "body": "Exact PR21 CI52417527918 green, merged dd5166c626e322ad9ca2356cabff66c90592ac3c with tested tree d04d90c52532d888ec8a169a09a97dd46f8483f5. Main CI52417824403 success; live duet HTML exact revision, boxing-gloves, active-visual-ragdoll, duet-rig and duet modules byte-identical tested local build; live roadmap RAG105. 78 strict tests, actual browser replay and recording. Owner visual quality gate RAG26 remains open.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T00:36:05.677Z"
+}
