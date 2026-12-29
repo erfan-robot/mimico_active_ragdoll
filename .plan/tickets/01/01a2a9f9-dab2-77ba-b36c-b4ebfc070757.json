@@ -5,7 +5,7 @@
   "title": "Create a baseline animation-quality fixture",
   "kind": "task",
   "description": "Use existing idle/walk/run/punch clips and bind pose to record fixed input sequences without touching original assets. Measure visible tracking, raw endpoint separation, per-joint error, bone lengths, invalid poses and recovery. Record baseline and reasonable acceptance tolerances before tuning.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -37,10 +37,10 @@
     "tools/benchmark-endpoints.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.681Z",
-  "updatedAt": "2026-12-29T01:19:54.062Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T01:16:43.060Z",
-    "expiresAt": "2026-12-29T02:16:43.060Z"
-  }
+  "updatedAt": "2026-12-29T01:24:25.147Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR23 CI52424289732 and main CI52424529176 green; live index, duet, roadmap and graph stamped 2a20bd5; 3 runtime modules byte-identical tested output. All acceptance met; no visual acceptance claim."
+  },
+  "completedAt": "2026-12-29T01:24:25.147Z"
 }
