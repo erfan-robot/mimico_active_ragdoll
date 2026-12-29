@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c036-b61d-7fa6-af18-7fd92488e383",
+  "ticketId": "01a2a9f9-dd3b-736c-9c31-aa109a1d3479",
+  "body": "Intent: preserve existing torso/OnHit and fixed head, add bounded per-side shoulder servo response driven by coalesced real peer arm contacts (no extra physics bodies/forces/game hit). Compare on/off matched native and browser sweep/torso traces; verify recovery, exact source and host roots, fixed lengths and isolation.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T05:12:20.765Z"
+}

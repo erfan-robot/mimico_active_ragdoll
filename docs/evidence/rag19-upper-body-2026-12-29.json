@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-19",
+  "baseRevision": "f075a565b8a792228e62d11c04cbf5bcdefa48b6",
+  "native": {
+    "stepsPerVariant": 420,
+    "fixedDt": 0.016666666666666666,
+    "fixture": "press, hand height 1.13m, side offset .25m, approach/hold/separate",
+    "receivingContact": "LeftHand / RightForeArm",
+    "pairFrames": [
+      101,
+      101,
+      0
+    ],
+    "variants": [
+      "response off, contact on",
+      "response on, contact on",
+      "response on, contact off"
+    ],
+    "receiverRightShoulderPeak": [
+      0,
+      0.29743215888738633,
+      0
+    ],
+    "receiverLeftShoulderPeak": [
+      0,
+      0,
+      0
+    ],
+    "peakVisibleShoulderDeltaDegreesResponseOnVersusOff": 1.2343402713719787,
+    "settledMaximumShoulderDeviationDegrees": [
+      7.037292832284494,
+      7.0372809245625065,
+      7.037283971032947
+    ],
+    "settledContactAmount": [
+      0,
+      0,
+      0
+    ],
+    "torsoComparison": {
+      "sameContactPeakAwayMetersBefore": 0.004537135362625122,
+      "sameContactPeakAwayMetersAfter": 0.06455770134925842,
+      "settledAngleDegreesWithResponse": 1.0640029367830113
+    },
+    "hostAndPoseIsolation": "all steps exact source and root, local translations, finite pose, default locked head; existing host layer probe passed"
+  },
+  "browser": {
+    "actualChromium": true,
+    "pairedSamplesTicks": [
+      180,
+      240,
+      420
+    ],
+    "sourceAndRootIdentical": true,
+    "observedShoulderDeltaDegrees": [
+      1.0354736490921053,
+      0.2529593603921705,
+      0.006050770149198063
+    ],
+    "rightShoulderPeak": 0.29934048354625703,
+    "leftShoulderPeak": 0,
+    "endAmount": 0,
+    "defaultFightTicks": 600,
+    "defaultGloves": true,
+    "defaultFightMaxShoulder": 0.85,
+    "defaultFightRootError": 0,
+    "pageAndHttpErrors": 0,
+    "soloRagdollLoaded": true
+  },
+  "limits": [
+    "Small localized difference in actual rendered frames, not a claim of overall fight quality.",
+    "No new collision shapes, body constraints, host gameplay logic, or OnHit authority.",
+    "The existing bounded reconstruction and servo still own tracking; owner visual approval remains RAG-26."
+  ]
+}

@@ -383,3 +383,24 @@ The existing glove and physical-head diagnostics remain independent.
 The native duet sends only one visual compliance observation per pair and
 step to the existing bounded response; no gameplay hit, damage, root or
 host collider is written. Sustained-contact release tuning is RAG-20.
+
+### Local shoulder compliance (RAG-19)
+
+The expressive actor shares the existing bounded torso response, with
+independent left/right shoulder envelopes for validated native peer arm,
+forearm and hand observations. The duet consumes only coalesced RAG-18
+visual contacts. The strongest recent observation sets a normalized
+horizontal away vector and non-accumulating amount; the amount decays on
+fixed ticks (0.28 s time constant). A maximum 22-degree additive cosmetic
+shoulder servo target uses the ordinary constraint/servo and endpoint
+reconstruction paths. The current upper-body response slider scales both
+torso and shoulder envelopes; 0 disables the optional response, not the
+native collision. Reset, disable and peer-contact off clear both envelopes.
+No new physics bodies, changes to host collision/position or gameplay
+events. The existing public host-provided OnHit path remains separate.
+
+[Measured native and real browser evidence](evidence/rag19-upper-body-2026-12-29.json):
+the isolated receiving forearm contact shows a small, measurable shoulder
+deviation (peak 1.23 degrees vs the same contact with response disabled),
+identical source/host roots and comparable settled pose. This is intentionally
+bounded, not a claim that the full fight is visually convincing yet.

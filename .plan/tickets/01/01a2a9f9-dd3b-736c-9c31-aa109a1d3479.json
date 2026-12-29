@@ -5,7 +5,7 @@
   "title": "Add localized receiving upper-body visual response",
   "kind": "task",
   "description": "Generalize and tune the accepted visual receiving response/profiles from RAG-35/36 and OnHit preview RAG-37 for the reused actor interface after M1–M2; reuse the consolidated mechanisms. Keep pinned head default, source pose and host root untouched. Any added bodies/constraints need separate review.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Scripted hand-to-torso and arm-to-arm contact shows a measurable receiving torso/shoulder visual deviation compared with contact disabled",
-      "met": false
+      "met": true
     },
     {
       "text": "Recovery approaches target within baseline-derived tolerance without joint-length drift or invalid poses",
-      "met": false
+      "met": true
     },
     {
       "text": "Original pose, external root, locked head default and gameplay-layer isolation verified",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -34,5 +34,10 @@
     "tests/neutral.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:14.331Z",
-  "updatedAt": "2026-12-24T22:17:04.052Z"
+  "updatedAt": "2026-12-29T05:16:29.094Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T05:12:20.262Z",
+    "expiresAt": "2026-12-29T06:12:20.262Z"
+  }
 }
