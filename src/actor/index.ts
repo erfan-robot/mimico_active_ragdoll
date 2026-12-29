@@ -9,3 +9,4 @@ export type {VisualHitCueInput,VisualHitRegion,WorldVector} from "./visual-hit-c
 export type {ActorHitStatus,VisualReactionOptions} from "./expressive-visual-ragdoll.mjs";
 export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";
 export {createBoxingGloves,createGloveContactLog,type BoxingGloves,type GloveSlotSnapshot,type GloveContactRecord} from "./boxing-gloves.mjs";
+export {createVisualContactLifecycle,type VisualContact,type VisualContactEndpoint} from "./visual-contacts.mjs";

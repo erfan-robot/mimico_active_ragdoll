@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {createVisualContactLifecycle} from "../src/actor/visual-contacts.ts";
+
+Deno.test("cosmetic contact lifecycle coalesces maximum impulse and scopes both endpoints",()=>{
+  const lifecycle=createVisualContactLifecycle("orange", "blue");
+  const a={actorId:"orange",segment:"LeftHand"} as const;
+  const b={actorId:"blue",segment:"Spine2"} as const;
+  const c={actorId:"blue",segment:"RightHand"} as const;
+  assert.equal(lifecycle.record(a,b),false);
+  lifecycle.beforeStep();
+  assert.equal(lifecycle.record(a,b,[1,2,3],[0,1,0],.2),true);
+  lifecycle.record(a,b,[3,2,1],[0,1,0],.7);
+  lifecycle.record(a,b,[0,0,0],undefined,.1);
+  lifecycle.record(a,c,undefined,undefined,.4);
+  assert.equal(lifecycle.record(a,{actorId:"gameplay",segment:"Hips"}),false);
+  assert.equal(lifecycle.record(a,b,undefined,undefined,NaN),false);
+  const started=lifecycle.afterStep();
+  assert.equal(started.length,2);
+  assert.equal(started[0].impulse,.7);
+  assert.deepEqual(started[0].pointWorld,[3,2,1]);
+  assert.equal(started[0].phase,"start");
+  assert.ok(Object.isFrozen(started[0].pointWorld));
+  assert.deepEqual(lifecycle.status("orange").contacts[0].self,a);
+  assert.deepEqual(lifecycle.status("blue").contacts[0].self,b);
+  lifecycle.beforeStep();lifecycle.record(a,b,undefined,undefined,.3);
+  assert.equal(lifecycle.afterStep()[0].phase,"update");
+  assert.equal(lifecycle.status("orange").contacts[0].contact.firstTick,1);
+  assert.equal(lifecycle.status("blue").contacts[1].contact.phase,"end");
+  lifecycle.beforeStep();assert.equal(lifecycle.afterStep().length,0);
+  assert.equal(lifecycle.status("blue").contacts[0].contact.phase,"end");
+  lifecycle.beforeStep();lifecycle.afterStep();assert.equal(lifecycle.status("blue").contacts.length,0);
+  lifecycle.reset();assert.deepEqual(lifecycle.status("orange"),{actorId:"orange",tick:0,contacts:[]});
+  assert.throws(()=>lifecycle.status("unknown"));
+});

@@ -366,3 +366,20 @@ metrics. The three-channel collider design in
 destination; RAG-76–79 add the separate scripted host movement/hit-query
 bridge and independent debug visibility, never game hit decisions in the
 visual actor.
+
+### Cosmetic peer-contact lifecycle (RAG-18)
+
+`createVisualContactLifecycle(actorA, actorB)` is an engine-independent,
+typed helper. The duet adapter only admits native callbacks between the two
+registered visual proxy sets. Each fixed step coalesces callbacks by segment
+pair, keeping the maximum observed impulse without summing it. Each actor's
+read-only status identifies its own segment, peer ID/segment, tick, first
+observed tick and start/update/end phase. A pair ends on the first step with
+no observation; reset, contact toggle and disposal clear the history. The
+reported native point/normal may be absent and have the callback adapter's
+orientation, not a directional force contract. End observations are retained
+for one tick only. The set is bounded by the fixed proxy-pair vocabulary.
+The existing glove and physical-head diagnostics remain independent.
+The native duet sends only one visual compliance observation per pair and
+step to the existing bounded response; no gameplay hit, damage, root or
+host collider is written. Sustained-contact release tuning is RAG-20.
