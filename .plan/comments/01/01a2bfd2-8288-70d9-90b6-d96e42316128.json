@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfd2-8288-70d9-90b6-d96e42316128",
+  "ticketId": "01a2a9f9-dbae-777c-a834-3b4c4eef0717",
+  "body": "Exact PR26 7f40d579 CI52439784346 success; merged d6934adf, exact tested tree f386fe16. Main CI52440054985 succeeded. Live duet stamped d6934adf and smoothing control displayed; four published relevant runtime modules byte-identical to local browser-tested static export, public roadmap exact merge with RAG16. 86 full native tests and strict TS; optional smoothing only, no owner visual acceptance claim. All three ticket criteria verified; RAG26 remains open.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T03:22:53.960Z"
+}

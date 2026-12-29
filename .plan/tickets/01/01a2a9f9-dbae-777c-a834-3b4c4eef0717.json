@@ -5,7 +5,7 @@
   "title": "Smooth pose transitions and visual recovery",
   "kind": "task",
   "description": "Add bounded interpolation of tracking weights and target changes across clips and reset/recovery; avoid abrupt visible snapping or long oscillations. Host root/target are unchanged; preserve head lock as default, not a gameplay requirement.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,10 +33,10 @@
     "tests/ragdoll.test.mjs"
   ],
   "createdAt": "2026-12-24T21:34:13.934Z",
-  "updatedAt": "2026-12-29T03:16:00.957Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T03:12:47.038Z",
-    "expiresAt": "2026-12-29T04:12:47.038Z"
-  }
+  "updatedAt": "2026-12-29T03:22:53.935Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR26 7f40d579 CI52439784346 success; merged d6934adf, exact tested tree f386fe16. Main CI52440054985 succeeded. Live duet stamped d6934adf and smoothing control displayed; four published relevant runtime modules byte-identical to local browser-tested static export, public roadmap exact merge with RAG16. 86 full native tests and strict TS; optional smoothing only, no owner visual acceptance claim. All three ticket criteria verified; RAG26 remains open."
+  },
+  "completedAt": "2026-12-29T03:22:53.935Z"
 }
