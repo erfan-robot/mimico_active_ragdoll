@@ -5,6 +5,8 @@ import path from "node:path";
 import {CharacterRig,CONTROL_NAMES} from "../src/rig.mjs";
 import {createControllerScript} from "./native-script-metadata.mjs";
 import {authorVisualRig} from "../src/active-ragdoll.mjs";
+import {assertSceneGenerationReady} from "./scene-generation-preflight.ts";
+await assertSceneGenerationReady();
 const write=async(p,d)=>{await fs.mkdir(path.dirname(p),{recursive:true});await fs.writeFile(p,typeof d==="string"?d:JSON.stringify(d,(_,v)=>ArrayBuffer.isView(v)?Array.from(v):v));};
 const engine=new B.NullEngine();
 const data=new Uint8Array(await fs.readFile("assets/character.glb"));

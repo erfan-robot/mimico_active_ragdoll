@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c607-2550-7bc5-b750-ac4361a2e0b1",
+  "ticketId": "01a2a9f9-e2ca-7f21-9d91-ee5ed45abb53",
+  "body": "Bounded compatibility audit: preserved authored native LH tree and legacy defaults. Legacy generator would copy split Actor compatibility shims into editor/src without their dependencies after deleting authored scene; added fail-fast preflight, strict 2 tests including actual task and SHA-256 preservation, documented host responsibilities and native Play checklist. Pinned editor setup root npm tarball download stalled and interrupted in isolated Linux; fresh native check/smoke not reached, Desktop Editor not installed. Existing legacy native script is not a proof of canonical Actor parity; no acceptance claimed. Remaining canonical LH native adapter and genuine Desktop Play verification need separate evidence.",
+  "author": "Dot",
+  "createdAt": "2026-12-30T08:18:06.800Z"
+}
