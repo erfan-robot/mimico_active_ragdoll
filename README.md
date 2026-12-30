@@ -91,7 +91,7 @@ Weitere Aufgaben:
 | `deno task test` | Automatisierte Deno-Tests |
 | `deno task assets:restore` | Git-Szene entpacken bzw. vorhandene Szene gegen SHA-256 prüfen |
 | `deno task assets:pack` | Eine beabsichtigte Änderung an der lokalen Szene als .gz und .sha256 speichern |
-| `deno task build:scene` | Szenen aus GLB neu generieren (siehe Warnung in Abschnitt 5) |
+| `deno task build:scene` | Historische Szenengenerierung; derzeit absichtlich gesperrt (Abschnitt 5) |
 | `deno task benchmark:ragdoll` / `deno task benchmark:endpoints` | Benchmarks |
 | `deno task editor:setup` | Native Editor-Abhängigkeiten mit Deno installieren |
 | `deno task editor:check` / `deno task editor:smoke` | Native Editor-Skripte prüfen (Desktop-Editor separat) |
@@ -247,8 +247,8 @@ vorgebaut:
   Lichter, Kamera, 17 AnimationGroups, alle Kontrollpunkte
 - `editor/assets/materials/` — separate Material-Assets
 - `editor/src/characterController.ts` — Editor-Script, bereits am TransformNode **IK Controls** hinterlegt
-- `editor/src/rig.ts` — generierte TypeScript-Fassung des gemeinsamen Solvers
-- `editor/src/active-ragdoll.ts` — gemeinsamer Active-Ragdoll-Controller
+- `editor/src/rig.ts` — erhaltene TypeScript-Fassung des ursprünglichen Solvers
+- `editor/src/active-ragdoll.ts` — erhaltener nativer Legacy-Controller (noch nicht der neue Actor-Einstieg)
 - `VIS_*` und `PHY_*` — gespeicherte Gelenkbäume und Physik-Proxies
 
 ### Öffnen
@@ -279,8 +279,10 @@ sind zwei gespeicherte Ausprägungen desselben Assets. Änderungen im nativen Ed
 nicht automatisch in die Browser-Szene übertragen. Der native Editor ist nicht in dieser
 Testumgebung installiert gewesen; Import, Vorschau und Play müssen auf deiner konkreten
 Editor-Version abschließend geprüft werden. Typcheck, Laden der gesplitteten Szene und
-Anwendung des echten Editor-Scripts inklusive Decorators, Start, Havok-Physics-Schritten,
-An/Aus und Stop wurden in Babylon NullEngine getestet.
+Anwendung des Editor-Scripts inklusive Decorators, Start, Havok-Physics-Schritten,
+An/Aus und Stop wurden historisch in Babylon NullEngine getestet. Der aktuelle
+Stand des Editor-Legacy-Pfads, die offene Actor-Integration und die Desktop-Play-Checkliste
+sind in [NATIVE-EDITOR-STATUS.md](docs/NATIVE-EDITOR-STATUS.md) dokumentiert.
 
 ## 3. Rig / Architektur
 
@@ -354,13 +356,17 @@ interpolieren. Die aufgezeichneten Posen sind unabhängig von der Render-FPS.
 
 ```bash
 deno task test
-deno task build:scene
 ```
 
-`build:scene` regeneriert beide gespeicherten Szenen aus `assets/character.glb`;
-dies überschreibt die generierten Szenendateien, **einschließlich manueller Szenenedits**.
-Vor Ausführung bearbeitete Szenen sichern. Nach einer beabsichtigten Regeneration `deno task assets:pack` ausführen und die .gz/.sha256 sowie die geänderten Editor- und Quelldateien gemeinsam prüfen und committen. Das native `editor/src/rig.ts` wird dabei aus
-`src/rig.mjs` neu erzeugt, `editor/src/active-ragdoll.ts` aus `src/active-ragdoll.mjs`; Änderungen an den gemeinsamen Solvern in `src/` vornehmen.
+Die historische Aufgabe `deno task build:scene` würde beide gespeicherten Szenen aus
+`assets/character.glb` regenerieren und damit auch manuelle Szenenedits überschreiben.
+Sie ist seit der Auslagerung der gemeinsamen Actor-Module absichtlich **vor allen
+Schreiboperationen gesperrt**: Der alte Generator würde die intakten nativen Skripte
+mit nicht auflösbaren Re-Exporten überschreiben. Verwende die existierenden Szenen;
+keine Regeneration, bis ein nativer Actor-Adapter und eine getrennte sichere
+Regeneration geprüft sind (RAG-29). `deno task setup` stellt weiterhin die gespeicherte
+Browser-Szene aus der geprüften .gz-Datei wieder her. Mehr dazu in
+[NATIVE-EDITOR-STATUS.md](docs/NATIVE-EDITOR-STATUS.md).
 
 Historischer Prüfstatus aus dem ursprünglichen 0.2.6-Archiv (24.12.2026); aktuelle Deno-Verifikation siehe [LOCAL-VERIFICATION.md](LOCAL-VERIFICATION.md):
 - 14 automatisierte Node/Babylon NullEngine-Tests bestanden (inklusive Havok Active-Ragdoll
