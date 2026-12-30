@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c540-115b-7bf1-81a5-46ab03a5d79d",
+  "ticketId": "01a2a9f9-e236-7600-99c2-a4761aa74448",
+  "body": "Initial draft CI 52679804277 failed strict resolution on implicit npm:@types/node in newly included Node-compatible build/test imports. Corrected with Deno-native paths/assertions and typed host injection of Babylon physics V2; tiny MJS runtime loader isolates pinned Havok. Repeated full 99 tests and source/exported CLI and package strict checks with fresh Deno cache and no @types/node or undici-types. Artifact 48 files, no new dependencies. Actual immutable graph 137 files, 710 edges, zero diagnostics/missing references; one test-only span advisory. Exact new PR CI and Main remain open.",
+  "author": "Dot",
+  "createdAt": "2026-12-30T04:40:40.027Z"
+}

@@ -136,6 +136,16 @@
       "path": "src/visual-hit-impulse.mjs",
       "mode": "file",
       "module": "compatibility"
+    },
+    {
+      "path": "examples/actor-host.ts",
+      "mode": "file",
+      "module": "examples"
+    },
+    {
+      "path": "examples/actor-host-cli.mjs",
+      "mode": "file",
+      "module": "examples"
     }
   ],
   "descriptions": {
@@ -143,7 +153,8 @@
     "lab": "Host-owned lab, display, and demo modules.",
     "compatibility": "Legacy public paths and compatibility adapters.",
     "tests": "Runtime and type checks.",
-    "tools": "Build and inspection tools."
+    "tools": "Build and inspection tools.",
+    "examples": "Independent host integration sample, consuming only the reusable Actor boundary."
   },
   "repositoryUrl": "https://github.com/erfan-robot/mimico_active_ragdoll"
 }

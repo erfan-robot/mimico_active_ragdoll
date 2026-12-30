@@ -10,3 +10,9 @@ export {VISUAL_REACTION_STYLES,type ActorHitStatus,type VisualReactionOptions,ty
 export type {RotationCatalog,RotationClip} from "./rotation-catalog.mjs";
 export {createBoxingGloves,createGloveContactLog,type BoxingGloves,type GloveSlotSnapshot,type GloveContactRecord} from "./boxing-gloves.mjs";
 export {createVisualContactLifecycle,type VisualContact,type VisualContactEndpoint} from "./visual-contacts.mjs";
+
+// Asset adapters can construct the complete typed maps without deep imports.
+import {CONTROL_NAMES} from "./rig-profile.mjs";
+export const ACTOR_CONTROL_NAMES=Object.freeze([...CONTROL_NAMES]);
+export type {ActorJointName,ActorControlName} from "./rig-profile.mjs";
+export type {ActorClip,ActorClipChannel} from "./character-rig.mjs";

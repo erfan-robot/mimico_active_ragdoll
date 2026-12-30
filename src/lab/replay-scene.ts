@@ -6,11 +6,9 @@ import {
   LAYERS,
   type RotationCatalog,
   type VisualActor,
-} from "../actor/index.mjs";
-import {
   TRACKING_PROFILE_DEFAULT,
   TRACKING_PROFILE_SOFT_ARMS,
-} from "../actor/visual-physics-profile.mjs";
+} from "../actor/index.mjs";
 import { observeReplayPeerContacts } from "./replay-contacts.mjs";
 import { createTimelinePlayer, type TimelineHost } from "./timeline-player.mjs";
 import type { TimelineActorId } from "./interaction-timeline.mjs";

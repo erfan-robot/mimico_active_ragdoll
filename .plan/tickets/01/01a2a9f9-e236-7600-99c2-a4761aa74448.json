@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Minimal independent host imports/creates, updates and disposes an actor using the documented interface",
-      "met": false
+      "met": true
     },
     {
       "text": "Lab and host sample use the same reusable entry point",
-      "met": false
+      "met": true
     },
     {
       "text": "Document asset/rig requirements and host/actor ownership boundaries",
-      "met": false
+      "met": true
     }
   ],
   "size": "s",
@@ -33,5 +33,6 @@
     "README.md"
   ],
   "createdAt": "2026-12-24T21:34:15.606Z",
-  "updatedAt": "2026-12-24T21:34:15.606Z"
+  "updatedAt": "2026-12-30T04:31:44.398Z",
+  "assignee": null
 }
