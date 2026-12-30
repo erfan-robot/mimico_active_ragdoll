@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ticket": "RAG-28",
   "sourceBase": "fd170212440f42c9b55e44c8f621c4bfdd392b34",
-  "testedCodeTree": "76326fa64cc0d6720e5bb70606496879cb8efb1e",
+  "testedCodeTree": "ab598d04b6c9db947497cd844d76cacc642dbe6b",
   "tools": {
     "deno": "2.9.10",
     "babylon": "9.40.0",
@@ -29,10 +29,11 @@
   },
   "artifact": {
     "modulePairs": 22,
-    "files": 47,
-    "bytes": 311540,
+    "files": 48,
+    "bytes": 310594,
     "assetsOrDependenciesOrLabRuntimeShipped": false,
-    "foreignDestinationRejected": true
+    "foreignDestinationRejected": true,
+    "runtimeLauncherFiles": 1
   },
   "regression": {
     "fullTestsPassed": 99,
@@ -41,22 +42,29 @@
     "newSourceLintPassed": true,
     "webRuntimeFiles": 83,
     "staticExportPassed": true,
-    "roadmapTickets": 110
+    "roadmapTickets": 110,
+    "freshStrictWithoutNodeDeclarations": true
   },
   "architecture": {
-    "immutableCandidateFiles": 136,
-    "edges": 708,
+    "immutableCandidateFiles": 137,
+    "edges": 710,
     "missingScopedReferences": 0,
     "diagnostics": 0,
     "newExampleImportsPublicEntryOnly": true,
     "qualityLint": 35,
-    "qualityComplexity": 99,
-    "qualityStructure": 1,
-    "note": "One test-module fanout advisory after importing independent examples module. No new lint/complexity relative to baseline. Pinned TypeScript compiler tarball verified against semantic.lock and manually restored for equivalent generator CLI; default registry setup stalled/refused in this environment."
+    "qualityComplexity": 100,
+    "qualityStructure": 0,
+    "note": "One new function-span advisory in the test only; no new product lint/complexity. Pinned TypeScript compiler tarball verified against semantic.lock and manually restored for equivalent generator CLI; default registry setup stalled/refused in this environment."
   },
   "graphicalBrowser": {
     "verified": false,
     "reason": "System Chromium wrapper lacks executable; official Playwright download returned 403; cloud browser cannot reach local loopback port. Existing browser export and native regression checks passed. No new actual rendered proof claimed."
   },
-  "scope": "Actor-only build and host integration sample. No new solver, gameplay, external packages, authored scene or defaults; no publication of the actor artifact; existing Lab imports the same public boundary. No cross-platform performance/bitwise native determinism claim."
+  "scope": "Actor-only build and host integration sample. No new solver, gameplay, external packages, authored scene or defaults; no publication of the actor artifact; existing Lab imports the same public boundary. No cross-platform performance/bitwise native determinism claim.",
+  "freshCIRepair": {
+    "initialPRRun": 52679804277,
+    "initialHead": "529ea80124e4c2978393b721d3c264ced03ebe34",
+    "failure": "Fresh strict Deno check could not resolve implicit npm:@types/node from newly included Node-compatible build/test imports. Local prior implicit type shim masked this.",
+    "fix": "Remove Node URL/assert imports from newly strict-checked build/test chain. Typed host accepts actual host-provided Babylon physics V2 plugin; minimal MJS adapter initializes pinned Havok only at runtime. Both source and emitted host are exercised by real pinned local subprocesses; exported TypeScript is checked explicitly before its CLI. No new dependency or type suppression; root and artifact strict check + entire suite rerun with fresh cache and no @types/node or undici-types present."
+  }
 }

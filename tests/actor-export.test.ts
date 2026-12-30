@@ -1,10 +1,26 @@
-import assert from "node:assert/strict";
-import B from "babylonjs";
-import Havok from "@babylonjs/havok";
-import { pathToFileURL } from "node:url";
 import { buildActor } from "../tools/build-actor.ts";
 import { ACTOR_BROWSER_MODULES } from "../tools/lab-files.mjs";
-import { runActorHost } from "../examples/actor-host.ts";
+import { makeStageDirectory } from "../tools/browser-modules.mjs";
+
+const assert = {
+  ok(value: unknown, detail = "Expected true") {
+    if (!value) throw Error(detail);
+  },
+  equal(actual: unknown, expected: unknown) {
+    if (actual !== expected) {
+      throw Error("Values differ: " + JSON.stringify({ actual, expected }));
+    }
+  },
+  async rejects(fn: () => Promise<unknown>, pattern: RegExp) {
+    try {
+      await fn();
+    } catch (error) {
+      if (pattern.test(String(error))) return;
+      throw error;
+    }
+    throw Error("Expected rejection");
+  },
+};
 
 async function collectFiles(dir: URL, prefix = ""): Promise<string[]> {
   const files: string[] = [];
@@ -22,11 +38,10 @@ async function collectFiles(dir: URL, prefix = ""): Promise<string[]> {
 }
 
 Deno.test("isolated actor distribution runs a real host lifecycle without any Lab files", async () => {
-  const temp = await Deno.makeTempDir({
-    dir: "tests",
-    prefix: "actor-export-",
-  });
-  const folder = pathToFileURL(temp + "/");
+  const folder = await makeStageDirectory(
+    new URL("./", import.meta.url),
+    "actor-export-",
+  );
   const dest = new URL("package/", folder);
   try {
     await Deno.mkdir(dest);
@@ -48,25 +63,19 @@ Deno.test("isolated actor distribution runs a real host lifecycle without any La
       ) => [out.slice(1), src.slice(1)]),
       "examples/actor-host.mjs",
       "examples/actor-host.ts",
+      "examples/actor-host-cli.mjs",
       "README.md",
       "deno.json",
       ".mimico-actor-export",
     ];
-    assert.deepEqual(files.sort(), expected.sort());
+    assert.equal(JSON.stringify(files.sort()), JSON.stringify(expected.sort()));
     // Import the actual emitted ESM from its separate directory, where there
     // are no Lab modules or project source aliases. All native runtime imports
     // must resolve from this package alone.
-    const host = await import(
-      new URL("examples/actor-host.mjs", dest).href
-    ) as typeof import("../examples/actor-host.ts");
     const api = await import(new URL("src/actor/index.mjs", dest).href);
     assert.equal(api.ACTOR_JOINT_NAMES.length, 33);
     assert.equal(api.ACTOR_CONTROL_NAMES.length, 10);
     assert.ok(Object.isFrozen(api.ACTOR_CONTROL_NAMES));
-    const data = await Deno.readTextFile("assets/character-lab.babylon");
-    const wasm = await Deno.readFile(
-      "node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",
-    );
     const expectedWitness = {
       steps: 60,
       actorSteps: 60,
@@ -79,15 +88,45 @@ Deno.test("isolated actor distribution runs a real host lifecycle without any La
       skinRestored: true,
       sourceAlive: true,
     };
-    for (const run of [runActorHost, host.runActorHost]) {
-      const engine = new B.NullEngine();
-      try {
-        assert.deepEqual(
-          await run(B, engine, data, await Havok({ wasmBinary: wasm.buffer })),
-          expectedWitness,
-        );
-      } finally {
-        engine.dispose();
+    // Actual runtime adapter subprocesses: source alias and emitted package.
+    // The test itself and host API remain strictly typed and need no vendor
+    // Emscripten/Node type shims. The root Deno import map does not alias
+    // the emitted package's isolated relative module URLs.
+    for (
+      const launcher of [
+        "examples/actor-host-cli.mjs",
+        new URL("examples/actor-host-cli.mjs", dest).href,
+      ]
+    ) {
+      const result = await new Deno.Command(Deno.execPath(), {
+        args: [
+          "run",
+          "--no-check",
+          "--config=deno.json",
+          "--node-modules-dir=manual",
+          "--cached-only",
+          "--no-lock",
+          "--no-remote",
+          "--allow-read=assets,node_modules",
+          launcher,
+          "assets/character-lab.babylon",
+          "node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",
+        ],
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      const output = new TextDecoder().decode(result.stdout);
+      assert.ok(
+        result.success,
+        output + new TextDecoder().decode(result.stderr),
+      );
+      const witness = JSON.parse(output.slice(output.indexOf("{")));
+      assert.equal(
+        Object.keys(witness).length,
+        Object.keys(expectedWitness).length,
+      );
+      for (const [key, value] of Object.entries(expectedWitness)) {
+        assert.equal(witness[key], value);
       }
     }
   } finally {

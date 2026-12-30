@@ -22,6 +22,7 @@ on:
       - 'tools/build-web.ts'
       - 'tools/build-actor.ts'
       - 'examples/actor-host.ts'
+      - 'examples/actor-host-cli.mjs'
       - 'tests/actor-export.test.ts'
       - 'docs/ACTOR-HOST.md'
       - 'tools/architecture-*.ts'
@@ -83,7 +84,7 @@ jobs:
           deno task actor:example
           deno task build:actor
           (cd dist/actor && deno check --config deno.json --node-modules-dir=manual --no-remote --no-lock examples/actor-host.ts)
-          (cd dist/actor && deno run --config deno.json --node-modules-dir=manual --no-remote --no-lock --allow-read=../../assets,../../node_modules examples/actor-host.ts ../../assets/character-lab.babylon ../../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm)
+          (cd dist/actor && deno run --no-check --config deno.json --node-modules-dir=manual --no-remote --no-lock --allow-read=../../assets,../../node_modules examples/actor-host-cli.mjs ../../assets/character-lab.babylon ../../node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm)
       - name: Build static export
         run: deno task build:web
       - name: Export read-only roadmap

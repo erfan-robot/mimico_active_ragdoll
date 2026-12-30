@@ -141,6 +141,11 @@
       "path": "examples/actor-host.ts",
       "mode": "file",
       "module": "examples"
+    },
+    {
+      "path": "examples/actor-host-cli.mjs",
+      "mode": "file",
+      "module": "examples"
     }
   ],
   "descriptions": {

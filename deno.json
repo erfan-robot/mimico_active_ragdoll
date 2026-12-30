@@ -28,7 +28,7 @@
     "architecture:context": "deno run --no-lock --no-npm --no-remote --allow-read=.architecture-tool --allow-run=git,deno tools/architecture-launch.ts context",
     "architecture:pages": "deno run --no-lock --no-npm --no-remote --allow-read=dist/architecture,dist/quality,dist/web/roadmap --allow-write=dist/web/architecture,dist/web/quality,dist/web/roadmap/index.html tools/architecture-pages.ts",
     "quality:baseline": "deno task setup && deno run --no-lock --no-remote --allow-read --allow-env --allow-sys tools/animation-quality.ts",
-    "actor:example": "deno task setup && deno run --no-lock --no-remote --allow-read=assets,node_modules examples/actor-host.ts assets/character-lab.babylon node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",
+    "actor:example": "deno task setup && deno check --no-lock --no-remote --node-modules-dir=manual examples/actor-host.ts && deno run --no-check --no-lock --no-remote --allow-read=assets,node_modules examples/actor-host-cli.mjs assets/character-lab.babylon node_modules/@babylonjs/havok/lib/esm/HavokPhysics.wasm",
     "build:actor": "deno run --no-lock --no-remote --allow-read --allow-write=dist --allow-run=deno tools/build-actor.ts"
   },
   "nodeModulesDir": "manual",
@@ -68,6 +68,7 @@
     "./src/lab/replay-import.mjs": "./src/lab/replay-import.ts",
     "./src/lab/replay-scene.mjs": "./src/lab/replay-scene.ts",
     "./src/lab/replay-contacts.mjs": "./src/lab/replay-contacts.ts",
-    "./src/actor/index.mjs": "./src/actor/index.ts"
+    "./src/actor/index.mjs": "./src/actor/index.ts",
+    "./examples/actor-host.mjs": "./examples/actor-host.ts"
   }
 }

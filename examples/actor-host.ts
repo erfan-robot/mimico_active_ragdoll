@@ -14,10 +14,6 @@ import {
   type VisualActor,
 } from "../src/actor/index.mjs";
 
-type HavokInstance = Awaited<
-  ReturnType<typeof import("@babylonjs/havok").default>
->;
-
 // This adapter knows the names of the supplied sample asset, not the Actor.
 // A different game supplies its own explicit maps at its asset-loader boundary.
 export function bindExampleAsset(
@@ -121,7 +117,7 @@ export async function runActorHost(
   B: typeof Babylon,
   engine: Babylon.AbstractEngine,
   sceneData: string,
-  havok: HavokInstance,
+  physicsPlugin: Babylon.IPhysicsEnginePluginV2,
 ) {
   const scene = new B.Scene(engine);
   scene.useRightHandedSystem = true;
@@ -137,7 +133,7 @@ export async function runActorHost(
     binding.rig.evaluate("Bind pose", 0);
     scene.enablePhysics(
       new B.Vector3(0, -9.81, 0),
-      new B.HavokPlugin(true, havok),
+      physicsPlugin,
     );
     scene.physicsEnabled = false; // rendering must never advance our fixed clock
     const physics = scene.getPhysicsEngine() as Babylon.PhysicsEngineV2;
@@ -190,38 +186,5 @@ export async function runActorHost(
     }
   } finally {
     scene.dispose(); // now the host removes its own entire scene
-  }
-}
-
-// CLI is only a headless, real Havok integration witness. In a game provide
-// its real Babylon engine and clock; this host example does not need the Lab UI.
-if (import.meta.main) {
-  const [sceneFile, wasmFile] = Deno.args;
-  if (!sceneFile || !wasmFile || Deno.args.length !== 2) {
-    throw Error(
-      "Usage: actor-host.ts <prepared .babylon scene> <HavokPhysics.wasm>",
-    );
-  }
-  const { default: B } = await import("babylonjs");
-  const { default: Havok } = await import("@babylonjs/havok");
-  const engine = new B.NullEngine();
-  try {
-    const result = await runActorHost(
-      B,
-      engine,
-      await Deno.readTextFile(sceneFile),
-      await Havok({ wasmBinary: (await Deno.readFile(wasmFile)).buffer }),
-    );
-    console.log(JSON.stringify(result, null, 2));
-    if (
-      result.steps !== 60 || result.actorSteps !== 60 ||
-      result.activeBodies !== 13 || result.gloveSamples !== 120 ||
-      !result.cueAccepted || !result.hostUnchanged || !result.disposed ||
-      !result.bodyCountRestored || !result.skinRestored || !result.sourceAlive
-    ) {
-      throw Error("Actor-host lifecycle witness did not pass");
-    }
-  } finally {
-    engine.dispose();
   }
 }

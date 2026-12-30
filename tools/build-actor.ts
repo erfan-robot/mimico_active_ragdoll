@@ -1,8 +1,10 @@
 // Local, relocatable Actor distribution: canonical TS, emitted browser ESM,
 // typed standalone host example and a narrow import map. No gameplay/Lab/assets.
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { ACTOR_BROWSER_MODULES } from "./lab-files.mjs";
-import { emitActorBrowserModules } from "./browser-modules.mjs";
+import {
+  emitActorBrowserModules,
+  makeStageDirectory,
+} from "./browser-modules.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const MARKER = ".mimico-actor-export";
@@ -41,12 +43,7 @@ export async function buildActor(dest: URL, root = ROOT) {
   }
   const parent = new URL("../", dest);
   await Deno.mkdir(parent, { recursive: true });
-  const stage = pathToFileURL(
-    await Deno.makeTempDir({
-      dir: fileURLToPath(parent),
-      prefix: "actor-export-",
-    }) + "/",
-  );
+  const stage = await makeStageDirectory(parent, "actor-export-");
   try {
     await emitActorBrowserModules(root, stage, modules);
     for (const source of Object.values(modules)) {
@@ -59,7 +56,7 @@ export async function buildActor(dest: URL, root = ROOT) {
       await Deno.readTextFile(new URL("package.json", root)),
     );
     const imports = Object.fromEntries(
-      Object.entries(ACTOR_BROWSER_MODULES).map((
+      Object.entries(modules).map((
         [out, src],
       ) => ["." + out, "." + src]),
     );
@@ -70,6 +67,10 @@ export async function buildActor(dest: URL, root = ROOT) {
       new URL("deno.json", stage),
       JSON.stringify({ compilerOptions: { strict: true }, imports }, null, 2) +
         "\n",
+    );
+    await Deno.copyFile(
+      new URL("examples/actor-host-cli.mjs", root),
+      new URL("examples/actor-host-cli.mjs", stage),
     );
     await Deno.copyFile(
       new URL("docs/ACTOR-HOST.md", root),

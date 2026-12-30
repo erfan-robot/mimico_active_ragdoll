@@ -11,7 +11,8 @@ deno task actor:example
 deno task build:actor
 ```
 
-The example creates a real Babylon scene using the supplied prepared
+The strictly typed example host receives a host-owned Babylon V2 plugin from
+a minimal runtime loader and creates a real Babylon scene using the supplied prepared
 `.babylon` fixture and a native Havok world, binds the original skeleton and
 skin through explicit maps, enables optional glove equipment, samples a native
 clip for 60 fixed host steps, issues one cosmetic cue, disposes the Actor and
@@ -23,7 +24,8 @@ headless integration check, not a graphics/performance benchmark.
 Copy the generated `dist/actor/` folder to your host project, or take the
 canonical `src/actor/` modules and corresponding import-map entries.
 The export includes only the Actor's allowlisted TypeScript and matching
-runtime ESM, a strict Deno import map, the example host and this guide.
+runtime ESM, a strict Deno import map, a typed example host, a small runtime
+launcher (isolates the vendor WASM loader) and this guide.
 It does **not** contain the source character, animations, Babylon/Havok
 binaries, menus, debug overlays, lab controllers, gameplay, network
 code or planning data. Supply your own licensed assets and matching
@@ -32,7 +34,8 @@ For an exported package with its import map and your own prepared source
 scene and Wasm file, run:
 
 ```sh
-deno run --allow-read examples/actor-host.ts /path/to/scene.babylon /path/to/HavokPhysics.wasm
+deno check examples/actor-host.ts
+deno run --no-check --allow-read examples/actor-host-cli.mjs /path/to/scene.babylon /path/to/HavokPhysics.wasm
 ```
 
 Or bundle/use the emitted browser ESM in an existing host, with its own
