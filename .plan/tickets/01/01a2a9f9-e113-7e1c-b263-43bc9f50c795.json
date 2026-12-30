@@ -5,7 +5,7 @@
   "title": "Owner visual quality review and preset decision",
   "kind": "task",
   "description": "Owner runs the browser showcase and compares default/grounded/playful. Agree acceptable feel and any remaining tuning; record choices, observed issues and small follow-up tickets. Do not mark complete without owner confirmation.",
-  "status": "in_planning",
+  "status": "done",
   "priority": "high",
   "labels": [
     "owner-review",
@@ -17,15 +17,15 @@
   "acceptance": [
     {
       "text": "Owner reviews real browser on target device",
-      "met": false
+      "met": true
     },
     {
       "text": "Owner accepts the quality or identifies concrete tuning follow-ups",
-      "met": false
+      "met": true
     },
     {
       "text": "Chosen preset/default and remaining limitations recorded",
-      "met": false
+      "met": true
     }
   ],
   "size": "xs",
@@ -35,5 +35,11 @@
     "LOCAL-VERIFICATION.md"
   ],
   "createdAt": "2026-12-24T21:34:15.315Z",
-  "updatedAt": "2026-12-24T21:34:15.315Z"
+  "updatedAt": "2026-12-30T03:14:32.987Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner selected Visuell akzeptiert after the actual Replay Lab and visual checklist were linked (hit reaction/recovery/contacts, head/hand overlap and foot drift). No requested tuning or preferred alternate profile; retain existing default/presets, as stated in the acceptance prompt. No claim of independent target GPU/FPS, bitwise Havok determinism or universal clipping freedom; limitations in docs/CONTACT-REVIEW.md remain.",
+    "verifiedBy": "Owner visual acceptance on 2026-12-30 03:43 CET; Main 55e5b295f88580bc2a8c89e420c5b790fd1c6db7 verified CI52596416278 green; prior RAG25 real rendered browser test and 98 native tests documented. No runtime or default changes."
+  },
+  "completedAt": "2026-12-30T03:14:32.987Z"
 }
