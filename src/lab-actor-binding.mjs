@@ -1,7 +1,7 @@
 // Only the legacy authored scene adapter discovers source objects by name.
 // Reusable actor-binding takes explicitly mapped asset objects instead.
 import {CONTROL_NAMES,PREFIX} from "./rig.mjs";
-import {createActorBinding} from "./actor-binding.mjs";
+import {createActorBinding} from "./actor/index.mjs";
 export function bindLabActor(B,scene,id="A"){
   const root=scene.getMeshByName("__root__");
   const joints=new Map(scene.transformNodes.filter(n=>n.name.startsWith(PREFIX)).map(n=>[n.name.slice(PREFIX.length),n]));

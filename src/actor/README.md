@@ -32,7 +32,7 @@ The Lab is a separate development/test harness; it is not part of the production
   canonical typed public lifecycle, environment and input/diagnostic contracts (RAG-95).
   The previous `src/visual-actor.mjs` import is a compatibility forwarder.
   RAG-86 completed with verified public Pages integration.
-- RAG-28: later independent integration example and release documentation.
+- RAG-28: [independent host example and actor-only export](../../docs/ACTOR-HOST.md).
 
 The host/UI remain outside this folder. Source modules use browser-compatible
 relative `.mjs` specifiers; Deno resolves migrated modules through the

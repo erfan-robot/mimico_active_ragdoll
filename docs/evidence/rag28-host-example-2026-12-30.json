@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "ticket": "RAG-28",
+  "sourceBase": "fd170212440f42c9b55e44c8f621c4bfdd392b34",
+  "testedCodeTree": "76326fa64cc0d6720e5bb70606496879cb8efb1e",
+  "tools": {
+    "deno": "2.9.10",
+    "babylon": "9.40.0",
+    "havok": "1.3.14",
+    "plantool": "16d70839b41740a20b281b2444a5cbf8ec395836",
+    "architectureGenerator": "c2f3d2acd130a4a7b414bc1bf42797747aac6d06"
+  },
+  "fixtureSha256": "474405a36d4b74fcd5a7e031e6913c5cb1df16c5a3189b14bb4897d5f0f0c6a2",
+  "hostWitness": {
+    "sourceCli": true,
+    "emittedPackageEsm": true,
+    "exportedTypeScriptCli": true,
+    "exportedStrictCheck": true,
+    "steps": 60,
+    "actorSteps": 60,
+    "activeNativeBodies": 13,
+    "gloveSamples": 120,
+    "cosmeticCueAccepted": true,
+    "hostRootAndSourcePoseUnchanged": true,
+    "disposed": true,
+    "hostFloorAndBodyCountRestored": true,
+    "sourceSkinLinksRestored": true,
+    "sourceAlive": true
+  },
+  "artifact": {
+    "modulePairs": 22,
+    "files": 47,
+    "bytes": 311540,
+    "assetsOrDependenciesOrLabRuntimeShipped": false,
+    "foreignDestinationRejected": true
+  },
+  "regression": {
+    "fullTestsPassed": 99,
+    "fullTestsFailed": 0,
+    "strictCheckPassed": true,
+    "newSourceLintPassed": true,
+    "webRuntimeFiles": 83,
+    "staticExportPassed": true,
+    "roadmapTickets": 110
+  },
+  "architecture": {
+    "immutableCandidateFiles": 136,
+    "edges": 708,
+    "missingScopedReferences": 0,
+    "diagnostics": 0,
+    "newExampleImportsPublicEntryOnly": true,
+    "qualityLint": 35,
+    "qualityComplexity": 99,
+    "qualityStructure": 1,
+    "note": "One test-module fanout advisory after importing independent examples module. No new lint/complexity relative to baseline. Pinned TypeScript compiler tarball verified against semantic.lock and manually restored for equivalent generator CLI; default registry setup stalled/refused in this environment."
+  },
+  "graphicalBrowser": {
+    "verified": false,
+    "reason": "System Chromium wrapper lacks executable; official Playwright download returned 403; cloud browser cannot reach local loopback port. Existing browser export and native regression checks passed. No new actual rendered proof claimed."
+  },
+  "scope": "Actor-only build and host integration sample. No new solver, gameplay, external packages, authored scene or defaults; no publication of the actor artifact; existing Lab imports the same public boundary. No cross-platform performance/bitwise native determinism claim."
+}

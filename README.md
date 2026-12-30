@@ -39,9 +39,11 @@ them automatically. Asset and dynamically loaded dependencies can escape the
 quick test selector. On a fresh checkout, run `deno task plan:setup` to update
 the tested Plantool pin, then use the regular planning commands.
 
-[Reusable Actor TypeScript sources](src/actor/) are being migrated as
-priority RAG-81 before replay import. Use Deno 2.9.10 (the CI-pinned
-version) for the TypeScript browser emitter and `deno task actor:check`.
+[Reusable Actor TypeScript sources](src/actor/) are separate from the Lab.
+[Independent host integration guide](docs/ACTOR-HOST.md): `deno task actor:example`
+runs a native Havok lifecycle witness; `deno task build:actor` exports only
+the reusable Actor modules, strict TS config and host example (no assets or Lab UI).
+Use Deno 2.9.10 for the browser emitter and `deno task actor:check`.
 
 Read [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md) for the incremental planning and collaboration rules. RAG-3 captures the project scope and remaining requirements; the uploaded 0.2.6 Character Lab is now the preserved source baseline.
 
