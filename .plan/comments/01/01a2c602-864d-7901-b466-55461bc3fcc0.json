@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c602-864d-7901-b466-55461bc3fcc0",
+  "ticketId": "01a2a9f9-ded1-7b70-829a-dbd46357e4f0",
+  "body": "All four child tickets RAG-23 through RAG-26 are done, each with all three checklist items verified. Reproducible contact/no-contact independent actor playback, profile/contact toggles, diagnostic 60Hz stepping and slow motion are implemented; owner visual acceptance recorded 30 Dec with existing defaults unchanged.",
+  "author": "Dot",
+  "createdAt": "2026-12-30T08:13:03.949Z"
+}

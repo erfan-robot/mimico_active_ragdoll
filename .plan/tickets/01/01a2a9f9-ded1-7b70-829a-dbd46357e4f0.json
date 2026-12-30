@@ -5,7 +5,7 @@
   "title": "M4 — Actor interaction showcase and visual review",
   "kind": "feature",
   "description": "Turn the current duet into an actor quality test harness, not a game. Show independently animated robots with repeatable example interaction and profile comparisons.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [
     "milestone",
@@ -17,18 +17,24 @@
   "acceptance": [
     {
       "text": "Reusable actors displayed in repeatable contact/no-contact animation sequences",
-      "met": false
+      "met": true
     },
     {
       "text": "Diagnostic and slow-motion controls enable visual tuning",
-      "met": false
+      "met": true
     },
     {
       "text": "Automated results and owner visual review recorded",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-24T21:34:14.737Z",
-  "updatedAt": "2026-12-24T21:34:14.737Z"
+  "updatedAt": "2026-12-30T08:13:03.916Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "All four child tickets RAG-23 through RAG-26 are done, each with all three checklist items verified. Reproducible contact/no-contact independent actor playback, profile/contact toggles, diagnostic 60Hz stepping and slow motion are implemented; owner visual acceptance recorded 30 Dec with existing defaults unchanged.",
+    "verifiedBy": "RAG-23 native 68/14/0 contact observations; RAG-24 reproducible diagnostics and browser playback; RAG-25 98 tests and real Chromium visual checklist; RAG-26 explicit Visuell akzeptiert; exact current Main 1b5c9f5 CI52704035465 success and public roadmap revision. Known device/rendering limitations remain in docs/CONTACT-REVIEW.md."
+  },
+  "completedAt": "2026-12-30T08:13:03.916Z"
 }

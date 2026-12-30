@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c602-82fd-72d3-a10b-0f7b8f911d83",
+  "ticketId": "01a2a9f9-e236-7600-99c2-a4761aa74448",
+  "body": "Owner approved PR #40; merged exact Main 1b5c9f5 tree c0ecc995. Source and actor-only exported host run independently over 60 native steps, 13 active bodies and 120 glove samples, with state/skin/body teardown restoration. Existing Labs retain same defaults and entry point. Public roadmap and architecture record exact merged revision; standalone actor artifact remains local-only.",
+  "author": "Dot",
+  "createdAt": "2026-12-30T08:13:03.102Z"
+}

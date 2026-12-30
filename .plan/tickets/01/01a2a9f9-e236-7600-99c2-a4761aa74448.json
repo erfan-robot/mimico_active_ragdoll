@@ -5,7 +5,7 @@
   "title": "Expose a small reusable actor entry point and host example",
   "kind": "task",
   "description": "Package only the stable actor modules and config/type documentation from prior milestones. Provide a minimal Babylon scene host example which owns root/animation, clock and physics world and imports the actor. No game-specific code, global singleton or new dependencies. Keep existing lab using the same public API.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -33,6 +33,11 @@
     "README.md"
   ],
   "createdAt": "2026-12-24T21:34:15.606Z",
-  "updatedAt": "2026-12-30T04:31:44.398Z",
-  "assignee": null
+  "updatedAt": "2026-12-30T08:13:03.062Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner approved PR #40; merged exact Main 1b5c9f5 tree c0ecc995. Source and actor-only exported host run independently over 60 native steps, 13 active bodies and 120 glove samples, with state/skin/body teardown restoration. Existing Labs retain same defaults and entry point. Public roadmap and architecture record exact merged revision; standalone actor artifact remains local-only.",
+    "verifiedBy": "Main CI 52704035465 success: strict Deno, 99 tests, native source/exported host, static Lab, roadmap and architecture. docs/ACTOR-HOST.md and docs/evidence/rag28-host-example-2026-12-30.json. No new graphical smoke or FPS claim."
+  },
+  "completedAt": "2026-12-30T08:13:03.062Z"
 }
